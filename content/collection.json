@@ -1,0 +1,19 @@
+{
+  "_note": "Order, cover images and flags for the showcase. Property facts live in properties.json (pulled from bielinvest.com).",
+  "opening": { "slug": "silence-of-the-forest-peace-of-the-sea", "image": "01.jpg" },
+  "residences": [
+    { "slug": "kazikli-private-bay-estate", "cover": "04.jpg", "visualization": true },
+    { "slug": "gol-one-villa-private-beach-golkoy", "cover": "09.jpg" },
+    { "slug": "luxury-project-that-creates-awareness", "cover": "03.jpg" },
+    { "slug": "feel-the-harmony-of-blue-and-green", "cover": "20.jpg" },
+    { "slug": "silence-of-the-forest-peace-of-the-sea", "cover": "03.jpg" },
+    { "slug": "villa-ten-steps-from-the-sea", "cover": "06.jpg" }
+  ],
+  "advisor": {
+    "name": "Alperen Ünlüer",
+    "phone": "+90 554 889 90 05",
+    "tel": "+905548899005",
+    "whatsapp": "https://wa.me/905548899005",
+    "office": "Bodrum, Muğla, Türkiye"
+  }
+}

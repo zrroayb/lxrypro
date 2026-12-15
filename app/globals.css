@@ -1,0 +1,102 @@
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/montserrat/300.css";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/lora/400-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #10263a;
+  --color-paper: #f7f8f8;
+  --color-ink: #1b2733;
+  --color-muted: #55626e;
+  --color-line: #d9dee2;
+  --color-accent: #256a9c;
+  --color-accent-on-navy: #448cc1;
+  /* Poppins has no Cyrillic: Montserrat takes over for Russian automatically */
+  --font-sans: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.display {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+.italic-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Motion hooks: initial states only apply once JS has marked the page ready */
+.js [data-reveal] > span {
+  display: inline-block;
+  transform: translateY(105%);
+}
+.js [data-fade] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.js [data-clip] {
+  clip-path: inset(12% 0 12% 0);
+}
+[data-reveal] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] > span,
+  .js [data-fade] {
+    transform: none;
+    opacity: 1;
+  }
+  .js [data-clip] {
+    clip-path: none;
+  }
+}
+
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.6s var(--ease-out-soft);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
