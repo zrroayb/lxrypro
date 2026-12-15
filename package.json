@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve out"
+    "start": "npx serve out",
+    "preview": "next build && node scripts/build-preview.mjs"
   },
   "dependencies": {
     "@fontsource/lora": "^5.3.1",
