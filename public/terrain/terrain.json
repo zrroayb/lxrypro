@@ -1,0 +1,34 @@
+{
+ "source": "AWS Terrain Tiles (Mapzen terrarium; SRTM and other public datasets)",
+ "zoom": 12,
+ "origin": [
+  603485,
+  406675
+ ],
+ "pixels": [
+  1325,
+  1626
+ ],
+ "km": [
+  40.348,
+  49.514
+ ],
+ "maxHeight": 1082.1,
+ "files": {
+  "desktop": {
+   "src": "/terrain/terrain-desktop.png",
+   "size": [
+    1043,
+    1280
+   ]
+  },
+  "mobile": {
+   "src": "/terrain/terrain-mobile.png",
+   "size": [
+    522,
+    640
+   ]
+  }
+ },
+ "seaKm": 4.0
+}

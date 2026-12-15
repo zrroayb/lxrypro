@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const OUT = path.join(root, "out");
 const DST = path.join(root, "preview");
 const SEARCH =
-  "A showcase website for BIEL Invest's top-tier residences around Bodrum: six villas and estates with prices, key figures, photo galleries and an advisor contact, in English, Russian and Turkish. Editorial layout on off-white with navy bands, full-bleed photography and slow scroll motion.";
+  "A showcase website for BIEL Invest's top-tier residences around Bodrum: residences with prices, key figures, photo galleries and an advisor contact, in English, Russian and Turkish. Editorial layout on off-white with navy bands, full-bleed photography, a 3D relief map of the Bodrum peninsula with area pins, and slow scroll motion.";
 
 fs.rmSync(DST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DST, "assets"), { recursive: true });
@@ -37,15 +37,27 @@ buildSync({
   minify: false,
   legalComments: "none",
 });
-for (const dir of ["properties", "hero", "film"]) fs.cpSync(path.join(OUT, dir), path.join(DST, dir), { recursive: true });
+// the 3D map with three.js, loaded by motion.js only when the map comes near
+buildSync({
+  entryPoints: [path.join(root, "lib/map/scene.ts")],
+  outfile: path.join(DST, "assets/map.js"),
+  bundle: true,
+  format: "iife",
+  globalName: "BielMap",
+  target: "es2020",
+  minify: true,
+  legalComments: "none",
+});
+for (const dir of ["properties", "hero", "film", "terrain"]) fs.cpSync(path.join(OUT, dir), path.join(DST, dir), { recursive: true });
 fs.copyFileSync(path.join(OUT, "favicon.svg"), path.join(DST, "favicon.svg"));
 
 function relUrl(abs, prefix) {
   const [p, hash = ""] = abs.split("#");
-  let target = p.replace(/^\//, "");
+  const [file, query = ""] = p.split("?");
+  let target = file.replace(/^\//, "");
   if (target === "" || target.endsWith("/")) target += "index.html";
   if (target.startsWith("_next/static/css/")) target = "assets/site.css";
-  return prefix + target + (hash ? `#${hash}` : "");
+  return prefix + target + (query ? `?${query}` : "") + (hash ? `#${hash}` : "");
 }
 
 function convert(html, depth) {

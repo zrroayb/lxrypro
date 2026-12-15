@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Header from "./Header";
 import { heroLayers, openingResidence } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
@@ -67,12 +66,12 @@ export default function Hero({ locale }: { locale: Locale }) {
           {d.scroll}
           <span className="hero-cue-line" />
         </span>
-        <Link href={`/${locale}/${pictured.slug}/`} className="group hidden text-right md:block" data-hero-meta>
+        <a href={`/${locale}/${pictured.slug}/`} className="group hidden text-right md:block" data-hero-meta>
           <span className="label block text-paper/60">{d.pictured}</span>
           <span className="label link-underline mt-2 inline-block pb-1 text-paper">
             No. {pictured.number} · {pictured.name} · {pictured.area}
           </span>
-        </Link>
+        </a>
       </div>
 
       <div className="hero-mist" data-hero-mist />

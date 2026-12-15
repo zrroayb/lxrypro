@@ -7,11 +7,28 @@ export function isLocale(v: string): v is Locale {
 
 const dict = {
   en: {
+    mapKicker: "Biel Invest · Bodrum",
+    mapTitle: "Bodrum, from above",
+    mapLine: "Choose an area to see its residences",
+    area: "Area",
+    allHere: "All residences in this area",
+    close: "Close",
+    terrainCredit:
+      "Terrain: AWS Terrain Tiles. Produced using Copernicus data and information funded by the European Union (EU-DEM layers); SRTM data courtesy of the U.S. Geological Survey; ETOPO1, U.S. National Oceanic and Atmospheric Administration.",
+    portfolio: "Portfolio",
+    portfolioLine: "Every residence in the collection, with its area, figures and price",
+    filterType: "Type",
+    all: "All",
+    sort: "Sort",
+    sortDefault: "Featured",
+    sortHigh: "Price, high to low",
+    sortLow: "Price, low to high",
+    noResults: "No residences match these filters.",
     collection: "The Collection",
     heroWord: "Collection",
     pictured: "Pictured",
-    manifesto: "Six residences on the Aegean around Bodrum, selected from the Biel Invest portfolio — from a private bay with its own pier to a villa ten steps from the sea.",
-    openingLine: "Six residences on the Aegean, around Bodrum",
+    manifesto: "The finest of the Biel Invest portfolio: residences on the Aegean around Bodrum, each chosen for its setting and its architecture.",
+    openingLine: "Residences on the Aegean, around Bodrum",
     scroll: "Scroll",
     contents: "Contents",
     residences: "Residences",
@@ -37,11 +54,28 @@ const dict = {
     rights: "All rights reserved.",
   },
   ru: {
+    mapKicker: "Biel Invest · Бодрум",
+    mapTitle: "Бодрум с высоты",
+    mapLine: "Выберите район, чтобы увидеть его резиденции",
+    area: "Район",
+    allHere: "Все резиденции района",
+    close: "Закрыть",
+    terrainCredit:
+      "Рельеф: AWS Terrain Tiles. Создано с использованием данных и информации Copernicus, финансируемых Европейским союзом (слои EU-DEM); данные SRTM предоставлены Геологической службой США; ETOPO1, Национальное управление океанических и атмосферных исследований США.",
+    portfolio: "Портфолио",
+    portfolioLine: "Все резиденции коллекции: район, параметры и цена",
+    filterType: "Тип",
+    all: "Все",
+    sort: "Сортировка",
+    sortDefault: "Подборка",
+    sortHigh: "Цена по убыванию",
+    sortLow: "Цена по возрастанию",
+    noResults: "Нет резиденций с такими условиями.",
     collection: "Коллекция",
     heroWord: "Коллекция",
     pictured: "На фото",
-    manifesto: "Шесть резиденций на Эгейском побережье вокруг Бодрума, отобранных из портфеля Biel Invest, — от частной бухты с собственным причалом до виллы в десяти шагах от моря.",
-    openingLine: "Шесть резиденций на Эгейском побережье, вокруг Бодрума",
+    manifesto: "Лучшее из портфеля Biel Invest: резиденции на Эгейском побережье вокруг Бодрума, каждая выбрана за расположение и архитектуру.",
+    openingLine: "Резиденции на Эгейском побережье, вокруг Бодрума",
     scroll: "Листайте",
     contents: "Содержание",
     residences: "Резиденции",
@@ -67,11 +101,28 @@ const dict = {
     rights: "Все права защищены.",
   },
   tr: {
+    mapKicker: "Biel Invest · Bodrum",
+    mapTitle: "Bodrum, yukarıdan",
+    mapLine: "Konutlarını görmek için bir bölge seçin",
+    area: "Bölge",
+    allHere: "Bu bölgedeki tüm konutlar",
+    close: "Kapat",
+    terrainCredit:
+      "Arazi verisi: AWS Terrain Tiles. Avrupa Birliği tarafından finanse edilen Copernicus verileri ve bilgileri kullanılarak üretilmiştir (EU-DEM katmanları); SRTM verisi ABD Jeoloji Araştırmaları Kurumu (USGS) izniyle; ETOPO1, ABD Ulusal Okyanus ve Atmosfer İdaresi (NOAA).",
+    portfolio: "Portföy",
+    portfolioLine: "Koleksiyondaki tüm konutlar; bölgesi, rakamları ve fiyatıyla",
+    filterType: "Tip",
+    all: "Tümü",
+    sort: "Sırala",
+    sortDefault: "Öne çıkanlar",
+    sortHigh: "Fiyat, yüksekten düşüğe",
+    sortLow: "Fiyat, düşükten yükseğe",
+    noResults: "Bu seçimlere uyan konut yok.",
     collection: "Koleksiyon",
     heroWord: "Koleksiyon",
     pictured: "Fotoğrafta",
-    manifesto: "Biel Invest portföyünden seçilmiş, Bodrum çevresinde Ege kıyısında altı konut — kendi iskelesi olan özel bir koydan denize on adım mesafedeki bir villaya.",
-    openingLine: "Bodrum çevresinde, Ege kıyısında altı konut",
+    manifesto: "Biel Invest portföyünün en seçkinleri: Bodrum çevresinde, Ege kıyısında, konumu ve mimarisiyle seçilmiş konutlar.",
+    openingLine: "Bodrum çevresinde, Ege kıyısında konutlar",
     scroll: "Kaydırın",
     contents: "İçindekiler",
     residences: "Konutlar",
@@ -100,3 +151,19 @@ const dict = {
 
 export type Dict = (typeof dict)["en"];
 export const t = (locale: Locale): Dict => dict[locale];
+
+/** "6 residences", with the plural each language needs */
+export function residenceCount(locale: Locale, n: number) {
+  if (locale === "en") return `${n} ${n === 1 ? "residence" : "residences"}`;
+  if (locale === "tr") return `${n} konut`;
+  const m10 = n % 10, m100 = n % 100;
+  const word = m10 === 1 && m100 !== 11 ? "резиденция" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? "резиденции" : "резиденций";
+  return `${n} ${word}`;
+}
+
+/** "6 residences in 4 areas" */
+export function mapCount(locale: Locale, residences: number, areas: number) {
+  if (locale === "en") return `${residenceCount(locale, residences)} in ${areas} ${areas === 1 ? "area" : "areas"}`;
+  if (locale === "tr") return `${areas} bölgede ${residences} konut`;
+  return `${residenceCount(locale, residences)} в ${areas} ${areas % 10 === 1 && areas % 100 !== 11 ? "районе" : "районах"}`;
+}

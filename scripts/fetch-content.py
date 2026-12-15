@@ -1,8 +1,9 @@
 """Refresh content/properties.json and public/properties/* from bielinvest.com.
 
-Usage: python3 scripts/fetch-content.py
-Slugs come from content/collection.json. Photos are resized to 2560px max and saved
-without EXIF/location data. Images the source site cannot serve are skipped.
+Usage: python3 scripts/fetch-content.py            every residence in content/collection.json
+       python3 scripts/fetch-content.py <slug>...  only these; the others stay as they are
+Photos are resized to 2560px max and saved without EXIF/location data. Images the source
+site cannot serve are skipped. To add a new listing, use scripts/add-listing.py.
 """
 import re, html, json, os, io, time, urllib.request, urllib.error
 from PIL import Image, ImageOps
@@ -10,7 +11,7 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://bielinvest.com"
 UA = {"User-Agent": "Mozilla/5.0"}
-SLUGS = [r["slug"] for r in json.load(open(os.path.join(ROOT, "content/collection.json")))["residences"]]
+PROPERTIES = os.path.join(ROOT, "content/properties.json")
 
 def get(url, tries=6):
     # bielinvest.com intermittently answers 500 for photos that do exist: retry with backoff
@@ -65,8 +66,8 @@ def parse(slug, lang):
             "facts": facts, "overview": paras, "highlights": highlights, "specs": specs,
             "reference": ref.group(1) if ref else None, "images": imgs}
 
-out = []
-for slug in SLUGS:
+def fetch(slug):
+    """One listing in all three languages, with its photos saved under public/properties/<slug>/."""
     rec = {"slug": slug, "source": f"{BASE}/en/portfoy/{slug}", "i18n": {}}
     for lang in ("tr", "en", "ru"):
         rec["i18n"][lang] = parse(slug, lang)
@@ -88,6 +89,18 @@ for slug in SLUGS:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         im.save(dst, "JPEG", quality=86, optimize=True, progressive=True)  # no exif written
         rec["images"].append({"src": path, "w": im.width, "h": im.height})
-    out.append(rec)
     print(slug, len(rec["images"]), "images")
-json.dump(out, open(os.path.join(ROOT, "content/properties.json"), "w"), ensure_ascii=False, indent=2)
+    return rec
+
+def save(records):
+    """Write fetched listings into properties.json, replacing the same slugs and keeping the rest."""
+    current = json.load(open(PROPERTIES, encoding="utf-8")) if os.path.exists(PROPERTIES) else []
+    fresh = {r["slug"]: r for r in records}
+    merged = [fresh.pop(r["slug"], r) for r in current] + list(fresh.values())
+    with open(PROPERTIES, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    import sys
+    slugs = sys.argv[1:] or [r["slug"] for r in json.load(open(os.path.join(ROOT, "content/collection.json")))["residences"]]
+    save([fetch(slug) for slug in slugs])

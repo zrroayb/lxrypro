@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
-import Collection from "@/components/Collection";
+import MapScene from "@/components/MapScene";
 import Marquee from "@/components/Marquee";
 import Advisor from "@/components/Advisor";
 import { heroLayers } from "@/lib/content";
@@ -22,8 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   return (
     <main>
       <Hero locale={locale} />
-
-      <Collection locale={locale} />
+      <MapScene locale={locale} />
       <Marquee locale={locale} />
       <Advisor locale={locale} />
     </main>

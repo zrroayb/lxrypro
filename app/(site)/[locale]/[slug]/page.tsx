@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Advisor from "@/components/Advisor";
@@ -69,9 +68,9 @@ export default async function ResidencePage({ params }: { params: Promise<Params
       {/* Cover */}
       <section className="grid min-h-[100svh] bg-paper md:grid-cols-12">
         <div className="flex flex-col justify-end px-6 pt-32 pb-12 md:col-span-5 md:px-12 md:pb-16">
-          <Link href={`/${locale}/#${slug}`} className="label link-underline self-start pb-1 text-muted">
+          <a href={`/${locale}/#${slug}`} className="label link-underline self-start pb-1 text-muted">
             ← {d.collection}
-          </Link>
+          </a>
           <p className="label mt-12 text-accent" data-fade>
             No. {r.number} · {r.area} · {r.type}
           </p>
@@ -208,7 +207,7 @@ export default async function ResidencePage({ params }: { params: Promise<Params
       </section>
 
       {/* Next residence */}
-      <Link href={`/${locale}/${next.slug}/`} className="group relative block h-[72svh] overflow-hidden bg-navy text-white">
+      <a href={`/${locale}/${next.slug}/`} className="group relative block h-[72svh] overflow-hidden bg-navy text-white">
         <img src={next.cover} alt={next.name} className="img-cover absolute inset-0 transition-transform duration-[1.6s] ease-out group-hover:scale-[1.03]" loading="lazy" />
         <div className="absolute inset-0 bg-navy/45" />
         <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-14 md:px-12 md:pb-20">
@@ -222,7 +221,7 @@ export default async function ResidencePage({ params }: { params: Promise<Params
             {next.area} · {next.price}
           </p>
         </div>
-      </Link>
+      </a>
 
       <Advisor locale={locale} />
     </main>

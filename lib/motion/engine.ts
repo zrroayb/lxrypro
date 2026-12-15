@@ -6,19 +6,25 @@
  * Pages only carry data-attributes:
  *  data-preloader            first-visit loader (counter, mark, curtain)
  *  data-hero                 layered opening: back / title / front + mist + manifesto
- *  data-scene                pinned collection: frames open into each other, index, rolling card
+ *  data-map                  3D map of the peninsula (lib/map/scene.ts, loaded on demand): pins, area cards
  *  data-marquee              looping line of places, pushed along by scroll speed
+ *  data-portfolio            portfolio filters (area, type), price sort, films on hover
  *  data-fit="0.86"           text scaled to a share of the viewport width
  *  data-reveal / data-fade / data-clip / data-zoom / data-parallax / data-count
  */
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
+import type { MapHandle, MapPin, TerrainMeta } from "../map/scene";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
   ScrollTrigger: typeof ScrollTriggerType;
   Lenis: typeof LenisType;
+  /** loads lib/map/scene.ts (three.js) when the map comes near; without it the map shows its still */
+  loadMap?: () => Promise<typeof import("../map/scene")>;
+  /** turns a root-relative file path into one the page can fetch (the preview serves relative paths) */
+  assetUrl?: (src: string) => string;
 };
 
 type Cleanup = () => void;
@@ -41,7 +47,7 @@ export function startMotion(deps: MotionDeps): Cleanup {
   }
 }
 
-function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
+function run({ gsap, ScrollTrigger, Lenis, loadMap, assetUrl = (src) => src }: MotionDeps): Cleanup {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
     $("[data-preloader]")?.remove();
@@ -77,8 +83,9 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   ctx.add(() => {
     const ready = preloader(gsap, lenis, target !== null);
     hero(gsap, ready, cleanups, later);
-    scene(gsap, ScrollTrigger, lenis, cleanups);
+    mapScene(gsap, ScrollTrigger, lenis, cleanups, loadMap, assetUrl);
     marquee(gsap, ScrollTrigger);
+    portfolio(gsap, ScrollTrigger, cleanups);
     reveals(gsap);
   });
 
@@ -292,178 +299,311 @@ function hero(gsap: MotionDeps["gsap"], ready: Promise<void>, cleanups: Cleanup[
 }
 
 /* ------------------------------------------------------------------ */
-/* Collection scene: one pinned stage for all residences.               */
-/* Timeline units: residence i is held from i to i+HOLD, then the next  */
-/* frame opens from the centre (i+HOLD → i+1) while this one zooms away.*/
+/* 3D map: the stage pins while the relief rises and the camera tilts; */
+/* then pins open area cards and the camera flies to the area.        */
 /* ------------------------------------------------------------------ */
 
-const HOLD = 0.5;
-const END_HOLD = 0.6;
-const CLOSED = "inset(50% 50% 50% 50% round 28px)";
-const OPEN = "inset(0% 0% 0% 0% round 0px)";
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-function scene(gsap: MotionDeps["gsap"], ScrollTrigger: MotionDeps["ScrollTrigger"], lenis: LenisType, cleanups: Cleanup[]) {
-  const stage = $("[data-scene-stage]");
-  const section = stage?.closest<HTMLElement>("[data-scene]");
-  if (!stage || !section) return;
-  const frames = $$("[data-frame]", stage);
-  const inners = $$("[data-frame-inner]", stage);
-  const dims = $$("[data-frame-dim]", stage);
-  const n = frames.length;
-  if (n < 2) return;
-  const rolls = $$("[data-roll]", stage);
-  const names = $$("[data-name]", stage).map((el) => $$("[data-word-in]", el));
-  const links = $$("[data-link]", stage);
-  const items = $$("[data-goto]", stage);
-  const ticks = $$("[data-tick]", stage);
-  const progress = $("[data-scene-progress]", stage);
-  const videos = frames.map((f) => $<HTMLVideoElement>("video[data-film]", f));
-  const T = n - 1 + END_HOLD;
-
-  gsap.set(frames.slice(1), { clipPath: CLOSED });
-  gsap.set(inners[0], { scale: 1 });
-  gsap.set(inners.slice(1), { scale: 1.45 });
-  names.forEach((words, i) => gsap.set(words, { yPercent: i === 0 ? 0 : 110 }));
-  $$("[data-name]", stage).forEach((el) => (el.style.visibility = "visible"));
-
-  // entrance: the first residence opens out of the navy as the stage rises into view
-  gsap.fromTo(
-    frames[0],
-    { clipPath: "inset(16% 12% 16% 12% round 28px)" },
-    { clipPath: OPEN, ease: "none", scrollTrigger: { trigger: stage, start: "top bottom", end: "top top", scrub: true } },
-  );
-
-  // the type arrives once the window has nearly filled the screen
-  const ui = $("[data-scene-ui]", stage);
-  if (ui) {
-    gsap.fromTo(
-      ui,
-      { opacity: 0 },
-      { opacity: 1, ease: "none", scrollTrigger: { trigger: stage, start: "top 35%", end: "top top", scrub: true } },
-    );
+function webgl2() {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
   }
+}
 
-  const tl = gsap.timeline({ defaults: { ease: "none", immediateRender: false } });
-  for (let i = 0; i < n; i++) {
-    const last = i === n - 1;
-    tl.fromTo(inners[i], { scale: 1 }, { scale: 1.05, duration: last ? END_HOLD : HOLD }, i);
-    if (last) break;
-    const at = i + HOLD;
-    const len = 1 - HOLD;
-    tl.fromTo(inners[i], { scale: 1.05 }, { scale: 1.3, duration: len, ease: "power1.in" }, at)
-      .fromTo(dims[i], { opacity: 0 }, { opacity: 0.55, duration: len, ease: "power1.in" }, at)
-      .fromTo(frames[i + 1], { clipPath: CLOSED }, { clipPath: OPEN, duration: len, ease: "power2.inOut" }, at)
-      .fromTo(inners[i + 1], { scale: 1.45 }, { scale: 1, duration: len, ease: "power2.out" }, at);
+function mapScene(
+  gsap: MotionDeps["gsap"],
+  ScrollTrigger: MotionDeps["ScrollTrigger"],
+  lenis: LenisType,
+  cleanups: Cleanup[],
+  loadMap: MotionDeps["loadMap"],
+  assetUrl: (src: string) => string,
+) {
+  const root = $("[data-map]");
+  const stage = root && $("[data-map-stage]", root);
+  const host = root && $("[data-map-canvas]", root);
+  if (!root || !stage || !host) return;
+  if (!loadMap || !webgl2()) {
+    root.classList.add("map-fallback");
+    return;
   }
+  const pins = $$<HTMLButtonElement>("[data-pin]", root);
+  const cards = $$("[data-card]", root);
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+  const terrain = JSON.parse(root.dataset.terrain!) as TerrainMeta;
+  const [au, av] = root.dataset.anchor!.split(",").map(Number);
 
-  // videos: desktop only, loaded one ahead, playing only while on screen
-  const desk = window.matchMedia("(min-width: 768px)");
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  let map: MapHandle | null = null;
+  let dead = false;
+  let loading = false;
+  let intro = 0;
   let inView = false;
-  let active = -1;
-  const filmShown = () => {
-    stage.classList.toggle("has-film", inView && Boolean(videos[active]?.classList.contains("is-on")));
-  };
-  const load = (i: number) => {
-    const v = videos[i];
-    if (!v || v.dataset.loaded) return;
-    v.dataset.loaded = "1";
-    v.addEventListener(
-      "playing",
-      () => {
-        v.classList.add("is-on");
-        filmShown();
-      },
-      { once: true },
-    );
-    v.src = v.dataset.film ?? "";
-  };
-  const syncVideos = (t: number) => {
-    if (!desk.matches || saveData) return;
-    const base = clamp(Math.floor(t), 0, n - 1);
-    const show = new Set([base]);
-    if (t - base >= HOLD - 0.05 && base + 1 < n) show.add(base + 1);
-    if (inView) [base, base + 1].forEach((i) => i < n && load(i));
-    videos.forEach((v, i) => {
-      if (!v || !v.dataset.loaded) return;
-      if (inView && show.has(i)) {
-        if (v.paused) v.play().catch(() => {});
-      } else if (!v.paused) v.pause();
-    });
-    filmShown();
+  let open: string | null = null;
+  let openedAt = 0;
+  const proxy = { b: 1 };
+  let blendTween: ReturnType<typeof gsap.to> | null = null;
+
+  const showPins = (on: boolean) => pins.forEach((p) => p.classList.toggle("is-in", on));
+
+  const load = () => {
+    if (loading) return;
+    loading = true;
+    loadMap()
+      .then((mod) =>
+        mod.createMap({
+          host,
+          terrain,
+          url: assetUrl,
+          mobile,
+          anchor: { u: au, v: av },
+          pins: pins.map((el): MapPin => ({ key: el.dataset.pin!, el, u: Number(el.dataset.u), v: Number(el.dataset.v) })),
+        }),
+      )
+      .then((m) => {
+        if (dead) return m.destroy();
+        map = m;
+        map.setIntro(intro);
+        map.setRunning(inView);
+        root.classList.add("is-ready");
+      })
+      .catch((err) => {
+        console.warn("map unavailable", err);
+        root.classList.add("map-fallback");
+      });
   };
 
-  const setActive = (k: number, immediate: boolean) => {
-    const prev = active;
-    const dir = k >= prev ? 1 : -1;
-    active = k;
-    items.forEach((el, i) => el.classList.toggle("is-active", i === k));
-    links.forEach((el, i) => el.classList.toggle("is-active", i === k));
-    if (immediate) {
-      gsap.set(rolls, { yPercent: (-100 * k) / n });
-      names.forEach((words, i) => gsap.set(words, { yPercent: i === k ? 0 : 110 }));
-      return;
-    }
-    gsap.to(rolls, { yPercent: (-100 * k) / n, duration: 0.9, ease: "expo.out", stagger: 0.035, overwrite: true });
-    if (prev >= 0 && prev !== k) {
-      gsap.to(names[prev], { yPercent: -110 * dir, duration: 0.5, ease: "power3.in", stagger: 0.015, overwrite: true });
-    }
-    gsap.fromTo(
-      names[k],
-      { yPercent: 110 * dir },
-      { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03, delay: 0.22, overwrite: true },
-    );
-  };
-
-  const update = (t: number) => {
-    // the card and name switch halfway through each opening
-    const k = clamp(Math.floor(t - HOLD - (1 - HOLD) / 2) + 1, 0, n - 1);
-    if (k !== active) setActive(k, false);
-    if (progress) gsap.set(progress, { scaleY: t / T });
-    ticks.forEach((el, i) => {
-      const from = i - (1 - HOLD) / 2;
-      const span = i === n - 1 ? T - from : 1;
-      gsap.set(el, { scaleX: clamp((t - from) / span, 0, 1) });
-    });
-    syncVideos(t);
-  };
-  tl.eventCallback("onUpdate", () => update(tl.time()));
-
-  const st = ScrollTrigger.create({
+  // intro: the stage pins for 1.4 screens; the relief rises over the first 75% of that.
+  // Created before the triggers below so they measure the section with its pin spacing.
+  const pinST = ScrollTrigger.create({
     trigger: stage,
     start: "top top",
-    end: () => `+=${T * window.innerHeight * 0.8}`,
+    end: () => `+=${window.innerHeight * 1.4}`,
     pin: true,
-    scrub: 0.6,
     anticipatePin: 1,
-    invalidateOnRefresh: true,
-    animation: tl,
+    onUpdate: (self) => {
+      intro = clamp(self.progress / 0.75, 0, 1);
+      map?.setIntro(intro);
+      showPins(intro > 0.62);
+    },
   });
-  ScrollTrigger.create({
-    trigger: section,
+
+  // load ahead of time, a screen and a half before the map is reached
+  const near = ScrollTrigger.create({
+    trigger: root,
+    start: "top bottom+=150%",
+    end: "bottom top",
+    onToggle: (self) => {
+      if (self.isActive) load();
+    },
+  });
+  if (root.getBoundingClientRect().top < window.innerHeight * 2.5) load();
+
+  const view = ScrollTrigger.create({
+    trigger: root,
     start: "top bottom",
     end: "bottom top",
     onToggle: (self) => {
       inView = self.isActive;
-      syncVideos(tl.time());
+      map?.setRunning(inView);
     },
   });
 
-  // index: jump to a residence just after it has opened
-  items.forEach((el) => {
-    const go = () => {
-      const i = Number(el.dataset.goto);
-      const t = i === 0 ? 0 : i + 0.1;
-      lenis.scrollTo(st.start + (t / T) * (st.end - st.start), { duration: 1.6 });
-    };
-    el.addEventListener("click", go);
-    cleanups.push(() => el.removeEventListener("click", go));
-  });
-  cleanups.push(() => videos.forEach((v) => v?.pause()));
+  const blendTo = (duration: number) => {
+    blendTween?.kill();
+    proxy.b = 0;
+    map?.setBlend(0);
+    blendTween = gsap.to(proxy, { b: 1, duration, ease: "none", onUpdate: () => map?.setBlend(proxy.b) });
+  };
 
-  setActive(0, true);
-  update(0);
+  const hideCard = (card: HTMLElement) => {
+    if (card.hidden) return;
+    card.classList.remove("is-open");
+    window.setTimeout(() => {
+      if (!card.classList.contains("is-open")) card.hidden = true;
+    }, 550);
+  };
+
+  const openArea = (key: string) => {
+    if (!map) return;
+    const card = cards.find((c) => c.dataset.card === key);
+    if (!card) return;
+    cards.forEach((c) => c !== card && hideCard(c));
+    card.hidden = false;
+    requestAnimationFrame(() => card.classList.add("is-open"));
+    pins.forEach((p) => p.setAttribute("aria-expanded", String(p.dataset.pin === key)));
+    root.classList.add("is-focused");
+    const room = mobile
+      ? { x: 0, y: Math.min(0.62, card.offsetHeight / stage.clientHeight) }
+      : { x: (card.offsetWidth + 48) / stage.clientWidth, y: 0 };
+    map.setCardRoom(room.x, room.y);
+    map.focusTo(key);
+    blendTo(open ? 1.4 : 1.9);
+    open = key;
+    openedAt = lenis.scroll;
+    $("h3", card)?.focus({ preventScroll: true });
+  };
+
+  const closeArea = (returnFocus: boolean) => {
+    if (!open || !map) return;
+    const key = open;
+    open = null;
+    cards.forEach(hideCard);
+    pins.forEach((p) => p.setAttribute("aria-expanded", "false"));
+    root.classList.remove("is-focused");
+    map.focusTo(null);
+    blendTo(1.5);
+    if (returnFocus) pins.find((p) => p.dataset.pin === key)?.focus({ preventScroll: true });
+  };
+
+  pins.forEach((p) => {
+    const onClick = () => (open === p.dataset.pin ? closeArea(false) : openArea(p.dataset.pin!));
+    p.addEventListener("click", onClick);
+    cleanups.push(() => p.removeEventListener("click", onClick));
+  });
+  $$("[data-card-close]", root).forEach((b) => {
+    const onClose = () => closeArea(true);
+    b.addEventListener("click", onClose);
+    cleanups.push(() => b.removeEventListener("click", onClose));
+  });
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") closeArea(true);
+  };
+  // a click on the map itself (not a pin or card) closes the card
+  const onStageClick = (e: MouseEvent) => {
+    if (host.contains(e.target as Node) || e.target === stage) closeArea(false);
+  };
+  // scrolling on closes the card and hands the camera back to the scroll
+  const onScroll = () => {
+    if (open && Math.abs(lenis.scroll - openedAt) > 140) closeArea(false);
+  };
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    const r = stage.getBoundingClientRect();
+    map?.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+  const onResize = () => map?.resize();
+  document.addEventListener("keydown", onKey);
+  stage.addEventListener("click", onStageClick);
+  stage.addEventListener("pointermove", onMove);
+  window.addEventListener("resize", onResize);
+  lenis.on("scroll", onScroll);
+  cleanups.push(() => {
+    dead = true;
+    document.removeEventListener("keydown", onKey);
+    stage.removeEventListener("click", onStageClick);
+    stage.removeEventListener("pointermove", onMove);
+    window.removeEventListener("resize", onResize);
+    blendTween?.kill();
+    near.kill();
+    view.kill();
+    pinST.kill();
+    map?.destroy();
+    map = null;
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Portfolio: area / type filters, price sort, films on hover          */
+/* ------------------------------------------------------------------ */
+
+function portfolio(gsap: MotionDeps["gsap"], ScrollTrigger: MotionDeps["ScrollTrigger"], cleanups: Cleanup[]) {
+  const root = $("[data-portfolio]");
+  if (!root) return;
+  const grid = $("[data-pf-grid]", root)!;
+  const cards = $$("[data-pf-card]", root);
+  const chips = $$<HTMLButtonElement>("[data-filter]", root);
+  const sort = $<HTMLSelectElement>("[data-sort]", root);
+  const count = $("[data-pf-count]", root);
+  const empty = $("[data-pf-empty]", root);
+  const counts = JSON.parse(root.dataset.counts ?? "[]") as string[];
+  const state = { area: "all", type: "all", sort: "featured" };
+
+  // ?area=yalikavak (links from the map cards)
+  const wanted = new URLSearchParams(window.location.search).get("area");
+  if (wanted && chips.some((c) => c.dataset.filter === "area" && c.dataset.value === wanted)) state.area = wanted;
+
+  const price = (el: HTMLElement) => (el.dataset.price ? Number(el.dataset.price) : null);
+  const arrange = () => {
+    const shown = cards.filter((c) => (state.area === "all" || c.dataset.area === state.area) && (state.type === "all" || c.dataset.type === state.type));
+    const order = [...shown].sort((a, b) => {
+      if (state.sort === "featured") return Number(a.dataset.order) - Number(b.dataset.order);
+      const pa = price(a), pb = price(b);
+      if (pa === null) return 1; // price on request goes last
+      if (pb === null) return -1;
+      return state.sort === "high" ? pb - pa : pa - pb;
+    });
+    cards.forEach((c) => (c.hidden = !shown.includes(c)));
+    order.forEach((c) => grid.appendChild(c));
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(state[c.dataset.filter as "area" | "type"] === c.dataset.value)));
+    if (count) count.textContent = counts[shown.length] ?? String(shown.length);
+    if (empty) empty.hidden = shown.length > 0;
+    return order;
+  };
+
+  let busy: ReturnType<typeof gsap.timeline> | null = null;
+  const update = () => {
+    busy?.kill();
+    busy = gsap
+      .timeline()
+      .to(grid, { opacity: 0, y: 12, duration: 0.25, ease: "power2.in" })
+      .add(() => {
+        const order = arrange();
+        gsap.set(grid, { opacity: 1, y: 0 });
+        gsap.fromTo(order, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.06 });
+        ScrollTrigger.refresh();
+        const url = new URL(window.location.href);
+        if (state.area === "all") url.searchParams.delete("area");
+        else url.searchParams.set("area", state.area);
+        try {
+          window.history.replaceState(null, "", url);
+        } catch {
+          // sandboxed viewers can refuse address changes; the filter still works
+        }
+      });
+  };
+
+  chips.forEach((c) => {
+    const onClick = () => {
+      state[c.dataset.filter as "area" | "type"] = c.dataset.value!;
+      update();
+    };
+    c.addEventListener("click", onClick);
+    cleanups.push(() => c.removeEventListener("click", onClick));
+  });
+  const onSort = () => {
+    state.sort = sort!.value;
+    update();
+  };
+  sort?.addEventListener("change", onSort);
+  cleanups.push(() => sort?.removeEventListener("change", onSort));
+  arrange();
+
+  // films play while the pointer rests on a card (desktop, not on data saver)
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (saveData || !window.matchMedia("(hover: hover) and (min-width: 768px)").matches) return;
+  $$<HTMLVideoElement>("[data-hover-film]", root).forEach((video) => {
+    const media = video.parentElement!;
+    const on = () => {
+      video.preload = "auto";
+      video.play().then(() => media.classList.add("is-playing")).catch(() => {});
+    };
+    const off = () => {
+      media.classList.remove("is-playing");
+      window.setTimeout(() => !media.classList.contains("is-playing") && video.pause(), 800);
+    };
+    media.addEventListener("pointerenter", on);
+    media.addEventListener("pointerleave", off);
+    cleanups.push(() => {
+      media.removeEventListener("pointerenter", on);
+      media.removeEventListener("pointerleave", off);
+      video.pause();
+    });
+  });
 }
 
 /* ------------------------------------------------------------------ */

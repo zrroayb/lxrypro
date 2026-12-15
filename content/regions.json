@@ -1,0 +1,16 @@
+{
+  "_note": "Map positions for the areas listings use (approximate centre of each place, never a property's address). 'match' lists the area names bielinvest.com uses, in any language. A listing whose area is missing here is left off the map; scripts/add-listing.py warns about it.",
+  "regions": [
+    { "key": "yalikavak", "lat": 37.1036, "lon": 27.2908, "match": ["Yalıkavak", "Yalikavak", "Ялыкавак"] },
+    { "key": "gundogan", "lat": 37.1300, "lon": 27.3420, "match": ["Gündoğan", "Gundogan", "Гюндоган"] },
+    { "key": "turkbuku", "lat": 37.1283, "lon": 27.3747, "match": ["Türkbükü", "Turkbuku", "Göltürkbükü", "Тюркбюкю"] },
+    { "key": "golkoy", "lat": 37.1220, "lon": 27.3930, "match": ["Gölköy", "Golkoy", "Гёлькёй"] },
+    { "key": "torba", "lat": 37.0890, "lon": 27.4570, "match": ["Torba", "Торба"] },
+    { "key": "bodrum", "lat": 37.0344, "lon": 27.4305, "match": ["Bodrum", "Bodrum Merkez", "Бодрум"] },
+    { "key": "bitez", "lat": 37.0330, "lon": 27.3870, "match": ["Bitez", "Битез"] },
+    { "key": "gumusluk", "lat": 37.0560, "lon": 27.2310, "match": ["Gümüşlük", "Gumusluk", "Гюмюшлюк"] },
+    { "key": "turgutreis", "lat": 37.0050, "lon": 27.2580, "match": ["Turgutreis", "Тургутрейс"] },
+    { "key": "kazikli", "lat": 37.3224, "lon": 27.4840, "match": ["Kazıklı", "Kazikli", "Казыклы"] },
+    { "key": "gulluk", "lat": 37.2390, "lon": 27.6030, "match": ["Güllük", "Gulluk", "Гюллюк"] }
+  ]
+}
