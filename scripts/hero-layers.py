@@ -8,9 +8,11 @@ the layers can drift against each other (mouse / scroll) without ghosting.
 
 Only the sky is modelled; nothing on the property is painted or changed.
 
-Usage: python3 scripts/hero-layers.py <source image> <out dir>
+Usage: python3 scripts/hero-layers.py <source image> <out dir> [original]
   The source may be an upscaled copy of a public/properties photo; crops are given
-  as fractions of the source, so they work for any scale.
+  as fractions of the source, so they work for any scale. When the original photo is
+  given too, the upscale is clamped to the original's local colour range first
+  (anti-ringing), which removes the bright rims an AI upscaler draws along edges.
 """
 import os
 import sys
@@ -22,7 +24,7 @@ from PIL import Image, ImageFilter
 # Crops as (left, top, right, bottom) fractions of the source, plus the output width.
 CROPS = {
     "desktop": ((0.0, 0.14, 1.0, 0.14 + (1.0 * 9 / 16) * (1024 / 1366)), 2560),
-    "mobile": ((0.0, 0.0, 1.0, 0.86), 1080),
+    "mobile": ((0.0, 0.0, 1.0, 0.86), 1170),
 }
 
 # Sky seed: clearly blue pixels connected to the top edge
@@ -75,8 +77,21 @@ def fit_sky(a, mask, step=4):
     return np.stack([basis @ c for c in coef], -1)
 
 
-def layers(src):
+def antiring(im, original, margin=6):
+    """Clamp each upscaled pixel to the min/max of the original's 3x3 neighbourhood."""
+    ref = Image.open(original).convert("RGB")
+    lo = ref.filter(ImageFilter.MinFilter(3)).resize(im.size, Image.BILINEAR)
+    hi = ref.filter(ImageFilter.MaxFilter(3)).resize(im.size, Image.BILINEAR)
+    a = np.asarray(im).astype(np.int16)
+    lo = np.asarray(lo).astype(np.int16) - margin
+    hi = np.asarray(hi).astype(np.int16) + margin
+    return Image.fromarray(np.clip(a, lo, hi).clip(0, 255).astype(np.uint8), "RGB")
+
+
+def layers(src, original=None):
     im = Image.open(src).convert("RGB")
+    if original:
+        im = antiring(im, original)
     # work at ~1400px on the long side for the mask, apply at full size
     a = np.asarray(im).astype(np.float32)
     h, w, _ = a.shape
@@ -111,14 +126,21 @@ def layers(src):
     k = alpha_sky[..., None]
     front_rgb = np.where(k < 0.98, (a - k * sky) / np.maximum(1 - k, 1e-3), a)
     front_rgb = np.clip(front_rgb, 0, 255)
+    # where the pixel is mostly sky that estimate turns noisy (warm fringes on foliage),
+    # so lean on the colour of the nearby solid foreground instead
+    wf = (1 - alpha_sky) ** 2
+    rf = max(1.0, 1.5 * scale)
+    den = gauss(wf, rf)
+    near_fg = np.stack([gauss(a[..., c] * wf, rf) for c in range(3)], -1) / np.maximum(den, 1e-4)[..., None]
+    front_rgb = (1 - k) * front_rgb + k * near_fg
     front = np.dstack([front_rgb, (1 - alpha_sky) * 255]).astype(np.uint8)
     back = np.clip(k * a + (1 - k) * sky, 0, 255).astype(np.uint8)
     return Image.fromarray(back, "RGB"), Image.fromarray(front, "RGBA"), Image.fromarray((alpha_sky * 255).astype(np.uint8))
 
 
-def main(src, out):
+def main(src, out, original=None):
     os.makedirs(out, exist_ok=True)
-    back, front, mask = layers(src)
+    back, front, mask = layers(src, original)
     W, H = back.size
     for name, ((l, t, r, b), width) in CROPS.items():
         box = (round(l * W), round(t * H), round(r * W), round(b * H))
@@ -136,4 +158,4 @@ def main(src, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

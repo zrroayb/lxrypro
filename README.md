@@ -25,6 +25,12 @@ Kazıklı'nın görselleri proje görselleştirmesi olduğu için sitede "Visual
 - `scripts/fetch-content.py`: `collection.json`'daki mülklerin metinlerini ve fotoğraflarını bielinvest.com'dan yeniden çeker.
 - `public/hero/`: açılış görselinin katmanları. `back` yalnızca gökyüzü, `front` binanın kendisi (saydam kenarlı). Başlık bu ikisinin arasına giriyor, böylece yazı binanın arkasında kalıyor.
 - `scripts/hero-layers.py`: bu katmanları bir fotoğraftan üretir. Sadece gökyüzü ayrılıp modellenir; mülkün kendisine dokunulmaz.
+  Şu anki katmanlar Göl / One 09 fotoğrafının Real-ESRGAN (realesrgan-x4plus) ile 4 kat büyütülmüş halinden üretildi. Orijinal fotoğraf da verilirse büyütmenin kenarlara eklediği parlak çizgiler orijinalin renk aralığına kırpılır:
+
+  ```bash
+  python3 scripts/hero-layers.py gol09_x4.png public/hero public/properties/gol-one-villa-private-beach-golkoy/09.jpg
+  ```
+  Klasöre `_mask.png` ve `mobile.jpg` de yazılır; sitede kullanılmıyorlar.
 
 ## Çalıştırma
 
