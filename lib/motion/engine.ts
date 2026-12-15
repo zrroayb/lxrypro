@@ -582,6 +582,10 @@ function portfolio(gsap: MotionDeps["gsap"], ScrollTrigger: MotionDeps["ScrollTr
   sort?.addEventListener("change", onSort);
   cleanups.push(() => sort?.removeEventListener("change", onSort));
   arrange();
+  // the chip row scrolls sideways on phones: bring a chosen area into view
+  const pressed = chips.find((c) => c.dataset.value !== "all" && c.getAttribute("aria-pressed") === "true");
+  const row = pressed?.closest<HTMLElement>(".pf-group");
+  if (pressed && row) row.scrollLeft += pressed.getBoundingClientRect().left - row.getBoundingClientRect().left - 24;
 
   // films play while the pointer rests on a card (desktop, not on data saver)
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
