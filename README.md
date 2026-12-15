@@ -31,6 +31,14 @@ Kazıklı'nın görselleri proje görselleştirmesi olduğu için sitede "Visual
   python3 scripts/hero-layers.py gol09_x4.png public/hero public/properties/gol-one-villa-private-beach-golkoy/09.jpg
   ```
   Klasöre `_mask.png` ve `mobile.jpg` de yazılır; sitede kullanılmıyorlar.
+- `public/film/<slug>.mp4` ve `.jpg`: koleksiyon sahnesindeki hareketli görüntüler ve ilk kareleri. Her biri `collection.json`'daki `film` fotoğrafından Kling (image-to-video, 5 sn, 1080p) ile üretildi. Sahnede "ilan fotoğrafından yapay zekâ ile oluşturuldu" notu görünüyor. Yalnızca masaüstünde ve veri tasarrufu kapalıyken, sahne görünürken yükleniyor; mobilde ilk kare duruyor.
+  Her klip kaynak fotoğrafla karşılaştırıldı; sadece su, yaprak, tekne ve kamera hareket ediyor. 03 (Yalıkavak) klibinde Kling 1,8. saniyeden sonra fotoğrafta olmayan bir çakıl/çim alan uydurduğu için klibin ilk 1,3 saniyesi alındı ve iki kat yavaşlatıldı (ffmpeg `minterpolate`).
+- `scripts/encode-film.sh`: bir klibi siteye hazırlar. İleri + geri oynatılarak kesintisiz döngü, ses yok, 1920 px, H.264, meta veriler silinmiş, ayrıca ilk kare jpg:
+
+  ```bash
+  scripts/encode-film.sh klip.mp4 <slug> 1920 27
+  ```
+  Dosya 3 MB'ı geçerse son sayıyı (CRF) 29'a çıkarın.
 
 ## Çalıştırma
 
@@ -62,6 +70,8 @@ Tüm hareketler tek dosyada: `lib/motion/engine.ts`. Site bunu `components/Motio
 
 - `data-preloader`: ilk ziyarette 000'dan 100'e sayaç, çizilen göz işareti ve yukarı açılan perde. Sayaç açılış görselleri yüklendikçe ilerliyor; oturum başına bir kez gösteriliyor.
 - `data-hero`: gökyüzü, başlık ve bina üç katman. Girişte bina yazının önüne yükseliyor, harfler bulanıktan netleşiyor. Fareyle katmanlar farklı derinlikte kayıyor. Kaydırınca sahne sabitleniyor: bina yaklaşıyor, lacivert sis yükseliyor, manifesto kelime kelime yanıyor.
+- `data-scene`: koleksiyon sahnesi. Bölüm ekrana sabitleniyor; her konut sırayla tam ekrana geliyor. Bir sonraki fotoğraf ortadan açılan bir pencereyle içeri giriyor, öncekisi yaklaşıp kararıyor. Soldaki 01–06 dizini (tıklanınca o konuta kayıyor), sağ üstteki sayaç, cam karttaki oda / m² / fiyat değerleri ve konut adı kelime kelime yukarı yuvarlanarak değişiyor. Mobilde dizin yerine üstte altı ilerleme çizgisi var. Erişilebilir sürümü aynı bölümdeki düz liste: ekran okuyucular ve klavye onu kullanıyor, hareket kapalıysa ya da JavaScript yoksa görünen de o.
+- `data-marquee`: bölge adlarının kayan bandı. Ekrandayken dönüyor, kaydırma hızıyla hızlanıp yön değiştiriyor.
 - `data-fit`: yazıyı ekran genişliğinin belli bir oranına göre ölçekliyor.
 - `data-reveal`, `data-fade`, `data-clip`, `data-zoom`, `data-parallax`, `data-count`: bölüm içi girişler.
 

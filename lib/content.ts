@@ -22,6 +22,9 @@ type RawProperty = {
   images: { src: string; w: number; h: number }[];
 };
 
+/** One of the three figures the collection scene shows for every residence (value null when not listed). */
+export type SlotFact = { label: string; value: string | null };
+
 export type Residence = Localized & {
   slug: string;
   number: string;
@@ -29,10 +32,35 @@ export type Residence = Localized & {
   tagline: string | null;
   cover: string;
   visualization: boolean;
+  /** 16:9 scene clip made from one listing photo, and its first frame */
+  film: { src: string; poster: string; from: string } | null;
+  slots: SlotFact[];
   images: { src: string; w: number; h: number }[];
 };
 
+type Entry = { slug: string; cover: string; visualization?: boolean; film?: string };
+
 const raw = properties as RawProperty[];
+
+/** The scene compares the same three figures across residences, matched by their English label. */
+const SLOTS = ["Bedrooms", "Gross m²", "Plot m²"] as const;
+
+function slotLabel(key: string, locale: Locale) {
+  for (const p of raw) {
+    const i = p.i18n.en.facts.findIndex((f) => f.label === key);
+    if (i !== -1) return p.i18n[locale].facts[i].label;
+  }
+  return key;
+}
+
+function slotFacts(p: RawProperty, locale: Locale): SlotFact[] {
+  return SLOTS.map((key) => {
+    const i = p.i18n.en.facts.findIndex((f) => f.label === key);
+    return i === -1
+      ? { label: slotLabel(key, locale), value: null }
+      : { label: p.i18n[locale].facts[i].label, value: p.i18n[locale].facts[i].value };
+  });
+}
 
 function splitTitle(title: string) {
   const i = title.indexOf(" — ");
@@ -41,7 +69,7 @@ function splitTitle(title: string) {
 }
 
 export function getResidences(locale: Locale): Residence[] {
-  return collection.residences.map((entry, i) => {
+  return (collection.residences as Entry[]).map((entry, i) => {
     const p = raw.find((r) => r.slug === entry.slug);
     if (!p) throw new Error(`Unknown residence ${entry.slug}`);
     const l = p.i18n[locale];
@@ -53,7 +81,9 @@ export function getResidences(locale: Locale): Residence[] {
       name,
       tagline,
       cover: `/properties/${p.slug}/${entry.cover}`,
-      visualization: Boolean((entry as { visualization?: boolean }).visualization),
+      visualization: Boolean(entry.visualization),
+      film: entry.film ? { src: `/film/${p.slug}.mp4`, poster: `/film/${p.slug}.jpg`, from: entry.film } : null,
+      slots: slotFacts(p, locale),
       images: p.images,
     };
   });

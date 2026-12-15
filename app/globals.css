@@ -252,3 +252,387 @@ html.lenis body {
 .link-underline:hover {
   background-size: 100% 1px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Collection scene: pinned stage over an accessible list               */
+/* ------------------------------------------------------------------ */
+.scene-stage {
+  display: none;
+}
+.js .scene-stage {
+  display: block;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--color-navy);
+}
+/* with the stage running, the list stays for assistive tech and shows when tabbed into */
+.js .scene-list:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.scene-media,
+.scene-frame,
+.scene-frame-inner {
+  position: absolute;
+  inset: 0;
+}
+.scene-frame {
+  overflow: hidden;
+}
+.js .scene-frame + .scene-frame {
+  clip-path: inset(50% 50% 50% 50% round 28px);
+}
+.scene-frame-inner {
+  will-change: transform;
+}
+.scene-frame-inner img,
+.scene-frame-inner video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene-frame-inner video {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out-soft);
+}
+.scene-frame-inner video.is-on {
+  opacity: 1;
+}
+.scene-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(16 38 58 / 0.82) 0%, rgb(16 38 58 / 0.42) 28%, rgb(16 38 58 / 0) 52%),
+    linear-gradient(to right, rgb(16 38 58 / 0.5) 0%, rgb(16 38 58 / 0) 34%),
+    linear-gradient(to bottom, rgb(16 38 58 / 0.45) 0%, rgb(16 38 58 / 0) 16%);
+}
+.scene-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  color: var(--color-paper);
+}
+.scene-top {
+  position: absolute;
+  inset: 28px 48px auto 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.scene-counter {
+  font-variant-numeric: tabular-nums;
+}
+.scene-note {
+  position: absolute;
+  top: 56px;
+  right: 48px;
+  max-width: 22rem;
+  text-align: right;
+  font-size: 0.5625rem;
+  letter-spacing: 0.18em;
+  color: rgb(247 248 248 / 0.5);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.has-film .scene-note {
+  opacity: 1;
+}
+
+/* rolling values: a one-line window onto a column of all residences */
+.roll {
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll-track {
+  display: block;
+  will-change: transform;
+}
+.roll-item {
+  display: block;
+  white-space: nowrap;
+}
+
+/* index */
+.scene-index {
+  position: absolute;
+  left: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 22px;
+}
+.scene-index-track {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgb(247 248 248 / 0.18);
+}
+.scene-index-track > i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.scene-index-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  text-align: left;
+  color: rgb(247 248 248 / 0.42);
+  transition: color 0.5s;
+  cursor: pointer;
+}
+.scene-index-item:hover {
+  color: rgb(247 248 248 / 0.8);
+}
+.scene-index-item.is-active {
+  color: var(--color-paper);
+}
+.scene-index-name {
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  transition: transform 0.6s var(--ease-out-soft);
+}
+.scene-index-item.is-active .scene-index-name {
+  transform: translateX(6px);
+}
+
+/* name + card */
+.scene-bottom {
+  position: absolute;
+  inset: auto 48px 44px 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.scene-title {
+  max-width: min(56vw, 920px);
+}
+.scene-names {
+  display: grid;
+  margin-top: 18px;
+}
+.scene-name {
+  grid-area: 1 / 1;
+  font-size: clamp(36px, 4.3vw, 78px);
+  line-height: 1.04;
+}
+.mw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.mw > span {
+  display: inline-block;
+}
+/* names waiting their turn: hidden until the engine has parked their words below the mask */
+.js .scene-name:not(:first-child) {
+  visibility: hidden;
+}
+.scene-card {
+  flex: none;
+  width: 400px;
+  padding: 26px 28px 24px;
+  background: rgb(16 38 58 / 0.3);
+  border: 1px solid rgb(247 248 248 / 0.16);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+.scene-card-kicker {
+  color: var(--color-accent-on-navy);
+}
+.scene-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(247 248 248 / 0.16);
+}
+/* labels may wrap (e.g. "Yatak odası"): keep the figures on one baseline */
+.scene-facts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.scene-facts dd {
+  margin-top: 8px;
+  font-size: 1.25rem;
+}
+.scene-price {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(247 248 248 / 0.16);
+}
+.scene-price p + p {
+  margin-top: 8px;
+  font-size: 1.625rem;
+}
+.scene-links {
+  display: grid;
+  margin-top: 22px;
+}
+.scene-link {
+  grid-area: 1 / 1;
+  justify-self: start;
+  color: var(--color-paper);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+.scene-link.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s 0.15s, visibility 0s;
+}
+.scene-ticks {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .scene-top {
+    inset: 22px 20px auto 20px;
+  }
+  .scene-note {
+    display: none;
+  }
+  .scene-index {
+    display: none;
+  }
+  .scene-ticks {
+    position: absolute;
+    inset: 52px 20px auto 20px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+  .scene-ticks > i {
+    position: relative;
+    height: 2px;
+    background: rgb(247 248 248 / 0.22);
+    overflow: hidden;
+  }
+  .scene-ticks [data-tick] {
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .scene-bottom {
+    inset: auto 20px 20px 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .scene-title {
+    max-width: none;
+  }
+  .scene-names {
+    margin-top: 12px;
+  }
+  .scene-name {
+    font-size: 8.6vw;
+  }
+  .scene-card {
+    width: auto;
+    padding: 18px 18px 16px;
+  }
+  .scene-facts {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .scene-facts dd {
+    font-size: 1.0625rem;
+  }
+  .scene-price {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .scene-price p + p {
+    font-size: 1.3125rem;
+  }
+  .scene-links {
+    margin-top: 14px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Area marquee                                                          */
+/* ------------------------------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  padding: 7vw 0 6vw;
+  border-top: 1px solid rgb(247 248 248 / 0.08);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee-group {
+  display: flex;
+  flex: none;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(64px, 10.5vw, 200px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.marquee-sep {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin: 0 0.42em;
+  border-radius: 50%;
+  background: var(--color-accent-on-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .scene-stage {
+    display: none;
+  }
+  .js .scene-list:not(:focus-within) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}

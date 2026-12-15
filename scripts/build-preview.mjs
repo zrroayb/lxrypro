@@ -37,7 +37,7 @@ buildSync({
   minify: false,
   legalComments: "none",
 });
-for (const dir of ["properties", "hero"]) fs.cpSync(path.join(OUT, dir), path.join(DST, dir), { recursive: true });
+for (const dir of ["properties", "hero", "film"]) fs.cpSync(path.join(OUT, dir), path.join(DST, dir), { recursive: true });
 fs.copyFileSync(path.join(OUT, "favicon.svg"), path.join(DST, "favicon.svg"));
 
 function relUrl(abs, prefix) {

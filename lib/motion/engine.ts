@@ -6,6 +6,8 @@
  * Pages only carry data-attributes:
  *  data-preloader            first-visit loader (counter, mark, curtain)
  *  data-hero                 layered opening: back / title / front + mist + manifesto
+ *  data-scene                pinned collection: frames open into each other, index, rolling card
+ *  data-marquee              looping line of places, pushed along by scroll speed
  *  data-fit="0.86"           text scaled to a share of the viewport width
  *  data-reveal / data-fade / data-clip / data-zoom / data-parallax / data-count
  */
@@ -75,6 +77,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   ctx.add(() => {
     const ready = preloader(gsap, lenis, target !== null);
     hero(gsap, ready, cleanups, later);
+    scene(gsap, ScrollTrigger, lenis, cleanups);
+    marquee(gsap, ScrollTrigger);
     reveals(gsap);
   });
 
@@ -285,6 +289,212 @@ function hero(gsap: MotionDeps["gsap"], ready: Promise<void>, cleanups: Cleanup[
     tl.fromTo(words, { opacity: 0.14 }, { opacity: 1, duration: 0.05, stagger: 0.34 / words.length }, 0.5);
   }
   tl.to({}, { duration: 0.08 }); // hold the finished sentence for a beat
+}
+
+/* ------------------------------------------------------------------ */
+/* Collection scene: one pinned stage for all residences.               */
+/* Timeline units: residence i is held from i to i+HOLD, then the next  */
+/* frame opens from the centre (i+HOLD → i+1) while this one zooms away.*/
+/* ------------------------------------------------------------------ */
+
+const HOLD = 0.5;
+const END_HOLD = 0.6;
+const CLOSED = "inset(50% 50% 50% 50% round 28px)";
+const OPEN = "inset(0% 0% 0% 0% round 0px)";
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+function scene(gsap: MotionDeps["gsap"], ScrollTrigger: MotionDeps["ScrollTrigger"], lenis: LenisType, cleanups: Cleanup[]) {
+  const stage = $("[data-scene-stage]");
+  const section = stage?.closest<HTMLElement>("[data-scene]");
+  if (!stage || !section) return;
+  const frames = $$("[data-frame]", stage);
+  const inners = $$("[data-frame-inner]", stage);
+  const dims = $$("[data-frame-dim]", stage);
+  const n = frames.length;
+  if (n < 2) return;
+  const rolls = $$("[data-roll]", stage);
+  const names = $$("[data-name]", stage).map((el) => $$("[data-word-in]", el));
+  const links = $$("[data-link]", stage);
+  const items = $$("[data-goto]", stage);
+  const ticks = $$("[data-tick]", stage);
+  const progress = $("[data-scene-progress]", stage);
+  const videos = frames.map((f) => $<HTMLVideoElement>("video[data-film]", f));
+  const T = n - 1 + END_HOLD;
+
+  gsap.set(frames.slice(1), { clipPath: CLOSED });
+  gsap.set(inners[0], { scale: 1 });
+  gsap.set(inners.slice(1), { scale: 1.45 });
+  names.forEach((words, i) => gsap.set(words, { yPercent: i === 0 ? 0 : 110 }));
+  $$("[data-name]", stage).forEach((el) => (el.style.visibility = "visible"));
+
+  // entrance: the first residence opens out of the navy as the stage rises into view
+  gsap.fromTo(
+    frames[0],
+    { clipPath: "inset(16% 12% 16% 12% round 28px)" },
+    { clipPath: OPEN, ease: "none", scrollTrigger: { trigger: stage, start: "top bottom", end: "top top", scrub: true } },
+  );
+
+  // the type arrives once the window has nearly filled the screen
+  const ui = $("[data-scene-ui]", stage);
+  if (ui) {
+    gsap.fromTo(
+      ui,
+      { opacity: 0 },
+      { opacity: 1, ease: "none", scrollTrigger: { trigger: stage, start: "top 35%", end: "top top", scrub: true } },
+    );
+  }
+
+  const tl = gsap.timeline({ defaults: { ease: "none", immediateRender: false } });
+  for (let i = 0; i < n; i++) {
+    const last = i === n - 1;
+    tl.fromTo(inners[i], { scale: 1 }, { scale: 1.05, duration: last ? END_HOLD : HOLD }, i);
+    if (last) break;
+    const at = i + HOLD;
+    const len = 1 - HOLD;
+    tl.fromTo(inners[i], { scale: 1.05 }, { scale: 1.3, duration: len, ease: "power1.in" }, at)
+      .fromTo(dims[i], { opacity: 0 }, { opacity: 0.55, duration: len, ease: "power1.in" }, at)
+      .fromTo(frames[i + 1], { clipPath: CLOSED }, { clipPath: OPEN, duration: len, ease: "power2.inOut" }, at)
+      .fromTo(inners[i + 1], { scale: 1.45 }, { scale: 1, duration: len, ease: "power2.out" }, at);
+  }
+
+  // videos: desktop only, loaded one ahead, playing only while on screen
+  const desk = window.matchMedia("(min-width: 768px)");
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  let inView = false;
+  let active = -1;
+  const filmShown = () => {
+    stage.classList.toggle("has-film", inView && Boolean(videos[active]?.classList.contains("is-on")));
+  };
+  const load = (i: number) => {
+    const v = videos[i];
+    if (!v || v.dataset.loaded) return;
+    v.dataset.loaded = "1";
+    v.addEventListener(
+      "playing",
+      () => {
+        v.classList.add("is-on");
+        filmShown();
+      },
+      { once: true },
+    );
+    v.src = v.dataset.film ?? "";
+  };
+  const syncVideos = (t: number) => {
+    if (!desk.matches || saveData) return;
+    const base = clamp(Math.floor(t), 0, n - 1);
+    const show = new Set([base]);
+    if (t - base >= HOLD - 0.05 && base + 1 < n) show.add(base + 1);
+    if (inView) [base, base + 1].forEach((i) => i < n && load(i));
+    videos.forEach((v, i) => {
+      if (!v || !v.dataset.loaded) return;
+      if (inView && show.has(i)) {
+        if (v.paused) v.play().catch(() => {});
+      } else if (!v.paused) v.pause();
+    });
+    filmShown();
+  };
+
+  const setActive = (k: number, immediate: boolean) => {
+    const prev = active;
+    const dir = k >= prev ? 1 : -1;
+    active = k;
+    items.forEach((el, i) => el.classList.toggle("is-active", i === k));
+    links.forEach((el, i) => el.classList.toggle("is-active", i === k));
+    if (immediate) {
+      gsap.set(rolls, { yPercent: (-100 * k) / n });
+      names.forEach((words, i) => gsap.set(words, { yPercent: i === k ? 0 : 110 }));
+      return;
+    }
+    gsap.to(rolls, { yPercent: (-100 * k) / n, duration: 0.9, ease: "expo.out", stagger: 0.035, overwrite: true });
+    if (prev >= 0 && prev !== k) {
+      gsap.to(names[prev], { yPercent: -110 * dir, duration: 0.5, ease: "power3.in", stagger: 0.015, overwrite: true });
+    }
+    gsap.fromTo(
+      names[k],
+      { yPercent: 110 * dir },
+      { yPercent: 0, duration: 1.05, ease: "expo.out", stagger: 0.03, delay: 0.22, overwrite: true },
+    );
+  };
+
+  const update = (t: number) => {
+    // the card and name switch halfway through each opening
+    const k = clamp(Math.floor(t - HOLD - (1 - HOLD) / 2) + 1, 0, n - 1);
+    if (k !== active) setActive(k, false);
+    if (progress) gsap.set(progress, { scaleY: t / T });
+    ticks.forEach((el, i) => {
+      const from = i - (1 - HOLD) / 2;
+      const span = i === n - 1 ? T - from : 1;
+      gsap.set(el, { scaleX: clamp((t - from) / span, 0, 1) });
+    });
+    syncVideos(t);
+  };
+  tl.eventCallback("onUpdate", () => update(tl.time()));
+
+  const st = ScrollTrigger.create({
+    trigger: stage,
+    start: "top top",
+    end: () => `+=${T * window.innerHeight * 0.8}`,
+    pin: true,
+    scrub: 0.6,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
+    animation: tl,
+  });
+  ScrollTrigger.create({
+    trigger: section,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => {
+      inView = self.isActive;
+      syncVideos(tl.time());
+    },
+  });
+
+  // index: jump to a residence just after it has opened
+  items.forEach((el) => {
+    const go = () => {
+      const i = Number(el.dataset.goto);
+      const t = i === 0 ? 0 : i + 0.1;
+      lenis.scrollTo(st.start + (t / T) * (st.end - st.start), { duration: 1.6 });
+    };
+    el.addEventListener("click", go);
+    cleanups.push(() => el.removeEventListener("click", go));
+  });
+  cleanups.push(() => videos.forEach((v) => v?.pause()));
+
+  setActive(0, true);
+  update(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Marquee: endless line, scroll speed and direction push it along      */
+/* ------------------------------------------------------------------ */
+
+function marquee(gsap: MotionDeps["gsap"], ScrollTrigger: MotionDeps["ScrollTrigger"]) {
+  $$("[data-marquee]").forEach((root) => {
+    const track = $("[data-marquee-track]", root);
+    if (!track) return;
+    const loop = gsap.to(track, { xPercent: -50, duration: 30, ease: "none", repeat: -1, paused: true });
+    loop.totalTime(loop.duration() * 400); // room to run backwards too
+    ScrollTrigger.create({
+      trigger: root,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
+      onUpdate: (self) => {
+        const dir = self.direction;
+        const boost = Math.min(Math.abs(self.getVelocity()) / 260, 6);
+        gsap.to(loop, {
+          timeScale: dir * (1 + boost),
+          duration: 0.2,
+          overwrite: true,
+          onComplete: () => {
+            gsap.to(loop, { timeScale: dir, duration: 1.4, ease: "power2.out", overwrite: true });
+          },
+        });
+      },
+    });
+  });
 }
 
 /* ------------------------------------------------------------------ */

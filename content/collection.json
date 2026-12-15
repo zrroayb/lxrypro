@@ -1,13 +1,42 @@
 {
-  "_note": "Order, cover images and flags for the showcase. Property facts live in properties.json (pulled from bielinvest.com).",
-  "opening": { "slug": "gol-one-villa-private-beach-golkoy", "image": "09.jpg", "layers": "/hero" },
+  "_note": "Order, cover images and flags for the showcase. Property facts live in properties.json (pulled from bielinvest.com). 'film' names the listing photo a scene clip was made from (public/film/<slug>.mp4 + .jpg).",
+  "opening": {
+    "slug": "gol-one-villa-private-beach-golkoy",
+    "image": "09.jpg",
+    "layers": "/hero"
+  },
   "residences": [
-    { "slug": "kazikli-private-bay-estate", "cover": "04.jpg", "visualization": true },
-    { "slug": "gol-one-villa-private-beach-golkoy", "cover": "09.jpg" },
-    { "slug": "luxury-project-that-creates-awareness", "cover": "03.jpg" },
-    { "slug": "feel-the-harmony-of-blue-and-green", "cover": "20.jpg" },
-    { "slug": "silence-of-the-forest-peace-of-the-sea", "cover": "03.jpg" },
-    { "slug": "villa-ten-steps-from-the-sea", "cover": "06.jpg" }
+    {
+      "slug": "kazikli-private-bay-estate",
+      "cover": "04.jpg",
+      "visualization": true,
+      "film": "04.jpg"
+    },
+    {
+      "slug": "gol-one-villa-private-beach-golkoy",
+      "cover": "09.jpg",
+      "film": "01.jpg"
+    },
+    {
+      "slug": "luxury-project-that-creates-awareness",
+      "cover": "03.jpg",
+      "film": "03.jpg"
+    },
+    {
+      "slug": "feel-the-harmony-of-blue-and-green",
+      "cover": "20.jpg",
+      "film": "20.jpg"
+    },
+    {
+      "slug": "silence-of-the-forest-peace-of-the-sea",
+      "cover": "03.jpg",
+      "film": "01.jpg"
+    },
+    {
+      "slug": "villa-ten-steps-from-the-sea",
+      "cover": "06.jpg",
+      "film": "06.jpg"
+    }
   ],
   "advisor": {
     "name": "Alperen Ünlüer",
