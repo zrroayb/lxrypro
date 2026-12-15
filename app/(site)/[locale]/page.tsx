@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "@/components/Header";
+import Hero from "@/components/Hero";
 import Advisor from "@/components/Advisor";
-import { getResidences, opening, type Residence } from "@/lib/content";
+import { getResidences, heroLayers, type Residence } from "@/lib/content";
 import { locales, t, type Locale } from "@/lib/i18n";
 import { formatFact } from "@/lib/format";
 
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     title: { absolute: `${d.collection} · BIEL Invest` },
     description: d.openingLine,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/`])) },
-    openGraph: { title: `${d.collection} · BIEL Invest`, description: d.openingLine, images: [opening] },
+    openGraph: { title: `${d.collection} · BIEL Invest`, description: d.openingLine, images: [heroLayers.flat] },
   };
 }
 
@@ -29,30 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   return (
     <main>
-      <Header locale={locale} tone="light" />
-
-      {/* Opening */}
-      <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-navy text-white">
-        <img src={opening} alt="" className="img-cover absolute inset-0" data-zoom fetchPriority="high" />
-        <div className="absolute inset-0 bg-navy/40" />
-        <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-14 md:px-12 md:pb-20">
-          <p className="label text-white/75" data-fade data-delay="0.1">
-            BIEL Invest · Bodrum
-          </p>
-          <h1 className="display mt-5 text-[15vw] md:text-[9.5vw]" data-reveal data-delay="0.25">
-            <span>{d.collection}</span>
-          </h1>
-          <div className="mt-6 flex items-end justify-between gap-8 md:mt-8">
-            <p className="italic-line max-w-md text-xl text-white/85 md:text-2xl" data-fade data-delay="0.6">
-              {d.openingLine}
-            </p>
-            <span className="label hidden items-center gap-4 text-white/70 md:flex">
-              {d.scroll}
-              <span className="block h-px w-16 bg-white/60" />
-            </span>
-          </div>
-        </div>
-      </section>
+      <Hero locale={locale} />
 
       {/* Contents */}
       <section id="collection" className="mx-auto max-w-[1600px] px-6 py-28 md:px-12 md:py-40">

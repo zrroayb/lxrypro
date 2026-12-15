@@ -68,4 +68,12 @@ export function getResidence(locale: Locale, slug: string) {
 
 export const slugs = collection.residences.map((r) => r.slug);
 export const opening = `/properties/${collection.opening.slug}/${collection.opening.image}`;
+/** Layered hero files made by scripts/hero-layers.py from the opening photo. */
+export const heroLayers = {
+  desktop: { back: `${collection.opening.layers}/desktop-back.webp`, front: `${collection.opening.layers}/desktop-front.webp` },
+  mobile: { back: `${collection.opening.layers}/mobile-back.webp`, front: `${collection.opening.layers}/mobile-front.webp` },
+  flat: `${collection.opening.layers}/desktop.jpg`,
+};
+/** The residence the opening photo shows, for its caption. */
+export const openingResidence = (locale: Locale) => getResidences(locale).find((r) => r.slug === collection.opening.slug)!;
 export const advisor = collection.advisor;

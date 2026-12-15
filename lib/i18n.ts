@@ -8,6 +8,9 @@ export function isLocale(v: string): v is Locale {
 const dict = {
   en: {
     collection: "The Collection",
+    heroWord: "Collection",
+    pictured: "Pictured",
+    manifesto: "Six residences on the Aegean around Bodrum, selected from the Biel Invest portfolio — from a private bay with its own pier to a villa ten steps from the sea.",
     openingLine: "Six residences on the Aegean, around Bodrum",
     scroll: "Scroll",
     contents: "Contents",
@@ -33,6 +36,9 @@ const dict = {
   },
   ru: {
     collection: "Коллекция",
+    heroWord: "Коллекция",
+    pictured: "На фото",
+    manifesto: "Шесть резиденций на Эгейском побережье вокруг Бодрума, отобранных из портфеля Biel Invest, — от частной бухты с собственным причалом до виллы в десяти шагах от моря.",
     openingLine: "Шесть резиденций на Эгейском побережье, вокруг Бодрума",
     scroll: "Листайте",
     contents: "Содержание",
@@ -58,6 +64,9 @@ const dict = {
   },
   tr: {
     collection: "Koleksiyon",
+    heroWord: "Koleksiyon",
+    pictured: "Fotoğrafta",
+    manifesto: "Biel Invest portföyünden seçilmiş, Bodrum çevresinde Ege kıyısında altı konut — kendi iskelesi olan özel bir koydan denize on adım mesafedeki bir villaya.",
     openingLine: "Bodrum çevresinde, Ege kıyısında altı konut",
     scroll: "Kaydırın",
     contents: "İçindekiler",

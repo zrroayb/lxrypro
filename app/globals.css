@@ -73,6 +73,148 @@ html.lenis body {
   padding-bottom: 0.08em;
 }
 
+/* ------------------------------------------------------------------ */
+/* Preloader (first visit only; shown only when JS runs)                */
+/* ------------------------------------------------------------------ */
+.preloader {
+  display: none;
+}
+.js .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-navy);
+  color: #fff;
+  clip-path: inset(0% 0% 0% 0%);
+}
+.js .preloader [data-pl-in] {
+  opacity: 0;
+}
+.pl-count {
+  font-weight: 300;
+  font-size: clamp(88px, 13vw, 220px);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: back (sky) / title / front (building)                          */
+/* ------------------------------------------------------------------ */
+.hero-layer,
+.hero-title-layer {
+  position: absolute;
+  inset: -3%;
+  will-change: transform;
+}
+.hero-title-layer {
+  inset: 0;
+}
+.hero-drift {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.hero-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.hero-title {
+  position: absolute;
+  inset-inline: 0;
+  top: 17svh;
+  text-align: center;
+  line-height: 0.8;
+}
+.hero-word {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 12.6vw;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+@media (max-aspect-ratio: 5/6) {
+  /* portrait cut: the roof corner meets the right edge lower down */
+  .hero-title {
+    top: 25.5svh;
+  }
+}
+.hero-shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  z-index: 15;
+  background: linear-gradient(to top, rgb(16 38 58 / 0.62), rgb(16 38 58 / 0));
+  pointer-events: none;
+}
+.hero-cue {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hero-cue-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: rgb(247 248 248 / 0.25);
+}
+.hero-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  transform-origin: top;
+  animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+/* mist and manifesto only exist as a scroll scene */
+.hero-mist,
+.hero-manifesto {
+  display: none;
+}
+.js .hero-mist {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200%;
+  z-index: 30;
+  opacity: 0; /* the engine places it below the screen, then shows it */
+  background: linear-gradient(
+    to bottom,
+    rgb(16 38 58 / 0) 0%,
+    rgb(16 38 58 / 0.5) 15%,
+    rgb(16 38 58 / 0.9) 30%,
+    #10263a 40%
+  );
+  pointer-events: none;
+}
+.js .hero-manifesto {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.js [data-hero] [data-char],
+.js [data-hero] [data-hero-meta],
+.js [data-hero] [data-hero-nav] {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] > span,
   .js [data-fade] {
@@ -81,6 +223,16 @@ html.lenis body {
   }
   .js [data-clip] {
     clip-path: none;
+  }
+  .js .preloader,
+  .js .hero-mist,
+  .js .hero-manifesto {
+    display: none;
+  }
+  .js [data-hero] [data-char],
+  .js [data-hero] [data-hero-meta],
+  .js [data-hero] [data-hero-nav] {
+    opacity: 1;
   }
 }
 

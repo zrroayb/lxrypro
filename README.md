@@ -23,6 +23,8 @@ Kazıklı'nın görselleri proje görselleştirmesi olduğu için sitede "Visual
 - `content/properties.json`: bielinvest.com'dan alınan TR/EN/RU metinler ve rakamlar. Elle düzenlenmez; script'le yenilenir.
 - `public/properties/<slug>/`: fotoğraflar. En fazla 2560 px boyutunda, EXIF ve konum verisi silinmiş halde.
 - `scripts/fetch-content.py`: `collection.json`'daki mülklerin metinlerini ve fotoğraflarını bielinvest.com'dan yeniden çeker.
+- `public/hero/`: açılış görselinin katmanları. `back` yalnızca gökyüzü, `front` binanın kendisi (saydam kenarlı). Başlık bu ikisinin arasına giriyor, böylece yazı binanın arkasında kalıyor.
+- `scripts/hero-layers.py`: bu katmanları bir fotoğraftan üretir. Sadece gökyüzü ayrılıp modellenir; mülkün kendisine dokunulmaz.
 
 ## Çalıştırma
 
@@ -50,7 +52,14 @@ python3 scripts/fetch-content.py
 
 Next.js 15 (statik export), Tailwind 4, GSAP ve ScrollTrigger, Lenis. Yazı tipleri npm'den geliyor: Poppins Light, Lora Italic ve Kiril harfler için Montserrat. Palet: lacivert #10263A, kırık beyaz #F7F8F8, mavi #256A9C / #448CC1.
 
-Tüm hareketler `components/Motion.tsx` içinde. Sayfalar yalnızca `data-reveal`, `data-fade`, `data-clip`, `data-zoom`, `data-parallax` ve `data-count` özniteliklerini taşıyor. Hareketi azaltma tercihi açık olan ziyaretçilere hareket gösterilmiyor.
+Tüm hareketler tek dosyada: `lib/motion/engine.ts`. Site bunu `components/Motion.tsx` üzerinden, önizleme ise `scripts/preview/entry.ts` üzerinden çalıştırıyor; ikisi aynı kodu kullanıyor. Sayfalar yalnızca `data-` öznitelikleri taşıyor:
+
+- `data-preloader`: ilk ziyarette 000'dan 100'e sayaç, çizilen göz işareti ve yukarı açılan perde. Sayaç açılış görselleri yüklendikçe ilerliyor; oturum başına bir kez gösteriliyor.
+- `data-hero`: gökyüzü, başlık ve bina üç katman. Girişte bina yazının önüne yükseliyor, harfler bulanıktan netleşiyor. Fareyle katmanlar farklı derinlikte kayıyor. Kaydırınca sahne sabitleniyor: bina yaklaşıyor, lacivert sis yükseliyor, manifesto kelime kelime yanıyor.
+- `data-fit`: yazıyı ekran genişliğinin belli bir oranına göre ölçekliyor.
+- `data-reveal`, `data-fade`, `data-clip`, `data-zoom`, `data-parallax`, `data-count`: bölüm içi girişler.
+
+Hareketi azaltma tercihi açık olan ziyaretçilere hareket gösterilmiyor; JavaScript çalışmazsa sayfa düz HTML olarak okunuyor.
 
 ## Açık işler
 

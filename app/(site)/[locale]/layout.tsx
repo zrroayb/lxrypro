@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../../globals.css";
 import Motion from "@/components/Motion";
-import { isLocale, locales } from "@/lib/i18n";
+import Preloader from "@/components/Preloader";
+import { isLocale, locales, t } from "@/lib/i18n";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -24,6 +25,7 @@ export default async function SiteLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <Preloader label={t(locale).collection} />
         <Motion />
         {children}
       </body>

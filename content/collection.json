@@ -1,6 +1,6 @@
 {
   "_note": "Order, cover images and flags for the showcase. Property facts live in properties.json (pulled from bielinvest.com).",
-  "opening": { "slug": "silence-of-the-forest-peace-of-the-sea", "image": "01.jpg" },
+  "opening": { "slug": "gol-one-villa-private-beach-golkoy", "image": "09.jpg", "layers": "/hero" },
   "residences": [
     { "slug": "kazikli-private-bay-estate", "cover": "04.jpg", "visualization": true },
     { "slug": "gol-one-villa-private-beach-golkoy", "cover": "09.jpg" },

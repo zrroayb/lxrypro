@@ -26,7 +26,7 @@ def get(url, tries=6):
 # Source photos with baked-in frame strips: pixels to cut (left, top, right, bottom)
 CROPS = {
     "/properties/silence-of-the-forest-peace-of-the-sea/01.jpg": (24, 0, 12, 0),
-    "/properties/silence-of-the-forest-peace-of-the-sea/03.jpg": (24, 0, 24, 0),
+    "/properties/silence-of-the-forest-peace-of-the-sea/03.jpg": (24, 7, 24, 7),
 }
 
 def texts(seg):

@@ -1,9 +1,10 @@
 // Turns the Next.js static export (out/) into a self-contained preview (preview/)
 // that works in a sandboxed viewer: no Next.js runtime, relative paths only,
-// plain page-to-page links, motion from scripts/preview/motion.js.
+// plain page-to-page links, motion from lib/motion/engine.ts bundled for the browser.
 // Usage: npm run build && node scripts/build-preview.mjs
 import fs from "node:fs";
 import path from "node:path";
+import { buildSync } from "esbuild";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(root, "out");
@@ -27,8 +28,16 @@ const LIBS = [
   "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",
   "https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js",
 ];
-fs.copyFileSync(path.join(root, "scripts/preview/motion.js"), path.join(DST, "assets/motion.js"));
-fs.cpSync(path.join(OUT, "properties"), path.join(DST, "properties"), { recursive: true });
+buildSync({
+  entryPoints: [path.join(root, "scripts/preview/entry.ts")],
+  outfile: path.join(DST, "assets/motion.js"),
+  bundle: true,
+  format: "iife",
+  target: "es2019",
+  minify: false,
+  legalComments: "none",
+});
+for (const dir of ["properties", "hero"]) fs.cpSync(path.join(OUT, dir), path.join(DST, dir), { recursive: true });
 fs.copyFileSync(path.join(OUT, "favicon.svg"), path.join(DST, "favicon.svg"));
 
 function relUrl(abs, prefix) {
@@ -47,6 +56,7 @@ function convert(html, depth) {
   html = html.replace(/<link[^>]+rel="stylesheet"[^>]*\/?>/g, "");
   // root-relative URLs -> relative
   html = html.replace(/(href|src)="(\/[^"]*)"/g, (_, attr, url) => `${attr}="${relUrl(url, prefix)}"`);
+  html = html.replace(/srcSet="([^"]*)"/gi, (_, set) => `srcset="${set.replace(/(^|,\s*)(\/[^\s,]+)/g, (m, sep, url) => sep + relUrl(url, prefix))}"`);
   html = html.replace(
     "</head>",
     `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" href="${FONTS.replace(/&/g, "&amp;")}"/><link rel="stylesheet" href="${prefix}assets/site.css"/></head>`,
