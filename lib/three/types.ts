@@ -1,0 +1,54 @@
+import type { Group, Scene } from "three";
+import type { SceneColors } from "@/site.config";
+import type { Materials } from "./materials";
+
+export type CameraKey = {
+  p: number;
+  /** degrees around the building: 0 looks at the street front, negative moves to the left side */
+  az: number;
+  /** degrees above the horizon */
+  el: number;
+  /** metres from the target */
+  r: number;
+  /** height of the point the camera looks at */
+  y: number;
+  fov?: number;
+};
+
+export type LightKey = {
+  p: number;
+  sunAz: number;
+  sunEl: number;
+  sun: string;
+  sunI: number;
+  top: string;
+  horizon: string;
+  /** brightening of the sky around the sun */
+  glow: string;
+  sky: number;
+  exposure: number;
+};
+
+export type SceneContext = {
+  scene: Scene;
+  colors: SceneColors;
+  materials: Materials;
+  mobile: boolean;
+  /** turns this scene's local progress (0..1) into story time, for parts that animate themselves */
+  at: (p: number) => number;
+  add: (g: Group) => void;
+};
+
+/**
+ * One chapter of the story. Every scene is its own module in lib/three/scenes; the stage strings
+ * the camera and light keys of all chosen scenes into one continuous move.
+ */
+export type SceneModule = {
+  id: string;
+  camera: CameraKey[];
+  light: LightKey[];
+  /** [scroll, progress] pairs: slows the scene down while a text is on screen */
+  pace?: [number, number][];
+  /** builds the objects; the returned function runs whenever story time changes */
+  create: (ctx: SceneContext) => (time: number, p: number) => void;
+};

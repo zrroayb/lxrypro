@@ -1,12 +1,15 @@
-export const metadata = { title: "BIEL Invest · The Collection" };
+import { site } from "@/site.config";
 
-/** Static export: send "/" to the English edition. */
+export const metadata = { title: site.name, robots: { index: site.indexable, follow: site.indexable } };
+
+/** Static export: send "/" to the default language. */
 export default function RootPage() {
+  const to = `/${site.defaultLocale}/`;
   return (
     <>
-      <meta httpEquiv="refresh" content="0; url=/en/" />
-      <script dangerouslySetInnerHTML={{ __html: "location.replace('/en/')" }} />
-      <a href="/en/">The Collection</a>
+      <meta httpEquiv="refresh" content={`0; url=${to}`} />
+      <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(to)})` }} />
+      <a href={to}>{site.name}</a>
     </>
   );
 }

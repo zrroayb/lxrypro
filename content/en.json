@@ -1,0 +1,19 @@
+{
+  "tagline": "From drawing to building, floor by floor.",
+  "description": "Revakta Yapı is a demo site for a boutique construction company building homes, villas and offices in Istanbul.",
+  "demo": "Demo site. The company and its projects are fictional.",
+  "switchTo": "Türkçe",
+  "skip": "Skip to content",
+  "scrollHint": "Scroll to raise the building",
+  "menu": {},
+  "story": {
+    "opening": { "alt": "An empty plot at sunrise, with red setting-out lines on the ground and a fine drawing of the building to come", "beats": [] },
+    "rise": {
+      "alt": "The finished concrete frame, columns and floor slabs in morning light",
+      "beats": [
+        { "title": "The ground first", "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. Every floor above leans on that decision." },
+        { "title": "Then the frame", "text": "Column, formwork, slab. Each floor starts once the concrete below has gained its strength; only then do the props move up a level." }
+      ]
+    }
+  }
+}

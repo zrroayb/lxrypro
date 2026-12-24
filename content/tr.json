@@ -1,0 +1,19 @@
+{
+  "tagline": "Çizimden yapıya, kat kat.",
+  "description": "Revakta Yapı, İstanbul'da konut, villa ve ofis yapan butik bir inşaat firması için hazırlanmış demo sitedir.",
+  "demo": "Demo site, firma ve projeler hayalidir.",
+  "switchTo": "English",
+  "skip": "İçeriğe geç",
+  "scrollHint": "Kaydırın, bina yükselsin",
+  "menu": {},
+  "story": {
+    "opening": { "alt": "Gün doğumunda boş bir arsa; zeminde kırmızı aks çizgileri ve yapılacak binanın ince çizimi", "beats": [] },
+    "rise": {
+      "alt": "Betonarme iskelet: kolonlar ve kat döşemeleri tamamlanmış, sabah ışığı",
+      "beats": [
+        { "title": "Önce zemin", "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Üstündeki her kat bu karara yaslanır." },
+        { "title": "Sonra taşıyıcı", "text": "Kolon, kalıp, döşeme. Her kat, altındaki beton dayanımını alınca başlar; iskeleler ancak o zaman bir üst kata taşınır." }
+      ]
+    }
+  }
+}
