@@ -157,7 +157,7 @@ function story(gsap: MotionDeps["gsap"], loadStage: MotionDeps["loadStage"], col
     try {
       const { createStage } = await loadStage();
       if (!alive) return;
-      const s = createStage({ host: host!, story: JSON.parse(el!.dataset.story!), colors, mobile, fixedQuality: window.__forceGL, onTooSlow: still });
+      const s = createStage({ host: host!, story: JSON.parse(el!.dataset.story!), colors, mobile, pictures: JSON.parse(el!.dataset.pictures ?? "[]"), fixedQuality: window.__forceGL, onTooSlow: still });
       stage = window.__stage = s;
     } catch (err) {
       console.error(err);

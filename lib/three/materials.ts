@@ -1,4 +1,4 @@
-import { CanvasTexture, Color, DoubleSide, MeshDepthMaterial, MeshStandardMaterial, RGBADepthPacking, RepeatWrapping, SRGBColorSpace, Vector4 } from "three";
+import { BackSide, CanvasTexture, Color, DoubleSide, MeshDepthMaterial, MeshStandardMaterial, RGBADepthPacking, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Vector2, Vector3, Vector4 } from "three";
 import type { SceneColors } from "@/site.config";
 import { random } from "./curve";
 
@@ -123,15 +123,36 @@ export const env = {
   uPlanB: { value: new Vector4(-10.5, 7.5, -6, 6) },
   uSplit: { value: 11.5 },
   uPit: { value: 0 },
+  /** section cut: everything of the building in front of this depth is removed */
+  uCut: { value: 99 },
+  /** metres between the storeys when the building comes apart */
+  uGap: { value: 0 },
+  /** 0 day, 1 every room lit */
+  uNight: { value: 0 },
+  /** daylight kept inside rooms, raised while the camera is indoors */
+  uRoom: { value: 0.3 },
+  /** storeys the section is talking about: middle and half the span; their cut is drawn in the accent colour */
+  uFocus: { value: new Vector2(2.5, 9) },
+  uPoche: { value: new Color("#d8341f").convertLinearToSRGB() },
 };
+/** the sky, shared by the dome and by reflections in the glass */
+export const sky = {
+  uTop: { value: new Color() },
+  uHor: { value: new Color() },
+  uGlow: { value: new Color() },
+  uSun: { value: new Vector3(0, 1, 0) },
+};
+const LAMP = /* glsl */ `
+float roomLit(vec3 p){float f=p.y<4.9?0.:1.+floor((p.y-4.9)/3.5);float s=step(0.,p.x)+2.*step(-1.6,p.z);float h=fract(sin(f*12.7+s*7.31)*437.5);return smoothstep(h*.7,h*.7+.22,uNight)*(.72+.28*fract(h*7.));}
+`;
 
 const VIS = /* glsl */ `
-uniform float uBuilt,uSplit,uPit;uniform vec4 uPlanA,uPlanB;varying vec3 vW;varying float vFresh;
+uniform float uBuilt,uSplit,uPit,uCut,uGap,uNight,uRoom;uniform vec3 uPoche;uniform vec2 uFocus;uniform vec4 uPlanA,uPlanB;varying vec3 vW,vB,vTint;varying float vFresh,vOpen,vUnit;
 float openSky(vec3 p){
   vec4 b=p.y>uSplit?uPlanB:uPlanA;
   vec2 q=min(p.xz-b.xz,b.yw-p.xz);
   float d=min(q.x,q.y),v=1.;
-  if(d>0.&&p.y<uBuilt-.25)v=mix(.2,1.,exp(-d*.4));
+  if(d>0.&&p.y<uBuilt-.25)v=mix(.2+.1*uGap,1.,exp(-d*.4));
   if(d<=0.)v=1.-.34*exp(d*.33)*clamp(uBuilt*.12,0.,1.)*clamp(1.2-p.y*.06,0.,1.);
   if(p.y<-.02&&uBuilt<0.)v*=mix(1.,.55,clamp(-p.y*.5,0.,1.)*uPit);
   return v;}
@@ -140,7 +161,8 @@ float openSky(vec3 p){
 /* Every part is one instance of a unit box; the graphics card grows, slides or removes it from
  * its own time window, so scrolling back plays the build backwards. */
 const KIT = /* glsl */ `
-attribute vec3 iMin,iSize,iFrom;attribute vec4 iTime;attribute float iMode;uniform float uT;
+attribute vec3 iMin,iSize,iFrom;attribute vec4 iTime;attribute vec2 iKind;uniform float uT,uGap;
+#define iMode iKind.x
 float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 vec3 kitPos(vec3 c){
   float p=ease((uT-iTime.x)/max(iTime.y-iTime.x,1e-4)),q=1.-ease((uT-iTime.z)/max(iTime.w-iTime.z,1e-4));
@@ -148,20 +170,20 @@ vec3 kitPos(vec3 c){
   if(iMode<.5){}
   else if(iMode<1.5){b.y=mix(a.y,b.y,p);}
   else if(iMode<2.5){vec3 o=clamp(iFrom,a,b);a.xz=mix(o.xz,a.xz,p);b.xz=mix(o.xz,b.xz,p);}
-  else if(iMode<3.5){vec3 o=iFrom*(1.-p);a+=o;b+=o;}
+  else if(iMode<3.5){vec3 o=iFrom*(1.-p),m=(a+b)*.5;float g=smoothstep(0.,.35,p);a=mix(m,a,g)+o;b=mix(m,b,g)+o;}
   else{b.y=mix(iFrom.y,b.y,p);}
   if(iMode>.5&&iMode<3.5&&p<=0.)b=a;
   b.y=mix(a.y,b.y,q);if(q<=0.)b=a;
   return mix(a,b,c+.5);}
 `;
 
-type Opts = { kit?: boolean; vary?: boolean; city?: boolean };
+type Opts = { kit?: boolean; vary?: boolean; city?: boolean; /** can be cut by the section plane */ cut?: boolean; /** lit from inside at night */ room?: number };
 
 export function patch(m: MeshStandardMaterial, o: Opts = {}) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, env);
     s.vertexShader = s.vertexShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vW;varying float vFresh;${o.kit ? KIT : ""}`)
+      .replace("#include <common>", `#include <common>\nvarying vec3 vW,vB,vTint;varying float vFresh,vOpen,vUnit;${o.kit ? "attribute vec3 iTint;uniform float uCut;" + KIT : ""}`)
       .replace(
         "#include <uv_vertex>",
         o.kit
@@ -176,7 +198,7 @@ vBumpMapUv=(bumpMapTransform*vec3(ku,1.)).xy;
 #endif`
           : "#include <uv_vertex>",
       )
-      .replace("#include <begin_vertex>", o.kit ? "vec3 transformed=kitPos(position);vFresh=iMode<.5||iMode>2.5?0.:1.-smoothstep(iTime.y,iTime.y+.09,uT);" : "#include <begin_vertex>\nvFresh=0.;")
+      .replace("#include <begin_vertex>", o.kit ? "vec3 transformed=kitPos(position);transformed.y+=uGap*iKind.y;vFresh=iMode<.5||iMode>2.5?0.:1.-smoothstep(iTime.y,iTime.y+.09,uT);" : "#include <begin_vertex>\nvFresh=0.;")
       .replace(
         "#include <project_vertex>",
         `#include <project_vertex>
@@ -184,37 +206,113 @@ vec4 ww=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 ww=instanceMatrix*ww;
 #endif
-vW=(modelMatrix*ww).xyz;`,
+vW=vB=(modelMatrix*ww).xyz;vTint=vec3(1.);vOpen=vUnit=0.;
+${o.kit ? "vB.y-=uGap*iKind.y;vTint=iTint;vUnit=iKind.y;vOpen=step(iMin.z,uCut)*step(uCut,iMin.z+iSize.z);" : ""}`,
       );
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", `#include <common>\n${VIS}`)
+      .replace("#include <common>", `#include <common>\n${VIS}${LAMP}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
+${o.kit ? "diffuseColor.rgb*=vTint;" : ""}
 ${o.vary ? "diffuseColor.rgb*=mix(vec3(1.),vec3(.7,.72,.74),vFresh);" : ""}
 ${
   o.city
-    ? `vec3 fn=normalize(cross(dFdx(vW),dFdy(vW)));if(abs(fn.y)<.5){vec2 c=vec2(dot(vW.xz,vec2(-fn.z,fn.x))/3.4,vW.y/3.3);vec2 f=abs(fract(c)-.5);float px=length(fwidth(c));float w=(1.-smoothstep(.17-px,.17+px,f.x))*(1.-smoothstep(.27-px,.27+px,f.y));diffuseColor.rgb*=1.-.3*w*clamp(1.4-px*1.6,0.,1.)*.55;}else diffuseColor.rgb*=vec3(.98,.93,.9);`
+    ? `float nightWin=0.;vec3 fn=normalize(cross(dFdx(vW),dFdy(vW)));if(abs(fn.y)<.5){vec2 c=vec2(dot(vW.xz,vec2(-fn.z,fn.x))/3.4,vW.y/3.3);vec2 f=abs(fract(c)-.5);float px=length(fwidth(c));float w=(1.-smoothstep(.17-px,.17+px,f.x))*(1.-smoothstep(.27-px,.27+px,f.y));diffuseColor.rgb*=1.-.3*w*clamp(1.4-px*1.6,0.,1.)*.55;vec2 ci=floor(c);nightWin=w*step(.62,fract(sin(dot(ci,vec2(12.9,78.2))+fn.x*9.)*43758.5));}else diffuseColor.rgb*=vec3(.98,.93,.9);`
     : ""
 }`,
       )
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nfloat ov=openSky(vW);reflectedLight.indirectDiffuse*=ov;");
+      .replace("#include <lights_fragment_end>", `#include <lights_fragment_end>
+float ov=openSky(vB);${o.room ? "ov=max(ov,uRoom);" : ""}reflectedLight.indirectDiffuse*=ov;`)
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+${o.room ? `totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.36)*roomLit(vB)*${o.room.toFixed(2)};` : o.city ? "totalEmissiveRadiance+=vec3(1.,.7,.4)*nightWin*uNight*.3;" : "{vec2 q=min(vB.xz-uPlanB.xz,uPlanA.yw-vB.xz);float dd=max(0.,-min(q.x,q.y));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.62,.32)*uNight*.85*exp(-dd*.42)*(1.-smoothstep(1.,5.5,vB.y));}"}`,
+      );
+    if (o.cut)
+      s.fragmentShader = s.fragmentShader
+        .replace("#include <clipping_planes_fragment>", "if(vW.z>uCut||(!gl_FrontFacing&&vOpen<.5))discard;")
+        .replace("#include <dithering_fragment>", "#include <dithering_fragment>\nif(!gl_FrontFacing)gl_FragColor=vec4(mix(vec3(.13,.145,.15),uPoche,1.-smoothstep(uFocus.y,uFocus.y+.45,abs(vUnit-uFocus.x))),1.);");
   };
   m.customProgramCacheKey = () => JSON.stringify(o);
   return m;
 }
 
-/** shadow pass for kit parts: same movement as the visible pass */
-export function kitDepth() {
+/** shadow pass for kit parts: same movement and same cut as the visible pass */
+export function kitDepth(cut: boolean) {
   const m = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
   m.onBeforeCompile = (s) => {
     s.uniforms.uT = env.uT;
-    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${KIT}`).replace("#include <begin_vertex>", "vec3 transformed=kitPos(position);");
+    s.uniforms.uGap = env.uGap;
+    s.uniforms.uCut = env.uCut;
+    s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\nvarying float vZ;${KIT}`).replace("#include <begin_vertex>", "vec3 transformed=kitPos(position);transformed.y+=uGap*iKind.y;vZ=transformed.z;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vZ;uniform float uCut;").replace("#include <clipping_planes_fragment>", cut ? "if(vZ>uCut)discard;" : "");
   };
+  m.customProgramCacheKey = () => `kit-depth-${cut}`;
   return m;
 }
 
+/** Glass: reflects the shared sky and a hint of city, clearer when you look straight at it. */
+function glass() {
+  return new ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: DoubleSide,
+    uniforms: { ...sky, uT: env.uT, uGap: env.uGap, uCut: env.uCut, uNight: env.uNight },
+    vertexShader: `varying vec3 w,n;${KIT}void main(){vec3 t=kitPos(position);t.y+=uGap*iKind.y;w=t;n=normal;gl_Position=projectionMatrix*viewMatrix*vec4(t,1.);}`,
+    fragmentShader: /* glsl */ `varying vec3 w,n;uniform vec3 uTop,uHor,uGlow,uSun;uniform float uCut,uNight;
+float hs(float x){return fract(sin(x*12.9898)*43758.5);}
+void main(){if(w.z>uCut)discard;vec3 v=normalize(w-cameraPosition),k=normalize(n);k=normalize(k+.006*vec3(sin(w.y*1.3+w.x*.7),sin(w.x*1.9+w.y),0.));
+float c=abs(dot(v,k)),F=.07+.93*pow(1.-c,5.);vec3 d=reflect(v,k);float h=clamp(abs(d.y),0.,1.);
+vec3 s=mix(uHor,uTop,pow(h,.55))+uGlow*.6*pow(max(dot(d,uSun),0.),5.);
+float a=atan(d.z,d.x)*14.,hh=.05+.09*hs(floor(a))+.03*hs(floor(a*3.));s=mix(s,s*.55,(1.-smoothstep(hh-.004,hh+.004,d.y))*.8);
+gl_FragColor=vec4(s,clamp(F+.04,0.,1.)*(1.-.45*uNight));
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`,
+  });
+}
+
+/* ---------------- facade surfaces ---------------- */
+const brick = (s: number, base: string) =>
+  paint(s, (g) => {
+    g.fillStyle = "#93897f";
+    g.fillRect(0, 0, s, s);
+    const rows = 20, h = s / rows, w = s / 5, q = new Color();
+    for (let r = 0; r < rows; r++)
+      for (let k = -1; k < 6; k++) {
+        q.set(base).multiplyScalar(0.74 + 0.5 * (((r * 31 + ((k + 5) % 5) * 17) % 13) / 13));
+        g.fillStyle = `#${q.getHexString()}`;
+        g.fillRect(k * w + ((r % 2) * w) / 2 + s / 340, r * h + s / 340, w - s / 170, h - s / 170);
+      }
+    specks(g, s, s * 12, 0.15, s / 450);
+    clouds(g, s, 30, 0.05);
+  });
+const travertine = (s: number, base: string) =>
+  paint(s, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, s, s);
+    clouds(g, s, 40, 0.04);
+    for (let i = 0; i < 260; i++) {
+      const y = R.next() * s, t = (R.range(1, 14) * s) / 1024;
+      g.fillStyle = `rgba(${R.next() > 0.45 ? "120,90,60" : "255,248,236"},${R.next() * 0.09})`;
+      for (let x = 0; x < s; x += 16) g.fillRect(x, y + Math.sin((x / s) * Math.PI * 2 + i) * 4, 16, t);
+    }
+  });
+const plaster = (s: number, base: string) =>
+  paint(s, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, s, s);
+    clouds(g, s, 60, 0.03);
+    specks(g, s, s * 14, 0.06, s / 500);
+  });
+/** closed boxes: their inside faces become the cut surface of the section */
+const CUT = { side: DoubleSide, shadowSide: BackSide };
+const SKIN = { concrete: [concrete, 2.4], brick: [brick, 1.25], travertine: [travertine, 1.9], plaster: [plaster, 3] } as const;
+export type Skin = keyof typeof SKIN;
+
 export function createMaterials(c: SceneColors, mobile: boolean) {
+  const [skin, skinSize] = SKIN[c.skin as Skin];
   const S = mobile ? 512 : 1024;
   const std = (canvas: HTMLCanvasElement | null, metres: number, bump: number, color: string, rough: number, o: Opts, extra = {}) =>
     patch(
@@ -231,13 +329,23 @@ export function createMaterials(c: SceneColors, mobile: boolean) {
   const earthC = earth(S, c.earth);
   return {
     // parts of the kit
-    concrete: std(concrete(S, c.concrete), 2.4, 1.2, "", 0.87, { kit: true, vary: true }),
-    formwork: std(wood(S / 2, c.formwork), 1.25, 0, "", 0.75, { kit: true }),
-    steel: std(null, 1, 0, c.steel, 0.5, { kit: true }, { metalness: 0.3 }),
-    rebar: std(null, 1, 0, c.rebar, 0.85, { kit: true }),
+    concrete: std(concrete(S, c.concrete), 2.4, 1.2, "", 0.87, { kit: true, vary: true, cut: true }, CUT),
+    formwork: std(wood(S / 2, c.formwork), 1.25, 0, "", 0.75, { kit: true, cut: true }, CUT),
+    steel: std(null, 1, 0, c.steel, 0.5, { kit: true, cut: true }, { ...CUT, metalness: 0.3 }),
+    rebar: std(null, 1, 0, c.rebar, 0.85, { kit: true, cut: true }, CUT),
     dug: std(earthC, 6, 2.5, "", 1, { kit: true }),
     cabin: std(null, 1, 0, "#d9dcda", 0.6, { kit: true }),
     dark: std(null, 1, 0, "#59666a", 0.35, { kit: true }),
+    panel: std(skin(S, c.panel), skinSize, 1.3, "", 0.85, { kit: true, vary: true, cut: true }, CUT),
+    wood: std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, vary: true, cut: true }, CUT),
+    soffit: std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, cut: true, room: 0.5 }, CUT),
+    metal: std(null, 1, 0, c.metal, 0.42, { kit: true, cut: true }, { ...CUT, metalness: 0.25 }),
+    /** walls, furniture and everything else indoors; coloured per part */
+    room: std(null, 1, 0, "#ffffff", 0.9, { kit: true, cut: true, room: 1.05 }, CUT),
+    tiles: std(paving(S, c.paving), 2.4, 0.8, "", 0.85, { kit: true }),
+    stone: std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, { kit: true }),
+    lawn: std(earth(S / 2, c.lawn), 5, 1.5, "", 1, { kit: true }),
+    glass: glass(),
     // ordinary meshes
     earth: std(earthC, 6, 2.5, "", 1, {}),
     field: std(earth(S / 2, c.field), 7, 1.5, "", 1, {}),
@@ -253,4 +361,4 @@ export function createMaterials(c: SceneColors, mobile: boolean) {
   };
 }
 export type Materials = ReturnType<typeof createMaterials>;
-export type KitMaterial = "concrete" | "formwork" | "steel" | "rebar" | "dug" | "cabin" | "dark";
+export type KitMaterial = "concrete" | "formwork" | "steel" | "rebar" | "dug" | "cabin" | "dark" | "panel" | "wood" | "soffit" | "metal" | "room" | "tiles" | "stone" | "lawn" | "glass";

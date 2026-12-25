@@ -1,4 +1,4 @@
-import { BoxGeometry, DoubleSide, Float32BufferAttribute, Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, NormalBlending, ShaderMaterial, type Color, type Vector3 } from "three";
+import { BoxGeometry, DoubleSide, Float32BufferAttribute, Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, NormalBlending, ShaderMaterial, Color, type Vector3 } from "three";
 import { env, kitDepth, type KitMaterial, type Materials } from "./materials";
 
 type V3 = [number, number, number];
@@ -10,6 +10,10 @@ export type Motion = {
   /** grow: rises from its base. spread: grows sideways from a point. slide: arrives from an offset. sink: top moves from y */
   how?: "grow" | "spread" | "slide" | "sink";
   from?: V3;
+  /** colour of this part, for the "room" material */
+  tint?: string;
+  /** storey it belongs to when the building comes apart; worked out from its height if missing */
+  unit?: number;
 };
 const MODE = { grow: 1, spread: 2, slide: 3, sink: 4 };
 const NEVER: [number, number] = [1e6, 1e6 + 1];
@@ -17,14 +21,18 @@ const NEVER: [number, number] = [1e6, 1e6 + 1];
 /** Collects boxes and turns them into one instanced draw per material. */
 export class Kit {
   private parts = new Map<KitMaterial, number[][]>();
+  private color = new Color();
+
+  /** floors: heights at which each storey starts; without them the parts never move apart */
+  constructor(private floors: number[] = []) {}
 
   box(m: KitMaterial, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, a: Motion = {}) {
     if (!this.parts.has(m)) this.parts.set(m, []);
-    this.parts.get(m)!.push([x0, y0, z0, x1 - x0, y1 - y0, z1 - z0, ...(a.from ?? [0, 0, 0]), ...(a.in ?? [-1, 0]), ...(a.out ?? NEVER), a.how ? MODE[a.how] : 0]);
+    this.parts.get(m)!.push([x0, y0, z0, x1 - x0, y1 - y0, z1 - z0, ...(a.from ?? [0, 0, 0]), ...(a.in ?? [-1, 0]), ...(a.out ?? NEVER), a.how ? MODE[a.how] : 0, a.unit ?? this.floors.filter((f) => y0 > f - 0.6).length, ...this.color.set(a.tint ?? "#ffffff").toArray()]);
   }
 
   build(materials: Materials) {
-    const group = new Group(), depth = kitDepth(), unit = new BoxGeometry(1, 1, 1);
+    const group = new Group(), depth = [kitDepth(false), kitDepth(true)], unit = new BoxGeometry(1, 1, 1);
     for (const [name, list] of this.parts) {
       const g = new InstancedBufferGeometry();
       g.index = unit.index;
@@ -35,11 +43,13 @@ export class Kit {
       attr("iSize", 3, 3);
       attr("iFrom", 6, 3);
       attr("iTime", 9, 4);
-      attr("iMode", 13, 1);
+      attr("iKind", 13, 2);
+      attr("iTint", 15, 3);
       g.instanceCount = list.length;
       const mesh = new Mesh(g, materials[name]);
-      mesh.customDepthMaterial = depth;
-      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.customDepthMaterial = depth[["dug", "cabin", "dark", "tiles", "stone", "lawn"].includes(name) ? 0 : 1];
+      mesh.castShadow = mesh.receiveShadow = name !== "glass";
+      if (name === "glass") mesh.renderOrder = 5;
       mesh.frustumCulled = false;
       group.add(mesh);
     }

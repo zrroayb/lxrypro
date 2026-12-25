@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "avlu-konutlari",
+    "tr": { "name": "Avlu Konutları", "kind": "Konut", "text": "Tuğla cepheli iki blok, ortak bir avluya bakar. Her dairenin en az iki cephesi ve bir balkonu var." },
+    "en": { "name": "Avlu Homes", "kind": "Homes", "text": "Two brick blocks around a shared courtyard. Every home faces at least two sides and has a balcony." }
+  },
+  {
+    "slug": "yamac-evi",
+    "tr": { "name": "Yamaç Evi", "kind": "Villa", "text": "Taş zemin katın üstünde uzanan ahşap üst kat. Konsolun altında kalan gölge, evin yazlık odası olur." },
+    "en": { "name": "Yamaç House", "kind": "Villa", "text": "A timber upper floor reaches out over a stone base. The shade beneath it becomes the summer room." }
+  },
+  {
+    "slug": "cadde-ofis",
+    "tr": { "name": "Cadde Ofis", "kind": "Ofis", "text": "Sekiz katlı bir çalışma binası. Dikey güneş kırıcılar camı gölgeler, üst katlar geri çekilip teras açar." },
+    "en": { "name": "Cadde Office", "kind": "Offices", "text": "Eight storeys for work. Vertical fins shade the glass, and the top floors step back to open terraces." }
+  }
+]

@@ -31,8 +31,12 @@ const VIEWS = { desktop: { width: 1600, height: 1000, dpr: 1 }, mobile: { width:
       const stills = JSON.parse(await page.evaluate(() => document.querySelector("[data-story]").dataset.stills));
       const shots = points.length ? points.map((p) => [`${view}-${p.replace(":", "_")}`, ...p.split(":").map(Number), 1]) : [["start", 0, 0, 0], ...plan.map((id, i) => [id, i, stills[i], 1])];
       for (const [name, scene, share, intro] of shots) {
-        const data = await page.evaluate(([i, q, n]) => {
+        const data = await page.evaluate(async ([i, q, n]) => {
           const g = window.__stage;
+          g.introTo(n);
+          g.scrollTo(i, q);
+          g.renderNow();
+          await g.settled(); // the page may have redrawn meanwhile, so set the moment again
           g.introTo(n);
           g.scrollTo(i, q);
           g.renderNow();

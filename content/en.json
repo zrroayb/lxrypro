@@ -7,13 +7,70 @@
   "scrollHint": "Scroll to raise the building",
   "menu": {},
   "story": {
-    "opening": { "alt": "An empty plot at sunrise, with red setting-out lines on the ground and a fine drawing of the building to come", "beats": [] },
+    "opening": {
+      "alt": "An empty plot at sunrise, with red setting-out lines on the ground and a fine drawing of the building to come",
+      "beats": []
+    },
     "rise": {
       "alt": "The finished concrete frame, columns and floor slabs in morning light",
       "beats": [
-        { "title": "The ground first", "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. Every floor above leans on that decision." },
-        { "title": "Then the frame", "text": "Column, formwork, slab. Each floor starts once the concrete below has gained its strength; only then do the props move up a level." }
+        {
+          "title": "The ground first",
+          "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. Every floor above leans on that decision."
+        },
+        {
+          "title": "Then the frame",
+          "text": "Column, formwork, slab. Each floor starts once the concrete below has gained its strength; only then do the props move up a level."
+        }
+      ]
+    },
+    "facade": {
+      "alt": "The finished five-storey building in board-marked concrete, timber and glass",
+      "beats": [
+        {
+          "title": "One person in charge",
+          "text": "The same site manager from design to handover. You know from day one who answers your questions."
+        },
+        {
+          "title": "Open costs",
+          "text": "Quantities and unit prices for every item are attached to the contract. No change reaches the site unsigned."
+        },
+        {
+          "title": "Sample first",
+          "text": "Panel, window and timber are put up on site at full size before they go on the facade. That sample is what you approve."
+        }
+      ]
+    },
+    "section": {
+      "alt": "Section through the building: the street front removed, floors apart, rooms visible",
+      "beats": [
+        {
+          "title": "Offices",
+          "text": "Lower floors: lobby, meeting room and open workspace. Wide spans, so the plan can change later."
+        },
+        {
+          "title": "Homes",
+          "text": "Middle floor: one home on each side of the stairs. Kitchen, living room and bedroom share the same daylight."
+        },
+        {
+          "title": "Villas",
+          "text": "The top floor and roof work as a single house. We also build that plan on its own plot, with a garden."
+        }
+      ]
+    },
+    "enter": {
+      "alt": "Inside the building, project pictures hung in window frames",
+      "beats": []
+    },
+    "evening": {
+      "alt": "Evening: lights on in every room of the building",
+      "beats": [
+        {
+          "title": "Let's talk about your plot",
+          "text": "The plot number is enough for a first conversation."
+        }
       ]
     }
-  }
+  },
+  "sampleContact": "Sample contact details"
 }

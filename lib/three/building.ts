@@ -10,6 +10,8 @@ export type BuildingSpec = {
   core: { x0: number; x1: number; z0: number; z1: number };
   storeys: { height: number; x0: number; x1: number; z0: number; z1: number; /** column grid offset */ shift: number }[];
   pit: { x0: number; x1: number; z0: number; z1: number; depth: number };
+  /** light pavilion on the roof: thin plate on steel posts */
+  roof?: { x0: number; x1: number; z0: number; z1: number; height: number; postsX: number[]; postsZ: number[] };
 };
 
 export const mainBuilding: BuildingSpec = {
@@ -27,7 +29,10 @@ export const mainBuilding: BuildingSpec = {
     { height: 3.5, x0: -10.5, x1: 7.5, z0: -6, z1: 6, shift: -1.5 },
   ],
   pit: { x0: -10.6, x1: 10.6, z0: -7.4, z1: 7.4, depth: 2.6 },
+  roof: { x0: -8.6, x1: 5.4, z0: -5.4, z1: 4.6, height: 3.2, postsX: [-7.6, -2.6, 2.4], postsZ: [3.9, -4.6] },
 };
+/** heights at which the building comes apart in the section */
+export const floorsOf = (b: BuildingSpec) => b.storeys.map((_, i) => levelOf(b, i + 1));
 
 export const levelOf = (b: BuildingSpec, i: number) => b.base + b.storeys.slice(0, i).reduce((s, f) => s + f.height, 0);
 
@@ -74,10 +79,10 @@ export function buildFrame(k: Kit, b: BuildingSpec, t: FrameTimes) {
     k.box("concrete", core.x0, y0, core.z0, core.x1, y1, core.z0 + d, a);
     k.box("concrete", core.x0, y0, core.z0 + d, core.x0 + d, y1, core.z1, a);
     k.box("concrete", core.x1 - d, y0, core.z0 + d, core.x1, y1, core.z1, a);
-    k.box("concrete", -0.12, y0, core.z0 + d, 0.12, y1, core.z1, a);
-    k.box("concrete", core.x0 + d, y0, core.z1 - d, -1.25, y1, core.z1, a);
-    k.box("concrete", 1.25, y0, core.z1 - d, core.x1 - d, y1, core.z1, a);
-    k.box("concrete", -1.25, y0 + 2.3, core.z1 - d, 1.25, y1, core.z1, { ...a, in: part(w, 0.6, 1) });
+    k.box("concrete", heart[0] - 0.12, y0, core.z0 + d, heart[0] + 0.12, y1, core.z1, a);
+    k.box("concrete", core.x0 + d, y0, core.z1 - d, heart[0] - 1.25, y1, core.z1, a);
+    k.box("concrete", heart[0] + 1.25, y0, core.z1 - d, core.x1 - d, y1, core.z1, a);
+    k.box("concrete", heart[0] - 1.25, y0 + 2.3, core.z1 - d, heart[0] + 1.25, y1, core.z1, { ...a, in: part(w, 0.6, 1) });
   };
 
   // basement and ground slab
@@ -100,6 +105,7 @@ export function buildFrame(k: Kit, b: BuildingSpec, t: FrameTimes) {
     const strike: Window2 = [next, next + (w[1] - w[0]) * 0.45];
     b.axesZ.forEach((z, zi) =>
       b.axesX.forEach((x, xi) => {
+        if (x + s.shift > s.x1 || x + s.shift < s.x0 || z > s.z1 || z < s.z0) return; // storey steps back
         const d = ((xi + zi * 0.5) / (b.axesX.length + 1)) * 0.16;
         column(x + s.shift, z, y0, under, part(w, d, d + 0.3), i === 0 ? part(t.ground, 0.7, 1) : part(t.storeys[i - 1], 0.88, 1));
       }),
@@ -132,9 +138,9 @@ export function buildFrame(k: Kit, b: BuildingSpec, t: FrameTimes) {
   });
 
   // roof pavilion: slim steel posts under one thin plate
-  const top = levelOf(b, b.storeys.length), py = top + 3.2, w = t.roof;
-  for (const x of [-7.6, -2.6, 2.4]) for (const z of [3.9, -4.6]) k.box("steel", x - 0.07, top, z - 0.07, x + 0.07, py, z + 0.07, { in: part(w, 0, 0.45), how: "grow" });
-  k.box("concrete", -8.6, py, -5.4, 5.4, py + 0.26, 4.6, { in: part(w, 0.4, 1), how: "spread", from: heart });
+  const top = levelOf(b, b.storeys.length), r = b.roof, py = top + (r?.height ?? 0), w = t.roof;
+  for (const x of r?.postsX ?? []) for (const z of r!.postsZ) k.box("steel", x - 0.07, top, z - 0.07, x + 0.07, py, z + 0.07, { in: part(w, 0, 0.45), how: "grow" });
+  if (r) k.box("concrete", r.x0, py, r.z0, r.x1, py + 0.26, r.z1, { in: part(w, 0.4, 1), how: "spread", from: heart });
 
   // height of the last finished slab over time
   const at = [t.ground[0], t.ground[1]], h = [-3, b.base];
@@ -160,8 +166,10 @@ export function drawBuilding(l: Lines, b: BuildingSpec, draw: Window2, t: FrameT
     l.rect(s.x0, s.x1, s.z0, s.z1, y1, slot(i, 0.6), gone(w));
     for (const [x, z] of [[s.x0, s.z1], [s.x1, s.z1], [s.x0, s.z0], [s.x1, s.z0]]) l.line([x, under, z], [x, y1, z], slot(i, 0.6), gone(w));
   });
-  const top = levelOf(b, b.storeys.length), y = top + 3.2, w = slot(n - 1);
-  for (const x of [-7.6, -2.6, 2.4]) for (const z of [3.9, -4.6]) l.line([x, top, z], [x, y, z], w, part(t.roof, 0.2, 0.5));
-  l.rect(-8.6, 5.4, -5.4, 4.6, y, w, gone(t.roof));
-  l.rect(-8.6, 5.4, -5.4, 4.6, y + 0.26, w, gone(t.roof));
+  const r = b.roof;
+  if (!r) return;
+  const top = levelOf(b, b.storeys.length), y = top + r.height, w = slot(n - 1);
+  for (const x of r.postsX) for (const z of r.postsZ) l.line([x, top, z], [x, y, z], w, part(t.roof, 0.2, 0.5));
+  l.rect(r.x0, r.x1, r.z0, r.z1, y, w, gone(t.roof));
+  l.rect(r.x0, r.x1, r.z0, r.z1, y + 0.26, w, gone(t.roof));
 }

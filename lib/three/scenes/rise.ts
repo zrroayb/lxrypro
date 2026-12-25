@@ -1,6 +1,6 @@
-import { buildFrame, levelOf, mainBuilding as b, type FrameTimes } from "../building";
+import { buildFrame, floorsOf, levelOf, mainBuilding as b, type FrameTimes } from "../building";
 import { clamp, curve, smooth } from "../curve";
-import { Kit } from "../kit";
+import { Kit, type Motion } from "../kit";
 import { env } from "../materials";
 import { crane } from "../surroundings";
 import type { SceneModule } from "../types";
@@ -8,6 +8,8 @@ import type { SceneModule } from "../types";
 /** Foundation and frame: the drawing turns into concrete, floor after floor, as the camera climbs. */
 /** story time at which the facade scene clears the site */
 export const CLEAR = 2.05;
+/** story time at which the crane has set the last panel */
+const CRANE_LEAVES = 2.62;
 const F0 = 0.36, STEP = 0.105;
 export const riseTimes = (o: number): FrameTimes => {
   const w = (a: number, z: number): [number, number] => [o + a, o + z];
@@ -41,15 +43,16 @@ export const rise: SceneModule = {
   ],
   pace: [[0, 0], [0.13, 0.13], [0.3, 0.215], [0.4, 0.33], [0.55, 0.52], [0.7, 0.62], [0.93, 0.98], [1, 1]],
   create({ scene, materials, at, add }) {
-    const t = riseTimes(at(0)), kit = new Kit();
+    const t = riseTimes(at(0)), kit = new Kit(floorsOf(b)), site = new Kit(), away: Motion = { out: [CLEAR + 0.04, CLEAR + 0.12] };
     const built = buildFrame(kit, b, t);
     // on the plot: site cabin, plywood stack, bundles of steel
-    kit.box("cabin", -20, 0.15, -9.5, -13.6, 2.75, -7);
-    kit.box("dark", -19.4, 1, -7.01, -17.9, 2.05, -6.97);
-    kit.box("dark", -16.4, 1, -7.01, -14.9, 2.05, -6.97);
-    for (let i = 0; i < 9; i++) kit.box("formwork", 12.6, 0.1 + i * 0.09, 3.2, 15.1, 0.17 + i * 0.09, 4.5 + (i % 3) * 0.03);
-    for (let i = 0; i < 24; i++) kit.box("rebar", 11.9, 0.1 + ((i / 8) | 0) * 0.07, 6 + (i % 8) * 0.07, 17.6, 0.15 + ((i / 8) | 0) * 0.07, 6.05 + (i % 8) * 0.07);
+    site.box("cabin", -20, 0.15, -9.5, -13.6, 2.75, -7, away);
+    site.box("dark", -19.4, 1, -7.01, -17.9, 2.05, -6.97, away);
+    site.box("dark", -16.4, 1, -7.01, -14.9, 2.05, -6.97, away);
+    for (let i = 0; i < 9; i++) site.box("formwork", 12.6, 0.1 + i * 0.09, 3.2, 15.1, 0.17 + i * 0.09, 4.5 + (i % 3) * 0.03, away);
+    for (let i = 0; i < 24; i++) site.box("rebar", 11.9, 0.1 + ((i / 8) | 0) * 0.07, 6 + (i % 8) * 0.07, 17.6, 0.15 + ((i / 8) | 0) * 0.07, 6.05 + (i % 8) * 0.07, away);
     add(kit.build(materials));
+    add(site.build(materials));
 
     const c = crane(materials);
     c.group.position.set(13.4, 0, -10.6);
@@ -70,7 +73,7 @@ export const rise: SceneModule = {
     const [cy, cr, ch] = [yaw, reach, hook].map((v) => curve(p, v));
 
     return (time, local) => {
-      c.raise(smooth(0.02, 0.13, time - at(0)));
+      c.raise(smooth(0.02, 0.13, time - at(0)) * (1 - smooth(CRANE_LEAVES, CRANE_LEAVES + 0.1, time)));
       env.uBuilt.value = built(time);
       env.uPit.value = clamp((time - t.dig[0]) / (t.dig[1] - t.dig[0]));
       c.set(cy(local), cr(local), ch(local));

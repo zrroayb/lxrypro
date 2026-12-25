@@ -1,19 +1,23 @@
 import {
   BackSide, Color, CustomToneMapping, DirectionalLight, Fog, HemisphereLight, Mesh, PCFSoftShadowMap, PerspectiveCamera, Scene,
-  ShaderChunk, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
+  ShaderChunk, ShaderMaterial, SphereGeometry, WebGLRenderer,
 } from "three";
 import type { SceneColors } from "@/site.config";
 import { clamp, curve } from "./curve";
-import { createMaterials, env } from "./materials";
-import { scenes as library } from "./scenes";
+import { createMaterials, env, sky } from "./materials";
+import { scenes } from "./scenes";
 import { intro, linePx } from "./scenes/opening";
-import type { CameraKey, LightKey } from "./types";
+import type { CameraKey, LightKey, SceneModule } from "./types";
 
 export type StageOptions = {
   host: HTMLElement;
   story: string[];
   colors: SceneColors;
   mobile: boolean;
+  /** project pictures for the gallery scene */
+  pictures?: string[];
+  /** other scenes than those in ./scenes (used to render the project pictures) */
+  library?: Record<string, SceneModule>;
   /** keep full quality whatever the frame rate (stills, recordings) */
   fixedQuality?: boolean;
   /** the device cannot keep up even at the lowest quality */
@@ -27,6 +31,8 @@ export type Stage = {
   setActive: (on: boolean) => void;
   tick: (now: number) => void;
   renderNow: () => void;
+  /** resolves when every requested picture is there */
+  settled: () => Promise<unknown>;
   stats: () => { calls: number; triangles: number; tier: number };
   destroy: () => void;
 };
@@ -46,6 +52,7 @@ function grade() {
 
 export function createStage(o: StageOptions): Stage {
   grade();
+  const library = o.library ?? scenes;
   const list = o.story.map((id) => {
     if (!library[id]) throw new Error(`Unknown scene "${id}" in site.config.ts`);
     return library[id];
@@ -63,9 +70,6 @@ export function createStage(o: StageOptions): Stage {
   const camera = new PerspectiveCamera(36, 1, 0.5, 1500);
   const materials = createMaterials(o.colors, o.mobile);
 
-  const sky = {
-    uTop: { value: new Color() }, uHor: { value: new Color() }, uGlow: { value: new Color() }, uSun: { value: new Vector3() },
-  };
   const dome = new Mesh(
     new SphereGeometry(900, 40, 20),
     new ShaderMaterial({
@@ -100,15 +104,18 @@ gl_FragColor=vec4(c,1.);
   sun.target.position.set(0, 7, 0);
   scene.add(sun, sun.target, fill);
 
+  const waiting: Promise<unknown>[] = [];
+  let time = -1, wanted = 0, dirty = true, shadows = true, active = true, width = 0, height = 0;
+
   // string the scenes together ------------------------------------------------
-  const updates = list.map((s, i) => s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g) }));
+  const updates = list.map((s, i) => s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g), pictures: o.pictures ?? [], refresh: () => void (dirty = true), waiting }));
   const keys = <K extends { p: number }>(pick: (s: (typeof list)[number]) => K[]) => {
     const all = list.flatMap((s, i) => pick(s).map((k) => ({ ...k, p: k.p + i })));
     return all.filter((k, i) => !i || k.p > all[i - 1].p + 1e-6);
   };
   const ck = keys<CameraKey>((s) => s.camera), lk = keys<LightKey>((s) => s.light);
   const track = <K extends { p: number }>(ks: K[], f: (k: K) => number) => curve(ks.map((k) => k.p), ks.map(f));
-  const cam = { az: track(ck, (k) => k.az), el: track(ck, (k) => k.el), r: track(ck, (k) => k.r), y: track(ck, (k) => k.y), fov: track(ck, (k) => k.fov ?? 36) };
+  const cam = { az: track(ck, (k) => k.az), el: track(ck, (k) => k.el), r: track(ck, (k) => k.r), y: track(ck, (k) => k.y), fov: track(ck, (k) => k.fov ?? 36), x: track(ck, (k) => k.x ?? 0), z: track(ck, (k) => k.z ?? 0), side: track(ck, (k) => k.side ?? 1), tall: track(ck, (k) => k.tall ?? 0.24 * clamp((k.r - 6) / 24)) };
   const tone = (f: (k: LightKey) => string) => {
     const c = lk.map((k) => new Color(f(k)));
     const ch = (["r", "g", "b"] as const).map((x) => curve(lk.map((k) => k.p), c.map((v) => v[x])));
@@ -121,7 +128,6 @@ gl_FragColor=vec4(c,1.);
   const pace = list.map((s) => (s.pace ? curve(s.pace.map((p) => p[0]), s.pace.map((p) => p[1])) : (x: number) => x));
 
   // state ----------------------------------------------------------------------
-  let time = -1, wanted = 0, dirty = true, shadows = true, active = true, width = 0, height = 0;
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   const TIERS = o.mobile ? [1.6, 1.25, 1, 0.8] : [1.75, 1.35, 1, 0.8];
   let tier = 0;
@@ -147,13 +153,14 @@ gl_FragColor=vec4(c,1.);
 
   const place = (t: number) => {
     const portrait = clamp((1.15 - camera.aspect) / 0.6);
-    const az = (cam.az(t) + ptr.sx * 2.6) * RAD, el = (cam.el(t) - ptr.sy * 1.3) * RAD, r = cam.r(t) * (1 + portrait * 0.24);
+    const az = (cam.az(t) + ptr.sx * 2.6) * RAD, el = (cam.el(t) - ptr.sy * 1.3) * RAD, near = clamp((cam.r(t) - 6) / 24), r = cam.r(t) * (1 + portrait * cam.tall(t)), x = cam.x(t), z = cam.z(t), side = cam.side(t);
     const y = cam.y(t);
-    camera.position.set(r * Math.sin(az) * Math.cos(el), Math.max(1.5, y + r * Math.sin(el)), r * Math.cos(az) * Math.cos(el));
-    camera.lookAt(0, y, 0);
-    camera.fov = cam.fov(t) + portrait * 17;
+    camera.position.set(x + r * Math.sin(az) * Math.cos(el), Math.max(1.5, y + r * Math.sin(el)), z + r * Math.cos(az) * Math.cos(el));
+    camera.lookAt(x, y, z);
+    camera.near = Math.min(0.5, 0.05 + near * 2);
+    camera.fov = cam.fov(t) + portrait * (17 + 13 * (1 - near));
     // the building stands right of the text on wide screens and below it on phones
-    camera.setViewOffset(width, height, -0.16 * width * (1 - portrait), -0.1 * height * portrait, width, height);
+    camera.setViewOffset(width, height, -0.16 * width * (1 - portrait) * side, -0.1 * height * portrait * side, width, height);
   };
   const light = (t: number) => {
     const az = lit.az(t) * RAD, el = lit.el(t) * RAD;
@@ -250,6 +257,7 @@ gl_FragColor=vec4(c,1.);
       draw();
     },
     renderNow: draw,
+    settled: () => Promise.all(waiting),
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, tier }),
     destroy() {
       observer.disconnect();

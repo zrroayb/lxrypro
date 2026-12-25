@@ -42,10 +42,19 @@ export const site = {
   story: [
     { scene: "opening", length: 1.6 },
     { scene: "rise", length: 7 },
+    { scene: "facade", length: 5.5 },
+    { scene: "section", length: 6 },
+    { scene: "enter", length: 6.5 },
+    { scene: "evening", length: 3 },
   ] as { scene: string; length: number }[],
 
   /** 3D sahnenin malzeme ve ışık renkleri */
   scene: {
+    /** cephe: concrete | brick | travertine | plaster */
+    skin: "concrete",
+    panel: "#c6c7c3",
+    wood: "#bda88c",
+    metal: "#4b5154",
     concrete: "#bdbeba",
     formwork: "#c9a57a",
     steel: "#8f9596",
@@ -58,6 +67,7 @@ export const site = {
     leaf: "#5d6d4c",
     bark: "#5b5249",
     grass: "#7e8762",
+    lawn: "#7f8a63",
     drawing: "#d8341f",
   },
 };

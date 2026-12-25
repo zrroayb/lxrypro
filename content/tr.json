@@ -7,13 +7,70 @@
   "scrollHint": "Kaydırın, bina yükselsin",
   "menu": {},
   "story": {
-    "opening": { "alt": "Gün doğumunda boş bir arsa; zeminde kırmızı aks çizgileri ve yapılacak binanın ince çizimi", "beats": [] },
+    "opening": {
+      "alt": "Gün doğumunda boş bir arsa; zeminde kırmızı aks çizgileri ve yapılacak binanın ince çizimi",
+      "beats": []
+    },
     "rise": {
       "alt": "Betonarme iskelet: kolonlar ve kat döşemeleri tamamlanmış, sabah ışığı",
       "beats": [
-        { "title": "Önce zemin", "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Üstündeki her kat bu karara yaslanır." },
-        { "title": "Sonra taşıyıcı", "text": "Kolon, kalıp, döşeme. Her kat, altındaki beton dayanımını alınca başlar; iskeleler ancak o zaman bir üst kata taşınır." }
+        {
+          "title": "Önce zemin",
+          "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Üstündeki her kat bu karara yaslanır."
+        },
+        {
+          "title": "Sonra taşıyıcı",
+          "text": "Kolon, kalıp, döşeme. Her kat, altındaki beton dayanımını alınca başlar; iskeleler ancak o zaman bir üst kata taşınır."
+        }
+      ]
+    },
+    "facade": {
+      "alt": "Cephesi tamamlanmış beş katlı bina: brüt beton paneller, ahşap ve cam",
+      "beats": [
+        {
+          "title": "Tek sorumlu",
+          "text": "Projeden teslime kadar aynı şantiye şefi. Sorunuzun cevabını kimden alacağınız ilk gün bellidir."
+        },
+        {
+          "title": "Açık keşif",
+          "text": "Her kalemin metrajı ve birim fiyatı sözleşmenin ekindedir. Değişiklik, imzalanmadan sahaya inmez."
+        },
+        {
+          "title": "Önce numune",
+          "text": "Panel, doğrama ve ahşap cepheye çıkmadan önce şantiyede birebir ölçüde kurulur. Onayınız o numuneye verilir."
+        }
+      ]
+    },
+    "section": {
+      "alt": "Binanın kesiti: ön cephe kaldırılmış, katlar birbirinden ayrılmış, odalar görünüyor",
+      "beats": [
+        {
+          "title": "Ofis",
+          "text": "Alt katlar: lobi, toplantı odası ve açık çalışma alanı. Geniş açıklık, sonradan değişebilen plan."
+        },
+        {
+          "title": "Konut",
+          "text": "Orta kat: merdivenin iki yanında birer daire. Mutfak, salon ve yatak odası gün ışığını aynı cepheden alır."
+        },
+        {
+          "title": "Villa",
+          "text": "En üst kat ve çatı, tek bir ev gibi kurulur. Aynı planı kendi arsasında, bahçesiyle de yapıyoruz."
+        }
+      ]
+    },
+    "enter": {
+      "alt": "Binanın içinde, pencere çerçeveleriyle asılmış proje görselleri",
+      "beats": []
+    },
+    "evening": {
+      "alt": "Akşam: binanın bütün odalarında ışıklar yanıyor",
+      "beats": [
+        {
+          "title": "Arsanızı konuşalım",
+          "text": "Ada ve parsel numarası ilk görüşme için yeter."
+        }
       ]
     }
-  }
+  },
+  "sampleContact": "Örnek iletişim bilgisi"
 }

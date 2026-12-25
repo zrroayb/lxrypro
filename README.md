@@ -7,6 +7,9 @@ Next.js statik çıktı, Three.js, GSAP ve Lenis.
 |---|---|
 | Firma adı, renkler, yazı tipi, menü, iletişim, sahne seçimi, noindex | `site.config.ts` |
 | Metinler | `content/tr.json`, `content/en.json` |
+| Projelerin metinleri | `content/projects.json` |
+| Projelerin binaları, malzemesi, kamerası | `lib/three/projects.ts`, görseller `npm run projects` ile üretilir |
+| Ana binanın cephesi (harf dizileriyle) ve odaları | `lib/three/facade.ts`, `lib/three/interior.ts` |
 | 3D sahneler (her biri ayrı modül) | `lib/three/scenes/` |
 | Binanın ölçüleri ve parçaları | `lib/three/building.ts` |
 | Sabit görseller | `public/stills/`, `npm run stills` ile üretilir |
@@ -19,7 +22,7 @@ npm run dev
 Sahne, malzeme ya da kamera değişince sabit görselleri yenileyin (Playwright gerekir):
 
 ```bash
-npm run build && npm run stills && npm run build
+npm run projects && npm run build && npm run stills && npm run build
 ```
 
 Yazı tipi Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`). Dışarıdan 3D model, doku ya da fotoğraf kullanılmadı.
