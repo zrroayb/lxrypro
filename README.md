@@ -41,7 +41,7 @@ Yazı tipi Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`). Dışar�
 
 1. **Kopyalayın.** Bu depoyu yeni bir depoya kopyalayın, `npm install` ve `npm run dev` çalıştırın. Gerçek müşteri bilgisi girecekseniz depoyu özel (private) yapın.
 2. **`site.config.ts` dosyasını doldurun.** Firma adı, renkler, yazı tipi, menü, sayfa adresleri, iletişim. `scene` altındaki `skin` ana binanın cephesini değiştirir: `concrete`, `brick`, `travertine`, `plaster`.
-3. **Metinleri yazın.** `content/tr.json` ve `content/en.json`. İki dosyada da aynı alanlar olmalı. Slogan, açıklama, sahne metinleri, Hakkımızda ve İletişim burada.
+3. **Metinleri yazın.** `content/tr.json` ve `content/en.json`. İki dosyada da aynı alanlar olmalı. Slogan, açıklama, sahne metinleri, Hakkımızda ve İletişim burada. Firma adı `description` ve `aboutPage` metinlerinde de geçer, onları da değiştirin.
 4. **Projeleri girin.** `content/projects.json`: ad, tür, kısa metin, iki paragraf, iki görsel altı yazısı. `slug` sayfa adresidir. Ana sayfadaki galeri ilk üç projeyi gösterir.
 5. **Proje görsellerini hazırlayın.** İki yol var:
    - 3D: `lib/three/projects.ts` içinde aynı `slug` ile kat planını, cephe harflerini, malzemeyi ve kamerayı yazın, `npm run projects` çalıştırın.
