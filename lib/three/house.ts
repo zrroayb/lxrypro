@@ -125,9 +125,8 @@ export function buildHouse(k: Kit) {
   f.sofa(-5, -2.4, f0, 3.2, TINT.linen);
   f.low(-5, -0.9, f0, 1.4, 0.8);
   f.rug(-5, -1.2, f0, 4.6, 3, "#c9b79c");
-  f.shelf(-2.3, -0.8, 0.9, f0, 2.3);
   f.kitchen(1, 4.6, 0.2, f0);
-  f.wall(-0.5, -4.6, -0.4, -1.2, f0, c0);
+  f.wall(-0.5, -4.6, -0.4, 4.1, f0, c0);
   f.wall(2.6, 1.4, 7.6, 1.5, f0, c0);
   f.bed(5.4, -1.4, f1);
   f.wall(3, -4.6, 3.1, 3.2, f1, c1);

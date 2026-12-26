@@ -2,7 +2,7 @@
 import bpy,json,math,random,sys,os
 import numpy as np
 from mathutils import Vector,Matrix,Euler
-D=os.environ.get('RENDER_DIR','render-cache')+'/';A=D+'ph/as/'
+D=__import__('os').environ.get('RENDER_DIR','./render/');A=D+'ph/as/'
 out,W,Hh,spp,cam=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;R=random.Random(4);rng=np.random.default_rng(4)
@@ -24,8 +24,15 @@ def mat(name,tex=None,size=1,color=(.8,.8,.8),rough=.6,bump=1,tint=None,mixc=0,h
         else:b.inputs['Base Color'].default_value=c
         return m
     uv=n.new('ShaderNodeUVMap');uv.uv_map='UVMap';mp=n.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/size,)*3;l.new(uv.outputs[0],mp.inputs[0])
-    def t(k,data):
-        q=n.new('ShaderNodeTexImage');q.image=img(f'{A}{tex}/{res}/{tex}_{k}_{res}.jpg',data);l.new(mp.outputs[0],q.inputs[0]);return q
+    if tex.startswith('my:'):
+        base=D+'my/'+tex[3:]
+        def t(k,data):
+            if k=='rough':
+                q=n.new('ShaderNodeValue');q.outputs[0].default_value=rough;return q
+            q=n.new('ShaderNodeTexImage');q.image=img(base+('_diff.jpg' if k=='diff' else '_nor.png'),data);l.new(mp.outputs[0],q.inputs[0]);return q
+    else:
+      def t(k,data):
+          q=n.new('ShaderNodeTexImage');q.image=img(f'{A}{tex}/{res}/{tex}_{k}_{res}.jpg',data);l.new(mp.outputs[0],q.inputs[0]);return q
     d=t('diff',False);h=n.new('ShaderNodeHueSaturation');h.inputs['Saturation'].default_value=1 if hue is None else hue;h.inputs['Value'].default_value=gain;l.new(d.outputs[0],h.inputs['Color'])
     x=n.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[0].default_value=mixc;l.new(h.outputs[0],x.inputs[6]);x.inputs[7].default_value=c;l.new(x.outputs[2],b.inputs['Base Color'])
     l.new(t('rough',True).outputs[0],b.inputs['Roughness'])
@@ -34,11 +41,11 @@ def mat(name,tex=None,size=1,color=(.8,.8,.8),rough=.6,bump=1,tint=None,mixc=0,h
     l.new(nm.outputs[0],b.inputs['Normal'])
     return m
 M={
- 'panel':mat('panel','white_stucco',1.6,(.80,.775,.73),bump=1.2,mixc=.6),
- 'masonry':mat('masonry','rustic_stone_wall_02',2.3,(.62,.55,.45),bump=1.3,mixc=.18,hue=.75,gain=1.55),
- 'tiles':mat('tiles','plastered_wall_02',2.2,(.50,.435,.35),bump=.5,mixc=.6),
+ 'panel':mat('panel','my:siva',2.6,(.80,.775,.73),.85,bump=.55,mixc=.78,gain=1.2,hue=.3),
+ 'masonry':mat('masonry','my:tas',7.6,(.62,.55,.45),.85,bump=1.1,mixc=.06,hue=.95,gain=1.75),
+ 'tiles':mat('tiles','my:zemin',2.4,(.50,.44,.36),.62,bump=.45,mixc=.42,hue=.65,gain=.78),
  'stone':mat('stone',None,1,(.52,.46,.38),.55,bevel=.012),
- 'wood':mat('wood','weathered_brown_planks',1.2,(.30,.20,.125),bump=.7,mixc=.45,gain=1.5),
+ 'wood':mat('wood','my:ceviz',1.5,(.30,.19,.11),.5,bump=.5,mixc=.12,gain=1.9,hue=.85),
  'metal':mat('metal',None,1,(.035,.032,.03),.38,bevel=.004,metal=.3),
  'room':mat('room',None,1,rough=.55,bevel=.018,vary=True),
  'dug':mat('dug','dry_ground_rocks',1.5,(.3,.2,.12),bump=1),
@@ -73,6 +80,10 @@ def boxes(name,L,mt,jitter=False):
                     a=r[0] if r else (0 if n else 1);u=(p[n],p[a]) if ax!=n else (p[(n+1)%3],p[(n+2)%3])
                 U.append((u[0]+du,u[1]+dv));C.append((*b[6:9],1))
     return mesh(name,V,F,mt,U,C)
+FLO=[];FLU=[]
+M['duvar']=mat('duvar','my:duvar',6.5,(.5,.45,.38),.9,bump=1.2,mixc=.05,hue=.95,gain=1.9)
+M['parke']=mat('parke','my:ceviz',2.4,(.45,.31,.19),.35,bump=.25,mixc=.25,gain=2.3,hue=.8)
+M['fayans']=mat('fayans','my:zemin',1.6,(.58,.53,.46),.16,bump=.1,mixc=.5,hue=.55,gain=.85)
 J=json.load(open(D+'house.json'))
 for part in J:
     for m,L in J[part]:
@@ -89,13 +100,22 @@ for part in J:
                         xx+=1.2
                     zz+=.6;r+=1
             boxes('tiles',T,M['tiles'],True)
+        elif m=='room':
+            keep=[]
+            for b in L:
+                x,y,z,w,h,d=b[:6];floor=h<.04 and w>4;wall=h>2.3
+                if floor:(FLO if y<1 else FLU).append(b);continue
+                if wall or (x>.5 and y<1.4 and z<1.1):keep.append(b)   # walls and the kitchen; loose furniture is modelled below
+            boxes(part+m,keep,M[m])
+        elif m=='masonry' and part=='buildTerrace':boxes(part+m,L,M['duvar'])
         else:boxes(part+m,L,M[m],m=='wood')
 
+boxes('buildHousefloor',FLO,M['fayans']);boxes('buildHousefloor2',FLU,M['parke'])
 def slope(x,z):
     ss=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
     d=np.maximum(0,-13.5-z);s=np.maximum(0,np.abs(x)-26)
     wv=np.sin(x*.031+1.3)*np.cos(z*.027)+.5*np.sin(x*.083+z*.061)+.25*np.sin(x*.19-z*.17)
-    return -.35-40*ss(0,150,d)-3*ss(0,12,d)+(ss(6,40,d)+.8*ss(0,30,s))*wv*1.6+np.where(z>-13.5,s*.05,0)
+    return -.35-50*ss(0,150,d)-5.5*ss(0,15,d)+(ss(10,60,d)*.9+.5*ss(0,30,s)*(z>4))*wv-np.maximum(0,-x-22)*.10*ss(12,-12,z)+np.where(z>4,np.maximum(0,s)*.03*ss(4,20,z),0)
 def noise(x,y,seed,oct=6):
     r=np.random.default_rng(seed);v=0;a=1
     for o in range(oct):
@@ -112,7 +132,7 @@ def grid(name,xs,zs,fn,mt,hole=None):
     U=V[F.ravel()][:,:2];return mesh(name,V.tolist(),F.tolist(),mt,U,smooth=True)
 dens=lambda a,b,n,p=1.6:np.sign(np.linspace(-1,1,n))*np.abs(np.linspace(-1,1,n))**p*(b-a)/2+(a+b)/2
 soil=mat('soil','rocky_trail',3.2,(.42,.33,.2),bump=1.2,mixc=.35,gain=1.35,bevel=0)
-grid('land',dens(-260,260,420),dens(-280,120,380)+50,lambda x,z:slope(x,z)+.05*noise(x*.6,z*.6,3,4),soil,lambda x,z:(x>-17.6)&(x<-9.8)&(z>-12.9)&(z<4.2))
+grid('land',dens(-620,620,460),dens(-540,520,440),lambda x,z:slope(x,z)+.05*noise(x*.6,z*.6,3,4),soil,lambda x,z:(x>-17.6)&(x<-9.8)&(z>-12.9)&(z<4.2))
 
 # ---- water
 def water(name,size,color,strength,scale):
@@ -126,7 +146,7 @@ for sc,st,d in((.035,.55,1.2),(.16,.45,.35),(.8,.35,.07)):
     if prev:l.new(prev.outputs[0],bp.inputs['Normal'])
     prev=bp
 l.new(prev.outputs[0],b.inputs['Normal'])
-SEA=-34;mesh('sea',[(-6000,60,SEA),(6000,60,SEA),(6000,12000,SEA),(-6000,12000,SEA)],[(0,1,2,3)],m)
+SEA=-60
 # pool: mosaic shell with real water in it
 px0,px1,pz0,pz1=-16.6,-10.8,-12.4,3.2
 pm=mat('mosaic',None,1,(.36,.60,.60),.3,bevel=0);n=pm.node_tree.nodes;l=pm.node_tree.links
@@ -138,24 +158,22 @@ tc=n.new('ShaderNodeTexCoord');t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].d
 lp=n.new('ShaderNodeLightPath');tr=n.new('ShaderNodeBsdfTransparent');tr.inputs[0].default_value=(.75,.93,.94,1);mx=n.new('ShaderNodeMixShader');l.new(lp.outputs['Is Shadow Ray'],mx.inputs[0]);l.new(b.outputs[0],mx.inputs[1]);l.new(tr.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
 mesh('water',[(px0,-pz1,.03),(px1,-pz1,.03),(px1,-pz0+.1,.03),(px0,-pz0+.1,.03)],[(0,1,2,3)],w)
 
-# ---- far land and the white village
-def haze(m,dist):
-    n=m.node_tree.nodes;l=m.node_tree.links;o=n['Material Output'];src=o.inputs[0].links[0].from_socket
-    c=n.new('ShaderNodeCameraData');f=n.new('ShaderNodeMath');f.operation='DIVIDE';f.inputs[1].default_value=-dist;l.new(c.outputs['View Distance'],f.inputs[0]);g=n.new('ShaderNodeMath');g.operation='EXPONENT';l.new(f.outputs[0],g.inputs[0])
-    e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(.50,.63,.76,1) if cam!='dusk' else (.62,.45,.38,1);e.inputs[1].default_value=.5 if cam!='dusk' else .2
-    x=n.new('ShaderNodeMixShader');l.new(g.outputs[0],x.inputs[0]);l.new(e.outputs[0],x.inputs[1]);l.new(src,x.inputs[2]);l.new(x.outputs[0],o.inputs[0])
-far=mat('far','aerial_grass_rock',90,(.17,.16,.10),bump=1,mixc=.45,bevel=0)
+# ---- the view: photographs of the bay, wrapped around the horizon
+PR=4000;hs=np.radians(np.linspace(-78,92,171));es=np.radians(np.linspace(-11,7,37));nh=len(hs)
+pv=[(PR*math.sin(a),PR*math.cos(a),PR*math.tan(e)) for e in es for a in hs]
+pf=[(j*nh+i,j*nh+i+1,(j+1)*nh+i+1,(j+1)*nh+i) for j in range(len(es)-1) for i in range(nh-1)]
+pu=[((v%nh)/(nh-1),(v//nh)/(len(es)-1)) for f in pf for v in f]
+pm_=bpy.data.materials.new('pano');pm_.use_nodes=True;n=pm_.node_tree.nodes;l=pm_.node_tree.links
+q1=n.new('ShaderNodeTexImage');q1.image=img(D+'my/pano.png');q2=n.new('ShaderNodeTexImage');q2.image=img(D+'my/pano_aksam.png')
+PMIX=n.new('ShaderNodeMix');PMIX.data_type='RGBA';l.new(q1.outputs[0],PMIX.inputs[6]);l.new(q2.outputs[0],PMIX.inputs[7]);PMIX.inputs[0].default_value=1. if cam=='dusk' else 0.
+hu=n.new('ShaderNodeHueSaturation');hu.inputs['Saturation'].default_value=.9;l.new(PMIX.outputs[2],hu.inputs['Color'])
+PEM=n.new('ShaderNodeEmission');l.new(hu.outputs[0],PEM.inputs[0]);PEM.inputs[1].default_value=1.15;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(q1.outputs[1],mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(PEM.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
+PANO=mesh('pano',pv,pf,pm_,pu);PANO.visible_diffuse=False;PANO.visible_shadow=False
 hv=[]
-for cx,cz,a,bb,h,nh,sd in((330,-1500,760,300,190,620,1),(-560,-1900,560,200,150,260,2),(-60,-2900,620,180,150,0,3),(1500,-2300,900,340,330,90,4),(-1900,-2500,800,300,280,90,5),(300,-4600,2600,500,430,0,6)):
-    def top(x,z,cx=cx,cz=cz,a=a,bb=bb,h=h,sd=sd):
-        u=(x-cx)/a;v=(z-cz)/bb;q=np.clip(1-u*u,0,1)**.9*np.clip(1-v*v,0,1)
-        nn=noise(x/170,z/170,sd,7);return SEA-6+h*q*(.78+.36*nn)
-    grid('far%d'%sd,np.linspace(cx-a,cx+a,260),np.linspace(cz-bb,cz+bb,120),top,far)
-    k=t0=0
-    while k<nh and t0<nh*30:
-        t0+=1;x=cx+a*R.uniform(-.9,.9);z=cz+bb*R.uniform(.2,.95);y=float(top(np.array(x),np.array(z)))
-        if y<SEA+3 or y>SEA+h*.30 or noise(x/80,z/80,sd+20,3)<R.uniform(-.3,.35):continue
-        k+=1;hv.append((x,y,z,R.uniform(7,12),R.uniform(7,10),R.choice((0,0,1)),R.uniform(-.25,.25)))
+for _ in range(150):
+    a=math.radians(R.uniform(-45,85));d=R.uniform(190,440);x=d*math.sin(a);z=-13-d*math.cos(a)
+    if z>-110:continue
+    hv.append((x,float(slope(np.array(x),np.array(z)))+3,z,R.uniform(7,12),R.uniform(7,10),R.choice((0,0,1)),R.uniform(-.25,.25)))
 V=[];F=[];C=[]
 def bx(cx,cz,y0,w,d,h,an,c):
     o=len(V);ca,sa=math.cos(an),math.sin(an)
@@ -170,7 +188,7 @@ for x,y,z,w,d,two,an in hv:
     for f in range(2 if two else 1):
         for i in range(int(w//2.6)):
             q=-w/2+1.4+i*2.6;bx(x+q*ca-(d/2)*sa,z+q*sa+(d/2)*ca,y+.9+f*3,1.1,.12,1.4,an,(.06,.07,.08))
-haze(far,3400);mesh('village',V,F,mat('vil',None,1,rough=.8,bevel=0,vary=True),colr=C);haze(bpy.data.materials['vil'],3400)
+mesh('village',V,F,mat('vil',None,1,rough=.8,bevel=0,vary=True),colr=C);pass
 
 # ---- plants from Poly Haven
 def load(a,ok=lambda n:True):
@@ -205,11 +223,14 @@ while n<1500:
     x,z=(R.uniform(-60,70),R.uniform(-60,34)) if n%3 else (R.uniform(-40,30),R.uniform(-32,-13.4))
     if not out_(x,z) or (x<-12 and z>4 and n%9):continue
     if z>0 and x<10 and R.random()<.8:continue
-    b=R.choice(bush);y=float(slope(np.array(x),np.array(z)));put(b[0],x,z,y-.05,R.uniform(.5,1.5)/b[1],tilt=.1);n+=1
-big=[b for b in bush if b[1]>.5]
+    b=R.choice(bush);y=float(slope(np.array(x),np.array(z)));put(b[0],x,z,y-.05,(R.uniform(.7,1.2) if 'rooibos' in b[2] else R.uniform(.5,1.5)/b[1]),tilt=.1);n+=1
+big=[b for b in bush if b[1]>.5 and 'rooibos' not in b[2]]
 for _ in range(2600):
     x=R.uniform(-170,170);z=R.uniform(-150,-40);y=float(slope(np.array(x),np.array(z)))
     if y>SEA+2:b=R.choice(big);put(b[0],x,z,y-.1,R.uniform(1,2.6)/b[1])
+for _ in range(11000):
+    a=math.radians(R.uniform(-55,95));d=38+430*R.random()**.75;x=d*math.sin(a);z=-13-d*math.cos(a)
+    if z<-30:b=R.choice(big);put(b[0],x,z,float(slope(np.array(x),np.array(z)))-.3,R.uniform(2.2,5.5)/b[1])
 cl=[(R.uniform(-40,45),R.uniform(-20,32),R.uniform(.5,2)) for _ in range(330)]
 for _ in range(9000):
     cx,cz,r=R.choice(cl);x=cx+R.gauss(0,r);z=cz+R.gauss(0,r)
@@ -222,6 +243,97 @@ pot=load('potted_plant_01')
 def group(L,x,z,y,h):
     H=max(q[1] for q in L)
     for q in L:put(q[0],x,z,y,h/H,1)
+# ---- furniture and everyday things
+FUR=[]
+def reg(o,z,t=.456,x=0):FUR.append((o,z,t+.0009*(x+18)));return o
+def fab(name,c,tex='my:hali',mixc=.8,size=.55,bump=.5):return mat(name,tex,size,c,.95,bump=bump,mixc=mixc,hue=.2,gain=1.3,bevel=0)
+FB={'krem':fab('krem',(.66,.61,.53)),'keten':fab('keten',(.50,.44,.36)),'beyaz':fab('beyaz',(.80,.78,.74)),'kiremit':fab('kiremit',(.42,.13,.065)),'zeytin':fab('zeytin',(.17,.19,.11)),'lacivert':fab('lacivert',(.05,.09,.16)),'hali':mat('hali','my:hali',1.6,(.5,.44,.36),.98,bump=1,mixc=.3,hue=.5,gain=1.3,bevel=0)}
+M['mermer']=mat('mermer','my:zemin',1.2,(.74,.71,.66),.18,bump=0,mixc=.6,hue=.3);M['pirinc']=mat('pirinc',None,1,(.55,.36,.15),.3,bevel=.003,metal=1)
+def pil(m,cx,cz,y,w,h,d,p=5.,q=3.,rx=0,rz=0,t=.456):
+    # soft box: superellipsoid; small exponents give fuller cushions
+    up=h>d*1.2
+    if up:h,d=d,h;p,q=5.5,2.5
+    elif q>2.7:p,q=max(p,8),4.6
+    N=22;V=[];sg=lambda v,e:math.copysign(abs(v)**e,v)
+    for i in range(N+1):
+        f=-math.pi/2+math.pi*i/N
+        for j in range(2*N):
+            a=2*math.pi*j/(2*N);V.append((w/2*sg(math.cos(f),2/q)*sg(math.cos(a),2/p),d/2*sg(math.cos(f),2/q)*sg(math.sin(a),2/p),h/2*sg(math.sin(f),2/q)))
+    F=[(i*2*N+j,i*2*N+(j+1)%(2*N),(i+1)*2*N+(j+1)%(2*N),(i+1)*2*N+j) for i in range(N) for j in range(2*N)]
+    U=[(V[k][0]+V[k][1]*.3,V[k][2]+V[k][1]) for f in F for k in f]
+    if up:V=[(a,-c_,b) for a,b,c_ in V];h=d
+    o=mesh('pil',V,F,FB.get(m) or M[m],U,smooth=True);o.location=(cx,-cz,y+h/2);o.rotation_euler=(rx,0,rz);return reg(o,cz,t,cx)
+def cyl(m,x,z,y0,y1,r0,r1=None,n=40):
+    r1=r0 if r1 is None else r1;V=[(x+r*math.cos(2*math.pi*i/n),-z+r*math.sin(2*math.pi*i/n),y) for y,r in((y0,r0),(y1,r1)) for i in range(n)]
+    F=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))];return reg(mesh('cyl',V,F,FB.get(m) or M[m],[(V[k][0]+V[k][2],V[k][1]) for f in F for k in f]),z,.456,x)
+def bxs(m,L,jit=False):
+    # static boxes that appear with the furniture: x0,x1,y0,y1,z0,z1
+    V=[];F=[];U=[]
+    for x0,x1,y0,y1,z0,z1 in L:
+        o=len(V);V+=[(x,y,z) for z in(y0,y1) for y in(-z1,-z0) for x in(x0,x1)]
+        for f in((0,2,3,1),(4,5,7,6),(0,1,5,4),(2,6,7,3),(0,4,6,2),(1,3,7,5)):F.append([o+k for k in f]);U+=[(V[o+k][0]+V[o+k][2]*.7,V[o+k][1]+V[o+k][2]) for k in f]
+    x0,x1,_,_,z0,z1=L[0];return reg(mesh('fbox',V,F,FB.get(m) or M[m],U),(z0+z1)/2,.456,x0)
+def asset(a):
+    before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=f'{A}{a}/1k/{a}_1k.gltf');new=[o for o in bpy.data.objects if o not in before];ms=[]
+    for o in new:
+        if o.type=='MESH':o.data.transform(o.matrix_world.copy());ms.append((o.data,o.name))
+    for o in new:bpy.data.objects.remove(o)
+    print(a,[(q,[round(float(v),2) for v in np.ptp(np.array([p.co[:] for p in m.vertices]),0)]) for m,q in ms]);return ms
+def place(ms,x,z,y,s=1,rz=0,pick=None):
+    ms=[m for m,q in ms if pick is None or pick in q];c=np.concatenate([np.array([p.co[:] for p in m.vertices]) for m in ms]);lo,hi=c.min(0),c.max(0);off=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2]))
+    for m in ms:o=bpy.data.objects.new('a',m);col.objects.link(o);o.matrix_world=Matrix.Translation((x,-z,y))@Matrix.Rotation(rz,4,'Z')@Matrix.Scale(s,4)@off;reg(o,z,.456,x)
+f0=.18
+# living room
+bxs('hali',[(-7.0,-2.6,f0,f0+.022,-2.2,.75)])
+pil('krem',-4.9,-2.95,f0+.12,3.5,.32,1.0);bxs('wood',[(-6.55,-3.25,f0,f0+.13,-3.38,-2.52)])
+for i in range(3):pil('krem',-6.0+1.1*i,-2.86,f0+.38,1.08,.24,.86,6,3.4);pil('krem',-6.0+1.1*i,-3.27,f0+.55,1.06,.5,.27,6,2.6,rx=-.18)
+for x in(-6.72,-3.08):pil('krem',x,-2.92,f0+.12,.26,.58,1.0,7,4)
+for x,c,a in((-6.35,'kiremit',.3),(-5.9,'keten',-.15),(-3.5,'zeytin',-.3),(-3.95,'beyaz',.2)):pil(c,x,-3.0,f0+.6,.46,.46,.17,5,2.2,rx=-.32,rz=a)
+cyl('mermer',-5.0,-1.25,f0+.34,f0+.38,.52);cyl('pirinc',-5.0,-1.25,f0+.02,f0+.34,.05,.05);cyl('pirinc',-5.0,-1.25,f0+.02,f0+.035,.3);cyl('mermer',-4.35,-.95,f0+.25,f0+.285,.34);cyl('pirinc',-4.35,-.95,f0+.02,f0+.25,.04)
+ch=asset('mid_century_lounge_chair');place(ch,-2.3,1.75,f0,.86,2.5)
+v1=asset('ceramic_vase_01');v3=asset('ceramic_vase_03');va=asset('antique_ceramic_vase_01');pt=asset('potted_plant_01');p2=asset('potted_plant_02')
+place(v3,3.9,-.8,f0+.93,.9);place(p2,-7.15,-4.1,f0,1.3 );place(va,-1.0,.95,f0,1.2)
+bxs('kiremit',[(-4.72,-4.45,f0+.38,f0+.41,-1.2,-1.0)]);bxs('beyaz',[(-4.70,-4.47,f0+.41,f0+.435,-1.18,-1.01)])
+# kitchen side: pendants and stools
+for x in(1.9,2.8,3.7):cyl('pirinc',x,-.9,2.05,2.25,.14,.05);cyl('metal',x,-.9,2.25,2.9,.006)
+bxs('mermer',[(1.2,4.4,f0+.88,f0+.93,-1.35,-.45)]);bxs('wood',[(1.3,4.3,f0,f0+.88,-1.25,-.6)])
+st=asset('wooden_stool_02')
+for x in(1.75,2.55,3.35,4.05):place(st,x,-1.7,f0,3.5)
+# bedrooms upstairs
+f1=3.24
+pil('keten',5.4,-1.7,f1+.05,1.9,.34,2.15,9,6);pil('beyaz',5.4,-1.6,f1+.33,1.86,.26,2.05,8,3.6);pil('keten',5.4,-1.0,f1+.44,1.98,.2,1.0,8,3)
+bxs('wood',[(4.2,6.6,f1,f1+1.15,-2.86,-2.78)])
+for x in(4.95,5.85):pil('beyaz',x,-2.45,f1+.58,.72,.2,.46,5,2.3,rx=.45)
+pil('zeytin',5.4,-2.2,f1+.6,.6,.34,.15,5,2.2,rx=-.4)
+for x in(4.25,6.55):bxs('wood',[(x-.22,x+.22,f1+.2,f1+.5,-2.75,-2.35)]);cyl('pirinc',x,-2.55,f1+.5,f1+.8,.02);cyl('beyaz',x,-2.55,f1+.74,f1+.98,.15,.11)
+bxs('hali',[(4,6.8,f1+.0,f1+.02,-1.7,.6)])
+pil('krem',1.2,-2.6,f1+.1,1.5,.34,.8);pil('krem',1.2,-2.95,f1+.4,1.5,.45,.24,6,2.6);place(pt,2.4,-4.0,f1,1.1)
+# dining under the pergola
+tc_=asset('outdoor_table_chair_set_01')
+bxs('wood',[(-7.75,-4.65,.82,.87,5.9,6.95),(-7.55,-7.45,.1,.82,6.05,6.15),(-7.55,-7.45,.1,.82,6.7,6.8),(-4.95,-4.85,.1,.82,6.05,6.15),(-4.95,-4.85,.1,.82,6.7,6.8)])
+CHA=[q for q in tc_ if 'chair' in q[1].lower()]
+print('chairs',[q[1] for q in CHA])
+for i in range(4):
+    x=-7.3+.74*i
+    for z,a in((5.62,math.pi),(7.22,0)):
+        if CHA:place(CHA[:1],x,z,.1,1,a+R.uniform(-.08,.08))
+    for z in(6.12,6.73):cyl('beyaz',x,z,.87,.885,.135);cyl('mermer',x+.21,z,.87,.97,.03,.035)
+place(va,-6.2,6.42,.87,.8)
+# loungers: walnut frame, thick mattress, towel; two parasols
+for z in(-9.4,-7.4,-5.2):
+    bxs('wood',[(-10.05,-8.15,.26,.33,z-.38,z+.38)]+[(x,x+.07,.1,.26,z+e,z+e+.07) for x in(-9.95,-8.35) for e in(-.36,.29)])
+    pil('beyaz',-9.35,z,.33,1.35,.15,.72,9,4);o=pil('beyaz',-8.42,z,.42,.68,.15,.72,9,4);o.rotation_euler=(0,-.5,0);o.location.z=.55;pil('keten',-9.75,z,.46,.2,.12,.5,3,2.4)
+for z in(-8.4,):
+    cyl('wood',-8.75,z,.1,2.75,.03);cyl('metal',-8.75,z,.1,.17,.3);cyl('beyaz',-8.75,z,2.25,2.8,1.5,.03,8)
+    cyl('beyaz',-8.75,z,2.1,2.25,1.5,1.5,8)
+# pots with olive and lavender
+pc=asset('planter_pot_clay')
+OLV=ol[-1]
+for x,z,h in((-8.75,4.0,1.9),(.0,5.25,1.6),(2.15,5.2,1.5),(9.0,5.3,1.7)):
+    place(pc,x,z,.1,.62/max(1e-3,float(np.ptp(np.array([p.co[2] for m,_ in pc for p in m.vertices])))),R.uniform(0,6))
+    o=bpy.data.objects.new('i',OLV[0]);col.objects.link(o);k=h/OLV[1];o.location=(x,-z,.42);o.scale=(k,)*3;o.rotation_euler=(0,0,R.uniform(0,6));reg(o,z,.462,x)
+ln=asset('wooden_lantern_01')
+for x,z in((-9.4,-10.9),(-9.1,-11.2),(-3.0,8.75),(1.05-1.0,8.9)):place(ln,x,z,.1,1)
 # ---- bougainvillea: papery bracts in threes
 def bracts(n,spots,color,size,name):
     V=[];F=[];C=[]
