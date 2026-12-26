@@ -14,7 +14,10 @@ export type Motion = {
   tint?: string;
   /** storey it belongs to when the building comes apart; worked out from its height if missing */
   unit?: number;
+  /** faces that touch a neighbour and are never drawn, e.g. "x- z+"; keeps joints out of smooth plaster */
+  hide?: string;
 };
+const FACES = ["x-", "x+", "y-", "y+", "z-", "z+"];
 const MODE = { grow: 1, spread: 2, slide: 3, sink: 4 };
 const NEVER: [number, number] = [1e6, 1e6 + 1];
 
@@ -28,7 +31,7 @@ export class Kit {
 
   box(m: KitMaterial, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, a: Motion = {}) {
     if (!this.parts.has(m)) this.parts.set(m, []);
-    this.parts.get(m)!.push([x0, y0, z0, x1 - x0, y1 - y0, z1 - z0, ...(a.from ?? [0, 0, 0]), ...(a.in ?? [-1, 0]), ...(a.out ?? NEVER), a.how ? MODE[a.how] : 0, a.unit ?? this.floors.filter((f) => y0 > f - 0.6).length, ...this.color.set(a.tint ?? "#ffffff").toArray()]);
+    this.parts.get(m)!.push([x0, y0, z0, x1 - x0, y1 - y0, z1 - z0, ...(a.from ?? [0, 0, 0]), ...(a.in ?? [-1, 0]), ...(a.out ?? NEVER), (a.how ? MODE[a.how] : 0) + FACES.reduce((s, f, i) => s + (a.hide?.includes(f) ? 8 << i : 0), 0), a.unit ?? this.floors.filter((f) => y0 > f - 0.6).length, ...this.color.set(a.tint ?? "#ffffff").toArray()]);
   }
 
   build(materials: Materials) {

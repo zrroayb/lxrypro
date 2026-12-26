@@ -162,7 +162,8 @@ float openSky(vec3 p){
  * its own time window, so scrolling back plays the build backwards. */
 const KIT = /* glsl */ `
 attribute vec3 iMin,iSize,iFrom;attribute vec4 iTime;attribute vec2 iKind;uniform float uT,uGap;
-#define iMode iKind.x
+#define iMode mod(iKind.x,8.)
+float hiddenFace(vec3 n){float i=abs(n.x)>.5?step(0.,n.x):abs(n.y)>.5?2.+step(0.,n.y):4.+step(0.,n.z);return mod(floor(iKind.x/(8.*exp2(i))+.001),2.);}
 float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
 vec3 kitPos(vec3 c){
   float p=ease((uT-iTime.x)/max(iTime.y-iTime.x,1e-4)),q=1.-ease((uT-iTime.z)/max(iTime.w-iTime.z,1e-4));
@@ -198,7 +199,7 @@ vBumpMapUv=(bumpMapTransform*vec3(ku,1.)).xy;
 #endif`
           : "#include <uv_vertex>",
       )
-      .replace("#include <begin_vertex>", o.kit ? "vec3 transformed=kitPos(position);transformed.y+=uGap*iKind.y;vFresh=iMode<.5||iMode>2.5?0.:1.-smoothstep(iTime.y,iTime.y+.09,uT);" : "#include <begin_vertex>\nvFresh=0.;")
+      .replace("#include <begin_vertex>", o.kit ? "vec3 transformed=hiddenFace(normal)>.5?iMin:kitPos(position);transformed.y+=uGap*iKind.y;vFresh=iMode<.5||iMode>2.5?0.:1.-smoothstep(iTime.y,iTime.y+.09,uT);" : "#include <begin_vertex>\nvFresh=0.;")
       .replace(
         "#include <project_vertex>",
         `#include <project_vertex>
@@ -306,6 +307,35 @@ const plaster = (s: number, base: string) =>
     clouds(g, s, 60, 0.03);
     specks(g, s, s * 14, 0.06, s / 500);
   });
+/** field stone laid in rough courses, as in the old walls around Bodrum */
+const rubble = (s: number, base: string) =>
+  paint(s, (g) => {
+    g.fillStyle = "#8d8272";
+    g.fillRect(0, 0, s, s);
+    const q = new Color(), hsl = { h: 0, s: 0, l: 0 };
+    for (let y = 0; y < s - 1; ) {
+      const h = Math.min(s - y, R.range(0.05, 0.13) * s), row = h < s * 0.03 ? s - y : h;
+      const cuts: number[] = [];
+      for (let x = R.range(0, 0.1) * s; x < s; x += R.range(0.06, 0.26) * s) cuts.push(x);
+      cuts.forEach((x0, i) => {
+        const x1 = cuts[i + 1] ?? cuts[0] + s, m = s * 0.005, j = () => R.range(-0.006, 0.006) * s;
+        q.set(base).getHSL(hsl);
+        q.setHSL(hsl.h + R.range(-0.025, 0.02), hsl.s * R.range(0.2, 0.95), hsl.l * R.range(0.74, 1.2));
+        g.fillStyle = `#${q.getHexString()}`;
+        const w = R.range(-0.012, 0.012) * s, c = [[x0 + m + j(), y + m + j() / 2], [x1 - m + j() + w, y + m + j()], [x1 - m + j(), y + row - m + j() / 2], [x0 + m + j(), y + row - m + j() / 2]], r = s * 0.02;
+        for (const o of [0, -s]) {
+          g.beginPath();
+          g.moveTo((c[0][0] + c[3][0]) / 2 + o, (c[0][1] + c[3][1]) / 2);
+          for (let v = 0; v < 4; v++) g.arcTo(c[v][0] + o, c[v][1], c[(v + 1) % 4][0] + o, c[(v + 1) % 4][1], r);
+          g.closePath();
+          g.fill();
+        }
+      });
+      y += row;
+    }
+    clouds(g, s, 60, 0.07);
+    specks(g, s, s * 16, 0.16, s / 300);
+  });
 /** closed boxes: their inside faces become the cut surface of the section */
 const CUT = { side: DoubleSide, shadowSide: BackSide };
 const SKIN = { concrete: [concrete, 2.4], brick: [brick, 1.25], travertine: [travertine, 1.9], plaster: [plaster, 3] } as const;
@@ -340,7 +370,7 @@ export async function createMaterials(c: SceneColors, mobile: boolean) {
     dug: (await pause(), std(earthC, 6, 2.5, "", 1, { kit: true })),
     cabin: std(null, 1, 0, "#d9dcda", 0.6, { kit: true }),
     dark: std(null, 1, 0, "#59666a", 0.35, { kit: true }),
-    panel: (await pause(), std(skin(S, c.panel), skinSize, 1.3, "", 0.85, { kit: true, vary: true, cut: true }, CUT)),
+    panel: (await pause(), std(skin(S, c.panel), skinSize, c.skin === "plaster" ? 0 : 1.3, "", 0.85, { kit: true, vary: c.skin !== "plaster", cut: true }, CUT)),
     wood: (await pause(), std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, vary: true, cut: true }, CUT)),
     soffit: (await pause(), std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, cut: true, room: 0.5 }, CUT)),
     metal: std(null, 1, 0, c.metal, 0.42, { kit: true, cut: true }, { ...CUT, metalness: 0.25 }),
@@ -349,6 +379,8 @@ export async function createMaterials(c: SceneColors, mobile: boolean) {
     tiles: (await pause(), std(paving(S, c.paving), 2.4, 0.8, "", 0.85, { kit: true })),
     stone: (await pause(), std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, { kit: true })),
     lawn: (await pause(), std(earth(S / 2, c.lawn), 5, 1.5, "", 1, { kit: true })),
+    masonry: (await pause(), std(rubble(S, c.masonry), 2.6, 3, "", 0.95, { kit: true, vary: false, cut: true }, CUT)),
+    bloom: std(null, 1, 0, c.bloom, 0.8, {}, { side: DoubleSide }),
     glass: glass(),
     // ordinary meshes
     earth: (await pause(), std(earthC, 6, 2.5, "", 1, {})),
@@ -365,4 +397,4 @@ export async function createMaterials(c: SceneColors, mobile: boolean) {
   };
 }
 export type Materials = Awaited<ReturnType<typeof createMaterials>>;
-export type KitMaterial = "concrete" | "formwork" | "steel" | "rebar" | "dug" | "cabin" | "dark" | "panel" | "wood" | "soffit" | "metal" | "room" | "tiles" | "stone" | "lawn" | "glass";
+export type KitMaterial = "concrete" | "formwork" | "steel" | "rebar" | "dug" | "cabin" | "dark" | "panel" | "wood" | "soffit" | "metal" | "room" | "tiles" | "stone" | "lawn" | "masonry" | "glass";

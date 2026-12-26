@@ -25,6 +25,44 @@ const metreUv = (g: BufferGeometry) => {
 const slab = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
   metreUv(new BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
 
+/** Trees at [x, z, height, ground]: branches merged into one mesh, leaves instanced. */
+export function trees(m: Materials, places: [number, number, number, number?][], mobile: boolean, total: number, seed = 5, spread = 1) {
+  const R = random(seed), g = new Group(), wood: BufferGeometry[] = [], tips: { p: Vector3; h: number }[] = [];
+  for (const [x, z, height, y = 0] of places) {
+    const grow = (at: Vector3, dir: Vector3, len: number, r: number, n: number) => {
+      const end = at.clone().addScaledVector(dir, len);
+      wood.push(strut(at, end, r, 5));
+      if (n < 3) tips.push({ p: end, h: height });
+      if (!n) return;
+      for (let i = 0; i < (n > 3 ? 3 : 2 + (R.next() > 0.5 ? 1 : 0)); i++)
+        grow(end, dir.clone().add(new Vector3(R.range(-0.95, 0.95) * spread, R.range(-0.2, 0.4), R.range(-0.95, 0.95) * spread)).normalize(), len * R.range(0.6, 0.86), r * 0.64, n - 1);
+    };
+    grow(new Vector3(x, y - 0.1, z), new Vector3(R.range(-0.25, 0.25), 1, R.range(-0.25, 0.25)).normalize(), height * 0.24, height * 0.03, mobile ? 4 : 5);
+  }
+  const trunk = new Mesh(mergeGeometries(wood), m.bark);
+  trunk.castShadow = trunk.receiveShadow = true;
+  g.add(trunk, scatter(m.leaf, total, mobile ? [0.18, 0.07] : [0.095, 0.03], (i) => {
+    const t = tips[i % tips.length], k = t.h * 0.085;
+    return [t.p.x + (R.next() + R.next() + R.next() - 1.5) * k * 1.5, t.p.y + (R.next() + R.next() - 1) * k, t.p.z + (R.next() + R.next() + R.next() - 1.5) * k * 1.5];
+  }, R));
+  return g;
+}
+/** many small leaves or petals */
+export function scatter(mat: Materials["leaf"], total: number, size: [number, number], at: (i: number) => [number, number, number], R = random(9)) {
+  const o = new Object3D(), tint = new Color(), mesh = new InstancedMesh(new PlaneGeometry(...size), mat, total);
+  for (let i = 0; i < total; i++) {
+    o.position.set(...at(i));
+    o.rotation.set(R.range(-1.2, 1.2), R.range(0, 6.3), R.range(-0.8, 0.8));
+    o.scale.setScalar(R.range(0.8, 1.6));
+    o.updateMatrix();
+    mesh.setMatrixAt(i, o.matrix);
+    mesh.setColorAt(i, tint.setScalar(R.range(0.62, 1.28)));
+  }
+  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
 /** The plot, the street, trees, grass and the city behind. */
 export function surroundings(m: Materials, b: BuildingSpec, mobile: boolean) {
   const g = new Group(), R = random(23);

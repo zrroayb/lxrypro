@@ -75,6 +75,11 @@ export const site = {
     grass: "#7e8762",
     lawn: "#7f8a63",
     drawing: "#d8341f",
+    /** taş duvar, begonvil, deniz ve havuz */
+    masonry: "#b7a58a",
+    bloom: "#c22a72",
+    sea: "#0b5573",
+    pool: "#3795a3",
   },
 };
 

@@ -27,7 +27,7 @@ export function furniture(k: Kit, a: Motion) {
       b(TINT.dark, x - 0.04, y + 0.75, z - 0.21, x + 0.04, y + 0.95, z - 0.17);
       chair(x, z + 0.72, y, -1, TINT.moss);
     },
-    table(x: number, z: number, y: number, w: number, d: number, seats: number, c = TINT.oak) {
+    table(x: number, z: number, y: number, w: number, d: number, seats: number, c = TINT.oak, lamp = true) {
       b(c, x - w / 2, y + 0.71, z - d / 2, x + w / 2, y + 0.76, z + d / 2);
       legs(x - w / 2 + 0.08, x + w / 2 - 0.08, z - d / 2 + 0.08, z + d / 2 - 0.08, y, 0.71, 0.06);
       for (let i = 0; i < seats; i++) {
@@ -35,6 +35,7 @@ export function furniture(k: Kit, a: Motion) {
         chair(q, z - d / 2 - 0.25, y, 1);
         chair(q, z + d / 2 + 0.25, y, -1);
       }
+      if (!lamp) return;
       b(TINT.white, x - w / 3, y + 1.75, z - 0.05, x + w / 3, y + 1.83, z + 0.05);
       for (const q of [-w / 3 + 0.05, w / 3 - 0.05]) b(TINT.dark, x + q - 0.006, y + 1.83, z - 0.006, x + q + 0.006, y + 3.1, z + 0.006);
     },
