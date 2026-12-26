@@ -1,10 +1,10 @@
 {
-  "tagline": "Çizimden yapıya, kat kat.",
-  "description": "Revakta Yapı, İstanbul'da konut, villa ve ofis yapan butik bir inşaat firması için hazırlanmış demo sitedir.",
+  "tagline": "Boş arsadan akşam ışığına.",
+  "description": "Revakta Yapı, Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması için hazırlanmış demo sitedir.",
   "demo": "Demo site, firma ve projeler hayalidir.",
   "switchTo": "English",
   "skip": "İçeriğe geç",
-  "scrollHint": "Kaydırın, bina yükselsin",
+  "scrollHint": "Kaydırın, ev kurulsun",
   "menu": {
     "projects": "Projeler",
     "about": "Hakkımızda",
@@ -12,24 +12,24 @@
   },
   "story": {
     "opening": {
-      "alt": "Gün doğumunda boş bir arsa; zeminde kırmızı aks çizgileri ve yapılacak binanın ince çizimi",
+      "alt": "Bodrum'da denize bakan boş bir arsa; üzerinde yapılacak evin kırmızı çizgileri",
       "beats": []
     },
     "rise": {
-      "alt": "Betonarme iskelet: kolonlar ve kat döşemeleri tamamlanmış, sabah ışığı",
+      "alt": "İki katlı evin betonarme iskeleti, arkada koy",
       "beats": [
         {
           "title": "Önce zemin",
-          "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Üstündeki her kat bu karara yaslanır."
+          "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Evin tamamı bu karara yaslanır."
         },
         {
           "title": "Sonra taşıyıcı",
-          "text": "Kolon, kalıp, döşeme. Her kat, altındaki beton dayanımını alınca başlar; iskeleler ancak o zaman bir üst kata taşınır."
+          "text": "Kolon, kalıp, döşeme. Üst kat, altındaki beton dayanımını alınca başlar; iskele ancak o zaman yukarı taşınır."
         }
       ]
     },
     "facade": {
-      "alt": "Cephesi tamamlanmış beş katlı bina: brüt beton paneller, ahşap ve cam",
+      "alt": "Bitmiş ev: beyaz sıva, doğal taş kule, begonvilli pergola ve havuz",
       "beats": [
         {
           "title": "Tek sorumlu",
@@ -41,33 +41,33 @@
         },
         {
           "title": "Önce numune",
-          "text": "Panel, doğrama ve ahşap cepheye çıkmadan önce şantiyede birebir ölçüde kurulur. Onayınız o numuneye verilir."
+          "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede birebir ölçüde kurulur. Onayınız o numuneye verilir."
         }
       ]
     },
     "section": {
-      "alt": "Binanın kesiti: ön cephe kaldırılmış, katlar birbirinden ayrılmış, odalar görünüyor",
+      "alt": "Evin kesiti: ön cephe kaldırılmış, salon, mutfak ve yatak odaları görünüyor",
       "beats": [
         {
-          "title": "Ofis",
-          "text": "Alt katlar: lobi, toplantı odası ve açık çalışma alanı. Geniş açıklık, sonradan değişebilen plan."
+          "title": "Salon",
+          "text": "Alt katın yarısı tek bir oda. İki cephesi açılır: biri havuza, biri denize."
         },
         {
-          "title": "Konut",
-          "text": "Orta kat: merdivenin iki yanında birer daire. Mutfak, salon ve yatak odası gün ışığını aynı cepheden alır."
+          "title": "Mutfak",
+          "text": "Salonun hemen arkasında. Yemek yazın pergolanın altına, kışın içeriye kurulur."
         },
         {
-          "title": "Villa",
-          "text": "En üst kat ve çatı, tek bir ev gibi kurulur. Aynı planı kendi arsasında, bahçesiyle de yapıyoruz."
+          "title": "Yatak odaları",
+          "text": "Üst katta. Pencereler rüzgârı karşıdan karşıya geçirir, panjurlar öğle güneşini keser."
         }
       ]
     },
     "enter": {
-      "alt": "Binanın içinde, pencere çerçeveleriyle asılmış proje görselleri",
+      "alt": "Salonun duvarında asılı üç proje görseli",
       "beats": []
     },
     "evening": {
-      "alt": "Akşam: binanın bütün odalarında ışıklar yanıyor",
+      "alt": "Akşam: evin ve havuzun ışıkları yanıyor",
       "beats": [
         {
           "title": "Arsanızı konuşalım",
@@ -83,19 +83,18 @@
   "contactCta": "İletişime geçin",
   "projectsPage": {
     "title": "Projeler",
-    "lead": "Üç hayali yapı. Üçü de ana sayfadaki binayla aynı parçalardan kuruldu; plan, malzeme ve ışık değişti."
+    "lead": "Bodrum için düşünülmüş üç hayali yapı: tek bir villa, üç evlik küçük bir site ve yenilenmiş bir taş ev."
   },
   "facts": {
     "kind": "Tür",
     "storeys": "Kat",
     "height": "Yükseklik",
     "area": "Toplam döşeme",
-    "note": "Ölçüler projenin 3D modelinden hesaplandı.",
-    "elevation": "Ön cephe"
+    "note": "Ölçüler projenin 3D modelinden yaklaşık olarak alındı."
   },
   "aboutPage": {
     "title": "Hakkımızda",
-    "lead": "Revakta, İstanbul'da konut, villa ve ofis yapan butik bir inşaat firması olarak kurgulandı.",
+    "lead": "Revakta, Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması olarak kurgulandı.",
     "text": [
       "Revak, bir yapının sokağa açılan sütunlu, gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık: çizim masası ile şantiye arasındaki geçişi yönetiyoruz.",
       "Aynı anda az sayıda iş yürütürüz. Böylece projeyi çizen, keşfi çıkaran ve sahada duran kişi birbirini tanır."
@@ -116,25 +115,25 @@
       },
       {
         "title": "Cephe ve ince iş",
-        "text": "Onayladığınız numune sahada durur, gelen her panel onunla karşılaştırılır."
+        "text": "Onayladığınız numune sahada durur, gelen her taş ve doğrama onunla karşılaştırılır."
       },
       {
         "title": "Teslim",
-        "text": "Daireyi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
+        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
       }
     ]
   },
   "contactPage": {
     "title": "İletişim",
-    "lead": "Arsanızı ya da yapmak istediğiniz binayı birkaç cümleyle anlatın.",
+    "lead": "Arsanızı ya da yapmak istediğiniz evi birkaç cümleyle anlatın.",
     "formNote": "Bu bir demo formudur. Yazdıklarınız hiçbir yere gönderilmez ve saklanmaz.",
     "name": "Ad soyad",
     "email": "E-posta",
     "kind": "Ne yapmak istiyorsunuz?",
     "kinds": [
-      "Konut",
       "Villa",
-      "Ofis",
+      "Küçük site",
+      "Taş ev yenileme",
       "Henüz karar vermedim"
     ],
     "message": "Arsa ve proje",
@@ -145,7 +144,7 @@
     "phoneLabel": "Telefon"
   },
   "notFound": {
-    "title": "Bu kat çizimde yok",
+    "title": "Bu sayfa çizimde yok",
     "text": "Aradığınız sayfa taşınmış ya da hiç yapılmamış olabilir.",
     "home": "Ana sayfaya dön"
   },

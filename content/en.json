@@ -1,10 +1,10 @@
 {
-  "tagline": "From drawing to building, floor by floor.",
-  "description": "Revakta Yapı is a demo site for a boutique construction company building homes, villas and offices in Istanbul.",
+  "tagline": "From an empty plot to evening light.",
+  "description": "Revakta Yapı is a demo site for a boutique construction company building villas, small estates and stone houses in Bodrum.",
   "demo": "Demo site. The company and its projects are fictional.",
   "switchTo": "Türkçe",
   "skip": "Skip to content",
-  "scrollHint": "Scroll to raise the building",
+  "scrollHint": "Scroll to build the house",
   "menu": {
     "projects": "Projects",
     "about": "About",
@@ -12,24 +12,24 @@
   },
   "story": {
     "opening": {
-      "alt": "An empty plot at sunrise, with red setting-out lines on the ground and a fine drawing of the building to come",
+      "alt": "An empty plot facing the sea in Bodrum, with the red outline of the house to come",
       "beats": []
     },
     "rise": {
-      "alt": "The finished concrete frame, columns and floor slabs in morning light",
+      "alt": "The concrete frame of the two-storey house with the bay behind it",
       "beats": [
         {
           "title": "The ground first",
-          "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. Every floor above leans on that decision."
+          "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. The whole house leans on that decision."
         },
         {
           "title": "Then the frame",
-          "text": "Column, formwork, slab. Each floor starts once the concrete below has gained its strength; only then do the props move up a level."
+          "text": "Column, formwork, slab. The upper floor starts once the concrete below has gained its strength; only then do the props move up."
         }
       ]
     },
     "facade": {
-      "alt": "The finished five-storey building in board-marked concrete, timber and glass",
+      "alt": "The finished house: white render, a natural stone tower, a pergola with bougainvillea and the pool",
       "beats": [
         {
           "title": "One person in charge",
@@ -41,33 +41,33 @@
         },
         {
           "title": "Sample first",
-          "text": "Panel, window and timber are put up on site at full size before they go on the facade. That sample is what you approve."
+          "text": "Stone, window and timber are put up on site at full size before they go on the facade. That sample is what you approve."
         }
       ]
     },
     "section": {
-      "alt": "Section through the building: the street front removed, floors apart, rooms visible",
+      "alt": "Section through the house: the front removed, living room, kitchen and bedrooms visible",
       "beats": [
         {
-          "title": "Offices",
-          "text": "Lower floors: lobby, meeting room and open workspace. Wide spans, so the plan can change later."
+          "title": "Living room",
+          "text": "Half of the ground floor is one room. It opens on two sides: one to the pool, one to the sea."
         },
         {
-          "title": "Homes",
-          "text": "Middle floor: one home on each side of the stairs. Kitchen, living room and bedroom share the same daylight."
+          "title": "Kitchen",
+          "text": "Right behind the living room. Dinner moves under the pergola in summer and back inside in winter."
         },
         {
-          "title": "Villas",
-          "text": "The top floor and roof work as a single house. We also build that plan on its own plot, with a garden."
+          "title": "Bedrooms",
+          "text": "On the upper floor. Windows let the breeze cross the house, shutters keep out the midday sun."
         }
       ]
     },
     "enter": {
-      "alt": "Inside the building, project pictures hung in window frames",
+      "alt": "Three project pictures on the living room wall",
       "beats": []
     },
     "evening": {
-      "alt": "Evening: lights on in every room of the building",
+      "alt": "Evening: the house and the pool are lit",
       "beats": [
         {
           "title": "Let's talk about your plot",
@@ -83,19 +83,18 @@
   "contactCta": "Get in touch",
   "projectsPage": {
     "title": "Projects",
-    "lead": "Three fictional buildings. All three use the same parts as the building on the home page, with a different plan, material and light."
+    "lead": "Three fictional buildings imagined for Bodrum: a single villa, a small estate of three houses and a renovated stone house."
   },
   "facts": {
     "kind": "Type",
     "storeys": "Storeys",
     "height": "Height",
     "area": "Total floor area",
-    "note": "Measured from the project's 3D model.",
-    "elevation": "Street elevation"
+    "note": "Approximate, taken from the project's 3D model."
   },
   "aboutPage": {
     "title": "About",
-    "lead": "Revakta was imagined as a boutique construction company building homes, villas and offices in Istanbul.",
+    "lead": "Revakta was imagined as a boutique construction company building villas, small estates and stone houses in Bodrum.",
     "text": [
       "A revak is the shaded, columned front of a building, where inside meets outside. That is where our name comes from: we look after the passage from drawing board to building site.",
       "We run only a few jobs at a time. The people who draw the project, price it and stand on site all know each other."
@@ -116,7 +115,7 @@
       },
       {
         "title": "Facade and finishes",
-        "text": "The sample you approved stays on site, and every panel that arrives is held against it."
+        "text": "The sample you approved stays on site, and every stone and window that arrives is held against it."
       },
       {
         "title": "Handover",
@@ -126,15 +125,15 @@
   },
   "contactPage": {
     "title": "Contact",
-    "lead": "Tell us about your plot or the building you have in mind in a few sentences.",
+    "lead": "Tell us about your plot or the house you have in mind in a few sentences.",
     "formNote": "This is a demo form. Nothing you type is sent or stored.",
     "name": "Full name",
     "email": "Email",
     "kind": "What would you like to build?",
     "kinds": [
-      "Homes",
       "A villa",
-      "Offices",
+      "A small estate",
+      "Stone house renovation",
       "Not decided yet"
     ],
     "message": "Plot and project",
@@ -145,7 +144,7 @@
     "phoneLabel": "Phone"
   },
   "notFound": {
-    "title": "This floor is not in the drawings",
+    "title": "This page is not in the drawings",
     "text": "The page may have moved, or was never built.",
     "home": "Back to the home page"
   },

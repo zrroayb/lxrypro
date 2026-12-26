@@ -142,7 +142,7 @@ wire(-8,-8,.15,2.6,-3.6,2.8,.045,(.31,.33),.016)
 for m,L in MT.items():
     a_boxes('x'+m,[q[0] for q in L],M[m],m in('ply','concrete'),when=None if 0 else (lambda it:(lambda *a:next(it)))(iter([q[1][:5] for q in L])));ANIM[-1]['out']=np.array([q[1][5:] for q in L],float)
 # gallery: three pictures on the wall behind the living room
-PIC=[(-3.55,'0104'),(-1.6,'0199'),(.35,'0161')];PW,PH,PY=1.62,1.12,1.62
+PIC=[(-3.55,'villa-1'),(-1.6,'site-1'),(.35,'tas-1')];PW,PH,PY=1.62,1.12,1.62
 boxes('pic',[[-.53,PY-PH/2-.03,z-PW/2-.03,.03,PH+.06,PW+.06,1,1,1] for z,_ in PIC],M['metal'])
 PO=[]
 for z,f in PIC:
@@ -178,7 +178,7 @@ def pch(xs,ys,x):
     i=int(np.clip(np.searchsorted(xs,x)-1,0,len(h)-1));t=np.clip((x-xs[i])/h[i],0,1)
     return ys[i]*(2*t**3-3*t*t+1)+h[i]*m[i]*(t**3-2*t*t+t)+ys[i+1]*(3*t*t-2*t**3)+h[i]*m[i+1]*(t**3-t*t)
 # t, eye x z y, look x z y, horizontal angle, exposure
-K=[(0,-30,20,4.2,-5,-3,4.0,54,.1),(.06,-29.5,19.6,4.8,-5,-3,3.6,54,.1),(.13,-22,16.5,11.5,-5.5,-2.4,-.8,54,.1),(.185,-18,18,10.5,-4.6,-2,.2,54,.1),(.27,-20.5,19,6.4,-4,-2,2.4,54,.1),(.36,-24.5,15.5,4.4,-4.8,-2.3,3.0,54,.1),
+K=[(0,-30,20,4.2,-5,-3,4.0,54,.1),(.06,-29.5,19.6,4.8,-5,-3,3.6,54,.1),(.13,-23,17,8.6,-5.5,-2.4,-.1,54,.1),(.185,-19.5,18.5,8.2,-4.6,-2,.7,54,.1),(.27,-20.5,19,6.4,-4,-2,2.4,54,.1),(.36,-24.5,15.5,4.4,-4.8,-2.3,3.0,54,.1),
 (.47,-25.6,14.2,3.3,-5.9,-2.6,3.05,53,.1),(.53,-25.4,14.4,3.3,-5.9,-2.6,3.05,53,.1),(.60,-9,25,4.6,-1.6,0,3.1,50,.2),(.67,-1.5,24.5,4.5,-.2,0,3.1,48,.2),(.73,-16.5,13,2.9,-6,-1.2,2.0,52,.1),(.765,-12.2,2.6,1.85,-3.5,-.6,1.62,58,.3),
 (.795,-6.7,1.0,1.62,-4.7,-7,1.45,62,.95),(.825,-5.0,1.6,1.6,-4.7,-8,1.4,62,.95),(.86,-6.6,-.9,1.6,-.5,-1.55,1.55,60,.75),(.885,-6.75,-.8,1.6,-.5,-1.55,1.55,60,.7),(.91,-8.6,.45,1.62,-.5,-1.0,1.7,60,.7),(.94,-14.5,4.5,2.1,-4.5,-1.8,2.4,54,.7),(.98,-25.2,14.3,3.25,-5.9,-2.6,3.05,53,1.2),(1,-25.4,14.4,3.3,-5.9,-2.6,3.05,53,1.2)]
 KT=[k[0] for k in K]
@@ -208,7 +208,7 @@ def state(t):
             s=(B[:,0]<-7.5)&(B[:,1]<3)&(B[:,2]>=-.41)&(B[:,2]+B[:,5]<1.21);k=smooth(.725,.758,t)*(1-smooth(.935,.965,t));off[s,2]-=1.56*k;off[s,0]+=.075*min(1,k*12)
         if house and cut<8.99:
             z1=B[:,2]+B[:,5];cr=(B[:,2]<cut)&(z1>cut)&~dead
-            if a['mat'] in('panel','masonry','concrete'):caps+=[B[i] for i in np.where(cr)[0]]
+            if a['mat'] in('panel','masonry','concrete'):caps+=[B[i] for i in np.where(cr&~((B[:,5]<.6)&(B[:,3]>.9)&(B[:,4]>.9)))[0]]
             dead|=B[:,2]>=cut;B[cr,5]=cut-B[cr,2]
         if a['name']=='tiles' and cut<8.99:up=B[:,1]>1;dead|=up&(B[:,2]>=cut);k_=up&~dead&(B[:,2]+B[:,5]>cut);B[k_,5]=cut-B[k_,2]
         B[dead,3:6]=0
@@ -225,7 +225,9 @@ def state(t):
     CAP.data.vertices.foreach_set('co',cv.astype(np.float32).ravel());CAP.data.update();CAP.hide_render=not caps
     # pit
     a=np.clip((t-.062)/.05*1.6-(px+18)/28*.6,0,1);b=np.clip((t-.075)/.05*1.6-(pz+13)/20*.6,0,1)
-    y=base-np.maximum((.82+rg)*h1*smooth(0,1,a),(1.32+rg)*h2*smooth(0,1,b));DIG=PIT.data.attributes['Dig'];DIG.data.foreach_set('value',np.clip((base-y-.02)/.12,0,1).astype(np.float32).ravel());PV[:,2]=y.ravel();PIT.data.vertices.foreach_set('co',PV.astype(np.float32).ravel());PIT.data.update()
+    y=base-np.maximum((.82+rg)*h1*smooth(0,1,a),(1.32+rg)*h2*smooth(0,1,b));kb=float(smooth(.205,.25,t));oh=(px<-8.2)|(px>8.2)|(pz<-5.2)|(pz>4.7);op=(px<-16.85)|(px>-10.55)|(pz<-12.7)|(pz>3.45)
+    y=np.where(op,y+(np.where(oh,-.07,-.32)-y)*kb*box_(-18.4,10.0,-13.6,6.4,1.0),y)   # back-fill up to the terrace bed
+    DIG=PIT.data.attributes['Dig'];DIG.data.foreach_set('value',np.clip((base-y-.02)/.12,0,1).astype(np.float32).ravel());PV[:,2]=y.ravel();PIT.data.vertices.foreach_set('co',PV.astype(np.float32).ravel());PIT.data.update()
     RAWPOOL.inputs[0].default_value=float(smooth(.425,.45,t))
     WAT.location.z=-1.41*(1-smooth(.455,.5,t));WAT.hide_render=t<.455
     LINE.outputs[0].default_value=7.4*float(np.clip((t-.385)/.055,0,1))
@@ -252,11 +254,39 @@ def state(t):
         out=1.12 if dist>=12 else 1;ex=lx-dx*out;ez=lz-dz*out
     c.shift_y=math.tan(math.radians(sp))/(2*math.tan(c.angle/2))-(.12*(dist>12) if view=='phone' else 0);c.shift_x=0
     co.location=(ex,-ez,ey);PANO.location=(ex,-ez,ey);co.rotation_euler=(math.pi/2+math.radians(pit-sp),0,math.atan2(-dx,-dz));S.view_settings.exposure=xp
+import json
+VA=json.loads(os.environ.get('VARYANT','{}'));_done=[]
+def variant():
+    """stills of the three sample projects: other camera, other finish, or a row of houses"""
+    if not VA:return
+    if VA.get('eye'):
+        ex,ez,ey=VA['eye'];lx,lz,ly=VA['look'];dx,dz=lx-ex,lz-ez;pit=math.degrees(math.atan2(ly-ey,math.hypot(dx,dz)));sp=9*math.tanh(pit/9);c.angle=math.radians(VA.get('fov',50))
+        c.shift_y=math.tan(math.radians(sp))/(2*math.tan(c.angle/2));co.location=(ex,-ez,ey);PANO.location=co.location;co.rotation_euler=(math.pi/2+math.radians(pit-sp),0,math.atan2(-dx,-dz))
+    if 'ev' in VA:S.view_settings.exposure=VA['ev']
+    if _done:return
+    _done.append(1);k=VA.get('kind')
+    if k=='tas':
+        for a in ANIM:
+            if a['name']=='buildHousepanel':a['o'].data.materials[0]=M['masonry']
+    if k=='site':
+        L=[a['o'] for a in ANIM]+[o for o,_,_ in FUR]+CUR+[v[0] for v in VEG.values()]+[WAT]+[p[0] for p in PUT if -19<p[1]<14.4 and -13<p[2]<9.6]
+        for i,(ox,oz,oy) in enumerate(VA['copies']):
+            for o in L:
+                if o.hide_render:continue
+                n_=bpy.data.objects.new('k',o.data);col.objects.link(n_);n_.matrix_world=Matrix.Translation((ox,-oz,oy))@o.matrix_basis
+                if len(o.material_slots) and 'glass' in o.data.materials[0].name:n_.visible_shadow=o.visible_shadow
 S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.05 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
 S.render.resolution_x=W;S.render.resolution_y=Hh;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=92
 os.makedirs(outd,exist_ok=True)
+if VA.get('shots'):
+    ns={k:v for k,v in VA.items() if k!='shots'}
+    for sh in VA['shots']:
+        VA.clear();VA.update(ns);VA.update(sh)
+        if VA.get('look_dir') is None:state(sh['f']/(TOT-1));variant()
+        p=f"{outd}/{sh['name']}.jpg";t0=time.time();S.render.filepath=p;bpy.ops.render.render(write_still=True);print('KARE',sh['name'],round(time.time()-t0,1),flush=True)
+    sys.exit()
 fr=[int(q) for q in only.split(',')] if only else range(f0_,f1_,st_)
 for f in fr:
     p=f'{outd}/{f:04d}.jpg'
     if os.path.exists(p) and not only:continue
-    t0=time.time();state(f/(TOT-1));t1=time.time();S.render.filepath=p;bpy.ops.render.render(write_still=True);print('KARE',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)
+    t0=time.time();state(f/(TOT-1));variant();t1=time.time();S.render.filepath=p;bpy.ops.render.render(write_still=True);print('KARE',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)

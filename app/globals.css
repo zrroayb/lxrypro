@@ -18,6 +18,8 @@ a { color: inherit; }
 
 .head { position: relative; z-index: 20; display: flex; justify-content: space-between; align-items: center; height: var(--head); padding: 0 var(--gut); }
 .head-over { position: absolute; inset: 0 0 auto; }
+.head-over:not(.is-back):not(:has([open])), .title { color: #fff; }
+.head-over:not(.is-back):not(:has([open])) a:hover { color: #fff; text-decoration: underline; text-underline-offset: 8px; }
 .head a, .head summary { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; cursor: pointer; }
 .head a:hover, .foot a:hover { color: var(--accent); }
 .head [aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
@@ -67,12 +69,6 @@ dd { font-weight: 600; text-align: right; }
 .part-left > p { order: 2; }
 .part img { width: 100%; height: auto; }
 figcaption { margin-top: 12px; }
-.drawing { padding: 0 var(--gut) clamp(80px, 14vh, 150px); }
-.elevation { width: 100%; max-height: 74svh; }
-.elevation * { vector-effect: non-scaling-stroke; }
-.elevation rect, .elevation line, .elevation path { fill: var(--paper); stroke: var(--accent); stroke-width: 1; }
-.elevation path { fill: none; }
-.elevation .bold { stroke-width: 1.8; }
 .next { padding: 64px var(--gut) 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 6vw, 110px); }
 .next h2, .steps h2 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
 .wide img { width: 100%; height: min(86svh, 62vw); object-fit: cover; object-position: 50% 60%; }
@@ -95,7 +91,7 @@ form .button { justify-self: start; }
 .lost .gap { stroke: var(--accent); stroke-dasharray: 6 5; }
 .lost h1, .lost h2 { font-size: clamp(2.2rem, 4.4vw, 4.4rem); }
 .lost p { margin: 1em 0 1.6em; }
-.pane { display: none; position: absolute; z-index: 2; }
+.pane { display: none; position: absolute; z-index: 2; outline: 3px solid var(--accent); outline-offset: 5px; }
 
 @media (max-width: 767px) {
   :root { --head: 72px; --hero: 58svh; }
@@ -111,7 +107,7 @@ form .button { justify-self: start; }
   .wide img { height: 70svh; }
 }
 
-/* ---- story, as a page of still pictures (no 3D) ---- */
+/* ---- story, as a page of still pictures (no film) ---- */
 .poster, .stage { display: none; }
 .chapter { position: relative; min-height: 100svh; }
 .still { position: absolute; inset: 0; }
@@ -133,7 +129,7 @@ form .button { justify-self: start; }
 .beat .button, .beat .more { margin-top: 0; }
 .beat small { display: block; margin-top: 0.4em; font-size: 0.9375rem; font-weight: 400; color: var(--muted); }
 
-/* without the 3D the projects stand on the page as pictures with their text */
+/* without the film the projects stand on the page as pictures with their text */
 html:not(.live) .chapter-projects { display: grid; gap: 72px; padding: 96px 0; }
 html:not(.live) .chapter-projects .still { display: none; }
 html:not(.live) .chapter-projects .beat { width: 100%; padding: 0 var(--gut); }
@@ -174,7 +170,7 @@ html:not(.live) .chapter-projects .beat { width: 100%; padding: 0 var(--gut); }
   .beat p { margin-top: 0.7em; font-size: 1.0625rem; }
 }
 
-/* phones on their side: little height, so everything over the 3D gets smaller */
+/* phones on their side: little height, so everything over the film gets smaller */
 @media (max-height: 480px) and (orientation: landscape) {
   :root { --head: 56px; }
   .live .title { top: 64px; }

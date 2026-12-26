@@ -9,9 +9,9 @@ export type Dict = Omit<typeof tr, "story"> & { story: Record<string, StoryText>
 
 const dict: Record<Locale, Dict> = { tr, en };
 export const t = (locale: Locale) => dict[locale];
-export type Project = { slug: string; name: string; kind: string; text: string; body: string[]; captions: string[] };
-export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, ...p[locale] }));
-/** rendered by scripts/projects.cjs */
+export type Project = { slug: string; name: string; kind: string; text: string; body: string[]; captions: string[]; facts: { storeys: number; height: number; area: number } };
+export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, facts: p.facts, ...p[locale] }));
+/** rendered by scripts/render, see README */
 export const pictureOf = (slug: string) => `/projects/${slug}.webp`;
 /** the same picture for phones */
 export const smallOf = (src: string) => src.replace(/\.webp$/, "-small.webp");

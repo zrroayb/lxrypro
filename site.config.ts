@@ -1,6 +1,6 @@
 /**
  * Yeni firma için değişecek tek ayar dosyası.
- * Metinler ve projeler: content/ klasörü. 3D sahneler: lib/three/scenes/.
+ * Metinler ve projeler: content/ klasörü. Film kareleri: public/film/.
  */
 export const locales = ["tr", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -44,44 +44,16 @@ export const site = {
   /** örnek iletişim bilgisi: gerçek değildir */
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
 
-  /** ana sayfadaki 3D hikâye: sıra ve uzunluk (ekran yüksekliği cinsinden) */
+  /** ana sayfadaki kaydırma filmi: sıra ve uzunluk (ekran yüksekliği cinsinden) */
   story: [
-    { scene: "opening", length: 1.6 },
+    { scene: "opening", length: 1.8 },
     { scene: "rise", length: 7 },
     { scene: "facade", length: 5.5 },
     { scene: "section", length: 6 },
-    { scene: "enter", length: 6.5 },
+    { scene: "enter", length: 7 },
     { scene: "evening", length: 3 },
   ] as { scene: string; length: number }[],
 
-  /** 3D sahnenin malzeme ve ışık renkleri */
-  scene: {
-    /** cephe: concrete | brick | travertine | plaster */
-    skin: "concrete",
-    panel: "#c6c7c3",
-    wood: "#bda88c",
-    metal: "#4b5154",
-    concrete: "#bdbeba",
-    formwork: "#c9a57a",
-    steel: "#8f9596",
-    rebar: "#80503c",
-    earth: "#b6aea1",
-    field: "#9a9f86",
-    asphalt: "#7d8283",
-    paving: "#c3c4bf",
-    city: "#cdd1d0",
-    leaf: "#5d6d4c",
-    bark: "#5b5249",
-    grass: "#7e8762",
-    lawn: "#7f8a63",
-    drawing: "#d8341f",
-    /** taş duvar, begonvil, deniz ve havuz */
-    masonry: "#b7a58a",
-    bloom: "#c22a72",
-    sea: "#0b5573",
-    pool: "#3795a3",
-  },
 };
 
 export type PageKey = keyof typeof site.pages;
-export type SceneColors = typeof site.scene;

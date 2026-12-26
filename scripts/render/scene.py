@@ -132,6 +132,9 @@ def grid(name,xs,zs,fn,mt,hole=None):
     U=V[F.ravel()][:,:2];return mesh(name,V.tolist(),F.tolist(),mt,U,smooth=True)
 dens=lambda a,b,n,p=1.6:np.sign(np.linspace(-1,1,n))*np.abs(np.linspace(-1,1,n))**p*(b-a)/2+(a+b)/2
 soil=mat('soil','rocky_trail',3.2,(.42,.33,.2),bump=1.2,mixc=.35,gain=1.35,bevel=0)
+n=soil.node_tree.nodes;l=soil.node_tree.links;b_=n['Principled BSDF'];src_=b_.inputs['Base Color'].links[0].from_socket
+g_=n.new('ShaderNodeNewGeometry');sp_=n.new('ShaderNodeSeparateXYZ');l.new(g_.outputs['Position'],sp_.inputs[0]);mr=n.new('ShaderNodeMapRange');mr.inputs[1].default_value=22;mr.inputs[2].default_value=75;l.new(sp_.outputs[1],mr.inputs[0]);mr.inputs[4].default_value=.82
+gm=n.new('ShaderNodeMix');gm.data_type='RGBA';l.new(mr.outputs[0],gm.inputs[0]);l.new(src_,gm.inputs[6]);gm.inputs[7].default_value=(.10,.105,.05,1);l.new(gm.outputs[2],b_.inputs['Base Color'])   # maquis on the far slope
 grid('land',dens(-620,620,460),dens(-540,520,440),lambda x,z:slope(x,z)+.05*noise(x*.6,z*.6,3,4),soil,lambda x,z:(x>-17.6)&(x<-9.8)&(z>-12.9)&(z<4.2))
 
 # ---- water
@@ -170,8 +173,8 @@ hu=n.new('ShaderNodeHueSaturation');hu.inputs['Saturation'].default_value=.9;l.n
 PEM=n.new('ShaderNodeEmission');l.new(hu.outputs[0],PEM.inputs[0]);PEM.inputs[1].default_value=1.15;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(q1.outputs[1],mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(PEM.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
 PANO=mesh('pano',pv,pf,pm_,pu);PANO.visible_diffuse=False;PANO.visible_shadow=False
 hv=[]
-for _ in range(150):
-    a=math.radians(R.uniform(-45,85));d=R.uniform(190,440);x=d*math.sin(a);z=-13-d*math.cos(a)
+for _ in range(110):
+    a=math.radians(R.uniform(-45,85));d=R.uniform(270,470);x=d*math.sin(a);z=-13-d*math.cos(a)
     if z>-110:continue
     hv.append((x,float(slope(np.array(x),np.array(z)))+3,z,R.uniform(7,12),R.uniform(7,10),R.choice((0,0,1)),R.uniform(-.25,.25)))
 V=[];F=[];C=[]

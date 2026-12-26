@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta(locale);
 }
 
-// "live" = the 3D story may run; without it the page shows still pictures. Decided before first paint.
-const HEAD = `(function(d,n){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.WebGL2RenderingContext&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<3)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<3)||window.__forceGL)d.classList.add('live')})(document.documentElement,navigator)`;
+// "live" = the scroll film may run; without it the page shows still pictures. Decided before first paint.
+const HEAD = `(function(d,n){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.createImageBitmap&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<3)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<3))d.classList.add('live')})(document.documentElement,navigator)`;
 
 export default async function SiteLayout({ children, params }: Props) {
   const { locale } = await params;

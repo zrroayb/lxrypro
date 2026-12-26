@@ -1,10 +1,11 @@
 import { pictureOf, projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
+import film from "@/content/film.json";
 import { scenePlan } from "@/lib/story";
 import Picture from "./Picture";
 import { site, type Locale } from "@/site.config";
 
-/** One picture per scene for visitors without the 3D; the first one also covers the wait for it. */
+/** One picture per scene for visitors without the film; the first one also covers the wait for it. */
 function Still({ name, alt, eager, className }: { name: string; alt: string; eager?: boolean; className: string }) {
   return (
     <picture className={className}>
@@ -17,7 +18,7 @@ function Still({ name, alt, eager, className }: { name: string; alt: string; eag
 export default function Story({ locale }: { locale: Locale }) {
   const d = t(locale), work = projects(locale), total = site.story.reduce((s, x) => s + x.length, 0);
   return (
-    <section className="story" data-story={JSON.stringify(site.story.map((s) => s.scene))} data-stills={JSON.stringify(site.story.map((s) => scenePlan[s.scene].still))} data-pictures={JSON.stringify(work.slice(0, 3).map((p) => pictureOf(p.slug)))} style={{ "--story": total } as React.CSSProperties}>
+    <section className="story" data-story={JSON.stringify(site.story.map((x) => scenePlan[x.scene].film))} data-film={JSON.stringify(film)} style={{ "--story": total } as React.CSSProperties}>
       <div className="story-view">
         <Still name="start" alt="" eager className="poster" />
         <div className="stage" data-stage aria-hidden="true" />
@@ -55,7 +56,7 @@ export default function Story({ locale }: { locale: Locale }) {
             </article>
           );
         })}
-        {/* lies over the framed picture in the 3D, see lib/motion/engine.ts */}
+        {/* lies over the picture on the wall in the film, see lib/motion/engine.ts */}
         <a className="pane" data-pane-link tabIndex={-1} aria-hidden="true" href={href(locale, { page: "projects" })} />
       </div>
     </section>

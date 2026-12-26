@@ -1,9 +1,6 @@
 import { pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
-import { levelOf } from "@/lib/three/building";
-import { models } from "@/lib/three/projects";
 import { site, type Locale } from "@/site.config";
-import Elevation from "./Elevation";
 import Picture from "./Picture";
 
 /** A project picture that grows into the page it leads to (lib/motion/engine.ts, data-grow). */
@@ -29,11 +26,8 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
 
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) {
   const d = t(locale), list = projects(locale), i = list.findIndex((p) => p.slug === slug), p = list[i], next = list[(i + 1) % list.length];
-  const { blocks, views } = models[slug], nf = new Intl.NumberFormat(locale);
-  const area = blocks.reduce((s, { b }) => s + b.storeys.reduce((a, f) => a + (f.x1 - f.x0) * (f.z1 - f.z0), 0), 0);
-  const height = Math.max(...blocks.map(({ b }) => levelOf(b, b.storeys.length)));
-  const storeys = blocks.map(({ b }) => b.storeys.length).join(" + ");
-  const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, storeys], [d.facts.height, `${nf.format(+height.toFixed(1))} m`], [d.facts.area, `${nf.format(Math.round(area / 10) * 10)} m²`]];
+  const nf = new Intl.NumberFormat(locale), f = p.facts;
+  const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
   return (
     <main id="icerik">
       <Picture className="hero" src={pictureOf(slug)} alt={p.text} hero />
@@ -49,19 +43,15 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
         <p className="muted small note">{d.facts.note}</p>
         </div>
       </div>
-      {views.slice(1).map((_, k) => (
+      {p.body.map((text, k) => (
         <div key={k} className={k % 2 ? "part part-left" : "part"}>
-          <p>{p.body[k]}</p>
+          <p>{text}</p>
           <figure>
             <Picture src={viewOf(slug, k + 1)} alt={p.captions[k]} />
             <figcaption className="muted small">{p.captions[k]}</figcaption>
           </figure>
         </div>
       ))}
-      <figure className="drawing">
-        <Elevation slug={slug} label={`${p.name}, ${d.facts.elevation}`} />
-        <figcaption className="muted small">{d.facts.elevation}</figcaption>
-      </figure>
       <section className="next">
         <h2>{d.next}</h2>
         <Card p={next} locale={locale} />
