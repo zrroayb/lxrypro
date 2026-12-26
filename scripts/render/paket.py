@@ -1,11 +1,13 @@
 """Rendered pictures -> what the site loads.
 python scripts/render/paket.py <render folder>   (needs Pillow, numpy)
-  flm/ (screens), flp/ (phones): 0000.jpg ... -> public/film/<view>/*.bin (packs of webp), content/film.json, public/stills/
-  pjb/villa-1.jpg ... -> public/projects/<slug>.webp (+ -2, -3 and -small)
+  flh/ (screens), fph/ (phones): 0000.jpg ... -> public/film/<view>/*.bin (packs of webp), content/film.json, public/stills/
+  pjc/villa-1.jpg ... -> public/projects/<slug>.webp (+ -2, -3 and -small)
 """
 import io,sys,os,re,json,math,glob,shutil
 import numpy as np
 from PIL import Image
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from renk import renk
 S=sys.argv[1];HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.join(HERE,'../..');Q=int(os.environ.get('Q','74'))
 src=open(os.path.join(HERE,'film.py')).read();ns=dict(np=np,math=math)
 exec(src[src.index('def pch('):src.index("KT=[k[0]")],ns);K=ns['K'];pch=ns['pch']
@@ -23,7 +25,7 @@ def cam(t,phone,W,H):
         k=2*math.tan(a/2);return .5+(q@r)/z/k,.5-((q@u)/z/k-sh)*W/H
     return pr
 info={}
-for d,view,focus in(('flm','desktop',.72),('flp','phone',.5)):
+for d,view,focus in(('flh','desktop',.72),('fph','phone',.5)):
     L=sorted(glob.glob(f'{S}/{d}/[0-9]*.jpg'));T=200 if not L else None
     if not L:print(view,'kare yok');continue
     W,H=Image.open(L[0]).size;have=[int(os.path.basename(p)[:4]) for p in L];TOT=int(os.environ.get('TOT','200'))
@@ -31,13 +33,13 @@ for d,view,focus in(('flm','desktop',.72),('flp','phone',.5)):
     out=f'{ROOT}/public/film/{view}';shutil.rmtree(out,ignore_errors=True);os.makedirs(out);n=0
     packs=[];seen=set();N=len(use)
     for lv,sp in enumerate((16,8,4,2,1)):
-        fr=[j for j in range(N) if (j%sp==0 or (lv==0 and j==N-1)) and j not in seen];seen|=set(fr);m=max(1,round(len(fr)/13))
+        fr=[j for j in range(N) if (j%sp==0 or (lv==0 and j==N-1)) and j not in seen];seen|=set(fr);m=max(1,round(len(fr)/8))
         for k,part in enumerate(np.array_split(fr,m)):
             if not len(part):continue
             name=f'{lv}-{k}.bin';o=0;rows=[]
             with open(f'{out}/{name}','wb') as fh:
                 for j in part:
-                    b=io.BytesIO();Image.open(f'{S}/{d}/{use[j]:04d}.jpg').save(b,'WEBP',quality=Q,method=5);b=b.getvalue();fh.write(b);rows.append([int(j),o,len(b)]);o+=len(b)
+                    b=io.BytesIO();renk(Image.open(f'{S}/{d}/{use[j]:04d}.jpg'),use[j]/(TOT-1)).save(b,'WEBP',quality=Q,method=5);b=b.getvalue();fh.write(b);rows.append([int(j),o,len(b)]);o+=len(b)
             n+=o;packs.append(dict(file=name,level=lv,frames=rows))
     panes={}
     for j,i in enumerate(use):
@@ -49,16 +51,20 @@ for d,view,focus in(('flm','desktop',.72),('flp','phone',.5)):
             if any(q is None for q in p):break
             x=[q[0] for q in p];y=[q[1] for q in p];R.append([round(v,4) for v in(min(x),min(y),max(x)-min(x),max(y)-min(y))])
         if len(R)==3:panes[j]=R
-    info[view]=dict(count=len(use),width=W,height=H,focus=focus,panes=panes,packs=packs);print(view,len(use),'kare',step,'adim',n//1024,'KB')
+    sharp={}
+    for q in sorted(glob.glob(f'{S}/fkh/[0-9]*.jpg')) if view=='desktop' else []:   # large pictures for the places where a text is read
+        i=int(os.path.basename(q)[:4])
+        if i in use:sharp[use.index(i)]=f'net-{i}.webp';renk(Image.open(q),i/(TOT-1)).save(f'{out}/net-{i}.webp',quality=80,method=5)
+    info[view]=dict(sharp=sharp,count=len(use),width=W,height=H,focus=focus,panes=panes,packs=packs);print(view,len(use),'kare',step,'adim',n//1024,'KB')
     plan=open(f'{ROOT}/lib/story.ts').read();st=[('start',0.)]+[(m[0],float(m[1])) for m in re.findall(r"^  (\w+): \{.*?still: ([.\d]+)",plan,flags=re.M)]
     os.makedirs(f'{ROOT}/public/stills',exist_ok=True)
     for name,t in st:
-        i=min(have,key=lambda k:abs(k-t*(TOT-1)));im=Image.open(f'{S}/{d}/{i:04d}.jpg');s=(1600,1000) if view=='desktop' else (780,1688);im.resize(s,Image.LANCZOS).save(f"{ROOT}/public/stills/{name}-{'desktop' if view=='desktop' else 'mobile'}.webp",quality=78,method=5)
+        i=min(have,key=lambda k:abs(k-t*(TOT-1)));im=renk(Image.open(f'{S}/{d}/{i:04d}.jpg'),i/(TOT-1));s=(1600,1000) if view=='desktop' else (780,1688);im.resize(s,Image.LANCZOS).save(f"{ROOT}/public/stills/{name}-{'desktop' if view=='desktop' else 'mobile'}.webp",quality=78,method=5)
 if info:json.dump(dict(path='/film',views=info),open(f'{ROOT}/content/film.json','w'),separators=(',',':'))
 os.makedirs(f'{ROOT}/public/projects',exist_ok=True)
 for a,slug in(('villa','koy-evi'),('site','yamac-evleri'),('tas','tas-ev')):
     for i in(1,2,3):
-        p=f'{S}/pjb/{a}-{i}.jpg'
+        p=f'{S}/pjc/{a}-{i}.jpg'
         if not os.path.exists(p):print('eksik',p);continue
-        im=Image.open(p);o=f"{ROOT}/public/projects/{slug}{'' if i==1 else f'-{i}'}"
+        im=renk(Image.open(p),{'villa-2':.8,'villa-3':1,'site-3':1}.get(f'{a}-{i}',.5));o=f"{ROOT}/public/projects/{slug}{'' if i==1 else f'-{i}'}"
         im.resize((1600,1200),Image.LANCZOS).save(o+'.webp',quality=80,method=5);im.resize((1200,900),Image.LANCZOS).save(o+'-small.webp',quality=76,method=5)

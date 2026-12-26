@@ -5,11 +5,11 @@
  * current place are kept decoded.
  */
 type Pack = { file: string; /** 0 = coarsest */ level: number; /** frame, first byte, length */ frames: number[][] };
-export type FilmInfo = { count: number; width: number; height: number; /** share of the width that stays in view when the sides are cropped (0 left, 1 right) */ focus: number; /** frame -> [x, y, w, h] of the three pictures on the wall, in shares of the frame */ panes: Record<string, number[][]>; packs: Pack[] };
+export type FilmInfo = { count: number; width: number; height: number; /** share of the width that stays in view when the sides are cropped (0 left, 1 right) */ focus: number; /** frame -> [x, y, w, h] of the three pictures on the wall, in shares of the frame */ panes: Record<string, number[][]>; packs: Pack[]; /** frame -> larger picture of the same moment, shown when scrolling rests near it */ sharp?: Record<string, string> };
 export type Rect = { left: number; top: number; width: number; height: number };
 type Options = { host: HTMLElement; path: string; info: FilmInfo; scenes: [number, number][][]; onReady: () => void; onFail: () => void };
 
-const KEEP = 26, AHEAD = 7, LANES = 3;
+const KEEP = 26, AHEAD = 7, LANES = 3, REST = 2.6;
 
 /** piecewise curve through the points without overshoot */
 function curve(points: [number, number][]) {
@@ -38,10 +38,12 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
   host.append(canvas);
   const times = scenes.map(curve), last = info.count - 1;
   const files = new Map<number, Blob>(), pictures = new Map<number, ImageBitmap>(), decoding = new Set<number>(), asked = new Set<Pack>();
+  const sharp = Object.entries(info.sharp ?? {}).map(([k, file]) => ({ i: Number(k), file, picture: null as ImageBitmap | null, asked: false }));
+  let focusOn = -1, clear = 0;
   let at = 0, eye = 0, moved = 0, alive = true, shown = "", ready = false;
 
   const size = () => {
-    const w = host.clientWidth, h = host.clientHeight, scale = Math.min(window.devicePixelRatio || 1, (info.width * 1.25) / Math.max(1, Math.min(w, (h * info.width) / info.height)), 2);
+    const w = host.clientWidth, h = host.clientHeight, scale = Math.min(window.devicePixelRatio || 1, (info.width * (sharp.length ? 1.6 : 1.25)) / Math.max(1, Math.min(w, (h * info.width) / info.height)), 2);
     canvas.width = Math.max(1, Math.round(w * Math.max(1, scale)));
     canvas.height = Math.max(1, Math.round(h * Math.max(1, scale)));
     shown = "";
@@ -100,15 +102,45 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
     }
   };
 
+  /** the large picture for the place where the visitor stopped; one is kept, the others are freed */
+  const large = () => {
+    let best = -1;
+    sharp.forEach((s, k) => {
+      if (Math.abs(s.i - at) <= REST && (best < 0 || Math.abs(s.i - at) < Math.abs(sharp[best].i - at))) best = k;
+    });
+    sharp.forEach((s, k) => {
+      if (k !== best && s.picture) {
+        s.picture.close();
+        s.picture = null;
+        s.asked = false;
+      }
+    });
+    const s = sharp[best];
+    if (s && !s.asked && files.has(s.i)) {
+      s.asked = true;
+      fetch(`${path}/${s.file}`).then((q) => (q.ok ? q.blob() : Promise.reject())).then((q) => createImageBitmap(q)).then((q) => {
+        if (alive && s.asked) s.picture = q;
+        else q.close();
+      }, () => undefined);
+    }
+    return best;
+  };
+
   const draw = () => {
     // while scrolling two pictures are blended; at rest the nearest one settles, sharp
     const now = performance.now();
-    if (now - moved < 140) eye = at;
-    else {
-      let near = -1;
-      for (const i of pictures.keys()) if (near < 0 || Math.abs(i - at) < Math.abs(near - at)) near = i;
+    if (now - moved < 140) {
+      eye = at;
+      clear = 0;
+      focusOn = -1;
+    } else {
+      focusOn = large();
+      let near = focusOn >= 0 && pictures.has(sharp[focusOn].i) ? sharp[focusOn].i : -1;
+      if (near < 0) for (const i of pictures.keys()) if (near < 0 || Math.abs(i - at) < Math.abs(near - at)) near = i;
       if (near >= 0) eye = Math.abs(near - eye) < 0.02 ? near : eye + (near - eye) * 0.16;
     }
+    const top = focusOn >= 0 && eye === sharp[focusOn].i ? sharp[focusOn].picture : null;
+    clear = top ? Math.min(1, clear + 0.07) : 0;
     let a = -1, b = -1;
     for (const i of pictures.keys()) {
       if (i <= eye && i > a) a = i;
@@ -117,15 +149,20 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
     if (a < 0) a = b;
     if (b < 0) b = a;
     if (a < 0) return;
-    const part = b > a ? Math.min(1, Math.max(0, ((eye - a) / (b - a) - 0.2) / 0.6)) : 0, mix = part * part * (3 - 2 * part), key = `${a} ${b} ${mix.toFixed(2)}`;
+    const part = b > a ? Math.min(1, Math.max(0, ((eye - a) / (b - a) - 0.2) / 0.6)) : 0, mix = part * part * (3 - 2 * part), key = `${a} ${b} ${mix.toFixed(2)} ${clear.toFixed(2)}`;
     if (key === shown) return;
     shown = key;
     const r = place(canvas.width, canvas.height);
     ctx.globalAlpha = 1;
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(pictures.get(a)!, r.x, r.y, r.w, r.h);
     if (mix > 0.01) {
       ctx.globalAlpha = mix;
       ctx.drawImage(pictures.get(b)!, r.x, r.y, r.w, r.h);
+    }
+    if (top && clear > 0) {
+      ctx.globalAlpha = clear;
+      ctx.drawImage(top, r.x, r.y, r.w, r.h);
     }
     if (!ready) {
       ready = true;
@@ -149,7 +186,7 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
     tick: draw,
     /** place of picture n of the gallery on the screen */
     paneRect(n: number): Rect | null {
-      const p = info.panes[String(Math.round(at))]?.[n];
+      const p = info.panes[String(Math.round(eye))]?.[n];
       if (!p) return null;
       const r = place(host.clientWidth, host.clientHeight);
       return { left: r.x + p[0] * r.w, top: r.y + p[1] * r.h, width: p[2] * r.w, height: p[3] * r.h };
@@ -160,6 +197,7 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
       watch.disconnect();
       pictures.forEach((p) => p.close());
       pictures.clear();
+      sharp.forEach((s) => s.picture?.close());
       canvas.remove();
     },
   };

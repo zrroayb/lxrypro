@@ -1,5 +1,5 @@
 # Bodrum house in Cycles. python scene.py out.png w h samples cam  (cam: day|phone|dusk)
-import bpy,json,math,random,sys,os
+import bpy,bmesh,json,math,random,sys,os
 import numpy as np
 from mathutils import Vector,Matrix,Euler
 D=__import__('os').environ.get('RENDER_DIR','./render/');A=D+'ph/as/'
@@ -41,7 +41,7 @@ def mat(name,tex=None,size=1,color=(.8,.8,.8),rough=.6,bump=1,tint=None,mixc=0,h
     l.new(nm.outputs[0],b.inputs['Normal'])
     return m
 M={
- 'panel':mat('panel','my:siva',2.6,(.80,.775,.73),.85,bump=.55,mixc=.78,gain=1.2,hue=.3),
+ 'panel':mat('panel','my:siva',1.9,(.80,.775,.73),.85,bump=.2,mixc=.78,gain=1.2,hue=.3),
  'masonry':mat('masonry','my:tas',7.6,(.62,.55,.45),.85,bump=1.1,mixc=.06,hue=.95,gain=1.75),
  'tiles':mat('tiles','my:zemin',2.4,(.50,.44,.36),.62,bump=.45,mixc=.42,hue=.65,gain=.78),
  'stone':mat('stone',None,1,(.52,.46,.38),.55,bevel=.012),
@@ -111,11 +111,13 @@ for part in J:
         else:boxes(part+m,L,M[m],m=='wood')
 
 boxes('buildHousefloor',FLO,M['fayans']);boxes('buildHousefloor2',FLU,M['parke'])
+def reach(x,z):   # the modelled hillside ends where the photograph takes over
+    a=np.degrees(np.arctan2(x,-(z+13)));return 470-85*np.clip((a-2)/12,0,1)
 def slope(x,z):
     ss=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
     d=np.maximum(0,-13.5-z);s=np.maximum(0,np.abs(x)-26)
     wv=np.sin(x*.031+1.3)*np.cos(z*.027)+.5*np.sin(x*.083+z*.061)+.25*np.sin(x*.19-z*.17)
-    return -.35-50*ss(0,150,d)-5.5*ss(0,15,d)+(ss(10,60,d)*.9+.5*ss(0,30,s)*(z>4))*wv-np.maximum(0,-x-22)*.10*ss(12,-12,z)+np.where(z>4,np.maximum(0,s)*.03*ss(4,20,z),0)
+    return -.35-50*ss(0,150,d)-5.5*ss(0,15,d)+(ss(10,60,d)*.9+.5*ss(0,30,s)*(z>4))*wv-np.maximum(0,-x-22)*.10*ss(12,-12,z)+np.where(z>4,np.maximum(0,s)*.03*ss(4,20,z),0)-70*ss(0,60,np.hypot(x,z+13)-reach(x,z))*(z<-13)
 def noise(x,y,seed,oct=6):
     r=np.random.default_rng(seed);v=0;a=1
     for o in range(oct):
@@ -135,7 +137,7 @@ soil=mat('soil','rocky_trail',3.2,(.42,.33,.2),bump=1.2,mixc=.35,gain=1.35,bevel
 n=soil.node_tree.nodes;l=soil.node_tree.links;b_=n['Principled BSDF'];src_=b_.inputs['Base Color'].links[0].from_socket
 g_=n.new('ShaderNodeNewGeometry');sp_=n.new('ShaderNodeSeparateXYZ');l.new(g_.outputs['Position'],sp_.inputs[0]);mr=n.new('ShaderNodeMapRange');mr.inputs[1].default_value=22;mr.inputs[2].default_value=75;l.new(sp_.outputs[1],mr.inputs[0]);mr.inputs[4].default_value=.82
 gm=n.new('ShaderNodeMix');gm.data_type='RGBA';l.new(mr.outputs[0],gm.inputs[0]);l.new(src_,gm.inputs[6]);gm.inputs[7].default_value=(.10,.105,.05,1);l.new(gm.outputs[2],b_.inputs['Base Color'])   # maquis on the far slope
-grid('land',dens(-620,620,460),dens(-540,520,440),lambda x,z:slope(x,z)+.05*noise(x*.6,z*.6,3,4),soil,lambda x,z:(x>-17.6)&(x<-9.8)&(z>-12.9)&(z<4.2))
+grid('land',np.unique(np.round(np.concatenate([dens(-620,620,460),np.arange(-20,12,.2)]),3)),np.unique(np.round(np.concatenate([dens(-540,520,440),np.arange(-15,8,.2)]),3)),lambda x,z:slope(x,z)+.05*noise(x*.6,z*.6,3,4),soil,lambda x,z:(x>-17.6)&(x<-9.8)&(z>-12.9)&(z<4.2))
 
 # ---- water
 def water(name,size,color,strength,scale):
@@ -173,7 +175,7 @@ hu=n.new('ShaderNodeHueSaturation');hu.inputs['Saturation'].default_value=.9;l.n
 PEM=n.new('ShaderNodeEmission');l.new(hu.outputs[0],PEM.inputs[0]);PEM.inputs[1].default_value=1.15;tr=n.new('ShaderNodeBsdfTransparent');mx=n.new('ShaderNodeMixShader');l.new(q1.outputs[1],mx.inputs[0]);l.new(tr.outputs[0],mx.inputs[1]);l.new(PEM.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],n['Material Output'].inputs[0])
 PANO=mesh('pano',pv,pf,pm_,pu);PANO.visible_diffuse=False;PANO.visible_shadow=False
 hv=[]
-for _ in range(110):
+for _ in range(0):
     a=math.radians(R.uniform(-45,85));d=R.uniform(270,470);x=d*math.sin(a);z=-13-d*math.cos(a)
     if z>-110:continue
     hv.append((x,float(slope(np.array(x),np.array(z)))+3,z,R.uniform(7,12),R.uniform(7,10),R.choice((0,0,1)),R.uniform(-.25,.25)))
@@ -191,11 +193,11 @@ for x,y,z,w,d,two,an in hv:
     for f in range(2 if two else 1):
         for i in range(int(w//2.6)):
             q=-w/2+1.4+i*2.6;bx(x+q*ca-(d/2)*sa,z+q*sa+(d/2)*ca,y+.9+f*3,1.1,.12,1.4,an,(.06,.07,.08))
-mesh('village',V,F,mat('vil',None,1,rough=.8,bevel=0,vary=True),colr=C);pass
+pass
 
 # ---- plants from Poly Haven
 def load(a,ok=lambda n:True):
-    before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=f'{A}{a}/1k/{a}_1k.gltf');new=[o for o in bpy.data.objects if o not in before]
+    before=set(bpy.data.objects);k_='2k' if os.path.exists(f'{A}{a}/2k/{a}_2k.gltf') else '1k';bpy.ops.import_scene.gltf(filepath=f'{A}{a}/{k_}/{a}_{k_}.gltf');new=[o for o in bpy.data.objects if o not in before]
     r=[]
     for o in new:
         if o.type=='MESH' and ok(o.name):
@@ -218,7 +220,7 @@ T1=ol[0];T2=ol[-1]
 def tree(t,x,z,y,h,rz=None):put(t[0],x,z,y,h/t[1],rz)
 tree(T1,11.6,8.9,.35,6.2,1.2);tree(T1,-14.2,-17.2,-3.4,7.4,2.4);tree(T2,-22.6,-7.5,-.5,5,.4)
 for x,z,h in((19.5,-3,6.4),(23,5,5.6),(21.5,-11,6.5),(30,-4,6.5),(36,6,6),(28,13,5.6),(41,-10,7),(-26,-20,5.5),(47,2,6),(34,-18,6)):tree(R.choice((T1,T2)),x,z,float(slope(np.array(x*1.),np.array(z*1.)))-.1,h)
-bush=load('searsia_burchellii')+load('searsia_lucida')+load('othonna_cerarioides')+load('wild_rooibos_bush');tone({m for q in bush for m in q[0].materials},.72,2.3)
+bush=load('searsia_lucida')+load('othonna_cerarioides');tone({m for q in bush for m in q[0].materials},.72,2.3)
 grass=load('grass_medium_02');tone({m for q in grass for m in q[0].materials},.62,1.9,.46)
 out_=lambda x,z:not(-21<x<16 and -13.2<z<10.8)
 n=0
@@ -231,13 +233,27 @@ big=[b for b in bush if b[1]>.5 and 'rooibos' not in b[2]]
 for _ in range(2600):
     x=R.uniform(-170,170);z=R.uniform(-150,-40);y=float(slope(np.array(x),np.array(z)))
     if y>SEA+2:b=R.choice(big);put(b[0],x,z,y-.1,R.uniform(1,2.6)/b[1])
-for _ in range(11000):
-    a=math.radians(R.uniform(-55,95));d=38+430*R.random()**.75;x=d*math.sin(a);z=-13-d*math.cos(a)
-    if z<-30:b=R.choice(big);put(b[0],x,z,float(slope(np.array(x),np.array(z)))-.3,R.uniform(2.2,5.5)/b[1])
+for _ in range(30000):
+    a=math.radians(R.uniform(-62,97));d=30+440*R.random()**.62;x=d*math.sin(a);z=-13-d*math.cos(a)
+    if z>-26 or d>float(reach(np.array(x),np.array(z)))+6:continue
+    y=float(slope(np.array(x),np.array(z)))
+    if R.random()<.16:q_=R.choice((T1,T2));put(q_[0],x,z,y-.4,R.uniform(3.4,6.5)/q_[1])
+    else:b=R.choice(big);put(b[0],x,z,y-.3,R.uniform(1.8,4.6)/b[1]).scale[2]*=.72
 cl=[(R.uniform(-40,45),R.uniform(-20,32),R.uniform(.5,2)) for _ in range(330)]
 for _ in range(9000):
     cx,cz,r=R.choice(cl);x=cx+R.gauss(0,r);z=cz+R.gauss(0,r)
     if out_(x,z):b=R.choice(grass);put(b[0],x,z,float(slope(np.array(x),np.array(z)))-.02,R.uniform(.7,1.5),tilt=.15)
+WILD=[]
+def wild(me,x,z,s,tilt=.15):o=put(me,x,z,float(slope(np.array(x),np.array(z)))-.02,s,tilt=tilt);WILD.append((o,s,x));return o
+wc=[(R.uniform(-21,15),R.uniform(-13,18),R.uniform(.5,2.2)) for _ in range(150)]
+for _ in range(5200):
+    cx,cz,q_=R.choice(wc);x=cx+R.gauss(0,q_);z=cz+R.gauss(0,q_)
+    if -21<x<16 and -13.2<z<20:b=R.choice(grass);wild(b[0],x,z,R.uniform(.6,1.5))
+for _ in range(95):
+    x=R.uniform(-20,15);z=R.uniform(-12.8,14);b=R.choice(bush);wild(b[0],x,z,R.uniform(.25,.8)/b[1],.1)
+RK=[b[:2] for b in load('boulder_01')+load('namaqualand_boulder_02')+load('stone_01')];tone({m for q in RK for m in q[0].materials},.42,1.35)
+for _ in range(420):
+    x=R.uniform(-24,17);z=R.uniform(-13,21);b=R.choice(RK);wild(b[0],x,z,min(.34,.035*R.paretovariate(1.5))/b[1],.35)
 # beds: grey-green shrubs, close planting
 bed=[b for b in bush if b[1]>.25 and not any(q in b[2] for q in('burch','rooibos'))]
 for x0,x1,z0,z1 in((-18.9,-11.5,8.65,9.5),(2.9,14.3,8.05,9.45)):
@@ -285,32 +301,37 @@ def asset(a):
 def place(ms,x,z,y,s=1,rz=0,pick=None):
     ms=[m for m,q in ms if pick is None or pick in q];c=np.concatenate([np.array([p.co[:] for p in m.vertices]) for m in ms]);lo,hi=c.min(0),c.max(0);off=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2]))
     for m in ms:o=bpy.data.objects.new('a',m);col.objects.link(o);o.matrix_world=Matrix.Translation((x,-z,y))@Matrix.Rotation(rz,4,'Z')@Matrix.Scale(s,4)@off;reg(o,z,.456,x)
+def abo(a,px=2048,sat=1,val=1):
+    # Amazon Berkeley Objects, CC BY 4.0
+    b4=set(bpy.data.objects);im=set(bpy.data.images);bpy.ops.import_scene.gltf(filepath=f'{D}abo/g/{a}.glb');new=[o for o in bpy.data.objects if o not in b4];ms=[]
+    for i in set(bpy.data.images)-im:
+        if max(i.size)>px:k=px/max(i.size);i.scale(int(i.size[0]*k),int(i.size[1]*k));i.pack()
+    for o in new:
+        if o.type=='MESH':o.data.transform(o.matrix_world.copy());ms.append((o.data,o.name))
+    for o in new:bpy.data.objects.remove(o)
+    if sat!=1 or val!=1:tone({m for d,_ in ms for m in d.materials},sat,val)
+    return ms
 f0=.18
 # living room
-bxs('hali',[(-7.0,-2.6,f0,f0+.022,-2.2,.75)])
-pil('krem',-4.9,-2.95,f0+.12,3.5,.32,1.0);bxs('wood',[(-6.55,-3.25,f0,f0+.13,-3.38,-2.52)])
-for i in range(3):pil('krem',-6.0+1.1*i,-2.86,f0+.38,1.08,.24,.86,6,3.4);pil('krem',-6.0+1.1*i,-3.27,f0+.55,1.06,.5,.27,6,2.6,rx=-.18)
-for x in(-6.72,-3.08):pil('krem',x,-2.92,f0+.12,.26,.58,1.0,7,4)
-for x,c,a in((-6.35,'kiremit',.3),(-5.9,'keten',-.15),(-3.5,'zeytin',-.3),(-3.95,'beyaz',.2)):pil(c,x,-3.0,f0+.6,.46,.46,.17,5,2.2,rx=-.32,rz=a)
-cyl('mermer',-5.0,-1.25,f0+.34,f0+.38,.52);cyl('pirinc',-5.0,-1.25,f0+.02,f0+.34,.05,.05);cyl('pirinc',-5.0,-1.25,f0+.02,f0+.035,.3);cyl('mermer',-4.35,-.95,f0+.25,f0+.285,.34);cyl('pirinc',-4.35,-.95,f0+.02,f0+.25,.04)
+SOF=abo('B07HZ5PF5S',2048,1.25,.93);place(abo('B07HSF58DN',2048,.7,1.05),-4.75,-1.0,f0,1.12);place(SOF,-4.9,-3.0,f0,1.14)
+place(abo('B075ZDWPHC'),-4.7,-1.2,f0,1);place(abo('B082QDSXMN'),-2.15,-2.5,f0,1,-1.15);place(abo('B0824FB7WR',1024),-3.05,-3.75,f0,1.08,.5)
 ch=asset('mid_century_lounge_chair');place(ch,-2.3,1.75,f0,.86,2.5)
 v1=asset('ceramic_vase_01');v3=asset('ceramic_vase_03');va=asset('antique_ceramic_vase_01');pt=asset('potted_plant_01');p2=asset('potted_plant_02')
 place(v3,3.9,-.8,f0+.93,.9);place(p2,-7.15,-4.1,f0,1.3 );place(va,-1.0,.95,f0,1.2)
-bxs('kiremit',[(-4.72,-4.45,f0+.38,f0+.41,-1.2,-1.0)]);bxs('beyaz',[(-4.70,-4.47,f0+.41,f0+.435,-1.18,-1.01)])
+bxs('kiremit',[(-4.72,-4.45,f0+.45,f0+.48,-1.2,-1.0)]);bxs('beyaz',[(-4.70,-4.47,f0+.48,f0+.505,-1.18,-1.01)])
 # kitchen side: pendants and stools
 for x in(1.9,2.8,3.7):cyl('pirinc',x,-.9,2.05,2.25,.14,.05);cyl('metal',x,-.9,2.25,2.9,.006)
 bxs('mermer',[(1.2,4.4,f0+.88,f0+.93,-1.35,-.45)]);bxs('wood',[(1.3,4.3,f0,f0+.88,-1.25,-.6)])
-st=asset('wooden_stool_02')
-for x in(1.75,2.55,3.35,4.05):place(st,x,-1.7,f0,3.5)
+st=abo('B07QFRRLG1',1024)
+for x in(1.85,2.8,3.75):place(st,x,-1.72,f0,.92);place(st,x,-.1,f0,.92,3.14)
 # bedrooms upstairs
 f1=3.24
-pil('keten',5.4,-1.7,f1+.05,1.9,.34,2.15,9,6);pil('beyaz',5.4,-1.6,f1+.33,1.86,.26,2.05,8,3.6);pil('keten',5.4,-1.0,f1+.44,1.98,.2,1.0,8,3)
-bxs('wood',[(4.2,6.6,f1,f1+1.15,-2.86,-2.78)])
-for x in(4.95,5.85):pil('beyaz',x,-2.45,f1+.58,.72,.2,.46,5,2.3,rx=.45)
+place(abo('B07HSL882C',1024),5.4,-1.75,f1,.95);pil('keten',5.4,-1.05,f1+.5,1.7,.12,.8,8,3)
+for x in(4.95,5.85):pil('beyaz',x,-2.4,f1+.58,.72,.2,.46,5,2.3,rx=.45)
 pil('zeytin',5.4,-2.2,f1+.6,.6,.34,.15,5,2.2,rx=-.4)
 for x in(4.25,6.55):bxs('wood',[(x-.22,x+.22,f1+.2,f1+.5,-2.75,-2.35)]);cyl('pirinc',x,-2.55,f1+.5,f1+.8,.02);cyl('beyaz',x,-2.55,f1+.74,f1+.98,.15,.11)
 bxs('hali',[(4,6.8,f1+.0,f1+.02,-1.7,.6)])
-pil('krem',1.2,-2.6,f1+.1,1.5,.34,.8);pil('krem',1.2,-2.95,f1+.4,1.5,.45,.24,6,2.6);place(pt,2.4,-4.0,f1,1.1)
+place(SOF,1.2,-2.8,f1,.72);place(pt,2.4,-4.0,f1,1.1)
 # dining under the pergola
 tc_=asset('outdoor_table_chair_set_01')
 bxs('wood',[(-7.75,-4.65,.82,.87,5.9,6.95),(-7.55,-7.45,.1,.82,6.05,6.15),(-7.55,-7.45,.1,.82,6.7,6.8),(-4.95,-4.85,.1,.82,6.05,6.15),(-4.95,-4.85,.1,.82,6.7,6.8)])

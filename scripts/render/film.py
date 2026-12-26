@@ -22,7 +22,7 @@ def a_boxes(name,L,mt,jitter=False,when=None):
                 m=max(range(3),key=lambda e:dim[e]);r=[e for e in range(3) if e!=m and e!=ax]
                 a,c=(m,r[0]) if ax!=m else ((m+1)%3,(m+2)%3)
             for i in q:LV.append(8*k+i);A1.append(a);A2.append(c);off.append((du,dv));C.append((*b[6:9],1))
-    o=mesh_(name,np.zeros((8*n,3)).tolist(),F,mt,np.zeros((len(LV),2)),C)
+    o=mesh_(name,np.zeros((8*n,3)).tolist(),F,mt,np.zeros((len(LV),2)),C);o.visible_shadow=mt.name!='line'
     ANIM.append(dict(o=o,B=B,LV=np.array(LV),A1=np.array(A1),A2=np.array(A2),off=np.array(off),when=np.array([(when or timing)(name,mt.name,*b[:6]) for b in L],float),name=name,mat=mt.name));return o
 mesh_=None
 # ---- timing: mode, start, end, dx, dz.  1 grows up, 2 grows along its length, 3 slides in, 4 opens in plan
@@ -115,6 +115,7 @@ deck(-7.9,7.9,-4.9,4.4,2.93,.205,.272);add('concrete',-7.97,7.97,2.93,3.18,-4.97
 deck(-.5,7.9,-4.9,3.5,5.98,.262,.312);add('concrete',-.57,7.97,5.98,6.2,-4.97,3.57,4,.284,.302)
 # ground floor slab closes the pit
 add('concrete',-7.99,7.99,-.12,.1,-4.99,4.49,4,.187,.197)
+add('concrete',-8.0,8.0,-.8,-.02,4.3,4.53,1,.187,.197);add('concrete',7.8,8.03,-.8,-.02,-5,4.53,1,.187,.197)
 # scaffolding on the two visible sides
 def scaf(pts,tops):
     for (x,z),top in zip(pts,tops):add('scaf',x-.024,x+.024,-.35,top,z-.024,z+.024,1,.31,.325,.413,.425)
@@ -148,17 +149,17 @@ PO=[]
 for z,f in PIC:
     im=img(f'{D}gal/{f}.jpg');ar=im.size[0]/im.size[1];w=PW/PH
     if ar>w:v0,v1=0,1;u0=(1-w/ar)*.5;u1=1-u0
-    else:u0,u1=0,1;v0=.36;v1=v0+ar/w
+    else:u0,u1=0,1;v0=(1-ar/w)*.45;v1=v0+ar/w
     m=bpy.data.materials.new('p');m.use_nodes=True;n=m.node_tree.nodes;t=n.new('ShaderNodeTexImage');t.image=im;b=n['Principled BSDF'];m.node_tree.links.new(t.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.6
     PO.append(mesh('p',[(-.535,-z+PW/2,PY-PH/2),(-.535,-z-PW/2,PY-PH/2),(-.535,-z-PW/2,PY+PH/2),(-.535,-z+PW/2,PY+PH/2)],[(0,1,2,3)],m,[(u0,v0),(u1,v0),(u1,v1),(u0,v1)]))
 # excavation: one height field that sinks
-px,pz=np.meshgrid(np.arange(-18.4,10.01,.2),np.arange(-13.6,6.41,.2));base=slope(px,pz)+.05*noise(px*.6,pz*.6,3,4)-.012
+px,pz=np.meshgrid(np.round(np.arange(-18.4,10.01,.2),3),np.round(np.arange(-13.6,6.41,.2),3));base=slope(px,pz)+.05*noise(px*.6,pz*.6,3,4)-.003
 n_=px.shape[1];ii=np.arange((px.shape[0]-1)*n_).reshape(-1,n_)[:,:-1].ravel();PF=np.stack([ii,ii+n_,ii+n_+1,ii+1],-1)
 dugm=mat('dugm','dry_ground_rocks',1.8,(.36,.25,.15),bump=1.4,mixc=.25,gain=1.2,bevel=0)
 soilq=swap(dugm,'rocky_trail',3.2,1.35,None);n=dugm.node_tree.nodes;l=dugm.node_tree.links
 at=n.new('ShaderNodeAttribute');at.attribute_name='Dig';l.new(at.outputs['Fac'],soilq.inputs[0])
 h2_=next(q for q in n if q.type=='HUE_SAT' and abs(q.inputs['Value'].default_value-1.35)<.01);xx=n.new('ShaderNodeMix');xx.data_type='RGBA';xx.inputs[0].default_value=.35;l.new(h2_.outputs[0],xx.inputs[6]);xx.inputs[7].default_value=(.42,.33,.2,1);l.new(xx.outputs[2],soilq.inputs[6])
-PV=np.stack([px,-pz,base],-1).reshape(-1,3);PIT=mesh('pit',PV.tolist(),PF.tolist(),dugm,PV[PF.ravel()][:,:2],smooth=True);DIG=PIT.data.attributes.new('Dig','FLOAT','POINT')
+PV=np.stack([px,-pz,base],-1).reshape(-1,3);PIT=mesh('pit',PV.tolist(),PF.tolist(),dugm,PV[PF.ravel()][:,:2],smooth=True);DIG=PIT.data.attributes.new('Dig','FLOAT','POINT');PIT.data.materials.append(soil)
 box_=lambda x0,x1,z0,z1,s:np.clip(np.minimum(np.minimum(px-x0,x1-px),np.minimum(pz-z0,z1-pz))/s,0,1)
 h1=box_(-9.1,9.0,-6.0,5.45,.55);h2=box_(-17.3,-10.05,-12.95,3.9,.45);rg=.09*noise(px*1.7,pz*1.7,9,5)
 # cap mesh for the section
@@ -169,7 +170,7 @@ wd=bpy.data.worlds.new('w');S.world=wd;wd.use_nodes=True;n=wd.node_tree.nodes;l=
 def sky(hd,want):
     e=n.new('ShaderNodeTexEnvironment');e.image=img(f'{A}{hd}/{hd}_2k.hdr');p=np.empty(e.image.size[0]*e.image.size[1]*4,np.float32);e.image.pixels.foreach_get(p);p=p.reshape(e.image.size[1],e.image.size[0],4)[...,:3].sum(-1);ix=np.unravel_index(p.argmax(),p.shape)[1];az=(.5-(ix+.5)/p.shape[1])*360
     mp=n.new('ShaderNodeMapping');tc=n.new('ShaderNodeTexCoord');l.new(tc.outputs[0],mp.inputs[0]);l.new(mp.outputs[0],e.inputs[0]);return e,mp,az
-e1,m1,a1=sky('kloofendal_43d_clear_puresky',0);e2,m2,a2=sky('qwantani_late_afternoon_puresky',0)
+e1,m1,a1=sky('kloofendal_43d_clear_puresky',0);e2,m2,a2=sky('syferfontein_1d_clear_puresky',0)
 mx=n.new('ShaderNodeMix');mx.data_type='RGBA';l.new(e1.outputs[0],mx.inputs[6]);l.new(e2.outputs[0],mx.inputs[7]);l.new(mx.outputs[2],n['Background'].inputs[0])
 def pch(xs,ys,x):
     xs=np.array(xs,float);ys=np.array(ys,float);h=np.diff(xs);d=np.diff(ys)/h;m=np.zeros(len(xs));
@@ -225,14 +226,16 @@ def state(t):
     CAP.data.vertices.foreach_set('co',cv.astype(np.float32).ravel());CAP.data.update();CAP.hide_render=not caps
     # pit
     a=np.clip((t-.062)/.05*1.6-(px+18)/28*.6,0,1);b=np.clip((t-.075)/.05*1.6-(pz+13)/20*.6,0,1)
-    y=base-np.maximum((.82+rg)*h1*smooth(0,1,a),(1.32+rg)*h2*smooth(0,1,b));kb=float(smooth(.205,.25,t));oh=(px<-8.2)|(px>8.2)|(pz<-5.2)|(pz>4.7);op=(px<-16.85)|(px>-10.55)|(pz<-12.7)|(pz>3.45)
+    y=base-np.maximum((.82+rg)*h1*smooth(0,1,a),(1.32+rg)*h2*smooth(0,1,b));kb=float(smooth(.205,.25,t));oh=(px<-7.95)|(px>7.95)|(pz<-4.95)|(pz>4.45);op=(px<-16.85)|(px>-10.55)|(pz<-12.7)|(pz>3.45)
     y=np.where(op,y+(np.where(oh,-.07,-.32)-y)*kb*box_(-18.4,10.0,-13.6,6.4,1.0),y)   # back-fill up to the terrace bed
-    DIG=PIT.data.attributes['Dig'];DIG.data.foreach_set('value',np.clip((base-y-.02)/.12,0,1).astype(np.float32).ravel());PV[:,2]=y.ravel();PIT.data.vertices.foreach_set('co',PV.astype(np.float32).ravel());PIT.data.update()
+    DIG=PIT.data.attributes['Dig'];DIG.data.foreach_set('value',np.clip((base-y-.02)/.12,0,1).astype(np.float32).ravel());_g=np.clip((base-y-.02)/.12,0,1).ravel();PIT.data.polygons.foreach_set('material_index',(_g[PF].max(1)<.02).astype(np.int32));PV[:,2]=y.ravel();PIT.data.vertices.foreach_set('co',PV.astype(np.float32).ravel());PIT.data.update()
     RAWPOOL.inputs[0].default_value=float(smooth(.425,.45,t))
     WAT.location.z=-1.41*(1-smooth(.455,.5,t));WAT.hide_render=t<.455
     LINE.outputs[0].default_value=7.4*float(np.clip((t-.385)/.055,0,1))
     for o,x,z,y,s in PUT:
         if y==.3 or (abs(x-11.6)<.01 and abs(z-8.9)<.01):k=float(smooth(.46+.0009*(x+19),.49+.0009*(x+19),t));o.scale=(s*max(k,1e-4),)*3;o.hide_render=k<=0
+    for o,s,x in WILD:
+        k=1-float(smooth(.052+.0006*(x+24),.066+.0006*(x+24),t)) if -o.location.y<9.6 and -21<x<15 else 1;o.scale=(s*max(k,1e-4),)*3;o.hide_render=k<=0
     for o,z,ta in FUR:o.hide_render=bool(t<ta or z>cut-.25)
     PANO.location=(0,0,0);PMIX.inputs[0].default_value=float(smooth(.835,.895,t))
     for o in CUR:o.hide_render=bool(t<.46 or -o.data.vertices[0].co.y>cut)
@@ -241,9 +244,9 @@ def state(t):
         nv=12 if nme=='bloom' else 4;u=v.reshape(-1,nv,3);k=smooth(0,1,np.clip((t-.455)/.045*1.5-(u[:,0,2]/6)*.5-(np.arange(len(u))%7)/7*.2,0,1))[:,None,None].copy()
         k[-u[:,0,1]>cut]=0;c0=u[:,:1];o.data.vertices.foreach_set('co',(c0+(u-c0)*k).astype(np.float32).ravel());o.data.update();o.hide_render=t<.455
     # evening
-    ev=float(smooth(.835,.895,t));mx.inputs[0].default_value=ev;m1.inputs['Rotation'].default_value=(0,0,math.radians(a1-172));m2.inputs['Rotation'].default_value=(0,0,math.radians(a2-118));n['Background'].inputs[1].default_value=.75*(1-ev)+.17*ev
-    for e in HZ:e.inputs[0].default_value=[.5*(1-ev)+.62*ev,.63*(1-ev)+.45*ev,.76*(1-ev)+.38*ev,1];e.inputs[1].default_value=.5*(1-ev)+.2*ev
-    PEM.inputs[1].default_value=1.15*(1-ev)+.62*ev;FILL.energy=95*float(smooth(.74,.785,t))*(1-float(smooth(.84,.89,t)));on=float(smooth(.845,.90,t))
+    ev=float(smooth(.835,.895,t));mx.inputs[0].default_value=ev;m1.inputs['Rotation'].default_value=(0,0,math.radians(a1-172));m2.inputs['Rotation'].default_value=(0,0,math.radians(a2+38));n['Background'].inputs[1].default_value=.75*(1-ev)+.40*ev
+    for e in HZ:e.inputs[0].default_value=[.5*(1-ev)+.62*ev,.63*(1-ev)+.45*ev,.76*(1-ev)+.38*ev,1];e.inputs[1].default_value=.5*(1-ev)+.42*ev
+    PEM.inputs[1].default_value=1.15*(1-ev)+1.9*ev;FILL.energy=95*float(max(smooth(.74,.785,t),.75*smooth(.575,.62,t)*(1-smooth(.68,.73,t))))*(1-float(smooth(.84,.89,t)));on=float(smooth(.845,.90,t))
     for L,p in LAMPS:L.energy=p*on*1.0;L.color=(1,.72,.46) if L.color[2]<.9 else L.color
     v=[pch(KT,[k[i] for k in K],t) for i in range(1,9)]
     ex,ez,ey,lx,lz,ly,fov,xp=v
@@ -262,6 +265,8 @@ def variant():
     if VA.get('eye'):
         ex,ez,ey=VA['eye'];lx,lz,ly=VA['look'];dx,dz=lx-ex,lz-ez;pit=math.degrees(math.atan2(ly-ey,math.hypot(dx,dz)));sp=9*math.tanh(pit/9);c.angle=math.radians(VA.get('fov',50))
         c.shift_y=math.tan(math.radians(sp))/(2*math.tan(c.angle/2));co.location=(ex,-ez,ey);PANO.location=co.location;co.rotation_euler=(math.pi/2+math.radians(pit-sp),0,math.atan2(-dx,-dz))
+    if 'q' in VA:
+        ro,bg,pe=VA['q'];m2.inputs['Rotation'].default_value=(0,0,math.radians(a2+ro));n['Background'].inputs[1].default_value=bg;PEM.inputs[1].default_value=pe
     if 'ev' in VA:S.view_settings.exposure=VA['ev']
     if _done:return
     _done.append(1);k=VA.get('kind')
@@ -275,7 +280,7 @@ def variant():
                 if o.hide_render:continue
                 n_=bpy.data.objects.new('k',o.data);col.objects.link(n_);n_.matrix_world=Matrix.Translation((ox,-oz,oy))@o.matrix_basis
                 if len(o.material_slots) and 'glass' in o.data.materials[0].name:n_.visible_shadow=o.visible_shadow
-S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.05 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
+S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.06 if spp<20 else .04 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
 S.render.resolution_x=W;S.render.resolution_y=Hh;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=92
 os.makedirs(outd,exist_ok=True)
 if VA.get('shots'):

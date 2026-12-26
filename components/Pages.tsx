@@ -75,6 +75,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
         <ol>{a.steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
       </section>
       <p className="cta"><a className="button" href={href(locale, { page: "contact" })}>{d.contactCta}</a></p>
+      <p className="muted small credit"><a href="https://creativecommons.org/licenses/by/4.0/">{a.credit}</a></p>
     </main>
   );
 }
