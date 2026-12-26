@@ -13,5 +13,7 @@ export type Project = { slug: string; name: string; kind: string; text: string; 
 export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, ...p[locale] }));
 /** rendered by scripts/projects.cjs */
 export const pictureOf = (slug: string) => `/projects/${slug}.webp`;
+/** the same picture for phones */
+export const smallOf = (src: string) => src.replace(/\.webp$/, "-small.webp");
 export const viewOf = (slug: string, i: number) => `/projects/${slug}${i ? `-${i + 1}` : ""}.webp`;
 export const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);

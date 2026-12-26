@@ -4,12 +4,13 @@ import { levelOf } from "@/lib/three/building";
 import { models } from "@/lib/three/projects";
 import { site, type Locale } from "@/site.config";
 import Elevation from "./Elevation";
+import Picture from "./Picture";
 
 /** A project picture that grows into the page it leads to (lib/motion/engine.ts, data-grow). */
 function Card({ p, locale, eager }: { p: Project; locale: Locale; eager?: boolean }) {
   return (
     <a className="card" href={href(locale, { page: "projects", slug: p.slug })} data-grow>
-      <span className="card-picture"><img src={pictureOf(p.slug)} alt="" width={1600} height={1200} loading={eager ? "eager" : "lazy"} decoding="async" /></span>
+      <span className="card-picture"><Picture src={pictureOf(p.slug)} alt="" eager={eager} /></span>
       <span className="card-name">{p.name}</span>
       <span className="muted">{p.kind}</span>
     </a>
@@ -35,22 +36,24 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
   const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, storeys], [d.facts.height, `${nf.format(+height.toFixed(1))} m`], [d.facts.area, `${nf.format(Math.round(area / 10) * 10)} m²`]];
   return (
     <main id="icerik">
-      <img className="hero" src={pictureOf(slug)} alt={p.text} width={1600} height={1200} fetchPriority="high" decoding="sync" />
+      <Picture className="hero" src={pictureOf(slug)} alt={p.text} hero />
       <div className="project">
         <div>
           <h1>{p.name}</h1>
           <p className="lead">{p.text}</p>
         </div>
+        <div>
         <dl>
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          <p className="muted small">{d.facts.note}</p>
         </dl>
+        <p className="muted small note">{d.facts.note}</p>
+        </div>
       </div>
       {views.slice(1).map((_, k) => (
         <div key={k} className={k % 2 ? "part part-left" : "part"}>
           <p>{p.body[k]}</p>
           <figure>
-            <img src={viewOf(slug, k + 1)} alt={p.captions[k]} width={1600} height={1200} loading="lazy" decoding="async" />
+            <Picture src={viewOf(slug, k + 1)} alt={p.captions[k]} />
             <figcaption className="muted small">{p.captions[k]}</figcaption>
           </figure>
         </div>
@@ -102,11 +105,13 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <button className="button" type="submit">{c.send}</button>
           <p className="result" role="status" data-result />
         </form>
+        <div>
         <dl>
           <div><dt>{c.emailLabel}</dt><dd>{site.contact.email}</dd></div>
           <div><dt>{c.phoneLabel}</dt><dd>{site.contact.phone}</dd></div>
-          <p className="muted small">{d.sampleContact}</p>
         </dl>
+        <p className="muted small note">{d.sampleContact}</p>
+        </div>
       </div>
     </main>
   );

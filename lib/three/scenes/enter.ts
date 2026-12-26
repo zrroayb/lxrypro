@@ -1,4 +1,4 @@
-import { Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "three";
+import { DataTexture, Mesh, MeshBasicMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader } from "three";
 import { levelOf, mainBuilding as b } from "../building";
 import { smooth } from "../curve";
 import { GALLERY as g } from "../interior";
@@ -28,8 +28,12 @@ export const enter: SceneModule = {
   pace: [[0, 0], [0.26, 0.34], [0.44, 0.45], [0.52, 0.6], [0.68, 0.69], [0.76, 0.84], [1, 1]],
   create({ scene, pictures, at, refresh, waiting, panes: spots }) {
     const shape = new PlaneGeometry(g.width, g.height), loader = new TextureLoader();
+    // stands in for the picture, so that its arrival needs no new shader
+    const blank = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+    blank.colorSpace = SRGBColorSpace;
+    blank.needsUpdate = true;
     const panes = g.xs.map((x, i) => {
-      const mesh = new Mesh(shape, new MeshBasicMaterial({ color: "#b9bfbe", toneMapped: false, fog: false }));
+      const mesh = new Mesh(shape, new MeshBasicMaterial({ map: blank, color: "#b9bfbe", toneMapped: false, fog: false }));
       mesh.position.set(x, y, g.z + 0.05);
       mesh.visible = false;
       scene.add(mesh);
@@ -49,7 +53,6 @@ export const enter: SceneModule = {
               const m = mesh.material as MeshBasicMaterial;
               m.map = map;
               m.color.set("#ffffff");
-              m.needsUpdate = true;
               refresh();
             }).catch(() => {})); // without a picture the pane stays plain glass
       }

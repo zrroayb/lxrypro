@@ -1,10 +1,10 @@
 import {
   BackSide, Color, CustomToneMapping, DirectionalLight, Fog, HemisphereLight, Mesh, PCFSoftShadowMap, PerspectiveCamera, Scene,
-  ShaderChunk, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
+  ShaderChunk, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer, type Texture,
 } from "three";
 import type { SceneColors } from "@/site.config";
 import { clamp, curve } from "./curve";
-import { createMaterials, env, sky } from "./materials";
+import { createMaterials, env, pause, sky } from "./materials";
 import { scenes } from "./scenes";
 import { intro, linePx } from "./scenes/opening";
 import type { CameraKey, LightKey, SceneModule } from "./types";
@@ -52,7 +52,8 @@ function grade() {
   );
 }
 
-export function createStage(o: StageOptions): Stage {
+/** Built in small steps and compiled in the background, so the page never freezes while the 3D gets ready. */
+export async function createStage(o: StageOptions): Promise<Stage> {
   grade();
   const library = o.library ?? scenes;
   const list = o.story.map((id) => {
@@ -70,7 +71,7 @@ export function createStage(o: StageOptions): Stage {
   const scene = new Scene();
   const fog = (scene.fog = new Fog("#dde1e0", 48, 235));
   const camera = new PerspectiveCamera(36, 1, 0.5, 1500);
-  const materials = createMaterials(o.colors, o.mobile);
+  const materials = await createMaterials(o.colors, o.mobile);
 
   const dome = new Mesh(
     new SphereGeometry(900, 40, 20),
@@ -108,10 +109,14 @@ gl_FragColor=vec4(c,1.);
 
   const panes: [number, number, number, number, number][] = [];
   const waiting: Promise<unknown>[] = [];
-  let time = -1, wanted = 0, dirty = true, shadows = true, active = true, width = 0, height = 0;
+  let time = -1, wanted = 0, dirty = true, shadows = true, moved = false, odd = false, active = true, width = 0, height = 0;
 
   // string the scenes together ------------------------------------------------
-  const updates = list.map((s, i) => s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g), pictures: o.pictures ?? [], refresh: () => void (dirty = true), waiting, panes }));
+  const updates: ReturnType<SceneModule["create"]>[] = [];
+  for (const [i, s] of list.entries()) {
+    updates.push(s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g), pictures: o.pictures ?? [], refresh: () => void (dirty = true), waiting, panes }));
+    await pause();
+  }
   const keys = <K extends { p: number }>(pick: (s: (typeof list)[number]) => K[]) => {
     const all = list.flatMap((s, i) => pick(s).map((k) => ({ ...k, p: k.p + i })));
     return all.filter((k, i) => !i || k.p > all[i - 1].p + 1e-6);
@@ -188,22 +193,34 @@ gl_FragColor=vec4(c,1.);
       env.uT.value = time;
       list.forEach((_, i) => updates[i](time, clamp(time - i)));
       light(time);
-      shadows = true;
+      moved = true;
     }
+    // phones draw the shadows anew on every second frame while the story moves
+    odd = !odd;
+    if (moved && (!o.mobile || o.fixedQuality || odd)) shadows = true;
     place(time);
     renderer.info.reset();
     renderer.shadowMap.needsUpdate = shadows;
     renderer.render(scene, camera);
-    dirty = shadows = false;
+    if (shadows) moved = false;
+    dirty = moved;
+    shadows = false;
   };
 
   // quality follows the measured frame rate -------------------------------------
-  let last = 0, run = 0, sum = 0;
+  let last = 0, run = 0, sum = 0, frozen = 0;
   const budget = o.mobile ? 30 : 19;
   const measure = (now: number) => {
     const d = now - last;
     last = now;
-    if (o.fixedQuality || d > 250) return void (run = sum = 0);
+    if (o.fixedQuality) return;
+    if (d > 250) {
+      // one long gap is a pause, several in a row are a device that cannot do it
+      run = sum = 0;
+      if (++frozen >= 4) o.onTooSlow?.();
+      return;
+    }
+    frozen = 0;
     sum += d;
     if (++run < 45) return;
     const avg = sum / run;
@@ -218,6 +235,38 @@ gl_FragColor=vec4(c,1.);
   const observer = new ResizeObserver(resize);
   observer.observe(o.host);
   resize();
+  // textures and shaders go to the GPU before the first frame, one by one
+  for (const m of Object.values(materials))
+    for (const key of ["map", "bumpMap"] as const) {
+      const map = (m as Partial<Record<typeof key, Texture | null>>)[key];
+      if (!map) continue;
+      renderer.initTexture(map);
+      await pause();
+    }
+  place(0);
+  light(0);
+  await renderer.compileAsync(scene, camera);
+  // first draw material by material (behind the still picture), so no single step is long
+  if (!o.fixedQuality) {
+    const groups = new Map<unknown, Mesh[]>();
+    scene.traverse((x) => {
+      const m = x as Mesh;
+      if (m.isMesh && m.visible) groups.set(m.material, [...(groups.get(m.material) ?? []), m]);
+    });
+    const all = [...groups.values()].flat();
+    all.forEach((m) => (m.visible = false));
+    renderer.setSize(16, 16, false);
+    for (const g of groups.values()) {
+      g.forEach((m) => (m.visible = true));
+      renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      g.forEach((m) => (m.visible = false));
+      await pause();
+    }
+    all.forEach((m) => (m.visible = true));
+    resize();
+  }
+
   renderer.domElement.addEventListener("webglcontextlost", () => o.onTooSlow?.(), { once: true });
 
   return {

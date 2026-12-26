@@ -37,6 +37,8 @@ declare global {
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
+/** phones get the smaller file, like <Picture> in components/Picture.tsx */
+const fitting = (src: string) => (window.matchMedia("(max-width: 767px)").matches ? src.replace(/(-small)?\.webp$/, "-small.webp") : src);
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 export function startMotion(deps: MotionDeps): Cleanup {
@@ -130,7 +132,7 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
     const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-grow]");
     if (!link || layer || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const own = $<HTMLImageElement>("img", link), stage = window.__stage, i = Number(link.dataset.pane ?? -1);
-    const src = own?.src ?? $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document)?.src;
+    const any = own ?? $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document), src = any && fitting(any.src);
     let from: { left: number; top: number; width: number; height: number } | null = own?.getBoundingClientRect() ?? null;
     if (!from && document.documentElement.classList.contains("live")) from = stage?.paneRect(i) ?? null;
     if (!from) from = $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document)?.getBoundingClientRect() ?? null;
@@ -267,7 +269,8 @@ function story(gsap: MotionDeps["gsap"], loadStage: MotionDeps["loadStage"], col
     try {
       const { createStage } = await loadStage();
       if (!alive) return;
-      const s = createStage({ host: host!, story: JSON.parse(el!.dataset.story!), colors, mobile, pictures: JSON.parse(el!.dataset.pictures ?? "[]"), fixedQuality: window.__forceGL, onTooSlow: still });
+      const s = await createStage({ host: host!, story: JSON.parse(el!.dataset.story!), colors, mobile, pictures: JSON.parse(el!.dataset.pictures ?? "[]").map(fitting), fixedQuality: window.__forceGL, onTooSlow: still });
+      if (!alive) return s.destroy();
       stage = window.__stage = s;
     } catch (err) {
       console.error(err);

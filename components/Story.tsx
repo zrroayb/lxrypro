@@ -1,6 +1,7 @@
 import { pictureOf, projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { scenePlan } from "@/lib/story";
+import Picture from "./Picture";
 import { site, type Locale } from "@/site.config";
 
 /** One picture per scene for visitors without the 3D; the first one also covers the wait for it. */
@@ -35,7 +36,7 @@ export default function Story({ locale }: { locale: Locale }) {
               )}
               {beats.map((b, k) => (
                 <div key={b.title} className="beat" data-beat={plan.beats[k].join(",")}>
-                  {b.picture && <img className="beat-picture" src={b.picture} alt={b.title} width={1600} height={1200} loading="lazy" decoding="async" />}
+                  {b.picture && <Picture className="beat-picture" src={b.picture} alt={b.title} />}
                   <h2>{b.title}</h2>
                   {b.kind && <p className="kind">{b.kind}</p>}
                   <p>{b.text}</p>

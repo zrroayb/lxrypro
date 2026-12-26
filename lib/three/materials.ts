@@ -311,7 +311,10 @@ const CUT = { side: DoubleSide, shadowSide: BackSide };
 const SKIN = { concrete: [concrete, 2.4], brick: [brick, 1.25], travertine: [travertine, 1.9], plaster: [plaster, 3] } as const;
 export type Skin = keyof typeof SKIN;
 
-export function createMaterials(c: SceneColors, mobile: boolean) {
+/** lets the browser answer taps and scrolling between two pieces of work */
+export const pause = () => new Promise<void>((ok) => setTimeout(ok));
+
+export async function createMaterials(c: SceneColors, mobile: boolean) {
   const [skin, skinSize] = SKIN[c.skin as Skin];
   const S = mobile ? 512 : 1024;
   const std = (canvas: HTMLCanvasElement | null, metres: number, bump: number, color: string, rough: number, o: Opts, extra = {}) =>
@@ -327,31 +330,32 @@ export function createMaterials(c: SceneColors, mobile: boolean) {
       o,
     );
   const earthC = earth(S, c.earth);
+  await pause();
   return {
     // parts of the kit
     concrete: std(concrete(S, c.concrete), 2.4, 1.2, "", 0.87, { kit: true, vary: true, cut: true }, CUT),
-    formwork: std(wood(S / 2, c.formwork), 1.25, 0, "", 0.75, { kit: true, cut: true }, CUT),
+    formwork: (await pause(), std(wood(S / 2, c.formwork), 1.25, 0, "", 0.75, { kit: true, cut: true }, CUT)),
     steel: std(null, 1, 0, c.steel, 0.5, { kit: true, cut: true }, { ...CUT, metalness: 0.3 }),
     rebar: std(null, 1, 0, c.rebar, 0.85, { kit: true, cut: true }, CUT),
-    dug: std(earthC, 6, 2.5, "", 1, { kit: true }),
+    dug: (await pause(), std(earthC, 6, 2.5, "", 1, { kit: true })),
     cabin: std(null, 1, 0, "#d9dcda", 0.6, { kit: true }),
     dark: std(null, 1, 0, "#59666a", 0.35, { kit: true }),
-    panel: std(skin(S, c.panel), skinSize, 1.3, "", 0.85, { kit: true, vary: true, cut: true }, CUT),
-    wood: std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, vary: true, cut: true }, CUT),
-    soffit: std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, cut: true, room: 0.5 }, CUT),
+    panel: (await pause(), std(skin(S, c.panel), skinSize, 1.3, "", 0.85, { kit: true, vary: true, cut: true }, CUT)),
+    wood: (await pause(), std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, vary: true, cut: true }, CUT)),
+    soffit: (await pause(), std(wood(S / 2, c.wood), 0.6, 0, "", 0.6, { kit: true, cut: true, room: 0.5 }, CUT)),
     metal: std(null, 1, 0, c.metal, 0.42, { kit: true, cut: true }, { ...CUT, metalness: 0.25 }),
     /** walls, furniture and everything else indoors; coloured per part */
     room: std(null, 1, 0, "#ffffff", 0.9, { kit: true, cut: true, room: 1.05 }, CUT),
-    tiles: std(paving(S, c.paving), 2.4, 0.8, "", 0.85, { kit: true }),
-    stone: std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, { kit: true }),
-    lawn: std(earth(S / 2, c.lawn), 5, 1.5, "", 1, { kit: true }),
+    tiles: (await pause(), std(paving(S, c.paving), 2.4, 0.8, "", 0.85, { kit: true })),
+    stone: (await pause(), std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, { kit: true })),
+    lawn: (await pause(), std(earth(S / 2, c.lawn), 5, 1.5, "", 1, { kit: true })),
     glass: glass(),
     // ordinary meshes
-    earth: std(earthC, 6, 2.5, "", 1, {}),
+    earth: (await pause(), std(earthC, 6, 2.5, "", 1, {})),
     field: std(earth(S / 2, c.field), 7, 1.5, "", 1, {}),
-    paving: std(paving(S, c.paving), 2.4, 0.8, "", 0.85, {}),
-    asphalt: std(earth(S / 2, c.asphalt), 3, 0.6, "", 0.95, {}),
-    kerb: std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, {}),
+    paving: (await pause(), std(paving(S, c.paving), 2.4, 0.8, "", 0.85, {})),
+    asphalt: (await pause(), std(earth(S / 2, c.asphalt), 3, 0.6, "", 0.95, {})),
+    kerb: (await pause(), std(concrete(S / 2, c.concrete), 2.4, 0, "", 0.9, {})),
     crane: std(null, 1, 0, "#dfe1de", 0.55, {}),
     city: std(null, 1, 0, c.city, 1, { city: true }),
     leaf: std(null, 1, 0, c.leaf, 0.8, {}, { side: DoubleSide }),
@@ -360,5 +364,5 @@ export function createMaterials(c: SceneColors, mobile: boolean) {
     drawing: new Color(c.drawing),
   };
 }
-export type Materials = ReturnType<typeof createMaterials>;
+export type Materials = Awaited<ReturnType<typeof createMaterials>>;
 export type KitMaterial = "concrete" | "formwork" | "steel" | "rebar" | "dug" | "cabin" | "dark" | "panel" | "wood" | "soffit" | "metal" | "room" | "tiles" | "stone" | "lawn" | "glass";
