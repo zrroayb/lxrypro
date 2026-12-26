@@ -4,6 +4,7 @@ import "../../globals.css";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { isLocale, t } from "@/lib/content";
+import { pageMeta } from "@/lib/seo";
 import { fontFaces, themeVars } from "@/lib/theme";
 import { locales, site } from "@/site.config";
 
@@ -17,14 +18,7 @@ type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const d = t(locale);
-  return {
-    metadataBase: new URL(site.url),
-    title: { default: `${site.name} · ${d.tagline}`, template: `%s · ${site.name}` },
-    description: d.description,
-    robots: { index: site.indexable, follow: site.indexable },
-    icons: { icon: "/favicon.svg" },
-  };
+  return pageMeta(locale);
 }
 
 // "live" = the 3D story may run; without it the page shows still pictures. Decided before first paint.

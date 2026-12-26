@@ -1,17 +1,25 @@
 import { t } from "@/lib/content";
+import { href, type Place } from "@/lib/paths";
 import { locales, site, type Locale } from "@/site.config";
 
-export default function Header({ locale, path = "" }: { locale: Locale; path?: string }) {
+export default function Header({ locale, place = {}, over }: { locale: Locale; place?: Place; /** lies on the picture below it */ over?: boolean }) {
   const d = t(locale), other = locales.find((l) => l !== locale);
+  const links = (
+    <>
+      {site.menu.map((page) => (
+        <a key={page} href={href(locale, { page })} aria-current={place.page === page ? "page" : undefined}>{d.menu[page]}</a>
+      ))}
+      {other && <a href={href(other, place)} hrefLang={other} lang={other}>{d.switchTo}</a>}
+    </>
+  );
   return (
-    <header className="head">
-      <a className="head-name" href={`/${locale}/`}>{site.name}</a>
-      <nav>
-        {site.menu.map((m) => (
-          <a key={m.key} href={`/${locale}/${m.path}`} aria-current={path === m.path ? "page" : undefined}>{d.menu[m.key]}</a>
-        ))}
-        {other && <a href={`/${other}/${path}`} hrefLang={other} lang={other}>{d.switchTo}</a>}
-      </nav>
+    <header className={over ? "head head-over" : "head"} data-head>
+      <a className="head-name" href={href(locale)}>{site.name}</a>
+      <nav className="head-wide" aria-label={d.menuOpen}>{links}</nav>
+      <details className="head-small" data-menu>
+        <summary><span>{d.menuOpen}</span><span>{d.menuClose}</span></summary>
+        <nav aria-label={d.menuOpen}>{links}</nav>
+      </details>
     </header>
   );
 }

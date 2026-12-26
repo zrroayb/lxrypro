@@ -1,17 +1,89 @@
 [
   {
     "slug": "avlu-konutlari",
-    "tr": { "name": "Avlu Konutları", "kind": "Konut", "text": "Tuğla cepheli iki blok, ortak bir avluya bakar. Her dairenin en az iki cephesi ve bir balkonu var." },
-    "en": { "name": "Avlu Homes", "kind": "Homes", "text": "Two brick blocks around a shared courtyard. Every home faces at least two sides and has a balcony." }
+    "tr": {
+      "name": "Avlu Konutları",
+      "kind": "Konut",
+      "text": "Tuğla cepheli iki blok, ortak bir avluya bakar. Her dairenin en az iki cephesi ve bir balkonu var.",
+      "body": [
+        "Büyük blok sokağa, alçak blok bahçeye paralel durur. Aralarındaki dar geçit avluya açılır; çocuk sesi caddeye değil, içeriye kalır.",
+        "Cephede tek bir tuğla var. Pencereler katlar arasında kaydırıldı, balkonlar köşelerden başlayıp ortaya doğru yer değiştirdi."
+      ],
+      "captions": [
+        "Geçitten büyük bloğa bakış",
+        "Köşe balkonları"
+      ]
+    },
+    "en": {
+      "name": "Avlu Homes",
+      "kind": "Homes",
+      "text": "Two brick blocks around a shared courtyard. Every home faces at least two sides and has a balcony.",
+      "body": [
+        "The taller block follows the street, the lower one the garden. A narrow passage between them opens to the courtyard, so the sound of children stays inside.",
+        "One single brick covers the facade. Windows shift from floor to floor, and the balconies move from the corners towards the middle."
+      ],
+      "captions": [
+        "The taller block seen from the passage",
+        "Corner balconies"
+      ]
+    }
   },
   {
     "slug": "yamac-evi",
-    "tr": { "name": "Yamaç Evi", "kind": "Villa", "text": "Taş zemin katın üstünde uzanan ahşap üst kat. Konsolun altında kalan gölge, evin yazlık odası olur." },
-    "en": { "name": "Yamaç House", "kind": "Villa", "text": "A timber upper floor reaches out over a stone base. The shade beneath it becomes the summer room." }
+    "tr": {
+      "name": "Yamaç Evi",
+      "kind": "Villa",
+      "text": "Taş zemin katın üstünde uzanan ahşap üst kat. Konsolun altında kalan gölge, evin yazlık odası olur.",
+      "body": [
+        "Konsolun altı ne içerisi ne dışarısıdır. Öğleden sonra gölgede kalan bu yer havuza iner.",
+        "Zemin kat traverten bir duvarla arkasını kapatır, önünü bahçeye açar. Üst kat ahşap bir kutu gibi bu duvarın üstüne oturur ve yedi metre dışarı uzanır."
+      ],
+      "captions": [
+        "Konsolun altı ve havuz",
+        "Bahçe cephesi"
+      ]
+    },
+    "en": {
+      "name": "Yamaç House",
+      "kind": "Villa",
+      "text": "A timber upper floor reaches out over a stone base. The shade beneath it becomes the summer room.",
+      "body": [
+        "Under the overhang you are neither inside nor outside. It is in shade all afternoon and leads down to the pool.",
+        "The ground floor turns its back with a travertine wall and opens to the garden. The upper floor sits on that wall like a timber box and reaches seven metres out."
+      ],
+      "captions": [
+        "Under the overhang, by the pool",
+        "Garden side"
+      ]
+    }
   },
   {
     "slug": "cadde-ofis",
-    "tr": { "name": "Cadde Ofis", "kind": "Ofis", "text": "Sekiz katlı bir çalışma binası. Dikey güneş kırıcılar camı gölgeler, üst katlar geri çekilip teras açar." },
-    "en": { "name": "Cadde Office", "kind": "Offices", "text": "Eight storeys for work. Vertical fins shade the glass, and the top floors step back to open terraces." }
+    "tr": {
+      "name": "Cadde Ofis",
+      "kind": "Ofis",
+      "text": "Sekiz katlı bir çalışma binası. Dikey güneş kırıcılar camı gölgeler, üst katlar geri çekilip teras açar.",
+      "body": [
+        "Zemin kat yüksek ve şeffaftır; cadde binanın içinden görünür. Üst katlarda metal kanatlar yandan gelen güneşi keser, karşıdan gelen ışığı bırakır.",
+        "Son iki kat geri çekilir. Kazanılan teras, toplantıların dışarı taşınabildiği yerdir."
+      ],
+      "captions": [
+        "Zemin kat ve cadde",
+        "Kanatlar ve geri çekilen katlar"
+      ]
+    },
+    "en": {
+      "name": "Cadde Office",
+      "kind": "Offices",
+      "text": "Eight storeys for work. Vertical fins shade the glass, and the top floors step back to open terraces.",
+      "body": [
+        "The ground floor is tall and transparent, so the street shows through the building. Above it, metal fins stop the sun from the side and let daylight in from the front.",
+        "The last two floors step back. The terrace they leave is where meetings can move outdoors."
+      ],
+      "captions": [
+        "Ground floor and street",
+        "Fins and the floors that step back"
+      ]
+    }
   }
 ]

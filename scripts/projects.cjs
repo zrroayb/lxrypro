@@ -31,13 +31,13 @@ const js = require("esbuild").buildSync({
   };
   const first = await open(), list = (await first.evaluate(() => window.list)).filter(([k]) => !only || k === only);
   await first.close();
-  await Promise.all(list.flatMap(([slug, n]) => Array.from({ length: n }, async (_, i) => {
+  await Promise.all(list.map(async ([slug, n]) => { for (let i = 0; i < n; i++) {
     const page = await open(), url = await page.evaluate(([k, v]) => window.shoot(k, v), [slug, i]);
     const file = path.join(DST, `${slug}${i ? `-${i + 1}` : ""}.webp`);
     fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
     console.log(path.basename(file), Math.round(fs.statSync(file).size / 1024) + " KB");
     await page.close();
-  })));
+  } }));
   await browser.close();
   web.close();
 })().catch((e) => (console.error(e), process.exit(1)));

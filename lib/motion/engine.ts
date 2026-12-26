@@ -4,6 +4,9 @@
  * Pages only carry data-attributes:
  *  data-story    the 3D story: [data-stage] sticks to the screen, [data-scene] are its chapters,
  *                [data-beat="in,out"] are texts shown in that scroll share of their chapter
+ *  data-grow     link to a project: its picture grows into the opening of that page
+ *  data-head     header that comes back when scrolling up
+ *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
  * Without WebGL, on weak devices and with "reduce motion", the "live" class is missing from <html>
@@ -48,9 +51,12 @@ export function startMotion(deps: MotionDeps): Cleanup {
 }
 
 function run({ gsap, ScrollTrigger, Lenis, loadStage, colors }: MotionDeps): Cleanup {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  gsap.registerPlugin(ScrollTrigger);
   const cleanups: Cleanup[] = [];
+  header(cleanups);
+  demoForm(cleanups);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
+  gsap.registerPlugin(ScrollTrigger);
+  grow(gsap, cleanups);
 
   const lenis = new Lenis({ lerp: 0.085, anchors: true });
   lenis.on("scroll", ScrollTrigger.update);
@@ -72,6 +78,90 @@ function run({ gsap, ScrollTrigger, Lenis, loadStage, colors }: MotionDeps): Cle
     gsap.ticker.remove(raf);
     lenis.destroy();
   };
+}
+
+function header(cleanups: Cleanup[]) {
+  const head = $("[data-head]"), menu = $<HTMLDetailsElement>("[data-menu]");
+  if (!head) return;
+  let last = window.scrollY, turn = last;
+  const scroll = () => {
+    const y = window.scrollY;
+    if (y > last !== last > turn) turn = last; // direction changed
+    if (y < 120) head.classList.remove("is-back");
+    else if (y < turn - 40) head.classList.add("is-back");
+    else if (y > turn + 10 && !menu?.open) head.classList.remove("is-back");
+    last = y;
+  };
+  const key = (e: KeyboardEvent) => {
+    if (e.key === "Escape" && menu?.open) {
+      menu.open = false;
+      $("summary", menu)?.focus();
+    }
+  };
+  window.addEventListener("scroll", scroll, { passive: true });
+  document.addEventListener("keydown", key);
+  cleanups.push(() => {
+    window.removeEventListener("scroll", scroll);
+    document.removeEventListener("keydown", key);
+  });
+}
+
+function demoForm(cleanups: Cleanup[]) {
+  const form = $<HTMLFormElement>("[data-demo-form]"), result = form && $("[data-result]", form);
+  if (!form || !result) return;
+  const submit = (e: Event) => {
+    e.preventDefault();
+    const bad = $$<HTMLInputElement>("input", form).filter((i) => {
+      const wrong = !i.checkValidity() || !i.value.trim();
+      i.setAttribute("aria-invalid", String(wrong));
+      return wrong;
+    });
+    result.textContent = (bad.length ? form.dataset.missing : form.dataset.sent) ?? "";
+    bad[0]?.focus();
+  };
+  form.addEventListener("submit", submit);
+  cleanups.push(() => form.removeEventListener("submit", submit));
+}
+
+/** The picture leaves its place, becomes the opening picture of the project page, then that page loads underneath the same picture. */
+function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
+  let layer: HTMLElement | null = null;
+  const click = (e: MouseEvent) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-grow]");
+    if (!link || layer || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const own = $<HTMLImageElement>("img", link), stage = window.__stage, i = Number(link.dataset.pane ?? -1);
+    const src = own?.src ?? $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document)?.src;
+    let from: { left: number; top: number; width: number; height: number } | null = own?.getBoundingClientRect() ?? null;
+    if (!from && document.documentElement.classList.contains("live")) from = stage?.paneRect(i) ?? null;
+    if (!from) from = $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document)?.getBoundingClientRect() ?? null;
+    if (!src || !from || from.width < 1) return;
+    e.preventDefault();
+    const to = link.href, go = () => window.location.assign(to);
+    layer = document.createElement("div");
+    layer.className = "grow";
+    const img = new Image();
+    img.src = src;
+    img.alt = "";
+    img.className = "hero";
+    layer.append(img);
+    document.body.append(layer);
+    const end = img.getBoundingClientRect();
+    gsap.timeline({ onComplete: go })
+      .fromTo(layer, { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: getComputedStyle(document.documentElement).backgroundColor, duration: 0.5, ease: "none" }, 0)
+      .fromTo(img, { left: from.left, top: from.top, width: from.width, height: from.height }, { left: end.left, top: end.top, width: end.width, height: end.height, duration: 0.95, ease: "power3.inOut" }, 0);
+  };
+  // coming back with the browser's back button shows the page as it was left
+  const show = () => {
+    layer?.remove();
+    layer = null;
+  };
+  document.addEventListener("click", click);
+  window.addEventListener("pageshow", show);
+  cleanups.push(() => {
+    show();
+    document.removeEventListener("click", click);
+    window.removeEventListener("pageshow", show);
+  });
 }
 
 /** A software renderer counts as a weak device: it would show the 3D as a slide show. */
@@ -109,6 +199,7 @@ function story(gsap: MotionDeps["gsap"], loadStage: MotionDeps["loadStage"], col
     }),
   }));
   const total = chapters.reduce((s, c) => s + c.length, 0);
+  const paneLink = $<HTMLAnchorElement>("[data-pane-link]", el), links = $$<HTMLAnchorElement>("a[data-pane]", el);
   const title = $("[data-title]", el), hint = $("[data-hint]", el);
 
   // texts stand still; they only fade, and never two at once
@@ -142,7 +233,26 @@ function story(gsap: MotionDeps["gsap"], loadStage: MotionDeps["loadStage"], col
     if (hint) hint.style.opacity = String(1 - clamp(start / 0.15));
     stage?.scrollTo(i, share);
     stage?.tick(performance.now());
+    if (paneLink) {
+      // the framed picture itself can be clicked while its text is on screen
+      const n = links.findIndex((a) => a.closest("[data-beat]")?.classList.contains("is-on")), r = n < 0 ? null : stage?.paneRect(n);
+      paneLink.style.display = r ? "block" : "none";
+      if (r) {
+        Object.assign(paneLink.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+        if (paneLink.dataset.for !== String(n)) {
+          paneLink.dataset.for = String(n);
+          paneLink.href = links[n].href;
+        }
+      }
+    }
   }
+  const viaPane = (e: MouseEvent) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    links[Number(paneLink!.dataset.for)]?.click();
+  };
+  paneLink?.addEventListener("click", viaPane);
+  cleanups.push(() => paneLink?.removeEventListener("click", viaPane));
   gsap.ticker.add(frame);
   cleanups.push(() => {
     alive = false;

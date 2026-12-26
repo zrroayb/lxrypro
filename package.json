@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "npx serve out",
     "stills": "node scripts/stills.cjs",
-    "projects": "node scripts/projects.cjs"
+    "projects": "node scripts/projects.cjs",
+    "share": "node scripts/share.cjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

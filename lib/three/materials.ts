@@ -227,7 +227,7 @@ float ov=openSky(vB);${o.room ? "ov=max(ov,uRoom);" : ""}reflectedLight.indirect
       .replace(
         "#include <emissivemap_fragment>",
         `#include <emissivemap_fragment>
-${o.room ? `totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.66,.36)*roomLit(vB)*${o.room.toFixed(2)};` : o.city ? "totalEmissiveRadiance+=vec3(1.,.7,.4)*nightWin*uNight*.3;" : "{vec2 q=min(vB.xz-uPlanB.xz,uPlanA.yw-vB.xz);float dd=max(0.,-min(q.x,q.y));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.62,.32)*uNight*.85*exp(-dd*.42)*(1.-smoothstep(1.,5.5,vB.y));}"}`,
+${o.room ? `totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.75,.52)*roomLit(vB)*${o.room.toFixed(2)};` : o.city ? "totalEmissiveRadiance+=vec3(1.,.7,.4)*nightWin*uNight*.3;" : "{vec2 q=min(vB.xz-uPlanB.xz,uPlanA.yw-vB.xz);float dd=max(0.,-min(q.x,q.y));totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.62,.32)*uNight*.85*exp(-dd*.42)*(1.-smoothstep(1.,5.5,vB.y));}"}`,
       );
     if (o.cut)
       s.fragmentShader = s.fragmentShader

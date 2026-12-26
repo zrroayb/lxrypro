@@ -8,7 +8,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} over />
       <main id="icerik"><Story locale={locale} /></main>
     </>
   );

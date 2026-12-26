@@ -1,4 +1,5 @@
 import { pictureOf, projects, t } from "@/lib/content";
+import { href } from "@/lib/paths";
 import { scenePlan } from "@/lib/story";
 import { site, type Locale } from "@/site.config";
 
@@ -21,7 +22,7 @@ export default function Story({ locale }: { locale: Locale }) {
         <div className="stage" data-stage aria-hidden="true" />
         {site.story.map(({ scene, length }, i) => {
           const text = d.story[scene], plan = scenePlan[scene];
-          const beats = plan.projects ? work.slice(0, 3).map((p) => ({ title: p.name, text: p.text, kind: p.kind, picture: pictureOf(p.slug) })) : text.beats.map((b) => ({ ...b, kind: "", picture: "" }));
+          const beats = plan.projects ? work.slice(0, 3).map((p) => ({ title: p.name, text: p.text, kind: p.kind, picture: pictureOf(p.slug), link: href(locale, { page: "projects", slug: p.slug }) })) : text.beats.map((b) => ({ ...b, kind: "", picture: "", link: "" }));
           return (
             <article key={scene} className={plan.projects ? "chapter chapter-projects" : "chapter"} data-scene={scene} data-length={length}>
               <Still name={scene} alt={text.alt} className="still" />
@@ -38,6 +39,7 @@ export default function Story({ locale }: { locale: Locale }) {
                   <h2>{b.title}</h2>
                   {b.kind && <p className="kind">{b.kind}</p>}
                   <p>{b.text}</p>
+                  {b.link && <p><a className="more" href={b.link} data-grow data-pane={k}>{d.more}</a></p>}
                   {plan.contact && (
                     <p className="contact">
                       {site.contact.email}
@@ -46,11 +48,14 @@ export default function Story({ locale }: { locale: Locale }) {
                       <small>{d.sampleContact}</small>
                     </p>
                   )}
+                  {plan.contact && <p><a className="button" href={href(locale, { page: "contact" })}>{d.contactCta}</a></p>}
                 </div>
               ))}
             </article>
           );
         })}
+        {/* lies over the framed picture in the 3D, see lib/motion/engine.ts */}
+        <a className="pane" data-pane-link tabIndex={-1} aria-hidden="true" href={href(locale, { page: "projects" })} />
       </div>
     </section>
   );

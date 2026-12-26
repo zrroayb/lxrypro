@@ -32,8 +32,14 @@ export const site = {
     text: { family: "Archivo, Arial, sans-serif", weight: 400 },
   },
 
-  /** menü: path, dil kökünden sonra gelir; etiketler content/<dil>.json içinde "menu" altında */
-  menu: [] as { key: string; path: string }[],
+  /** sayfa adresleri, dile göre */
+  pages: {
+    projects: { tr: "projeler", en: "projects" },
+    about: { tr: "hakkimizda", en: "about" },
+    contact: { tr: "iletisim", en: "contact" },
+  },
+  /** menü sırası; etiketler content/<dil>.json içinde "menu" altında */
+  menu: ["projects", "about", "contact"] as ("projects" | "about" | "contact")[],
 
   /** örnek iletişim bilgisi: gerçek değildir */
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
@@ -72,4 +78,5 @@ export const site = {
   },
 };
 
+export type PageKey = keyof typeof site.pages;
 export type SceneColors = typeof site.scene;

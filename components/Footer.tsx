@@ -1,11 +1,14 @@
 import { t } from "@/lib/content";
+import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 
 export default function Footer({ locale }: { locale: Locale }) {
+  const d = t(locale);
   return (
     <footer className="foot">
-      <span>{site.name}</span>
-      <p>{t(locale).demo}</p>
+      <a className="foot-name" href={href(locale)}>{site.name}</a>
+      <nav>{site.menu.map((page) => <a key={page} href={href(locale, { page })}>{d.menu[page]}</a>)}</nav>
+      <p>{d.demo}</p>
     </footer>
   );
 }

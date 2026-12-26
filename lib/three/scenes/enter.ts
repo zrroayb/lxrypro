@@ -26,13 +26,14 @@ export const enter: SceneModule = {
     { p: 1, sunAz: -58, sunEl: 8, sun: "#ffc596", sunI: 2.2, top: "#4f7089", horizon: "#dcc6b0", glow: "#b0784c", sky: 1.5, exposure: 1.12 },
   ],
   pace: [[0, 0], [0.26, 0.34], [0.44, 0.45], [0.52, 0.6], [0.68, 0.69], [0.76, 0.84], [1, 1]],
-  create({ scene, pictures, at, refresh, waiting }) {
+  create({ scene, pictures, at, refresh, waiting, panes: spots }) {
     const shape = new PlaneGeometry(g.width, g.height), loader = new TextureLoader();
     const panes = g.xs.map((x, i) => {
       const mesh = new Mesh(shape, new MeshBasicMaterial({ color: "#b9bfbe", toneMapped: false, fog: false }));
       mesh.position.set(x, y, g.z + 0.05);
       mesh.visible = false;
       scene.add(mesh);
+      spots.push([x - g.width / 2, x + g.width / 2, y - g.height / 2, y + g.height / 2, g.z + 0.05]);
       return { mesh, src: pictures[i] as string | undefined };
     });
     let asked = false;

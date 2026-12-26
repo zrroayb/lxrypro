@@ -5,7 +5,11 @@
   "switchTo": "English",
   "skip": "İçeriğe geç",
   "scrollHint": "Kaydırın, bina yükselsin",
-  "menu": {},
+  "menu": {
+    "projects": "Projeler",
+    "about": "Hakkımızda",
+    "contact": "İletişim"
+  },
   "story": {
     "opening": {
       "alt": "Gün doğumunda boş bir arsa; zeminde kırmızı aks çizgileri ve yapılacak binanın ince çizimi",
@@ -72,5 +76,78 @@
       ]
     }
   },
-  "sampleContact": "Örnek iletişim bilgisi"
+  "sampleContact": "Örnek iletişim bilgisi",
+  "menuOpen": "Menü",
+  "more": "Projeyi incele",
+  "next": "Sıradaki proje",
+  "contactCta": "İletişime geçin",
+  "projectsPage": {
+    "title": "Projeler",
+    "lead": "Üç hayali yapı. Üçü de ana sayfadaki binayla aynı parçalardan kuruldu; plan, malzeme ve ışık değişti."
+  },
+  "facts": {
+    "kind": "Tür",
+    "storeys": "Kat",
+    "height": "Yükseklik",
+    "area": "Toplam döşeme",
+    "note": "Ölçüler projenin 3D modelinden hesaplandı.",
+    "elevation": "Ön cephe"
+  },
+  "aboutPage": {
+    "title": "Hakkımızda",
+    "lead": "Revakta, İstanbul'da konut, villa ve ofis yapan butik bir inşaat firması olarak kurgulandı.",
+    "text": [
+      "Revak, bir yapının sokağa açılan sütunlu, gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık: çizim masası ile şantiye arasındaki geçişi yönetiyoruz.",
+      "Aynı anda az sayıda iş yürütürüz. Böylece projeyi çizen, keşfi çıkaran ve sahada duran kişi birbirini tanır."
+    ],
+    "stepsTitle": "Bir yapı nasıl ilerler",
+    "steps": [
+      {
+        "title": "Arsa ve zemin",
+        "text": "İmar durumuna, komşu yapılara ve zemin etüdüne bakarız. Yapılamayacak olanı da bu aşamada söyleriz."
+      },
+      {
+        "title": "Proje ve keşif",
+        "text": "Mimari, statik ve tesisat tek dosyada birleşir. Metraj bu dosyadan çıkar, fiyat metrajdan."
+      },
+      {
+        "title": "Kaba yapı",
+        "text": "Temel, kolon, döşeme. Her döküm öncesi donatı kontrol edilir, fotoğrafı size gelir."
+      },
+      {
+        "title": "Cephe ve ince iş",
+        "text": "Onayladığınız numune sahada durur, gelen her panel onunla karşılaştırılır."
+      },
+      {
+        "title": "Teslim",
+        "text": "Daireyi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
+      }
+    ]
+  },
+  "contactPage": {
+    "title": "İletişim",
+    "lead": "Arsanızı ya da yapmak istediğiniz binayı birkaç cümleyle anlatın.",
+    "formNote": "Bu bir demo formudur. Yazdıklarınız hiçbir yere gönderilmez ve saklanmaz.",
+    "name": "Ad soyad",
+    "email": "E-posta",
+    "kind": "Ne yapmak istiyorsunuz?",
+    "kinds": [
+      "Konut",
+      "Villa",
+      "Ofis",
+      "Henüz karar vermedim"
+    ],
+    "message": "Arsa ve proje",
+    "send": "Formu dene",
+    "sent": "Form çalışıyor. Demo olduğu için hiçbir şey gönderilmedi.",
+    "missing": "Adınızı ve geçerli bir e-posta adresi yazın.",
+    "emailLabel": "E-posta",
+    "phoneLabel": "Telefon"
+  },
+  "notFound": {
+    "title": "Bu kat çizimde yok",
+    "text": "Aradığınız sayfa taşınmış ya da hiç yapılmamış olabilir.",
+    "home": "Ana sayfaya dön"
+  },
+  "menuClose": "Kapat"
 }

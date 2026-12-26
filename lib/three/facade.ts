@@ -61,7 +61,7 @@ export function buildFacade(k: Kit, b: BuildingSpec, f: FacadeSpec, t?: [number,
     };
     const wall = (u0: number, u1: number, v0: number, v1: number, a: Motion) => {
       box("panel", u0, u1, v0, v1, -0.26, -0.03, a);
-      box("room", u0, u1, v0, v1, -0.3, -0.26, { ...a, tint: "#e6e2da" });
+      box("room", Math.max(u0, 0.06), Math.min(u1, length - 0.06), v0, v1, -0.3, -0.26, { ...a, tint: "#e6e2da" });
     };
 
     [...pattern].forEach((c, i) => {
@@ -108,6 +108,9 @@ export function buildFacade(k: Kit, b: BuildingSpec, f: FacadeSpec, t?: [number,
     k.box("soffit", s.x0 + 0.31, y1 - 0.04, s.z0 + 0.31, s.x1 - 0.31, y1, s.z1 - 0.31, a);
     const up = b.storeys[i + 1];
     if (up) {
+      // a storey that reaches further out than the one below brings its own piece of floor
+      if (up.x0 < s.x0 - 0.3) k.box("concrete", up.x0, y1, up.z0, s.x0, y1 + b.slab, up.z1, a);
+      if (up.x1 > s.x1 + 0.3) k.box("concrete", s.x1, y1, up.z0, up.x1, y1 + b.slab, up.z1, a);
       if (up.x0 < s.x0 - 0.3) k.box("soffit", up.x0 + 0.05, y1 - 0.04, up.z0 + 0.05, s.x0 - 0.03, y1, up.z1 - 0.05, a);
       if (up.x1 > s.x1 + 0.3) k.box("soffit", s.x1 + 0.03, y1 - 0.04, up.z0 + 0.05, up.x1 - 0.05, y1, up.z1 - 0.05, a);
     }

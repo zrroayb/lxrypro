@@ -17,6 +17,8 @@ const pit = (b: { x0: number; x1: number; z0: number; z1: number }) => ({ x0: b.
 const plate = (height: number, x0: number, x1: number, z0: number, z1: number) => ({ height, x0, x1, z0, z1, shift: 0 });
 const day: Omit<LightKey, "p"> = { sunAz: -38, sunEl: 34, sun: "#ffeeda", sunI: 3.4, top: "#6d96b4", horizon: "#e8e6df", glow: "#4a3d30", sky: 1.65, exposure: 1.06 };
 
+const dusk: Omit<LightKey, "p"> = { ...day, sunAz: -96, sunEl: 3, sun: "#ff9d62", sunI: 0.6, top: "#2b4552", horizon: "#949a98", glow: "#6b5230", sky: 1.05, exposure: 1.16 };
+
 const court = plate(3.3, -13, 2, -6, 4), wing = plate(3.3, 5, 14, -13, 9);
 const house = plate(3.3, -4, 9, -5, 3.4);
 const tower = plate(3.7, -10, 8, -7, 6);
@@ -34,7 +36,11 @@ export const models: Record<string, ProjectModel> = {
         f: { front: ["NGGNPN", "NBBPNN", "NNPBBN"], back: ["PNPNPN"], left: ["PNPNPNNGGNPNPN", "NPBBNPNNPBBPNN", "PNNPBBNPNPNNPN"], right: ["PNPNPNPNPNPNPN"] },
       },
     ],
-    views: [{ camera: { az: -26, el: 7, r: 47, y: 7.6, x: 1.5, side: 0 }, light: day }],
+    views: [
+      { camera: { az: -26, el: 7, r: 47, y: 7.6, x: 1.5, side: 0 }, light: day },
+      { camera: { az: 3, el: -4, r: 30, y: 6.2, x: 1, z: 0, side: 0 }, light: { ...day, sunAz: 30, sunEl: 40 } },
+      { camera: { az: -46, el: -8, r: 17, y: 9.6, x: -11, z: 3, side: 0 }, light: day },
+    ],
     garden(g) {
       g.box("lawn", -27, 0, -17, 27, 0.09, 17);
       g.box("tiles", 2, 0, -14, 5, 0.12, 17);
@@ -53,7 +59,11 @@ export const models: Record<string, ProjectModel> = {
         f: { front: ["GGGGGGPPP", "WWGGGGGGGWW"], back: ["PNPPNPPNP", "WNWWNWWNWWW"], left: ["GGPPP", "GGGWW"], right: ["PNPPP", "WNWWN"] },
       },
     ],
-    views: [{ camera: { az: -33, el: 5, r: 34, y: 3.5, x: -1.2, side: 0 }, light: { ...day, sunAz: -62, sunEl: 17, sun: "#ffd2a0", horizon: "#efdcc4", glow: "#b0794a", sky: 1.55 } }],
+    views: [
+      { camera: { az: -33, el: 5, r: 34, y: 3.5, x: -1.2, side: 0 }, light: { ...day, sunAz: -62, sunEl: 17, sun: "#ffd2a0", horizon: "#efdcc4", glow: "#b0794a", sky: 1.55 } },
+      { camera: { az: -28, el: 0, r: 17.5, y: 2.5, x: -5.6, z: 1, side: 0 }, light: { ...day, sunAz: -20, sunEl: 26, sun: "#ffdcb4" } },
+      { camera: { az: 14, el: 1, r: 27, y: 3.4, x: 0, z: 0, side: 0 }, light: { ...day, sunAz: -30, sunEl: 30 } },
+    ],
     garden(g) {
       g.box("lawn", -27, 0, -17, 27, 0.09, 17);
       g.box("tiles", -13, 0, -5.5, 10.5, 0.3, 5.6);
@@ -77,7 +87,11 @@ export const models: Record<string, ProjectModel> = {
         f: { front: ["GGGGGGGGGGGG", "FFFFFFFFFFFF", "FFFFFFFFFFFF", "FFFFFFFFFFFF", "FFFFFFFFFFFF", "FFFFFFFFFFFF", "FFFFFFFFF", "GGGGGGGGG"], back: ["PNPNPNPNPN"], left: ["GGGGPPPP", "FFFFFFFF"], right: ["GGGGPPPP", "PNPNPNGG"], fins: "metal" },
       },
     ],
-    views: [{ camera: { az: 32, el: -3, r: 60, y: 14, x: -1, side: 0 }, light: { ...day, sunAz: -96, sunEl: 3, sun: "#ff9d62", sunI: 0.6, top: "#2b4552", horizon: "#949a98", glow: "#6b5230", sky: 1.05, exposure: 1.16 }, night: 0.85 }],
+    views: [
+      { camera: { az: 32, el: -3, r: 60, y: 14, x: -1, side: 0 }, light: dusk, night: 0.85 },
+      { camera: { az: -24, el: 0, r: 25, y: 3.4, x: -1, z: 4, side: 0 }, light: dusk, night: 0.95 },
+      { camera: { az: 34, el: -12, r: 34, y: 20, x: 1, z: 2, side: 0 }, light: { ...day, sunAz: 62, sunEl: 32 } },
+    ],
     garden(g) {
       g.box("tiles", -27, 0, -17, 27, 0.12, 17);
       for (const x of [-9, 4]) {

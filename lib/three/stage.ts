@@ -1,6 +1,6 @@
 import {
   BackSide, Color, CustomToneMapping, DirectionalLight, Fog, HemisphereLight, Mesh, PCFSoftShadowMap, PerspectiveCamera, Scene,
-  ShaderChunk, ShaderMaterial, SphereGeometry, WebGLRenderer,
+  ShaderChunk, ShaderMaterial, SphereGeometry, Vector3, WebGLRenderer,
 } from "three";
 import type { SceneColors } from "@/site.config";
 import { clamp, curve } from "./curve";
@@ -31,6 +31,8 @@ export type Stage = {
   setActive: (on: boolean) => void;
   tick: (now: number) => void;
   renderNow: () => void;
+  /** where a gallery picture is on screen, in CSS pixels of the stage */
+  paneRect: (i: number) => { left: number; top: number; width: number; height: number } | null;
   /** resolves when every requested picture is there */
   settled: () => Promise<unknown>;
   stats: () => { calls: number; triangles: number; tier: number };
@@ -104,11 +106,12 @@ gl_FragColor=vec4(c,1.);
   sun.target.position.set(0, 7, 0);
   scene.add(sun, sun.target, fill);
 
+  const panes: [number, number, number, number, number][] = [];
   const waiting: Promise<unknown>[] = [];
   let time = -1, wanted = 0, dirty = true, shadows = true, active = true, width = 0, height = 0;
 
   // string the scenes together ------------------------------------------------
-  const updates = list.map((s, i) => s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g), pictures: o.pictures ?? [], refresh: () => void (dirty = true), waiting }));
+  const updates = list.map((s, i) => s.create({ scene, colors: o.colors, materials, mobile: o.mobile, at: (p) => i + p, add: (g) => scene.add(g), pictures: o.pictures ?? [], refresh: () => void (dirty = true), waiting, panes }));
   const keys = <K extends { p: number }>(pick: (s: (typeof list)[number]) => K[]) => {
     const all = list.flatMap((s, i) => pick(s).map((k) => ({ ...k, p: k.p + i })));
     return all.filter((k, i) => !i || k.p > all[i - 1].p + 1e-6);
@@ -257,6 +260,12 @@ gl_FragColor=vec4(c,1.);
       draw();
     },
     renderNow: draw,
+    paneRect(i) {
+      if (!panes[i]) return null;
+      const [x0, x1, y0, y1, z] = panes[i], a = new Vector3(x0, y1, z).project(camera), b = new Vector3(x1, y0, z).project(camera);
+      const left = ((a.x + 1) / 2) * width, top = ((1 - a.y) / 2) * height;
+      return { left, top, width: ((b.x + 1) / 2) * width - left, height: ((1 - b.y) / 2) * height - top };
+    },
     settled: () => Promise.all(waiting),
     stats: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, tier }),
     destroy() {

@@ -5,7 +5,11 @@
   "switchTo": "Türkçe",
   "skip": "Skip to content",
   "scrollHint": "Scroll to raise the building",
-  "menu": {},
+  "menu": {
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
   "story": {
     "opening": {
       "alt": "An empty plot at sunrise, with red setting-out lines on the ground and a fine drawing of the building to come",
@@ -72,5 +76,78 @@
       ]
     }
   },
-  "sampleContact": "Sample contact details"
+  "sampleContact": "Sample contact details",
+  "menuOpen": "Menu",
+  "more": "View project",
+  "next": "Next project",
+  "contactCta": "Get in touch",
+  "projectsPage": {
+    "title": "Projects",
+    "lead": "Three fictional buildings. All three use the same parts as the building on the home page, with a different plan, material and light."
+  },
+  "facts": {
+    "kind": "Type",
+    "storeys": "Storeys",
+    "height": "Height",
+    "area": "Total floor area",
+    "note": "Measured from the project's 3D model.",
+    "elevation": "Street elevation"
+  },
+  "aboutPage": {
+    "title": "About",
+    "lead": "Revakta was imagined as a boutique construction company building homes, villas and offices in Istanbul.",
+    "text": [
+      "A revak is the shaded, columned front of a building, where inside meets outside. That is where our name comes from: we look after the passage from drawing board to building site.",
+      "We run only a few jobs at a time. The people who draw the project, price it and stand on site all know each other."
+    ],
+    "stepsTitle": "How a building moves forward",
+    "steps": [
+      {
+        "title": "Plot and ground",
+        "text": "We look at zoning, neighbouring buildings and the soil survey. This is also when we say what cannot be built."
+      },
+      {
+        "title": "Design and costs",
+        "text": "Architecture, structure and services come together in one file. Quantities come from that file, prices from the quantities."
+      },
+      {
+        "title": "Structure",
+        "text": "Raft, columns, slabs. Steel is checked before every pour, and you get the photograph."
+      },
+      {
+        "title": "Facade and finishes",
+        "text": "The sample you approved stays on site, and every panel that arrives is held against it."
+      },
+      {
+        "title": "Handover",
+        "text": "We walk through the rooms together and write the snag list together. The job is done when that list is closed."
+      }
+    ]
+  },
+  "contactPage": {
+    "title": "Contact",
+    "lead": "Tell us about your plot or the building you have in mind in a few sentences.",
+    "formNote": "This is a demo form. Nothing you type is sent or stored.",
+    "name": "Full name",
+    "email": "Email",
+    "kind": "What would you like to build?",
+    "kinds": [
+      "Homes",
+      "A villa",
+      "Offices",
+      "Not decided yet"
+    ],
+    "message": "Plot and project",
+    "send": "Try the form",
+    "sent": "The form works. As this is a demo, nothing was sent.",
+    "missing": "Please enter your name and a valid email address.",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone"
+  },
+  "notFound": {
+    "title": "This floor is not in the drawings",
+    "text": "The page may have moved, or was never built.",
+    "home": "Back to the home page"
+  },
+  "menuClose": "Close"
 }

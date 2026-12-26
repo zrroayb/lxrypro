@@ -50,6 +50,8 @@ export type SceneContext = {
   refresh: () => void;
   /** pictures still loading; stills and recordings wait for them */
   waiting: Promise<unknown>[];
+  /** corners of clickable pictures: [x0, x1, y0, y1, z] in metres */
+  panes: [number, number, number, number, number][];
 };
 
 /**
