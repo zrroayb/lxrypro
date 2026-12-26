@@ -8,7 +8,9 @@
     "start": "npx serve out",
     "stills": "node scripts/stills.cjs",
     "projects": "node scripts/projects.cjs",
-    "share": "node scripts/share.cjs"
+    "share": "node scripts/share.cjs",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -26,6 +28,7 @@
     "esbuild": "^0.25.12",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
   }
 }
