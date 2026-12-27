@@ -15,13 +15,12 @@ export const site = {
   /** demo sitede false; gerçek firmada true yapın, arama motorlarına açılır */
   indexable: false,
 
+  /** ilk gelen ziyaretçinin gördüğü hâl; ziyaretçi başlıktaki düğmeyle değiştirir, seçimi hatırlanır */
+  firstMode: "night" as "day" | "night",
+  /** gündüz ve gece renkleri; "onPicture" görsellerin üstündeki yazı, ikisinde de açık kalır */
   colors: {
-    paper: "#181310", // zemin: akşam, sıcak koyu
-    ink: "#efe5d8", // yazı: kireç
-    muted: "#b5a595",
-    line: "#43382f",
-    accent: "#c92d18",
-    onAccent: "#ffffff",
+    day: { paper: "#e6dfd3", ink: "#231b15", muted: "#675a4d", line: "#c3b7a5", accent: "#b82a16", onAccent: "#ffffff", onPicture: "#f3ece1" },
+    night: { paper: "#0b0e14", ink: "#e9ebef", muted: "#9ca4b3", line: "#29303d", accent: "#d63c26", onAccent: "#ffffff", onPicture: "#eef0f4" },
   },
 
   fonts: {
@@ -64,7 +63,10 @@ export const site = {
     show: { frames: 43, rest: 21, step: 10.5, sheet: [5, 22] },
     /** kat kat açılan ev: public/koleksiyon/kat; ratio görselin en/boy oranı, lift zemin, üst kat ve çatının ne kadar kalktığı (ev genişliğine oranla) */
     floors: { frames: 15, ratio: 1200 / 888, lift: [0, 0.17, 0.33] },
-    end: "gece",
+    /** cephe seçimi: public/koleksiyon/cephe/<duvar>-<ahşap>[-ay].webp ve ornek-<ad>.webp; adları content içinde aynı sırayla */
+    facade: { walls: ["beyaz", "toprak", "tas"], timbers: ["ceviz", "mese", "mavi"] },
+    /** son bölümün görseli: public/home/<ad>.webp gündüz, <ad>-gece.webp gece */
+    end: "son",
   },
 };
 

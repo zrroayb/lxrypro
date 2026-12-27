@@ -387,6 +387,7 @@ def dilim(p,ax=1.85,az=.95):
         q=1-float(smooth(.09*k,.55+.09*k,p));e.location=((k-1.7)*ax*q,0,(.55+az*k)*q)
 DSRC=[];USED=[]
 SKY=[]
+AYI=[]
 def gun(h):
     """time of day, 0 sunrise .. 1 night: a physical sky lights the house, the bay photo and the lamps follow"""
     if not SKY:
@@ -409,6 +410,10 @@ def gun(h):
     for e in HZ:e.inputs[0].default_value=[.5+.14*lo,.6-.12*lo,.74-.34*lo,1];e.inputs[1].default_value=.42-.2*lo-.1*ni
     on=float(smooth(.78,.93,h)) if h>.4 else 1-float(smooth(-.02,.08,h));FILL.energy=0
     for L,p in LAMPS:L.energy=p*on
+    if VA.get('ay'):      # gece hâli: yandan gelen soğuk ay ışığı
+        if not AYI:
+            l_=bpy.data.lights.new('ay','SUN');l_.color=(.46,.63,1);l_.angle=math.radians(1.2);AYI.append(l_);o=bpy.data.objects.new('ay',l_);col.objects.link(o);o.rotation_euler=(math.radians(52),0,math.radians(VA.get('ayaz',-62)))
+        AYI[0].energy=VA['ay']
 S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.06 if spp<20 else .04 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
 S.render.resolution_x=W;S.render.resolution_y=Hh;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=92
 os.makedirs(outd,exist_ok=True)

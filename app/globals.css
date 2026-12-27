@@ -2,7 +2,10 @@
 
 /* Colours and fonts come from site.config.ts as CSS variables (lib/theme.ts). */
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.8s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.9s; }
+/* day and night (site.config.ts, colors); <html data-mode> */
+[data-mode="day"] { color-scheme: light; }
+[data-mode="day"] .by-night, [data-mode="night"] .by-day { display: none !important; }
 html { color-scheme: dark; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -28,7 +31,16 @@ html:not(.js) .head-over { position: sticky; }
 .head nav a, .foot nav a { text-decoration: underline transparent; text-underline-offset: 8px; text-decoration-thickness: 1px; transition: text-decoration-color 0.4s linear; }
 .head nav a:hover, .foot nav a:hover { text-decoration-color: currentColor; }
 .head nav [aria-current] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-.head-wide { display: flex; gap: 40px; font-size: 0.9375rem; }
+.head.is-light:not(:has([open])) { color: var(--onPicture); }
+.head-wide { display: flex; gap: 40px; margin-left: auto; font-size: 0.9375rem; }
+/* the button shows what a press brings: a crescent by day, a sun with rays by night */
+.sun { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-left: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.sun { --cut: 11.5px; --rays: 0; }
+[data-mode="night"] .sun { --cut: 24px; --rays: 1; }
+.sun i { flex: none; position: relative; width: 24px; height: 24px; }
+.sun i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -5deg, currentColor 0 10deg, transparent 0 45deg); mask: radial-gradient(circle, transparent 9px, #000 9.4px 11.6px, transparent 12px); opacity: var(--rays); }
+.sun i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: currentColor; scale: calc(1 - var(--rays) * 0.2); mask: radial-gradient(circle 7.4px at var(--cut) 5px, transparent 97%, #000); }
+html:not(.js) .sun { display: none; }
 .logo { display: inline-flex; align-items: center; gap: 0.36em; font-family: var(--text); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.035em; line-height: 1; }
 .logo svg { width: auto; height: 0.95em; }
 .head-small { display: none; }
@@ -62,9 +74,11 @@ html:not(.js) .head-over { position: sticky; }
 .card:hover .card-picture img { transform: scale(1.025); }
 .card-name { margin-top: 26px; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.9rem, 2.9vw, 3.2rem); letter-spacing: var(--display-spacing); line-height: 1.05; }
 .hero { display: block; width: 100%; height: var(--hero); object-fit: cover; object-position: 50% 55%; }
-.hero-box { position: relative; }
-.hero-box::before, .hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(20 15 12 / 0.5), transparent); }
-.hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(20 15 12 / 0.72)); }
+.hero-box { position: relative; color: var(--onPicture); }
+.hero-box::before, /* photographs taken by day step back a little at night */
+[data-mode="night"] .wide img, [data-mode="night"] .guide img { filter: brightness(0.8) saturate(0.92); }
+.hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(12 13 17 / 0.5), transparent); }
+.hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
 .hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
 .grow { position: fixed; inset: 0; z-index: 40; }
 .grow .hero { position: absolute; left: 0; top: 0; max-width: none; }
@@ -82,7 +96,7 @@ dd { font-weight: 500; text-align: right; }
 .part img { width: 100%; height: auto; }
 figcaption { margin-top: 12px; }
 .next { padding: 64px var(--gut) 48px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px clamp(32px, 6vw, 110px); }
-.next h2, .steps h2 { font-size: clamp(2rem, 3vw, 3.4rem); }
+.next h2, .steps h2, .turn h2 { font-size: clamp(2rem, 3vw, 3.4rem); }
 .wide img { width: 100%; height: 100svh; object-fit: cover; object-position: 50% 60%; }
 .prose { font-family: var(--display); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 110px); padding: clamp(64px, 12vh, 130px) var(--gut); font-size: clamp(1.35rem, 2vw, 2.1rem); line-height: 1.36; }
 .steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px clamp(32px, 6vw, 110px); padding: 0 var(--gut) 64px; }
@@ -109,6 +123,8 @@ form .button { justify-self: start; }
   :root { --head: 72px; --hero: 84svh; }
   .logo { font-size: 1.375rem; }
   .head-wide { display: none; }
+  .sun { margin: 0 22px 0 auto; font-size: 1rem; white-space: nowrap; }
+  @media (max-width: 359px) { .sun span { display: none; } }
   .head-small { display: block; }
   .head-small[open] nav { position: fixed; inset: 0; z-index: -1; display: grid; align-content: center; gap: 8px; padding: 96px var(--gut) 40px; background: var(--paper); }
   .head-small[open] nav a { min-height: 56px; font-family: var(--display); font-weight: var(--display-weight); font-size: 2.4rem; letter-spacing: var(--display-spacing); }
@@ -144,15 +160,23 @@ form .button { justify-self: start; }
 html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .show canvas, html:not(.live) .show-more h3, html:not(.live) .show-turn { display: none; }
 .live .show { z-index: 3; height: 100svh; min-height: 560px; padding: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .live .show::before, .live .show::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-/* the lamp above and the pool of light on the floor; both dim a little while the row is moving */
+/* the light in the room; it dims a little while the row is moving. Night: the moon, high on the left, and its pool on the floor. Day: sun on pale stone */
+.show { --glow: rgb(88 118 178 / 0.34), rgb(44 62 104 / 0.2) 60%, transparent; }
+[data-mode="day"] .show { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.5) 60%, transparent; }
 .live .show::before { opacity: var(--lit, 0); background:
-  radial-gradient(var(--pool, 46% 15% at 50% 76%), rgb(214 164 108 / 0.34), rgb(170 118 72 / 0.12) 55%, transparent),
-  conic-gradient(from 150deg at 50% -8%, transparent, rgb(255 214 164 / 0.03) 10deg, rgb(255 214 164 / 0.1) 21deg, rgb(255 214 164 / 0.13) 30deg, rgb(255 214 164 / 0.1) 39deg, rgb(255 214 164 / 0.03) 50deg, transparent 60deg),
-  linear-gradient(transparent 58%, rgb(112 82 58 / 0.2) 78%, rgb(60 44 33 / 0.16)); }
-.live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, rgb(122 84 52 / 0.5), rgb(60 40 27 / 0.3) 60%, transparent); }
+  radial-gradient(var(--pool, 46% 15% at 50% 76%), rgb(150 180 240 / 0.26), rgb(96 128 200 / 0.1) 55%, transparent),
+  radial-gradient(60% 74% at 30% 0%, rgb(120 152 220 / 0.2), rgb(70 96 160 / 0.08) 52%, transparent),
+  linear-gradient(transparent 58%, rgb(52 70 112 / 0.24) 78%, rgb(26 36 60 / 0.2)); }
+[data-mode="day"] .live .show::before, [data-mode="day"].live .show::before { background:
+  radial-gradient(var(--pool, 52% 20% at 50% 74%), rgb(255 252 243 / 0.95), rgb(255 248 232 / 0.4) 55%, transparent),
+  radial-gradient(70% 80% at 26% 0%, rgb(255 253 246 / 0.9), rgb(255 250 238 / 0.3) 55%, transparent),
+  linear-gradient(transparent 56%, rgb(150 126 96 / 0.16) 100%); }
+.live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, var(--glow)); }
 .show canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; }
 .show canvas:active { cursor: grabbing; }
 .show-first { display: none; }
+[data-mode="day"] .show-first { content: url(/home/ilk-gun.webp); filter: brightness(1.14) saturate(1.06); }
+[data-mode="day"] .show canvas, [data-mode="day"] .floors canvas { filter: brightness(1.14) saturate(1.06); }
 .live .show-first { position: absolute; z-index: 1; left: 50%; top: 46%; display: block; width: min(64vw, max(68svh, 380px) * 1.42857); height: auto; translate: -50% -50%; }
 .live .show.is-lit .show-first { visibility: hidden; }
 .live .show-list { position: static; display: block; margin: 0; padding: 0; overflow: visible; }
@@ -181,11 +205,12 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   .live .show-more { top: auto; bottom: 6svh; width: calc(100vw - 2 * var(--gut)); translate: none; }
   .show-more dl { margin: 1.4em 0; max-width: none; }
   .show-turn { left: var(--gut); bottom: auto; top: calc(11svh + 10px); translate: none; }
-  .live .show::after { background: radial-gradient(110% 50% at 50% 34%, rgb(122 84 52 / 0.5), rgb(60 40 27 / 0.3) 60%, transparent); }
+  .live .show::after { background: radial-gradient(110% 50% at 50% 34%, var(--glow)); }
 }
 
 /* the house that opens (lib/motion/floors.ts) */
-.floors { background: var(--paper); }
+.floors { --glow: rgb(74 100 156 / 0.36), rgb(38 54 92 / 0.2) 60%, transparent; background: var(--paper); }
+[data-mode="day"] .floors { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
 .floors-view { padding: 12vh var(--gut); }
 .floors-view > img { display: block; width: min(100%, 60rem); height: auto; margin: 0 auto 32px; }
 .floors dl > div { display: block; padding: 20px 0; border: 0; border-top: 1px solid var(--line); }
@@ -193,7 +218,7 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .floors dd { margin-top: 8px; text-align: left; font-weight: 400; color: var(--muted); }
 html:not(.live) .floors canvas { display: none; }
 .live .floors { height: 380svh; }
-.live .floors-view { position: sticky; top: 0; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: radial-gradient(48% 56% at 66% 56%, rgb(122 84 52 / 0.42), rgb(60 40 27 / 0.24) 60%, transparent); }
+.live .floors-view { position: sticky; top: 0; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: radial-gradient(44% 48% at 66% 51%, var(--glow)); }
 .live .floors-view > img { display: none; }
 .floors canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s linear; }
 .floors.is-ready canvas { opacity: 1; }
@@ -225,7 +250,7 @@ html:not(.live) .floors canvas { display: none; }
   .tale img, .live .tale figure { aspect-ratio: 4 / 5; }
   .live .tale img { aspect-ratio: auto; }
   .live .floors { height: 330svh; }
-  .live .floors-view { background: radial-gradient(110% 40% at 50% 40%, rgb(122 84 52 / 0.42), rgb(60 40 27 / 0.24) 60%, transparent); }
+  .live .floors-view { background: radial-gradient(110% 44% at 50% 44%, var(--glow)); }
   .live .floors-text { inset: 0 var(--gut) 7svh; top: auto; width: auto; translate: none; }
   .live .floors-text h2 { position: absolute; top: calc(-100svh + 7svh + 100% + 92px); left: 0; }
   .live .floors dl { display: grid; margin: 0; }
@@ -233,8 +258,49 @@ html:not(.live) .floors canvas { display: none; }
   .live .floors dl > .is-now { opacity: 1; }
 }
 
+/* the visitor dresses the house (lib/motion/facade.ts) */
+.facade { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; position: relative; padding: clamp(120px, 24vh, 260px) var(--gut) 0; text-align: center; }
+[data-mode="day"] .facade { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
+.facade-text p { max-width: 27rem; margin: 1.2em auto 0; color: var(--muted); text-wrap: balance; }
+.facade-view { position: relative; width: min(100%, 118svh); margin: 0 auto; background: radial-gradient(50% 50% at 50% 54%, var(--glow)); }
+.facade-view img { display: block; width: 100%; height: auto; }
+[data-mode="day"] .facade-view img { filter: brightness(1.14) saturate(1.06); }
+.facade-view .facade-new { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s linear; }
+.facade-view .facade-new.is-in { opacity: 1; }
+.facade-view::after { content: ""; display: block; }
+.facade-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(48px, 8vw, 130px); }
+.facade fieldset { display: flex; gap: clamp(18px, 2vw, 30px); min-width: 0; margin: 0; padding: 0; border: 0; }
+.facade legend { width: 100%; margin-bottom: 14px; color: var(--muted); text-align: center; }
+.facade label { position: relative; display: grid; justify-items: center; gap: 10px; min-width: 84px; color: var(--ink); cursor: pointer; }
+.facade input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.facade label i { width: 60px; height: 60px; border-radius: 50%; background-size: cover; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px transparent; transition: box-shadow 0.4s linear; }
+.facade label:hover i { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line); }
+.facade input:checked + i { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
+.facade input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 8px; }
+.facade label span { font-size: 0.9375rem; }
+html:not(.js) .facade { display: none; }
+html:not(.live) .floors-text h2 { margin-bottom: 1em; }
+@media (max-width: 767px) {
+  .facade-view { width: 124vw; margin-left: calc(50% - 62vw); }
+  .facade { overflow: hidden; }
+}
+
+/* the model on a project page (lib/motion/turn.ts) */
+.turn { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; margin-top: clamp(90px, 18vh, 200px); padding: 0 var(--gut); text-align: center; overflow: hidden; }
+[data-mode="day"] .turn { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
+.turn > p { margin: 0 0 clamp(70px, 13vh, 150px); }
+.turn-view { position: relative; width: min(100%, 108svh); margin: 0 auto; aspect-ratio: 10 / 7; background: radial-gradient(50% 50% at 50% 54%, var(--glow)); }
+.turn-view img, .turn-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.turn-view canvas { cursor: grab; touch-action: pan-y; }
+.turn-view canvas:active { cursor: grabbing; }
+[data-mode="day"] .turn-view > * { filter: brightness(1.14) saturate(1.06); }
+.turn.is-lit img { visibility: hidden; }
+html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
+@media (max-width: 767px) { .turn-view { width: 112vw; margin-left: calc(50% - 56vw); } }
+
 /* the living-room wall goes on, with real photographs on it (lib/motion/wall.ts); 1 m of wall = 1 / 2.9 of the height */
-.wall { margin-top: clamp(110px, 22vh, 240px); background: #4d3e31; }
+.wall { margin-top: clamp(110px, 22vh, 240px); background: #17191e; }
+[data-mode="day"] .wall { background: #c9beae; }
 .live .wall { position: relative; z-index: 3; height: calc(462.07svh - 100vw + 100svh); }
 .wall-view { overflow: auto hidden; }
 .live .wall-view { position: sticky; top: 0; overflow: hidden; }
@@ -253,9 +319,9 @@ html:not(.live) .floors canvas { display: none; }
 .work dt { font-family: var(--display); font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
 .work dd { margin-top: 14px; font-weight: 400; text-align: left; color: var(--muted); }
 
-.end { position: relative; display: grid; align-items: end; text-align: center; min-height: 100svh; background: var(--paper); }
+.end { color: var(--onPicture); position: relative; display: grid; align-items: end; text-align: center; min-height: 100svh; background: var(--paper); }
 .end img { position: absolute; inset: 0; }
-.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 15 12 / 0.1), rgb(20 15 12 / 0.74)); }
+.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 13 17 / 0.1), rgb(12 13 17 / 0.74)); }
 .end > div { position: relative; z-index: 1; padding: 120px var(--gut) 9svh; }
 .end h2 { font-size: clamp(2.9rem, 5.6vw, 6.8rem); line-height: 1; }
 .end p { margin-top: 1.4em; }
@@ -275,9 +341,7 @@ html:not(.live) .floors canvas { display: none; }
 .tones { display: grid; grid-template-columns: 14fr 21fr 31fr; gap: clamp(12px, 1.6vw, 26px); }
 .tones div { display: flex; flex-direction: column; justify-content: flex-end; height: clamp(300px, 34vw, 560px); padding: 26px; border-radius: 50vw 50vw 0 0; font-size: 1.0625rem; }
 .tones b { font-family: var(--display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -0.01em; line-height: 1.1; }
-.tone-accent { background: var(--accent); color: var(--onAccent); }
-.tone-ink { background: var(--ink); color: var(--paper); }
-.tone-paper { box-shadow: inset 0 0 0 1px var(--muted); }
+.tones div { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 45%, transparent); }
 .letters { font-family: var(--display); font-weight: var(--display-weight); font-stretch: var(--display-stretch); font-size: clamp(6rem, 17vw, 18rem); letter-spacing: -0.05em; line-height: 0.9; margin-bottom: 0.18em; }
 .guide table { width: 100%; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.3; letter-spacing: -0.015em; }
 .guide th { padding: 0 24px 14px 0; font-size: 1.0625rem; letter-spacing: 0; text-align: left; font-weight: 600; }

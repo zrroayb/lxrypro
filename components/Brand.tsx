@@ -14,7 +14,7 @@ export default function BrandPage({ locale }: { locale: Locale }) {
       <section className="sec wrap rule"><h2>{b.logo.title}</h2><div>{b.logo.text.map((x) => <p key={x}>{x}</p>)}</div></section>
       <section className="sec wrap rule">
         <h2>{b.color.title}</h2>
-        <div className="tones">{(["accent", "ink", "paper"] as const).map((c) => <div key={c} className={`tone-${c}`}><b>{b.color.names[c]}</b>{site.colors[c].toUpperCase()}</div>)}</div>
+        <div className="tones">{([["accent", site.colors.day.accent, site.colors.day.onAccent], ["ink", site.colors.day.paper, site.colors.day.ink], ["paper", site.colors.night.paper, site.colors.night.ink]] as const).map(([c, bg, on]) => <div key={c} style={{ background: bg, color: on }}><b>{b.color.names[c]}</b>{bg.toUpperCase()}</div>)}</div>
       </section>
       <section className="sec wrap rule"><h2>{b.type.title}</h2><div><div className="letters" aria-hidden="true">{b.type.sample}</div><p>{b.type.text}</p></div></section>
       <section className="sec wrap rule">

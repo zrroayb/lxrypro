@@ -2,12 +2,15 @@
  * All motion for the site, in one framework-free module, started by components/Motion.tsx.
  *
  * Pages only carry data-attributes:
- *  data-dark     dark part of the home page: the header turns white over it
+ *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"
  *  data-show     the first screen, house models side by side (show.ts)
  *  data-floors   the house that opens floor by floor (floors.ts)
+ *  data-turn     a house model that turns with the page and by hand (turn.ts)
+ *  data-facade   the visitor chooses wall and timber of a house (facade.ts)
  *  data-deep     frame of a picture that moves a little slower than the page
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
+ *  data-mode-switch  day or night: colours, models and pictures of the whole site
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
@@ -21,6 +24,8 @@ import type LenisType from "lenis";
 import { startWall } from "./wall";
 import { startShow } from "./show";
 import { startFloors } from "./floors";
+import { startFacade } from "./facade";
+import { startTurn } from "./turn";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -50,7 +55,11 @@ export function startMotion(deps: MotionDeps): Cleanup {
 function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   const cleanups: Cleanup[] = [];
   header(cleanups);
+  modes(cleanups);
   demoForm(cleanups);
+  if (document.documentElement.classList.contains("live")) $$("[data-turn]").forEach((el) => cleanups.push(startTurn(el)));
+  const facade = $("[data-facade]");
+  if (facade) cleanups.push(startFacade(facade));
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
   gsap.registerPlugin(ScrollTrigger);
   grow(gsap, cleanups);
@@ -67,7 +76,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
     });
     // pictures lie a little deeper than the page: they lag behind while scrolling by
     if (document.documentElement.classList.contains("live")) $$("[data-deep]").forEach((el) => {
-      gsap.fromTo($("img", el), { yPercent: -5.5 }, { yPercent: 5.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo($$("img", el), { yPercent: -5.5 }, { yPercent: 5.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
     });
   });
   const show = $("[data-show]");
@@ -92,7 +101,9 @@ function header(cleanups: Cleanup[]) {
   const dark = $$("[data-dark]");
   const over = () => {
     const y = head.offsetHeight / 2;
-    head.classList.toggle("is-over", dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+    const now = dark.find((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    head.classList.toggle("is-over", !!now);
+    head.classList.toggle("is-light", !!now && now.dataset.dark !== "plain");
   };
   // out of the way while reading on, back with the first scroll upwards
   let last = window.scrollY;
@@ -114,6 +125,28 @@ function header(cleanups: Cleanup[]) {
     window.removeEventListener("scroll", scroll);
     document.removeEventListener("keydown", key);
   });
+}
+
+/** Day or night for the whole site. The colours are in site.config.ts, <html data-mode> switches them; the choice stays in this browser. */
+function modes(cleanups: Cleanup[]) {
+  const root = document.documentElement, stop = new AbortController();
+  const press = () => $$("[data-mode-switch]").forEach((b) => b.setAttribute("aria-pressed", String(root.dataset.mode !== "day")));
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest("[data-mode-switch]")) return;
+    const turn = async () => {
+      root.dataset.mode = root.dataset.mode === "day" ? "night" : "day";
+      try { localStorage.setItem("mode", root.dataset.mode); } catch {}
+      press();
+      window.dispatchEvent(new Event("mode"));
+      // the pictures on the screen come along, unless they take too long
+      const seen = $$<HTMLImageElement>("img").filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
+      seen.forEach((i) => { i.loading = "eager"; });
+      await Promise.race([Promise.all(seen.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 700))]);
+    };
+    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(turn).finished.catch(() => {}); else void turn();
+  }, { signal: stop.signal });
+  press();
+  cleanups.push(() => stop.abort());
 }
 
 function demoForm(cleanups: Cleanup[]) {
@@ -139,7 +172,7 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
   const click = (e: MouseEvent) => {
     const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-grow]");
     if (!link || layer || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const own = $<HTMLImageElement>("img", link);
+    const own = $$<HTMLImageElement>("img", link).find((i) => i.offsetWidth);
     const src = own && fitting(own.src), from = own?.getBoundingClientRect();
     if (!src || !from || from.width < 1) return;
     e.preventDefault();

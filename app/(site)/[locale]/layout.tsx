@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { isLocale, t } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
-import { fontFaces, themeVars } from "@/lib/theme";
+import { HEAD, fontFaces, themeVars } from "@/lib/theme";
 import { locales, site } from "@/site.config";
 
 export const dynamicParams = false;
@@ -22,13 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // "live" = the showroom may move; without it the models are a plain row of pictures. Decided before first paint.
-const HEAD = `(function(d,n){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.createImageBitmap&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<3)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<3))d.classList.add('live')})(document.documentElement,navigator)`;
 
 export default async function SiteLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-mode={site.firstMode} suppressHydrationWarning>
       <head>
         {site.fonts.files.filter((f) => f.preload).map((f) => <link key={f.src} rel="preload" as="font" type="font/woff2" href={f.src} crossOrigin="" />)}
         <style dangerouslySetInnerHTML={{ __html: fontFaces + themeVars }} />

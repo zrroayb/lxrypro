@@ -3,7 +3,7 @@ import "./globals.css";
 import Mark, { Logo } from "@/components/Mark";
 import { t } from "@/lib/content";
 import { href } from "@/lib/paths";
-import { fontFaces, themeVars } from "@/lib/theme";
+import { HEAD, fontFaces, themeVars } from "@/lib/theme";
 import { locales, site } from "@/site.config";
 
 export const metadata: Metadata = { title: `404 · ${site.name}`, robots: { index: false } };
@@ -11,8 +11,8 @@ export const metadata: Metadata = { title: `404 · ${site.name}`, robots: { inde
 /** out/404.html: the server does not know the visitor's language here, so both are shown. */
 export default function NotFound() {
   return (
-    <html lang={site.defaultLocale}>
-      <head><style dangerouslySetInnerHTML={{ __html: fontFaces + themeVars }} /></head>
+    <html lang={site.defaultLocale} data-mode={site.firstMode} suppressHydrationWarning>
+      <head><style dangerouslySetInnerHTML={{ __html: fontFaces + themeVars }} /><script dangerouslySetInnerHTML={{ __html: HEAD }} /></head>
       <body>
         <header className="head"><a className="head-name" href={href(site.defaultLocale)} aria-label={site.name}><Logo /></a></header>
         <main className="lost">

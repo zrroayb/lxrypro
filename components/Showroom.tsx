@@ -6,7 +6,7 @@ import { site, type Locale } from "@/site.config";
 export default function Showroom({ locale }: { locale: Locale }) {
   const d = t(locale), s = d.home.show, list = collection(locale);
   return (
-    <section className="show" aria-label={s.title} data-dark data-show={JSON.stringify({ ...site.home.show, slugs: list.map((m) => m.slug) })}>
+    <section className="show" aria-label={s.title} data-dark="plain" data-show={JSON.stringify({ ...site.home.show, slugs: list.map((m) => m.slug) })}>
       <h1 className="sr">{d.tagline}</h1>
       {/* the first model as it waits in the dark: painted before any script runs, then the lamp comes on (lib/motion/show.ts) */}
       <img className="show-first" src="/home/ilk.webp" alt="" width={1000} height={700} fetchPriority="high" data-first />
@@ -14,7 +14,7 @@ export default function Showroom({ locale }: { locale: Locale }) {
       <ul className="show-list" aria-live="polite">
         {list.map((m) => (
           <li key={m.slug} data-model>
-            <img src={`/koleksiyon/${m.slug}.webp`} alt={`${m.name}, ${s.of}`} width={1000} height={700} loading="lazy" decoding="async" />
+            {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${m.slug}${x}.webp`} alt={`${m.name}, ${s.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
             <div className="show-cap"><h3>{m.name}</h3><p>{m.kind}</p><button type="button" data-open><span>{s.open}</span></button></div>
             <div className="show-more">
               <h3>{m.name}</h3>

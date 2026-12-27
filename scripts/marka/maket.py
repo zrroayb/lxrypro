@@ -1,5 +1,5 @@
 """Ana sayfadaki maketler: yedi ev, karanlık bir sergi odasında tek tek, saydam zeminle.
-VENV python maket.py <çıktı klasörü> <en> <boy> <örnek> <ev,ev…> <açı,açı…> [aydinlik|gece|ikisi]"""
+VENV python maket.py <çıktı klasörü> <en> <boy> <örnek> <ev,ev…> <açı,açı…> [aydinlik|gece|ay|ikisi]"""
 import sys, os, math, json
 D = '/tmp/claude-0/s/061202524305/scratchpad/'
 outd, W_, H_, SP, evler, acilar = sys.argv[1], *map(int, sys.argv[2:5]), sys.argv[5].split(','), [float(a) for a in sys.argv[6].split(',')]
@@ -22,6 +22,7 @@ def su():
     t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 1.6; t.inputs['Detail'].default_value = 3; bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .2; bp.inputs['Distance'].default_value = .05
     l.new(t.outputs[0], bp.inputs['Height']); l.new(bp.outputs[0], b.inputs['Normal']); return w
 M['su'] = su()
+def gecele(v): M['su'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .75 if v else .17      # geceleri havuzun kendi ışığı yanar
 T1, T2 = load('island_tree_01')[0], load('island_tree_02')[-1]; tone({m for q in (T1, T2) for m in q[0].materials}, .62, 1.45)
 bush = [b for b in load('searsia_lucida') if b[1] > .25]; tone({m for q in bush for m in q[0].materials}, .72, 2.3)
 lf = bpy.data.materials.new('yaprak'); lf.use_nodes = True; a_ = lf.node_tree.nodes.new('ShaderNodeAttribute'); a_.attribute_name = 'Col'; b_ = lf.node_tree.nodes['Principled BSDF']; lf.node_tree.links.new(a_.outputs[0], b_.inputs['Base Color']); b_.inputs['Roughness'].default_value = .7
@@ -167,7 +168,7 @@ S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium Hig
 if os.environ.get('CEK'): S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ['CEK'])
 import time
 for ad in evler:
-    if not os.environ.get('KAT') and all(os.path.exists(f'{outd}/{ad}-{h}{a:+04.0f}.png') for a in acilar for h in ('a', 'g')): continue
+    if not (os.environ.get('KAT') or os.environ.get('CEPHE')) and all(os.path.exists(f'{outd}/{ad}-{h}{a:+04.0f}.png') for a in acilar for h in {'aydinlik': 'a', 'gece': 'g', 'ay': 'm'}.get(hal, 'ag')): continue
     Q.clear(); LAMBA.clear(); OB.clear(); pre = set(bpy.data.objects); R.seed(7); boy = EV[ad]()
     for m in ('panel', 'masonry'):      # köşelerde üst üste gelen iki duvarın üstü aynı düzlemde kalmasın
         for i, b in enumerate(Q.get(m, [])): b[4] -= (i % 11) * .003
@@ -193,12 +194,15 @@ for ad in evler:
                 u, v = max(q[1], lo), min(q[1] + q[4], hi - (j % 11) * .003 * (q[1] + q[4] > hi))      # kesitte üst üste gelen duvarlar titremesin
                 if v - u > .004: P.append([q[0], u, q[2], q[3], v - u, *q[5:]])
             if P: o = boxes(ad_ + str(i), P, m, w); OB.append(o); KATOB[o] = i
+    CEPHE = os.environ.get('CEPHE')      # aynı ev başka sıva, taş ve ahşapla: <ev>-<duvar>-<ahşap>-<a|g>.png
+    if CEPHE:
+        Q['kepenk'] = [q for q in Q['wood'] if q[0] > -.05]; Q['wood'] = [q for q in Q['wood'] if q[0] <= -.05]; M['kepenk'] = M['wood']
     if KES:
         katla('qtiles', T, M['tiles'], True)
         for m, L in Q.items(): katla('q' + m, L, M[m], m == 'wood')
     else:
         OB.append(boxes('qtiles', T, M['tiles'], True))
-        for m, L in Q.items(): OB.append(boxes('q' + m, L, M[m], m == 'wood'))
+        for m, L in Q.items(): OB.append(boxes('q' + m, L, M[m], m in ('wood', 'kepenk')))
     for x, y, z, w in LAMBA:
         l = bpy.data.lights.new('l', 'AREA'); l.shape = 'DISK'; l.size = 1.4; l.energy = 95 * w; l.color = (1, .68, .38); o = bpy.data.objects.new('l', l); col.objects.link(o); o.location = (x, -z, y); OB.append(o); KATOB[o] = sum(y > q for q in KES)
     kok = bpy.data.objects.new('kok', None); col.objects.link(kok)
@@ -208,22 +212,41 @@ for ad in evler:
     A, G = [], []
     area((-26, -13, 17), (0, 0, 1), 8200, 4, 4, (1, .80, .58), A); area((4, 3, 30), (0, 0, 0), 1500, 9, 9, (1, .88, .74), A); area((24, 16, 13), (0, 0, 2), 4200, 5, 14, (1, .72, .48), A); area((12, -30, 8), (0, 0, 2), 700, 14, 10, (.9, .86, .88), A)
     area((20, 24, 16), (0, 0, 2), 2600, 5, 16, (.9, .82, .78), G); area((-24, 14, 10), (0, 0, 2), 1500, 4, 14, (1, .72, .5), G)
+    AY = []      # ay ışığı: soğuk, tek yönden, gölgesi keskin; evin kendi ışığı sıcak kalır
+    area((-17, 21, 30), (0, 0, 1), 9500, 3, 3, (.50, .66, 1), AY); area((-26, -20, 15), (0, 0, 1), 2300, 8, 8, (.42, .56, 1), AY); area((22, -16, 10), (0, 0, 2), 520, 12, 10, (.40, .52, .95), AY)
     c.angle = math.radians(16.6); el = math.radians(float(os.environ.get('EGIM', 17))); d = 96; co.location = (0, -d * math.cos(el), 1.3 + d * math.sin(el)); co.rotation_euler = (math.pi / 2 - el, 0, 0)
     for a in acilar:
         kok.rotation_euler = (0, 0, math.radians(a))
+        if CEPHE:
+            DUV = dict(beyaz=M['panel'], toprak=mat('tsiva', 'my:siva', 1.9, (.50, .315, .19), .88, bump=.3, mixc=.72, gain=1.05, hue=1), tas=M['masonry'])
+            AHS = dict(ceviz=(M['wood'],) * 2, mese=(mat('mese', 'my:mese', 1.5, (.56, .40, .25), .55, bump=.5, mixc=.25, gain=1.25, hue=.8),) * 2, mavi=(mat('kmavi', None, 1, (.022, .085, .17), .5), M['wood']))
+            def giydir(ad_, m_): [o.data.materials.__setitem__(0, m_) for o in OB if o.name.split('.')[0] == ad_]
+            for h, ac, ka, bg, ex in (('a', A, G + AY, .06, .38), ('m', AY, A + G, .02, .5)):
+                gecele(h == 'm')
+                for o in ac: o.hide_render = False
+                for o in ka: o.hide_render = True
+                BG.inputs[1].default_value = bg; S.view_settings.exposure = ex
+                for dv, m1 in DUV.items():
+                    for ah, (m2, m3) in AHS.items():
+                        f = f'{outd}/{ad}-{dv}-{ah}-{h}.png'
+                        if os.path.exists(f): continue
+                        giydir('qpanel', m1); giydir('qkepenk', m2); giydir('qwood', m3)
+                        t0 = time.time(); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('CEPHE', dv, ah, h, round(time.time() - t0, 1), flush=True)
+            continue
         if KES:
-            for o in A: o.hide_render = False
-            for o in G: o.hide_render = True
-            BG.inputs[1].default_value = .06; S.view_settings.exposure = .38
+            ay = hal == 'ay'; gecele(ay)
+            for o in A + G + AY: o.hide_render = o not in (AY if ay else A)
+            BG.inputs[1].default_value, S.view_settings.exposure = (.02, .5) if ay else (.06, .38); BG.inputs[0].default_value = (.35, .48, .9, 1) if ay else (.62, .56, .52, 1)
             for i in range(len(KES) + 1):
-                f = f'{outd}/{ad}-k{i}{a:+04.0f}.png'
+                f = f'{outd}/{ad}-{'m' if hal == 'ay' else 'k'}{i}{a:+04.0f}.png'
                 if os.path.exists(f): continue
                 for o in OB: o.hide_render = KATOB.get(o, 0) != i
                 t0 = time.time(); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('KAT', ad, i, a, round(time.time() - t0, 1), flush=True)
             continue
-        for h, ac, ka, bg, ex in (('a', A, G, .06, .38), ('g', G, A, .012, .15)):
+        for h, ac, ka, bg, ex in (('a', A, G + AY, .06, .38), ('g', G, A + AY, .012, .15), ('m', AY, A + G, .02, .5)):
             f = f'{outd}/{ad}-{h}{a:+04.0f}.png'
-            if os.path.exists(f) or hal not in ('ikisi', {'a': 'aydinlik', 'g': 'gece'}[h]): continue
+            if os.path.exists(f) or hal not in ('ikisi', {'a': 'aydinlik', 'g': 'gece', 'm': 'ay'}[h]): continue
+            gecele(h == 'm')
             for o in ac: o.hide_render = False
             for o in ka: o.hide_render = True
             BG.inputs[1].default_value = bg; S.view_settings.exposure = ex; t0 = time.time(); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('KARE', ad, h, a, round(time.time() - t0, 1), flush=True)

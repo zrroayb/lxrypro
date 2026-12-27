@@ -1,6 +1,7 @@
 import { projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
+import Facade from "./Facade";
 import Floors from "./Floors";
 import Shot from "./Shot";
 import Showroom from "./Showroom";
@@ -12,20 +13,22 @@ export default function Home({ locale }: { locale: Locale }) {
       <Showroom locale={locale} />
       <Floors locale={locale} />
 
-      <section className="tales" data-dark>
+      <section className="tales" data-dark="plain">
         <h2>{h.projectsTitle}</h2>
         {projects(locale).map((p) => (
           <a key={p.slug} className="tale" data-grow href={href(locale, { page: "projects", slug: p.slug })}>
-            <figure data-deep><Shot src={`/projects/${p.slug}.webp`} alt="" /></figure>
+            <figure data-deep><Shot src={`/projects/${p.slug}.webp`} alt="" modes /></figure>
             <div><h3>{p.name}</h3><p>{p.text}</p><u>{h.see}</u></div>
           </a>
         ))}
       </section>
 
-      <section className="wall" data-wall data-dark>
+      <Facade locale={locale} />
+
+      <section className="wall" data-wall data-dark="plain">
         <div className="wall-view">
           <div className="wall-strip" data-strip style={{ aspectRatio: `${set.wall.long} / ${set.wall.tall}` }}>
-            <Shot src="/home/duvar.webp" alt="" />
+            <Shot src="/home/duvar.webp" alt="" modes />
             <div className="wall-title"><h2>{h.materialsTitle}</h2><p>{h.materialsText}</p></div>
             {h.materials.map(([name, text], i) => {
               const [x, y] = set.wall.notes[i];
@@ -41,7 +44,7 @@ export default function Home({ locale }: { locale: Locale }) {
       </section>
 
       <section className="end" data-dark>
-        <Shot src={`/home/${set.end}.webp`} alt="" />
+        <Shot src={`/home/${set.end}.webp`} alt="" modes />
         <div>
           <h2>{h.endTitle}</h2>
           <p>{h.endText}</p>

@@ -81,7 +81,24 @@
       ]
     ],
     "projectsTitle": "Üç evin hikâyesi",
-    "see": "Evi gezin"
+    "see": "Evi gezin",
+    "facade": {
+      "title": "Cephesini siz seçin",
+      "text": "Aynı ev, dokuz ayrı yüz. Duvarı ve ahşabı değiştirin, ev önünüzde değişsin.",
+      "alt": "Seçtiğiniz duvar ve ahşapla Koy Evi",
+      "wallTitle": "Duvar",
+      "walls": [
+        "Beyaz sıva",
+        "Toprak sıva",
+        "Taş"
+      ],
+      "timberTitle": "Ahşap",
+      "timbers": [
+        "Ceviz",
+        "Meşe",
+        "Bodrum mavisi"
+      ]
+    }
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",
@@ -209,5 +226,13 @@
     "text": "Aradığınız sayfa taşınmış ya da hiç yapılmamış olabilir.",
     "home": "Ana sayfaya dön"
   },
-  "menuClose": "Kapat"
+  "menuClose": "Kapat",
+  "mode": {
+    "label": "Gece görünümü",
+    "day": "Geceyi gör",
+    "night": "Gündüzü gör"
+  },
+  "projectModel": {
+    "title": "Her yanından bakın"
+  }
 }

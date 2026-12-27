@@ -15,6 +15,8 @@ export type Model = { slug: string; project?: string; storeys: number; area: num
 export const collection = (locale: Locale): Model[] => models.map(({ tr: a, en: b, ...m }) => ({ ...m, ...(locale === "tr" ? a : b) }));
 /** rendered by scripts/render, see README */
 export const pictureOf = (slug: string) => `/projects/${slug}.webp`;
+/** the same picture at night */
+export const nightOf = (src: string) => src.replace(/\.webp$/, "-gece.webp");
 /** the same picture for phones */
 export const smallOf = (src: string) => src.replace(/\.webp$/, "-small.webp");
 export const viewOf = (slug: string, i: number) => `/projects/${slug}${i ? `-${i + 1}` : ""}.webp`;

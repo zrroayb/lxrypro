@@ -1,4 +1,4 @@
-import { pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
+import { collection, pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import Picture from "./Picture";
@@ -27,6 +27,7 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
 
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) {
   const d = t(locale), list = projects(locale), i = list.findIndex((p) => p.slug === slug), p = list[i], next = list[(i + 1) % list.length];
+  const model = collection(locale).find((m) => m.project === slug), { frames, rest } = site.home.show;
   const nf = new Intl.NumberFormat(locale), f = p.facts;
   const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
   return (
@@ -53,6 +54,16 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
           </figure>
         </div>
       ))}
+      {model && (
+        <section className="turn" data-turn={JSON.stringify({ slug: model.slug, frames, rest })}>
+          <h2>{d.projectModel.title}</h2>
+          <div className="turn-view">
+            {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${model.slug}${x}.webp`} alt={`${p.name}, ${d.home.show.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
+            <canvas tabIndex={0} role="img" aria-label={`${p.name}, ${d.home.show.of}`} />
+          </div>
+          <p className="muted small">{d.home.show.turn}</p>
+        </section>
+      )}
       <section className="next">
         <h2>{d.next}</h2>
         <Card p={next} locale={locale} />

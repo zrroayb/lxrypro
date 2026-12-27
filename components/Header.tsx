@@ -17,6 +17,7 @@ export default function Header({ locale, place = {}, over }: { locale: Locale; p
     <header className={over ? "head head-over" : "head"} data-head>
       <a className="head-name" href={href(locale)} aria-label={site.name}><Logo /></a>
       <nav className="head-wide" aria-label={d.menuOpen}>{links}</nav>
+      <button type="button" className="sun" data-mode-switch aria-label={d.mode.label}><i aria-hidden="true" /><span className="by-day">{d.mode.day}</span><span className="by-night">{d.mode.night}</span></button>
       <details className="head-small" data-menu>
         <summary><span>{d.menuOpen}</span><span>{d.menuClose}</span></summary>
         <nav aria-label={d.menuOpen}>{links}</nav>
