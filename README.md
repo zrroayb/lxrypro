@@ -16,6 +16,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Kat kat açılan ev | `lib/motion/floors.ts`, `components/Floors.tsx` |
 | Cephe seçimi | `lib/motion/facade.ts`, `components/Facade.tsx` |
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
+| Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx`; ana sayfadaki görsel `site.config.ts` (`home.dayNight`) |
 | Gündüz ve gece renkleri, düğmesi | `site.config.ts` (`colors`), `components/Header.tsx`, `lib/motion/engine.ts` (`modes`) |
 | Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |

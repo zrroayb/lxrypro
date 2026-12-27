@@ -36,7 +36,8 @@ html:not(.js) .head-over { position: sticky; }
 /* the button shows what a press brings: a crescent by day, a sun with rays by night */
 .sun { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-left: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .sun { --cut: 11.5px; --rays: 0; }
-@media (min-width: 768px) { .sun { min-width: 8.8rem; } }
+@media (min-width: 960px) { .sun { min-width: 8.8rem; } }
+@media (min-width: 768px) and (max-width: 959px) { .head-wide { gap: 24px; } .sun { margin-left: 24px; } }
 [data-mode="night"] .sun { --cut: 24px; --rays: 1; }
 .sun i { flex: none; position: relative; width: 24px; height: 24px; }
 .sun i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -5deg, currentColor 0 10deg, transparent 0 45deg); mask: radial-gradient(circle, transparent 9px, #000 9.4px 11.6px, transparent 12px); opacity: var(--rays); }
@@ -198,7 +199,7 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show.is-open .show-back, .show.is-open .show-turn { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.2s, visibility 0s; }
 .show-nav { transition: opacity 0.4s linear, visibility 0s; }
 .show.is-open .show-nav { opacity: 0; visibility: hidden; }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (min-height: 541px), (max-width: 1023px) and (orientation: portrait) {
   .live .show-first { top: 43%; width: min(108vw, 68svh * 1.42857); }
   .show { --pool: 74% 11% at 50% 61%; }
   .live .show-cap { bottom: 9svh; }
@@ -245,7 +246,7 @@ html:not(.live) .floors canvas { display: none; }
 .live .tale figure { aspect-ratio: 3 / 2; }
 .live .tale img { aspect-ratio: auto; }
 
-@media (max-width: 767px) {
+@media (max-width: 767px) and (min-height: 541px), (max-width: 1023px) and (orientation: portrait) {
   .tale, .tale:nth-of-type(even) { display: block; }
   .tale > div, .tale:nth-of-type(even) > div { padding: 22px 0 0; }
   .tale img, .live .tale figure { aspect-ratio: 4 / 5; }
@@ -303,7 +304,7 @@ html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 .dn-view input::-webkit-slider-thumb { appearance: none; width: 56px; height: 86svh; }
 .dn-view input::-moz-range-thumb { width: 56px; height: 86svh; border: 0; }
 .dn-words { display: flex; justify-content: space-between; margin: 0; padding: 16px var(--gut) 0; color: var(--muted); }
-@media (max-width: 767px) { .dn-view { height: 118vw; } }
+@media (max-width: 767px) and (min-height: 541px) { .dn-view { height: 118vw; } }
 
 /* the model on a project page (lib/motion/turn.ts) */
 .turn { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; margin-top: clamp(90px, 18vh, 200px); padding: 0 var(--gut); text-align: center; overflow: hidden; }
@@ -382,4 +383,26 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
   .tones b { font-size: 1.2rem; }
 }
 /* phones on their side */
+/* a phone on its side: little height, so the pinned scenes say less at a time */
+@media (max-height: 540px) and (orientation: landscape) {
+  .dn-view { height: 86svh; }
+  .live .show, .live .floors-view { min-height: 0; }
+  .live .show-cap { bottom: 2svh; gap: 0; }
+  .show-cap p { display: none; }
+  .show .show-cap h2, .show .show-more h2 { font-size: 1.6rem; }
+  .show .show-back { top: calc(var(--head) - 8px); }
+  .show-turn { display: none; }
+  .live .show-more { width: min(27vw, 24rem); }
+  .live .show-more { top: calc(50% + var(--head) / 2 - 6px); }
+  .show-more p { margin-top: 0.6em; font-size: 0.9375rem; line-height: 1.45; }
+  .show-more dl { margin: 0.8em 0 0.4em; }
+  .show-more dl div { padding: 6px 0; }
+  .live .floors dl { display: grid; margin-top: 5svh; }
+  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; opacity: 0; transition: opacity 0.2s linear; }
+  .live .floors dl > .is-now { opacity: 1; transition: opacity 0.4s 0.2s linear; }
+  .wall-title p, .wall-note { font-size: 0.8125rem; line-height: 1.35; }
+  .wall-title p { margin-top: 0.8em; }
+  .wall-note { width: 52svh; margin-top: 2.5svh; }
+  .wall-note b { font-size: 1.1rem; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } @view-transition { navigation: none; } }

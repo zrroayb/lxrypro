@@ -13,6 +13,7 @@ export function startFloors(el: HTMLElement): () => void {
   const set: Set = JSON.parse(el.dataset.floors!), view = el.firstElementChild as HTMLElement, canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d")!;
   const notes = [...el.querySelectorAll<HTMLElement>("[data-floor]")], abort = new AbortController(), { signal } = abort;
   const phone = window.matchMedia("(max-width: 767px)").matches, every = phone ? 2 : 1;
+  const tall = window.matchMedia("(max-width: 767px) and (min-height: 541px), (max-width: 1023px) and (orientation: portrait)").matches;
   const sets: (ImageBitmap | undefined)[][][] = [[[], [], []], [[], [], []]], asked = [false, false];
   const isNight = () => +(document.documentElement.dataset.mode !== "day");
   let mode = isNight(), moon = mode;
@@ -52,8 +53,8 @@ export function startFloors(el: HTMLElement): () => void {
     pen.clearRect(0, 0, W, H);
     if (f[0] < 0 && f[1] < 0) return;
     el.classList.add("is-ready");
-    const w = phone ? Math.min(W * 1.06, H * 0.62) : Math.min(W * 0.64, H * 1.12), up = (k: number) => set.lift[k] * w * ease((at - UP[k][0]) / (UP[k][1] - UP[k][0] || 1));
-    const x = phone ? W / 2 - w / 2 : W * 0.655 - w / 2, y = H * (phone ? 0.42 : 0.5) - (0.825 * w - up(2)) / 2; // the whole stack stays in the middle
+    const w = tall ? Math.min(W * 1.06, H * 0.62) : Math.min(W * 0.64, H * 1.12), up = (k: number) => set.lift[k] * w * ease((at - UP[k][0]) / (UP[k][1] - UP[k][0] || 1));
+    const x = tall ? W / 2 - w / 2 : W * 0.655 - w / 2, y = H * (tall ? 0.42 : 0.5) - (0.825 * w - up(2)) / 2; // the whole stack stays in the middle
     const g = pen.createRadialGradient(0, 0, 0, 0, 0, w * 0.56);
     const dark = moon > 0.5 ? "2,3,7" : "70,50,32", deep = moon > 0.5 ? [0.8, 0.5] : [0.4, 0.2];
     g.addColorStop(0, `rgba(${dark},${deep[0]})`); g.addColorStop(0.7, `rgba(${dark},${deep[1]})`); g.addColorStop(1, `rgba(${dark},0)`);

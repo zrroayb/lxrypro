@@ -13,6 +13,7 @@ export function startShow(el: HTMLElement): () => void {
   const set: Set = JSON.parse(el.dataset.show!), n = set.slugs.length, abort = new AbortController(), { signal } = abort;
   const first = el.querySelector<HTMLImageElement>("[data-first]")!, canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d")!, items = [...el.querySelectorAll<HTMLElement>("[data-model]")];
   const phone = window.matchMedia("(max-width: 767px)").matches, every = phone ? 2 : 1;
+  const tall = window.matchMedia("(max-width: 767px) and (min-height: 541px), (max-width: 1023px) and (orientation: portrait)").matches; // upright screens: the text goes under the house
   const mod = (v: number) => ((v % n) + n) % n;
   const sheets: (HTMLImageElement | undefined)[][] = [[], []], lights = [0, 1].map(() => set.slugs.map(() => new Map<number, ImageBitmap | null>()));
   // pos: which model is in the middle (runs on past the last one); open: 1 when it has come closer; turn: turned by hand, in frames
@@ -67,10 +68,10 @@ export function startShow(el: HTMLElement): () => void {
     W = el.clientWidth; H = el.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.imageSmoothingQuality = "high"; wake();
   };
   const place = (off: number) => {
-    const a = Math.abs(off), w = Math.min(W * (phone ? 1.08 : 0.64), H * 0.68 * RATIO), o = smooth(open);
-    const mid = 1 - clamp(a), x = Math.sign(off) * (clamp(a) * (phone ? 0.56 : 0.69) + Math.max(0, a - 1) * 0.47) * w * spread * (1 + o * 0.7);
-    const zoom = 0.6 + 0.4 * smooth(mid) - 0.06 * clamp(a - 1) + o * mid * (phone ? 0.02 : 0.3);
-    return { w: w * zoom, x: W / 2 + x + o * mid * (phone ? 0 : 0.15 * W), y: H * (phone ? 0.43 : 0.46) - clamp(a, 0, 2) * H * 0.035 - o * mid * H * (phone ? 0.11 : -0.04), a, mid };
+    const a = Math.abs(off), w = Math.min(W * (tall ? 1.08 : 0.64), H * 0.68 * RATIO), o = smooth(open);
+    const mid = 1 - clamp(a), x = Math.sign(off) * (clamp(a) * (tall ? 0.56 : 0.69) + Math.max(0, a - 1) * 0.47) * w * spread * (1 + o * 0.7);
+    const zoom = 0.6 + 0.4 * smooth(mid) - 0.06 * clamp(a - 1) + o * mid * (tall ? 0.02 : 0.3);
+    return { w: w * zoom, x: W / 2 + x + o * mid * (tall ? 0 : 0.15 * W), y: H * (tall ? 0.43 : 0.46) - clamp(a, 0, 2) * H * 0.035 - o * mid * H * (tall ? 0.11 : -0.04), a, mid };
   };
   const draw = () => {
     pen.clearRect(0, 0, W, H);
@@ -161,7 +162,7 @@ export function startShow(el: HTMLElement): () => void {
       goal = Math.round(pos + clamp(v * 0.45, -1, 1)); speed = clamp((v * 1000) / slot(), -5, 5); name();
     } else if (!d.moved && e.type === "pointerup") {
       const x = e.clientX - el.getBoundingClientRect().left - W / 2, half = place(0).w * 0.42;
-      if (wantOpen) { if (x < -W * 0.2 && !phone) come(false); }
+      if (wantOpen) { if (x < -W * 0.2 && !tall) come(false); }
       else if (Math.abs(x) < half) come(true); else go(Math.sign(x));
     }
     wake();
