@@ -4,12 +4,12 @@ hareketsiz sayfa için kat.webp"""
 import os, sys, glob
 import numpy as np
 from PIL import Image
-from vitrin import kareler
+from vitrin import kareler, yama
 d, rife, ay = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3:] == ['ay']
 out = os.path.dirname(os.path.abspath(__file__)) + '/../../public/koleksiyon/kat' + ('-ay' if ay else ''); os.makedirs(out, exist_ok=True); top = 0; son = []
 for k in range(3):
     L = sorted(glob.glob(f"{d}/koy-{'m' if ay else 'k'}{k}[-+]*.png"), key=lambda f: int(f[-8:-4]))
-    for i, im in enumerate(kareler([np.asarray(Image.open(f).convert('RGBA'), np.float32) / 255 for f in L], rife)):
+    for i, im in enumerate(kareler([(lambda a: a if ay else yama(a, 75))(np.array(Image.open(f).convert('RGBA'), np.float32) / 255) for f in L], rife)):
         f = f'{out}/{k}-{i:02d}'
         im.save(f + '.webp', quality=74, alpha_quality=80, method=4); top += os.path.getsize(f + '.webp')
         if i % 2 == 0: im.resize((700, 518), Image.LANCZOS).save(f + '-small.webp', quality=74, alpha_quality=80, method=4)

@@ -7,11 +7,11 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as N
 ACI = range(-64, 21, 4)
-def yama(a):   # köşede üst üste binen iki yüzey siyah nokta bırakır; çevresinin rengiyle kapanır
+def yama(a, en=30):   # köşede üst üste binen iki yüzey siyah nokta bırakır; çevresinin rengiyle kapanır
     l = a[..., :3].max(-1); L, _ = N.label((l < .13) & (a[..., 3] > .9))
     for i, (y, x) in enumerate(N.find_objects(L)):
         s = (slice(max(0, y.start - 4), y.stop + 4), slice(max(0, x.start - 4), x.stop + 4)); b = L[s] == i + 1
-        if b.sum() > 30: continue
+        if b.sum() > en: continue
         d = N.binary_dilation(b, iterations=2); r = N.binary_dilation(d, iterations=2) & ~d & (a[s][..., 3] > .9)
         if r.sum() < 8 or np.median(l[s][r]) < .42 or l[s][r].min() < .2: continue
         t = a[s]; k = d & (t[..., 3] > .5); t[k] = [*np.median(t[r][:, :3], 0), 1]

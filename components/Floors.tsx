@@ -7,8 +7,8 @@ export default function Floors({ locale }: { locale: Locale }) {
   return (
     <section className="floors" data-dark="plain" data-floors={JSON.stringify(site.home.floors)}>
       <div className="floors-view">
-        <img className="by-day" src="/koleksiyon/kat.webp" alt="" width={1200} height={1040} loading="lazy" decoding="async" />
-        <img className="by-night" src="/koleksiyon/kat-ay.webp" alt="" width={1200} height={1040} loading="lazy" decoding="async" />
+        <img className="by-day" src="/koleksiyon/kat.webp" alt="" width={1200} height={945} loading="lazy" decoding="async" />
+        <img className="by-night" src="/koleksiyon/kat-ay.webp" alt="" width={1200} height={945} loading="lazy" decoding="async" />
         <canvas aria-hidden="true" />
         <div className="floors-text">
           <h2>{h.floorsTitle}</h2>

@@ -9,7 +9,7 @@ export default function Facade({ locale }: { locale: Locale }) {
     <section className="facade" data-facade>
       <div className="facade-text"><h2>{f.title}</h2><p>{f.text}</p></div>
       <div className="facade-view" data-view>
-        {(["day", "night"] as const).map((m) => <img key={m} className={`by-${m}`} src={`/koleksiyon/cephe/${walls[0]}-${timbers[0]}${m === "night" ? "-ay" : ""}.webp`} alt={f.alt} width={1400} height={900} loading="lazy" decoding="async" />)}
+        {(["day", "night"] as const).map((m) => <img key={m} className={`by-${m}`} src={`/koleksiyon/cephe/${walls[0]}-${timbers[0]}${m === "night" ? "-ay" : ""}.webp`} alt={f.alt} width={1219} height={510} loading="lazy" decoding="async" />)}
       </div>
       <form className="facade-pick">
         {groups.map(([key, title, ids, names]) => (

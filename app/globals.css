@@ -259,16 +259,19 @@ html:not(.live) .floors canvas { display: none; }
 }
 
 /* the visitor dresses the house (lib/motion/facade.ts) */
-.facade { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; position: relative; padding: clamp(120px, 24vh, 260px) var(--gut) 0; text-align: center; }
+.facade { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; position: relative; overflow: hidden; padding: clamp(120px, 24vh, 260px) var(--gut) 0; text-align: center; }
 [data-mode="day"] .facade { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
+.facade-text { position: relative; z-index: 1; }
 .facade-text p { max-width: 27rem; margin: 1.2em auto 0; color: var(--muted); text-wrap: balance; }
-.facade-view { position: relative; width: min(100%, 118svh); margin: 0 auto; background: radial-gradient(50% 50% at 50% 54%, var(--glow)); }
-.facade-view img { display: block; width: 100%; height: auto; }
+.facade-view { position: relative; aspect-ratio: 1219 / 510; width: min(100%, 122svh); margin: 6svh auto 8svh; }
+.facade-view::before { content: ""; position: absolute; inset: -34% -14%; background: radial-gradient(50% 50% at 50% 50%, var(--glow)); }
+.facade-view::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -17%; height: 48%; background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.5), transparent); }
+[data-mode="day"] .facade-view::after { background: radial-gradient(50% 50% at 50% 50%, rgb(112 90 62 / 0.55), transparent); }
+.facade-view img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
 [data-mode="day"] .facade-view img { filter: brightness(1.14) saturate(1.06); }
-.facade-view .facade-new { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s linear; }
+.facade-view .facade-new { opacity: 0; transition: opacity 0.9s linear; }
 .facade-view .facade-new.is-in { opacity: 1; }
-.facade-view::after { content: ""; display: block; }
-.facade-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(48px, 8vw, 130px); }
+.facade-pick { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(48px, 8vw, 130px); }
 .facade fieldset { display: flex; gap: clamp(18px, 2vw, 30px); min-width: 0; margin: 0; padding: 0; border: 0; }
 .facade legend { width: 100%; margin-bottom: 14px; color: var(--muted); text-align: center; }
 .facade label { position: relative; display: grid; justify-items: center; gap: 10px; min-width: 84px; color: var(--ink); cursor: pointer; }
@@ -281,8 +284,7 @@ html:not(.live) .floors canvas { display: none; }
 html:not(.js) .facade { display: none; }
 html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 @media (max-width: 767px) {
-  .facade-view { width: 124vw; margin-left: calc(50% - 62vw); }
-  .facade { overflow: hidden; }
+  .facade-view { width: 104vw; margin-left: calc(50% - 52vw); }
 }
 
 /* the model on a project page (lib/motion/turn.ts) */
