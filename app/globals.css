@@ -128,8 +128,9 @@ form .button { justify-self: start; }
 .day-texts p { grid-area: 1 / 1; align-self: end; max-width: 25ch; font-size: clamp(1.35rem, 1.9vw, 2rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; opacity: 0; transition: opacity 0.5s linear; text-shadow: 0 0 24px rgb(10 16 28 / 0.45); }
 .day-texts p.is-on { opacity: 1; }
 .day-texts .day-hint { max-width: none; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; opacity: 1; transition: none; }
-.day-view::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgb(12 18 30 / 0.5)); pointer-events: none; }
-.day-texts, .sun { z-index: 2; }
+.day-view::after { content: ""; position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(transparent, rgb(12 18 30 / 0.42) 55%, rgb(12 18 30 / 0.78)); pointer-events: none; }
+.day-view::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(12 24 44 / 0.42), transparent); pointer-events: none; }
+.day h1, .day-texts, .sun { z-index: 2; }
 .sun { position: absolute; left: var(--gut); right: var(--gut); bottom: 26px; display: flex; align-items: center; gap: 22px; }
 .sun input { flex: 1; height: 44px; margin: 0; padding: 0; border: 0; background: none; appearance: none; cursor: grab; min-height: 0; }
 .sun input:active { cursor: grabbing; }

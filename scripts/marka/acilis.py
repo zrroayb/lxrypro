@@ -9,5 +9,5 @@ for v, q in (("d", 72), ("t", 68)):
     files = sorted(glob.glob(f"{sys.argv[1]}/{v}[0-9][0-9][0-9].jpg"))
     if not files: continue
     for old in glob.glob(f"{out}/{v}*.webp"): os.remove(old)
-    for i, f in enumerate(files): renk(Image.open(f).convert("RGB"), 0.5).save(f"{out}/{v}{i:03d}.webp", quality=84 if i == 0 else q, method=5)
+    for f in files: i = int(f[-7:-4]); renk(Image.open(f).convert("RGB"), 0.5).save(f"{out}/{v}{i:03d}.webp", quality=84 if i == 0 else q, method=5)
     print(v, len(files), sum(os.path.getsize(x) for x in glob.glob(f"{out}/{v}*.webp")) // 1024, "KB; site.config.ts içinde home.film.frames sayısını buna göre yazın")
