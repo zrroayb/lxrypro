@@ -1,6 +1,6 @@
 /**
  * Yeni firma için değişecek tek ayar dosyası.
- * Metinler ve projeler: content/ klasörü. Görseller: public/home, public/brand, public/projects, public/opening.
+ * Metinler ve projeler: content/ klasörü. Görseller: public/photos, public/brand, public/projects, public/dunya.
  */
 export const locales = ["tr", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -52,17 +52,10 @@ export const site = {
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
     /**
-     * fotoğraf duvarı: public/home/duvar.webp (scripts/marka/duvar.py çizer). Ölçüler metre:
-     * long duvarın boyu, tall ekranda görünen yükseklik; her fotoğrafın sol kenarı ve alt kenarının üstten uzaklığı
+     * ilk ekran, 3B koy: public/dunya (scripts/dunya çizer), evlerin metinleri content/collection.json, soldan sağa aynı sırayla.
+     * first: önce hangi evin önünde durulur (0'dan sayılır); opens: kaydırınca katları açılan ev
      */
-    wall: { long: 13.4, tall: 2.9, notes: [[2.75, 2.06], [4.775, 1.74], [6.95, 1.885], [8.8, 2.06], [11, 2.01]] },
-    /**
-     * ilk ekran, maket sergisi: public/koleksiyon (scripts/marka/maket.py çizer, vitrin.py hazırlar), metinleri content/collection.json.
-     * frames: bir maketin dönüş kareleri; rest: önden durduğu kare; step: yana bir adımda döndüğü kare sayısı.
-     * sheet: gölgedeki hâlinin tek dosyadaki düzeni (sütun, kare sayısı)
-     */
-    show: { frames: 43, rest: 21, step: 10.5, sheet: [5, 22] },
-    end: "gece",
+    bay: { first: 3, opens: "koy" },
   },
 };
 
