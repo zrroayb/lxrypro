@@ -54,9 +54,13 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
     return { x: (w - fw) * info.focus, y: (h - fh) * 0.62, w: fw, h: fh };
   };
 
+  /** slow line: about 50 pictures are enough, neighbours are blended (data saver never gets here, it has the stills) */
+  const light = /2g|3g/.test((navigator as { connection?: { effectiveType?: string } }).connection?.effectiveType ?? "");
+  const packs = light ? info.packs.filter((p) => p.level < (info.count > 120 ? 3 : 4)) : info.packs;
+
   /** next pack to fetch: a finer level only after the coarser one, nearest first */
   const next = () => {
-    const left = info.packs.filter((p) => !asked.has(p)), level = Math.min(...left.map((p) => p.level));
+    const left = packs.filter((p) => !asked.has(p)), level = Math.min(...left.map((p) => p.level));
     const away = (p: Pack) => Math.abs((p.frames[0][0] + p.frames[p.frames.length - 1][0]) / 2 - at);
     return left.filter((p) => p.level === level).sort((a, b) => away(a) - away(b))[0];
   };
@@ -116,7 +120,7 @@ export function createFilm({ host, path, info, scenes, onReady, onFail }: Option
       }
     });
     const s = sharp[best];
-    if (s && !s.asked && files.has(s.i)) {
+    if (s && !light && !s.asked && files.has(s.i)) {
       s.asked = true;
       fetch(`${path}/${s.file}`).then((q) => (q.ok ? q.blob() : Promise.reject())).then((q) => createImageBitmap(q)).then((q) => {
         if (alive && s.asked) s.picture = q;
