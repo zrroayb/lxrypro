@@ -1,84 +1,123 @@
 {
-  "tagline": "Boş arsadan akşam ışığına.",
+  "tagline": "Gölgesi olan evler.",
   "description": "Revakta Yapı, Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması için hazırlanmış demo sitedir.",
   "demo": "Demo site, firma ve projeler hayalidir.",
   "switchTo": "English",
   "skip": "İçeriğe geç",
-  "scrollHint": "Kaydırın, ev kurulsun",
   "menu": {
     "projects": "Projeler",
+    "brand": "Marka",
     "about": "Hakkımızda",
     "contact": "İletişim"
   },
-  "story": {
-    "opening": {
-      "alt": "Bodrum'da denize bakan boş bir arsa; üzerinde yapılacak evin kırmızı çizgileri",
-      "beats": []
-    },
-    "rise": {
-      "alt": "İki katlı evin betonarme iskeleti, arkada koy",
-      "beats": [
-        {
-          "title": "Önce zemin",
-          "text": "Kazı, zemin etüdünün gösterdiği derinliğe iner. Donatı serilir, temel dökülür. Evin tamamı bu karara yaslanır."
-        },
-        {
-          "title": "Sonra taşıyıcı",
-          "text": "Kolon, kalıp, döşeme. Üst kat, altındaki beton dayanımını alınca başlar; iskele ancak o zaman yukarı taşınır."
-        }
-      ]
-    },
-    "facade": {
-      "alt": "Bitmiş ev: beyaz sıva, doğal taş kule, begonvilli pergola ve havuz",
-      "beats": [
-        {
-          "title": "Tek sorumlu",
-          "text": "Projeden teslime kadar aynı şantiye şefi. Sorunuzun cevabını kimden alacağınız ilk gün bellidir."
-        },
-        {
-          "title": "Açık keşif",
-          "text": "Her kalemin metrajı ve birim fiyatı sözleşmenin ekindedir. Değişiklik, imzalanmadan sahaya inmez."
-        },
-        {
-          "title": "Önce numune",
-          "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede birebir ölçüde kurulur. Onayınız o numuneye verilir."
-        }
-      ]
-    },
-    "section": {
-      "alt": "Evin kesiti: ön cephe kaldırılmış, salon, mutfak ve yatak odaları görünüyor",
-      "beats": [
-        {
-          "title": "Salon",
-          "text": "Alt katın yarısı tek bir oda. İki cephesi açılır: biri havuza, biri denize."
-        },
-        {
-          "title": "Mutfak",
-          "text": "Salonun hemen arkasında. Yemek yazın pergolanın altına, kışın içeriye kurulur."
-        },
-        {
-          "title": "Yatak odaları",
-          "text": "Üst katta. Pencereler rüzgârı karşıdan karşıya geçirir, panjurlar öğle güneşini keser."
-        }
-      ]
-    },
-    "enter": {
-      "alt": "Salonun duvarında asılı üç proje görseli",
-      "beats": []
-    },
-    "evening": {
-      "alt": "Akşam: evin ve havuzun ışıkları yanıyor",
-      "beats": [
-        {
-          "title": "Arsanızı konuşalım",
-          "text": "Ada ve parsel numarası ilk görüşme için yeter."
-        }
-      ]
-    }
+  "home": {
+    "openingAlt": "Dilimlere ayrılmış bir ev; kaydırınca birleşir",
+    "story": [
+      "Revak, evin önündeki ",
+      "gölgedir",
+      ". İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık, çünkü biz de bir geçişi yönetiyoruz: çizim masasından şantiyeye."
+    ],
+    "workTitle": "Ne yapıyoruz",
+    "work": [
+      {
+        "title": "Taş ev yenileme",
+        "text": "Eski duvar kalır, ev yeniden kurulur."
+      },
+      {
+        "title": "Küçük site",
+        "text": "Az sayıda ev, her birinin kendi manzarası."
+      },
+      {
+        "title": "Villa",
+        "text": "Tek arsa, tek aile, baştan sona bir ekip."
+      }
+    ],
+    "promisesTitle": "Üç söz veriyoruz",
+    "promises": [
+      {
+        "title": "Tek sorumlu",
+        "text": "Projeden teslime kadar aynı şantiye şefi. Sorunuzun cevabını kimden alacağınız ilk gün bellidir."
+      },
+      {
+        "title": "Açık keşif",
+        "text": "Her kalemin metrajı ve birim fiyatı sözleşmenin ekindedir. Değişiklik, imzalanmadan sahaya inmez."
+      },
+      {
+        "title": "Önce numune",
+        "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede kurulur. Onayınız o numuneye verilir."
+      }
+    ],
+    "kitTitle": "Panodan anahtara",
+    "kitText": "İşe başladığımız gün sokakta gördüğünüz kemer, evin anahtarını aldığınız gün elinizdedir.",
+    "kit": [
+      {
+        "title": "Şantiye panosu",
+        "alt": "Şantiye panosu: Gölgesi olan evler yazısı ve kemerler"
+      },
+      {
+        "title": "Keşif dosyası, mektup, kartvizit",
+        "alt": "Keşif dosyası, antetli kâğıt ve kartvizitler, üstlerinde kemer gölgeleri"
+      },
+      {
+        "title": "Teslim günü",
+        "alt": "Pirinç anahtar ve üzerinde Koy Evi yazan kırmızı etiket"
+      }
+    ],
+    "sampleTitle": "Numune kutusu",
+    "sampleText": "Katalogdan seçtirmeyiz. Taşı, sıvayı, ahşabı ve mozaiği bir kutuda getiririz. Güneşe koyar, elinizi sürer, öyle karar verirsiniz.",
+    "sampleAlt": "Ahşap kutuda taş, sıva, ahşap ve havuz mozaiği numuneleri",
+    "materialsTitle": "Beş malzeme",
+    "materialsText": "Her evde aynı beş şeyden yola çıkarız. Bir dilime dokunun, açılsın.",
+    "materials": [
+      {
+        "title": "Taş",
+        "text": "Duvarı taşçı örer. Derz ince kalır, köşe taşı kesilmeden seçilir."
+      },
+      {
+        "title": "Su",
+        "text": "Havuzun rengi boyadan değil, kaplamadan ve derinlikten gelir."
+      },
+      {
+        "title": "Ahşap",
+        "text": "Panjur öğle güneşini keser, akşam rüzgârını içeri bırakır."
+      },
+      {
+        "title": "Gölge",
+        "text": "Pergola ilk yaz çıplaktır. Birkaç yıl sonra gölgeyi begonvil verir."
+      },
+      {
+        "title": "Doku",
+        "text": "İçeride az eşya, çok doku. Ayağınızın bastığı yer önce düşünülür."
+      }
+    ],
+    "roadTitle": "İlk günden teslime",
+    "road": [
+      {
+        "title": "Arsa",
+        "text": "İmar durumuna ve zemine bakarız. Yapılamayacak olanı da söyleriz."
+      },
+      {
+        "title": "Proje",
+        "text": "Mimari, statik ve tesisat tek dosyada birleşir. Fiyat o dosyadan çıkar."
+      },
+      {
+        "title": "Kaba yapı",
+        "text": "Her döküm öncesi donatı kontrol edilir, fotoğrafı size gelir."
+      },
+      {
+        "title": "İnce iş",
+        "text": "Gelen her taş ve doğrama, onayladığınız numuneyle karşılaştırılır."
+      },
+      {
+        "title": "Teslim",
+        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmez."
+      }
+    ],
+    "endTitle": "Arsanızı konuşalım",
+    "endText": "Ada ve parsel numarası ilk görüşme için yeter."
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",
-  "more": "Projeyi incele",
   "next": "Sıradaki proje",
   "contactCta": "İletişime geçin",
   "projectsPage": {
@@ -122,7 +161,55 @@
         "title": "Teslim",
         "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
       }
-    ]
+    ],
+    "alt": "İki katlı evin betonarme iskeleti, arkada koy"
+  },
+  "brandPage": {
+    "title": "Marka kılavuzu",
+    "lead": "Revakta tek bir fikre dayanır: iyi evin gölgesi olur. Logo, renk, dil ve fotoğraf bu fikri tekrar eder.",
+    "logo": {
+      "title": "Logo",
+      "text": [
+        "Bir kiriş, dört kemer. Kemerler soldan sağa genişler: arsadan teslime açılan yol. Son kemer kırmızıdır, çünkü kapı odur.",
+        "Çevresinde en az ilk ayak kadar boşluk kalır. 20 pikselden küçük kullanılmaz. Kemer sayısı, sırası ve kırmızının yeri değişmez. Kırmızı zeminde logo tek renk, beyazdır."
+      ]
+    },
+    "color": {
+      "title": "Renk",
+      "names": {
+        "accent": "Kiremit",
+        "ink": "Gölge",
+        "paper": "Kireç"
+      }
+    },
+    "type": {
+      "title": "Yazı",
+      "sample": "Ağaç",
+      "text": "Tek yazı ailesi: Archivo. Başlıklar yarı dar ve kalın, metinler normal genişlikte. Başlık bir cümledir ve büyük harfle bağırmaz."
+    },
+    "voice": {
+      "title": "Dil",
+      "do": "Böyle deriz",
+      "dont": "Böyle demeyiz",
+      "lines": [
+        [
+          "Teras gölgede kalır, öğlen de oturulur.",
+          "Hayalinizdeki yaşam sizi bekliyor."
+        ],
+        [
+          "Bu arsaya havuz sığmaz.",
+          "İmkânsızı başarıyoruz."
+        ],
+        [
+          "Değişiklik, imzalanmadan sahaya inmez.",
+          "Kaliteden ödün vermiyoruz."
+        ]
+      ]
+    },
+    "shade": {
+      "title": "Gölge",
+      "text": "Ürün fotoğraflarına kemerlerin gölgesi düşer. Logo görünmese de fotoğrafın bize ait olduğu bellidir."
+    }
   },
   "contactPage": {
     "title": "İletişim",

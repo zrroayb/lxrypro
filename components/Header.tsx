@@ -1,8 +1,9 @@
 import { t } from "@/lib/content";
 import { href, type Place } from "@/lib/paths";
+import { Logo } from "./Mark";
 import { locales, site, type Locale } from "@/site.config";
 
-export default function Header({ locale, place = {}, over }: { locale: Locale; place?: Place; /** lies on the picture below it */ over?: boolean }) {
+export default function Header({ locale, place = {}, over }: { locale: Locale; place?: Place; /** the opening lies under it */ over?: boolean }) {
   const d = t(locale), other = locales.find((l) => l !== locale);
   const links = (
     <>
@@ -14,7 +15,7 @@ export default function Header({ locale, place = {}, over }: { locale: Locale; p
   );
   return (
     <header className={over ? "head head-over" : "head"} data-head>
-      <a className="head-name" href={href(locale)}>{site.name}</a>
+      <a className="head-name" href={href(locale)} aria-label={site.name}><Logo /></a>
       <nav className="head-wide" aria-label={d.menuOpen}>{links}</nav>
       <details className="head-small" data-menu>
         <summary><span>{d.menuOpen}</span><span>{d.menuClose}</span></summary>

@@ -67,7 +67,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <div className="intro"><h1>{a.title}</h1><p>{a.lead}</p></div>
       <picture className="wide">
         <source media="(max-width: 767px)" srcSet="/stills/rise-mobile.webp" width={780} height={1688} />
-        <img src="/stills/rise-desktop.webp" alt={d.story.rise.alt} width={1600} height={1000} fetchPriority="high" />
+        <img src="/stills/rise-desktop.webp" alt={a.alt} width={1600} height={1000} fetchPriority="high" />
       </picture>
       <div className="prose">{a.text.map((x) => <p key={x}>{x}</p>)}</div>
       <section className="steps">

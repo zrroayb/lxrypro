@@ -1,84 +1,123 @@
 {
-  "tagline": "From an empty plot to evening light.",
+  "tagline": "Houses with shade.",
   "description": "Revakta Yapı is a demo site for a boutique construction company building villas, small estates and stone houses in Bodrum.",
   "demo": "Demo site. The company and its projects are fictional.",
   "switchTo": "Türkçe",
   "skip": "Skip to content",
-  "scrollHint": "Scroll to build the house",
   "menu": {
     "projects": "Projects",
+    "brand": "Brand",
     "about": "About",
     "contact": "Contact"
   },
-  "story": {
-    "opening": {
-      "alt": "An empty plot facing the sea in Bodrum, with the red outline of the house to come",
-      "beats": []
-    },
-    "rise": {
-      "alt": "The concrete frame of the two-storey house with the bay behind it",
-      "beats": [
-        {
-          "title": "The ground first",
-          "text": "Excavation goes down to the depth the soil survey sets. Steel is laid, the raft is poured. The whole house leans on that decision."
-        },
-        {
-          "title": "Then the frame",
-          "text": "Column, formwork, slab. The upper floor starts once the concrete below has gained its strength; only then do the props move up."
-        }
-      ]
-    },
-    "facade": {
-      "alt": "The finished house: white render, a natural stone tower, a pergola with bougainvillea and the pool",
-      "beats": [
-        {
-          "title": "One person in charge",
-          "text": "The same site manager from design to handover. You know from day one who answers your questions."
-        },
-        {
-          "title": "Open costs",
-          "text": "Quantities and unit prices for every item are attached to the contract. No change reaches the site unsigned."
-        },
-        {
-          "title": "Sample first",
-          "text": "Stone, window and timber are put up on site at full size before they go on the facade. That sample is what you approve."
-        }
-      ]
-    },
-    "section": {
-      "alt": "Section through the house: the front removed, living room, kitchen and bedrooms visible",
-      "beats": [
-        {
-          "title": "Living room",
-          "text": "Half of the ground floor is one room. It opens on two sides: one to the pool, one to the sea."
-        },
-        {
-          "title": "Kitchen",
-          "text": "Right behind the living room. Dinner moves under the pergola in summer and back inside in winter."
-        },
-        {
-          "title": "Bedrooms",
-          "text": "On the upper floor. Windows let the breeze cross the house, shutters keep out the midday sun."
-        }
-      ]
-    },
-    "enter": {
-      "alt": "Three project pictures on the living room wall",
-      "beats": []
-    },
-    "evening": {
-      "alt": "Evening: the house and the pool are lit",
-      "beats": [
-        {
-          "title": "Let's talk about your plot",
-          "text": "The plot number is enough for a first conversation."
-        }
-      ]
-    }
+  "home": {
+    "openingAlt": "A house cut into slices that come together as you scroll",
+    "story": [
+      "A revak is the ",
+      "shade",
+      " in front of a house, where inside meets outside. We took our name from it because we look after a passage too: from drawing board to building site."
+    ],
+    "workTitle": "What we build",
+    "work": [
+      {
+        "title": "Stone house renovation",
+        "text": "The old wall stays, the house is built again."
+      },
+      {
+        "title": "Small estates",
+        "text": "A handful of houses, each with its own view."
+      },
+      {
+        "title": "Villas",
+        "text": "One plot, one family, one team from start to finish."
+      }
+    ],
+    "promisesTitle": "Three promises",
+    "promises": [
+      {
+        "title": "One person in charge",
+        "text": "The same site manager from design to handover. You know from day one who answers your questions."
+      },
+      {
+        "title": "Open costs",
+        "text": "Quantities and unit prices for every item are attached to the contract. No change reaches the site unsigned."
+      },
+      {
+        "title": "Sample first",
+        "text": "Stone, windows and timber are put up on site before they go on the facade. That sample is what you approve."
+      }
+    ],
+    "kitTitle": "From hoarding to key",
+    "kitText": "The arches you see in the street on our first day are in your hand on the day you get the key.",
+    "kit": [
+      {
+        "title": "Site hoarding",
+        "alt": "Site hoarding with the arches and the Turkish line for Houses with shade"
+      },
+      {
+        "title": "Cost file, letter, business card",
+        "alt": "Cost file, letterhead and business cards with the shadow of the arches across them"
+      },
+      {
+        "title": "Handover day",
+        "alt": "Brass key with a red tag that reads Koy Evi"
+      }
+    ],
+    "sampleTitle": "Sample box",
+    "sampleText": "We don't ask you to choose from a catalogue. We bring stone, render, timber and mosaic in a box. Put them in the sun, run your hand over them, then decide.",
+    "sampleAlt": "Timber box with samples of stone, render, wood and pool mosaic",
+    "materialsTitle": "Five materials",
+    "materialsText": "Every house starts from the same five things. Tap a slice to open it.",
+    "materials": [
+      {
+        "title": "Stone",
+        "text": "A mason lays the wall. Joints stay thin, and corner stones are chosen rather than cut."
+      },
+      {
+        "title": "Water",
+        "text": "The colour of the pool comes from its lining and its depth, not from paint."
+      },
+      {
+        "title": "Timber",
+        "text": "Shutters keep out the midday sun and let in the evening breeze."
+      },
+      {
+        "title": "Shade",
+        "text": "The pergola is bare in its first summer. A few years on, the bougainvillea gives the shade."
+      },
+      {
+        "title": "Texture",
+        "text": "Few things inside, plenty of texture. We think first about what your feet touch."
+      }
+    ],
+    "roadTitle": "From day one to handover",
+    "road": [
+      {
+        "title": "Plot",
+        "text": "We look at zoning and the ground. We also say what cannot be built."
+      },
+      {
+        "title": "Design",
+        "text": "Architecture, structure and services meet in one file. The price comes from that file."
+      },
+      {
+        "title": "Structure",
+        "text": "Steel is checked before every pour, and you get the photograph."
+      },
+      {
+        "title": "Finishes",
+        "text": "Every stone and window that arrives is held against the sample you approved."
+      },
+      {
+        "title": "Handover",
+        "text": "We walk the house and write the snag list together. The job ends when the list is closed."
+      }
+    ],
+    "endTitle": "Let's talk about your plot",
+    "endText": "The plot number is enough for a first conversation."
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
-  "more": "View project",
   "next": "Next project",
   "contactCta": "Get in touch",
   "projectsPage": {
@@ -122,7 +161,55 @@
         "title": "Handover",
         "text": "We walk through the rooms together and write the snag list together. The job is done when that list is closed."
       }
-    ]
+    ],
+    "alt": "The concrete frame of the two-storey house with the bay behind it"
+  },
+  "brandPage": {
+    "title": "Brand guide",
+    "lead": "Revakta rests on one idea: a good house has shade. Logo, colour, voice and photography all repeat it.",
+    "logo": {
+      "title": "Logo",
+      "text": [
+        "One lintel, four arches. They widen from left to right: the way from plot to handover. The last arch is red because it is the door.",
+        "Keep clear space of at least the first pier around it. Never use it smaller than 20 pixels. The number and order of the arches and the place of the red never change. On red, the logo is plain white."
+      ]
+    },
+    "color": {
+      "title": "Colour",
+      "names": {
+        "accent": "Roof tile",
+        "ink": "Shade",
+        "paper": "Lime"
+      }
+    },
+    "type": {
+      "title": "Type",
+      "sample": "Shade",
+      "text": "One family: Archivo. Headlines are semi-condensed and bold, text is set at normal width. A headline is a sentence and never shouts in capitals."
+    },
+    "voice": {
+      "title": "Voice",
+      "do": "We say",
+      "dont": "We don't say",
+      "lines": [
+        [
+          "The terrace stays in the shade, so you can sit there at noon.",
+          "The life of your dreams awaits."
+        ],
+        [
+          "A pool won't fit on this plot.",
+          "We make the impossible possible."
+        ],
+        [
+          "No change reaches the site unsigned.",
+          "We never compromise on quality."
+        ]
+      ]
+    },
+    "shade": {
+      "title": "Shade",
+      "text": "The shadow of the arches falls across our product photographs. Even without the logo you can tell the picture is ours."
+    }
   },
   "contactPage": {
     "title": "Contact",

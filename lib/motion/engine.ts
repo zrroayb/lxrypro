@@ -2,20 +2,21 @@
  * All motion for the site, in one framework-free module, started by components/Motion.tsx.
  *
  * Pages only carry data-attributes:
- *  data-story    the scroll film: [data-stage] sticks to the screen, [data-scene] are its chapters,
- *                [data-beat="in,out"] are texts shown in that scroll share of their chapter
+ *  data-opening  first screen of the home page (opening.ts)
+ *  data-slices   row of buttons, one of them open
+ *  data-bow      arch with a second picture: on hover in CSS, on touch screens while it passes the middle
  *  data-grow     link to a project: its picture grows into the opening of that page
- *  data-head     header that comes back when scrolling up
+ *  data-head     header, stays at the top
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
  * With data saving, on weak devices and with "reduce motion", the "live" class is missing from <html>
- * and the same markup reads as a page of still pictures.
+ * and the same markup reads as a page without the opening film.
  */
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
-import { createFilm, type Film, type FilmInfo } from "./film";
+import { startOpening } from "./opening";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -24,11 +25,6 @@ export type MotionDeps = {
 };
 
 type Cleanup = () => void;
-declare global {
-  interface Window {
-    __film?: Film;
-  }
-}
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
@@ -51,6 +47,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   const cleanups: Cleanup[] = [];
   header(cleanups);
   demoForm(cleanups);
+  slices(cleanups);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
   gsap.registerPlugin(ScrollTrigger);
   grow(gsap, cleanups);
@@ -66,7 +63,9 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
       gsap.to(el, { opacity: 1, duration: 1.1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
   });
-  story(gsap, cleanups);
+  const opening = $("[data-opening]");
+  if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening, $("[data-head]")));
+  bows(cleanups);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   return () => {
@@ -80,25 +79,14 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
 function header(cleanups: Cleanup[]) {
   const head = $("[data-head]"), menu = $<HTMLDetailsElement>("[data-menu]");
   if (!head) return;
-  let last = window.scrollY, turn = last;
-  const scroll = () => {
-    const y = window.scrollY;
-    if (y > last !== last > turn) turn = last; // direction changed
-    if (y < 120) head.classList.remove("is-back");
-    else if (y < turn - 40) head.classList.add("is-back");
-    else if (y > turn + 10 && !menu?.open) head.classList.remove("is-back");
-    last = y;
-  };
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" && menu?.open) {
       menu.open = false;
       $("summary", menu)?.focus();
     }
   };
-  window.addEventListener("scroll", scroll, { passive: true });
   document.addEventListener("keydown", key);
   cleanups.push(() => {
-    window.removeEventListener("scroll", scroll);
     document.removeEventListener("keydown", key);
   });
 }
@@ -126,11 +114,8 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
   const click = (e: MouseEvent) => {
     const link = (e.target as Element).closest<HTMLAnchorElement>("a[data-grow]");
     if (!link || layer || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const own = $<HTMLImageElement>("img", link), film = window.__film, i = Number(link.dataset.pane ?? -1);
-    const any = own ?? $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document), src = any && fitting(any.src);
-    let from: { left: number; top: number; width: number; height: number } | null = own?.getBoundingClientRect() ?? null;
-    if (!from && document.documentElement.classList.contains("live")) from = film?.paneRect(i) ?? null;
-    if (!from) from = $<HTMLImageElement>("img", link.closest("[data-beat]") ?? document)?.getBoundingClientRect() ?? null;
+    const own = $<HTMLImageElement>("img", link);
+    const src = own && fitting(own.src), from = own?.getBoundingClientRect();
     if (!src || !from || from.width < 1) return;
     e.preventDefault();
     const to = link.href, go = () => window.location.assign(to);
@@ -161,103 +146,23 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
   });
 }
 
-function story(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
-  const root = document.documentElement, el = $("[data-story]"), host = $("[data-stage]");
-  if (!el || !host || !root.classList.contains("live")) return;
-
-  let film: Film | null = null, alive = true;
-  const still = () => {
-    // swap to the still pictures and stay at the same place in the story
-    const box = el.getBoundingClientRect(), share = clamp(-box.top / Math.max(1, box.height - window.innerHeight));
-    alive = false;
-    film?.destroy();
-    film = null;
-    gsap.ticker.remove(frame);
-    root.classList.remove("live");
-    if (box.top < 0 && box.bottom > 0) window.scrollTo(0, el.offsetTop + share * (el.offsetHeight - window.innerHeight));
-  };
-
-  const chapters = $$("[data-scene]", el).map((node) => ({
-    length: Number(node.dataset.length),
-    beats: $$("[data-beat]", node).map((b) => {
-      const [a, z] = b.dataset.beat!.split(",").map(Number);
-      return { b, a, z, on: false };
-    }),
-  }));
-  const total = chapters.reduce((s, c) => s + c.length, 0);
-  const paneLink = $<HTMLAnchorElement>("[data-pane-link]", el), links = $$<HTMLAnchorElement>("a[data-pane]", el);
-  const title = $("[data-title]", el), hint = $("[data-hint]", el);
-
-  // texts stand still; they only fade, and never two at once
-  let top = 0, height = 1, view = 1;
-  const measure = () => {
-    view = window.innerHeight;
-    top = el.getBoundingClientRect().top + window.scrollY;
-    height = Math.max(1, el.offsetHeight - view);
-  };
-  measure();
-  window.addEventListener("resize", measure);
-  cleanups.push(() => window.removeEventListener("resize", measure));
-
-  function frame() {
-    if (!alive) return;
-    const y = clamp((window.scrollY - top) / height);
-    let rest = y * total, i = 0;
-    while (i < chapters.length - 1 && rest > chapters[i].length) rest -= chapters[i++].length;
-    const share = clamp(rest / chapters[i].length);
-    chapters.forEach((c, n) =>
-      c.beats.forEach((t) => {
-        const on = n === i && share >= t.a && share < t.z;
-        if (on !== t.on) {
-          t.on = on;
-          t.b.classList.toggle("is-on", on);
-        }
-      }),
-    );
-    const start = i === 0 ? share : 1;
-    if (title) title.style.opacity = String(1 - clamp((start - 0.42) / 0.3));
-    if (hint) hint.style.opacity = String(1 - clamp(start / 0.15));
-    film?.scrollTo(i, share);
-    film?.tick();
-    if (paneLink) {
-      // the picture on the wall itself can be clicked while its text is on screen
-      const n = links.findIndex((a) => a.closest("[data-beat]")?.classList.contains("is-on")), r = n < 0 ? null : film?.paneRect(n);
-      paneLink.style.display = r ? "block" : "none";
-      if (r) {
-        Object.assign(paneLink.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-        if (paneLink.dataset.for !== String(n)) {
-          paneLink.dataset.for = String(n);
-          paneLink.href = links[n].href;
-        }
-      }
-    }
+/** One slice of the row is open. A mouse opens it by pointing, everything else by pressing. */
+function slices(cleanups: Cleanup[]) {
+  for (const row of $$("[data-slices]")) {
+    const all = $$<HTMLButtonElement>("button", row);
+    const open = (e: Event) => {
+      const b = (e.target as Element).closest("button");
+      if (b && (e.type === "click" || (e as PointerEvent).pointerType === "mouse")) all.forEach((x) => x.setAttribute("aria-expanded", String(x === b)));
+    };
+    row.addEventListener("click", open);
+    row.addEventListener("pointerover", open);
+    cleanups.push(() => (row.removeEventListener("click", open), row.removeEventListener("pointerover", open)));
   }
-  const viaPane = (e: MouseEvent) => {
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    links[Number(paneLink!.dataset.for)]?.click();
-  };
-  paneLink?.addEventListener("click", viaPane);
-  cleanups.push(() => paneLink?.removeEventListener("click", viaPane));
-  gsap.ticker.add(frame);
-  cleanups.push(() => {
-    alive = false;
-    gsap.ticker.remove(frame);
-    film?.destroy();
-  });
+}
 
-  const start = () => {
-    if (!alive) return;
-    // an upright screen gets its own film, framed for it
-    const tall = window.innerWidth / window.innerHeight < 0.8, data = JSON.parse(el!.dataset.film!) as { path: string; views: Record<"desktop" | "phone", FilmInfo> }, view = tall ? "phone" : "desktop";
-    film = window.__film = createFilm({ host: host!, path: `${data.path}/${view}`, info: data.views[view], scenes: JSON.parse(el!.dataset.story!), onReady: () => host!.classList.add("is-ready"), onFail: still });
-    frame();
-  };
-  // first paint first
-  const idle = () => {
-    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => start(), { timeout: 1200 });
-    else window.setTimeout(() => start(), 200);
-  };
-  if (document.readyState === "complete") idle();
-  else window.addEventListener("load", idle, { once: true });
+function bows(cleanups: Cleanup[]) {
+  if (!window.matchMedia("(hover: none)").matches) return;
+  const o = new IntersectionObserver((l) => l.forEach((e) => e.target.parentElement!.classList.toggle("is-on", e.isIntersecting)), { rootMargin: "-20% 0px -50% 0px" });
+  $$("[data-bow] > div").forEach((el) => o.observe(el));
+  cleanups.push(() => o.disconnect());
 }

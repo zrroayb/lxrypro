@@ -1,12 +1,14 @@
 /**
  * Yeni firma için değişecek tek ayar dosyası.
- * Metinler ve projeler: content/ klasörü. Film kareleri: public/film/.
+ * Metinler ve projeler: content/ klasörü. Görseller: public/home, public/brand, public/projects, public/opening.
  */
 export const locales = ["tr", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 export const site = {
   name: "Revakta Yapı",
+  /** logo: yan yana kemerler (components/Mark.tsx). Genişlikler soldan sağa; sonuncusu vurgu renginde */
+  logo: { word: "Revakta", arches: [9, 14, 21, 31] },
   /** yayın adresi: sitemap, canonical ve paylaşım görseli için */
   url: "https://example.com",
   defaultLocale: "tr" as Locale,
@@ -35,25 +37,30 @@ export const site = {
   /** sayfa adresleri, dile göre */
   pages: {
     projects: { tr: "projeler", en: "projects" },
+    brand: { tr: "marka", en: "brand" },
     about: { tr: "hakkimizda", en: "about" },
     contact: { tr: "iletisim", en: "contact" },
   },
   /** menü sırası; etiketler content/<dil>.json içinde "menu" altında */
-  menu: ["projects", "about", "contact"] as ("projects" | "about" | "contact")[],
+  menu: ["projects", "brand", "about", "contact"] as ("projects" | "brand" | "about" | "contact")[],
 
   /** örnek iletişim bilgisi: gerçek değildir */
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
 
-  /** ana sayfadaki kaydırma filmi: sıra ve uzunluk (ekran yüksekliği cinsinden) */
-  story: [
-    { scene: "opening", length: 1.8 },
-    { scene: "rise", length: 7 },
-    { scene: "facade", length: 5.5 },
-    { scene: "section", length: 6 },
-    { scene: "enter", length: 7 },
-    { scene: "evening", length: 3 },
-  ] as { scene: string; length: number }[],
-
+  /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
+  home: {
+    /** ilk ekrandaki dar kemerler; en geniş kemerde açılış filmi durur */
+    arches: ["m-tas", "m-su", "m-begonvil"],
+    /** public/opening içindeki kare sayısı (d000… bilgisayar, t000… telefon) */
+    frames: { desktop: 3, phone: 2 },
+    work: [
+      { project: "tas-ev", picture: "t1", second: "m-ahsap" },
+      { project: "yamac-evleri", picture: "s1", second: "s3" },
+      { project: "koy-evi", picture: "salon", second: "v3" },
+    ],
+    kit: ["pano", "masa", "anahtar"],
+    materials: ["m-tas", "m-su", "m-ahsap", "m-begonvil", "m-doku"],
+  },
 };
 
 export type PageKey = keyof typeof site.pages;

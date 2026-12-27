@@ -3,9 +3,7 @@ import en from "@/content/en.json";
 import list from "@/content/projects.json";
 import { locales, type Locale } from "@/site.config";
 
-export type Beat = { title: string; text: string };
-export type StoryText = { alt: string; beats: Beat[] };
-export type Dict = Omit<typeof tr, "story"> & { story: Record<string, StoryText> };
+export type Dict = typeof tr;
 
 const dict: Record<Locale, Dict> = { tr, en };
 export const t = (locale: Locale) => dict[locale];
