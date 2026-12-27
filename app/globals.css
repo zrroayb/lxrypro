@@ -36,6 +36,7 @@ html:not(.js) .head-over { position: sticky; }
 /* the button shows what a press brings: a crescent by day, a sun with rays by night */
 .sun { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-left: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
 .sun { --cut: 11.5px; --rays: 0; }
+@media (min-width: 768px) { .sun { min-width: 8.8rem; } }
 [data-mode="night"] .sun { --cut: 24px; --rays: 1; }
 .sun i { flex: none; position: relative; width: 24px; height: 24px; }
 .sun i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -5deg, currentColor 0 10deg, transparent 0 45deg); mask: radial-gradient(circle, transparent 9px, #000 9.4px 11.6px, transparent 12px); opacity: var(--rays); }
@@ -124,7 +125,7 @@ form .button { justify-self: start; }
   .logo { font-size: 1.375rem; }
   .head-wide { display: none; }
   .sun { margin: 0 22px 0 auto; font-size: 1rem; white-space: nowrap; }
-  @media (max-width: 359px) { .sun span { display: none; } }
+  @media (max-width: 359px) { .sun span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   .head-small { display: block; }
   .head-small[open] nav { position: fixed; inset: 0; z-index: -1; display: grid; align-content: center; gap: 8px; padding: 96px var(--gut) 40px; background: var(--paper); }
   .head-small[open] nav a { min-height: 56px; font-family: var(--display); font-weight: var(--display-weight); font-size: 2.4rem; letter-spacing: var(--display-spacing); }
@@ -152,12 +153,12 @@ form .button { justify-self: start; }
 .show-list { display: flex; gap: 24px; margin: 6svh 0 0; padding: 0 var(--gut); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
 .show-list li { flex: 0 0 min(78vw, 620px); scroll-snap-align: center; }
 .show-list img { display: block; width: 100%; height: auto; }
-.show h3 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 3.4vw, 4rem); line-height: 1.05; letter-spacing: var(--tight, -0.022em); }
+.show h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 3.4vw, 4rem); line-height: 1.05; letter-spacing: var(--tight, -0.022em); }
 .show-more p { max-width: 24rem; margin-top: 1.2em; line-height: 1.55; }
 .show-more dl { max-width: 24rem; margin: 2em 0; }
 .show-more dl div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); }
 .show-more dt { color: var(--muted); }
-html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .show canvas, html:not(.live) .show-more h3, html:not(.live) .show-turn { display: none; }
+html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .show canvas, html:not(.live) .show-more h2, html:not(.live) .show-turn { display: none; }
 .live .show { z-index: 3; height: 100svh; min-height: 560px; padding: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .live .show::before, .live .show::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 /* the light in the room; it dims a little while the row is moving. Night: the moon, high on the left, and its pool on the floor. Day: sun on pale stone */
@@ -254,8 +255,8 @@ html:not(.live) .floors canvas { display: none; }
   .live .floors-text { inset: 0 var(--gut) 7svh; top: auto; width: auto; translate: none; }
   .live .floors-text h2 { position: absolute; top: calc(-100svh + 7svh + 100% + 92px); left: 0; }
   .live .floors dl { display: grid; margin: 0; }
-  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; min-height: 7.5rem; opacity: 0; }
-  .live .floors dl > .is-now { opacity: 1; }
+  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; min-height: 7.5rem; opacity: 0; transition: opacity 0.2s linear; }
+  .live .floors dl > .is-now { opacity: 1; transition: opacity 0.4s 0.2s linear; }
 }
 
 /* the visitor dresses the house (lib/motion/facade.ts) */
@@ -324,6 +325,7 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 .end { color: var(--onPicture); position: relative; display: grid; align-items: end; text-align: center; min-height: 100svh; background: var(--paper); }
 .end img { position: absolute; inset: 0; }
 .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 13 17 / 0.1), rgb(12 13 17 / 0.74)); }
+[data-mode="day"] .end::after { background: linear-gradient(transparent 20%, rgb(24 18 14 / 0.66)); }
 .end > div { position: relative; z-index: 1; padding: 120px var(--gut) 9svh; }
 .end h2 { font-size: clamp(2.9rem, 5.6vw, 6.8rem); line-height: 1; }
 .end p { margin-top: 1.4em; }

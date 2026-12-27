@@ -228,7 +228,6 @@
   },
   "menuClose": "Close",
   "mode": {
-    "label": "Night view",
     "day": "See by night",
     "night": "See by day"
   },

@@ -323,11 +323,11 @@ def variant():
             if any(max(X)-ox>-16.85 and min(X)-ox<-10.55 and max(Z)-oz>-12.7 and min(Z)-oz<3.45 for ox,oz,_ in VA['copies']):dead.append((q,max(X)-min(X),max(Z)-min(Z)))
         print('KARE ground',len(dead),max(d[1] for d in dead),max(d[2] for d in dead),flush=True)
         bmesh.ops.delete(b,geom=[d[0] for d in dead],context='FACES');b.to_mesh(g.data);b.free()
-        L=[a['o'] for a in ANIM]+[o for o,_,_ in FUR]+CUR+[v[0] for v in VEG.values()]+[WAT]+[p[0] for p in PUT if -19<p[1]<14.4 and -13<p[2]<9.6]
+        L=[a['o'] for a in ANIM]+[o for o,_,_ in FUR]+CUR+[v[0] for v in VEG.values()]+[WAT]+[p[0] for p in PUT if -19<p[1]<14.4 and -13<p[2]<9.6]+[o for o in list(bpy.data.objects) if o.type=='LIGHT' and any(o.data==q for q,_ in LAMPS)]   # komşuların lambaları da yanar
         for i,(ox,oz,oy) in enumerate(VA['copies']):
             for o in L:
                 if o.hide_render:continue
-                n_=bpy.data.objects.new('k',o.data);col.objects.link(n_);n_.matrix_world=Matrix.Translation((ox,-oz,oy))@o.matrix_basis
+                n_=bpy.data.objects.new('k',o.data);col.objects.link(n_);n_.matrix_world=Matrix.Translation((ox,-oz,oy))@o.matrix_basis;n_.visible_camera=o.visible_camera
                 if len(o.material_slots) and 'glass' in o.data.materials[0].name:n_.visible_shadow=o.visible_shadow
 
 # ---- the house cut into upright slices that hang in the air and come together (opening of the slice page)

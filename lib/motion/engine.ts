@@ -130,13 +130,11 @@ function header(cleanups: Cleanup[]) {
 /** Day or night for the whole site. The colours are in site.config.ts, <html data-mode> switches them; the choice stays in this browser. */
 function modes(cleanups: Cleanup[]) {
   const root = document.documentElement, stop = new AbortController();
-  const press = () => $$("[data-mode-switch]").forEach((b) => b.setAttribute("aria-pressed", String(root.dataset.mode !== "day")));
   document.addEventListener("click", (e) => {
     if (!(e.target as Element).closest("[data-mode-switch]")) return;
     const turn = async () => {
       root.dataset.mode = root.dataset.mode === "day" ? "night" : "day";
       try { localStorage.setItem("mode", root.dataset.mode); } catch {}
-      press();
       window.dispatchEvent(new Event("mode"));
       // the pictures on the screen come along, unless they take too long
       const seen = $$<HTMLImageElement>("img").filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
@@ -145,7 +143,6 @@ function modes(cleanups: Cleanup[]) {
     };
     if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(turn).finished.catch(() => {}); else void turn();
   }, { signal: stop.signal });
-  press();
   cleanups.push(() => stop.abort());
 }
 

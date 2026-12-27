@@ -15,9 +15,9 @@ export default function Showroom({ locale }: { locale: Locale }) {
         {list.map((m) => (
           <li key={m.slug} data-model>
             {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${m.slug}${x}.webp`} alt={`${m.name}, ${s.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
-            <div className="show-cap"><h3>{m.name}</h3><p>{m.kind}</p><button type="button" data-open><span>{s.open}</span></button></div>
+            <div className="show-cap"><h2>{m.name}</h2><p>{m.kind}</p><button type="button" data-open><span>{s.open}</span></button></div>
             <div className="show-more">
-              <h3>{m.name}</h3>
+              <h2>{m.name}</h2>
               <p>{m.text}</p>
               <dl><div><dt>{s.storeys}</dt><dd>{m.storeys}</dd></div><div><dt>{s.area}</dt><dd>{m.area} m²</dd></div></dl>
               <a className="line-button" href={href(locale, m.project ? { page: "projects", slug: m.project } : { page: "contact" })}>{m.project ? s.project : s.design}</a>
