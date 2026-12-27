@@ -43,6 +43,7 @@ html:not(.live) .sheet{margin:30svh 0 0;padding:36px var(--gut)}
 html:not(.live) .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));min-height:100svh}
 html:not(.live) .cell{position:relative;min-height:46svh}
 html:not(.live) .cell .pic{position:absolute;inset:0}
+html:not(.live) .cell .cap{width:100%}
 .cell{color:#fff;text-decoration:none}
 
 /* live: one fixed screen, the scenes are cut into it slice by slice */
@@ -166,7 +167,7 @@ html:not(.live) .mark{left:20px}
 <script>
 {
 const small=innerWidth<768,root=document.documentElement;
-for(const i of document.querySelectorAll("img[data-src]")){i.src=`dilim/${i.dataset.src}${small?"-k":""}.webp`;i.decoding="async"}
+for(const i of document.querySelectorAll("img[data-src]")){i.src=`dilim/${i.dataset.src}${small?"-k":""}.webp`;i.decoding=root.classList.contains("live")?"async":"sync"}
 if(root.classList.contains("live"))start();
 function start(){
  const $=(s,e=document)=>[...e.querySelectorAll(s)],story=document.getElementById("story"),view=document.getElementById("view"),bar=document.querySelector("#bar i");
