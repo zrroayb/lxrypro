@@ -9,10 +9,10 @@
     "tr": {
       "name": "Koy Evi",
       "kind": "Villa",
-      "text": "İki katlı, havuzlu bir ev. Beyaz sıva ve doğal taş dışında malzeme yok; geri kalanını manzara yapıyor.",
+      "text": "Havuz kenarından koya bakan iki katlı bir ev. Beyaz sıva, doğal taş ve akşam ışığı.",
       "body": [
-        "Salonun iki cephesi birden açılır. Kapılar kenara çekildiğinde oda, havuz terasıyla aynı zeminde devam eder.",
-        "Pergola mutfağın önünde durur. Yazın yemek masası burasıdır; begonvil her yıl gölgeyi biraz daha büyütür."
+        "Salon iki yandan açılır. Kapılar çekildiğinde zemin kesintisiz havuz terasına akar, oda denize doğru uzar.",
+        "Yaz akşamları pergolanın altında geçer. Mutfak hemen arkada, sofra begonvilin gölgesindedir."
       ],
       "captions": [
         "Salon, havuz terası ve deniz",
@@ -22,10 +22,10 @@
     "en": {
       "name": "Koy House",
       "kind": "Villa",
-      "text": "A two-storey house with a pool. White render and natural stone, nothing else; the view does the rest.",
+      "text": "A two-storey house looking over the pool to the bay. White plaster, natural stone and evening light.",
       "body": [
-        "The living room opens on two sides. With the doors pulled back, the floor runs straight on to the pool terrace.",
-        "The pergola stands in front of the kitchen. In summer this is the dining room, and the bougainvillea adds a little more shade every year."
+        "The living room opens on two sides. With the doors drawn back, the floor flows out to the pool terrace and the room reaches towards the sea.",
+        "Summer evenings are spent under the pergola. The kitchen is just behind, the table in the shade of the bougainvillea."
       ],
       "captions": [
         "Living room, pool terrace and sea",
@@ -43,10 +43,10 @@
     "tr": {
       "name": "Yamaç Evleri",
       "kind": "Küçük site, üç ev",
-      "text": "Yamaca yan yana oturan üç ev. Hiçbiri diğerinin denizini kapatmaz, her birinin havuzu kendine aittir.",
+      "text": "Zeytinlerin arasında yan yana üç ev. Her birinin kendi havuzu ve önü açık bir deniz manzarası var.",
       "body": [
-        "Evler aynı plandan çıkar ama arsaya aynı hizada oturmaz. Her biri biraz geri çekilir; mahremiyet duvarla değil, mesafeyle sağlanır.",
-        "Aradaki taş duvarlar diz boyudur. Zeytinler yerinde bırakıldı, evler onların arasına yerleşti."
+        "Üç ev aynı plandan doğar, yamaca farklı yerleşir. Birer adım geri çekildikleri için her teras kendine kalır.",
+        "Taş duvarları diz boyunda tuttuk, zeytinleri yerinde bıraktık. Evler ağaçların arasına yerleşti."
       ],
       "captions": [
         "Yoldan evlere bakış",
@@ -56,10 +56,10 @@
     "en": {
       "name": "Yamaç Houses",
       "kind": "Small estate, three houses",
-      "text": "Three houses side by side on a slope. None blocks another's sea, and each has its own pool.",
+      "text": "Three houses side by side among the olive trees. Each has its own pool and an open view of the sea.",
       "body": [
-        "The houses share one plan but not one line. Each steps back a little, so privacy comes from distance rather than walls.",
-        "The stone walls between them are knee-high. The olive trees stayed where they were, and the houses were placed among them."
+        "The three share one plan and sit differently on the slope. Each stands a step further back, so every terrace keeps to itself.",
+        "We kept the stone walls knee-high and left the olives where they were. The houses settled in among the trees."
       ],
       "captions": [
         "The houses from the lane",
@@ -77,10 +77,10 @@
     "tr": {
       "name": "Taş Ev",
       "kind": "Taş ev yenileme",
-      "text": "Eski bir taş evin duvarları korunarak yeniden kurulması. Kalın duvar yazın serin, kışın sıcak kalır.",
+      "text": "Eski bir taş ev, kendi duvarlarının üzerinde yeniden ayağa kalktı. Kalın duvarları yazın serin, kışın sıcak tutar.",
       "body": [
-        "Duvarlar sökülmedi, derzleri açılıp yeniden dolduruldu. Kapı ve panjurlar aynı ölçüde, masif ahşaptan yapıldı.",
-        "Havuz ve teras sonradan eklendi. Yeni olan her şey, eski taşa değmeden yanında durur."
+        "Duvarlar yerinde kaldı, derzleri tek tek elden geçti. Kapı ve panjurlar eski ölçülerinde, masif ahşaptan yeniden yapıldı.",
+        "Havuz ve teras sonradan eklendi. Yeni parçalar eski taşın yanında sessizce durur."
       ],
       "captions": [
         "Giriş kapısı ve taş duvar",
@@ -90,10 +90,10 @@
     "en": {
       "name": "Taş House",
       "kind": "Stone house renovation",
-      "text": "An old stone house rebuilt around the walls it already had. Thick walls stay cool in summer and warm in winter.",
+      "text": "An old stone house stands again on its own walls. Their thickness keeps it cool in summer and warm in winter.",
       "body": [
-        "The walls were not taken down; their joints were opened and filled again. Door and shutters were remade in solid timber, to the same size.",
-        "The pool and the terrace were added later. Everything new stands beside the old stone without touching it."
+        "The walls stayed where they were and every joint was reworked. Door and shutters were remade in solid timber, to the old measurements.",
+        "The pool and terrace came later. The new parts stand quietly beside the old stone."
       ],
       "captions": [
         "Front door and stone wall",

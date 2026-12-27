@@ -10,8 +10,11 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 /** scroll shares: joined, start walking, in the living room, go on, in front of the picture, picture open */
 const AT = { joined: 0.16, leave: 0.25, room: 0.58, go: 0.7, picture: 0.85, open: 0.96 };
 /** scroll shares in which each text stands on the resting picture */
+/** width / height of public/home/*.webp */
+const PIC = 1.62 / 1.12;
 const LINES = [[0.155, 0.27], [0.57, 0.72]];
-const KEEP = 8;
+/** decoded pictures kept on each side of the present place: 1600 x 930 takes about 6 MB each */
+const KEEP = 12;
 
 export function startOpening(el: HTMLElement): () => void {
   const phone = window.matchMedia("(max-width: 767px)").matches;
@@ -20,7 +23,7 @@ export function startOpening(el: HTMLElement): () => void {
   const view = q<HTMLElement>("[data-view]"), title = q<HTMLElement>("[data-title]"), picture = q<HTMLElement>("[data-picture]");
   const lines = [...el.querySelectorAll<HTMLElement>("[data-line]")], canvas = q<HTMLCanvasElement>("canvas"), pen = canvas.getContext("2d", { alpha: false })!;
   const abort = new AbortController(), files: Blob[] = [], open = new Map<number, ImageBitmap | null>();
-  let at = 0, calm = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
+  let to = 0, at = 0, calm = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
 
   /** during the last screen of its height the next project slides over the resting picture (app/globals.css, .walk) */
   const size = () => Math.max(1, el.offsetHeight - 2 * window.innerHeight);
@@ -61,7 +64,9 @@ export function startOpening(el: HTMLElement): () => void {
     const f = Math.floor(at), has = (k: number) => files[k];
     decode(nearest(has, f, -1));
     decode(nearest(has, f + 1, 1));
-    for (const s of [2, 3, 4, -1, -2]) decode(f + s);
+    const ahead = to >= now ? 1 : -1;
+    for (let s = 2; s <= 8; s++) decode(f + s * ahead);
+    decode(f - ahead);
   }
 
   const part = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
@@ -85,7 +90,9 @@ export function startOpening(el: HTMLElement): () => void {
     picture.style.visibility = shown ? "visible" : "hidden";
     if (shown) {
       const pick = (a: number, b: number) => a + (b - a) * k, cw = pick(pw, w), ch = pick(ph, h);
-      picture.style.inset = `${(h - ch) / 2}px ${(w - cw) / 2}px`;
+      // clip and scale only: nothing is laid out or painted again while it opens
+      picture.style.clipPath = k < 1 ? `inset(${(h - ch) / 2}px ${(w - cw) / 2}px)` : "none";
+      picture.style.setProperty("--zoom", String(Math.max(cw / PIC, ch) / Math.max(w / PIC, h)));
       picture.style.opacity = String(part(p, AT.picture - 0.004, AT.picture));
       // on the wall it hangs in lamplight; opening, it gets its own light back
       const lamp = 1 - Math.min(1, k * 1.4);
@@ -95,11 +102,11 @@ export function startOpening(el: HTMLElement): () => void {
     picture.classList.toggle("is-open", k > 0.9);
   }
   function tick(t: number) {
-    const to = way();
-    now = now < 0 ? to : now + (to - now) * (1 - Math.exp(-Math.min(50, t - time) / 90));
+    to = way();
+    now = now < 0 ? to : now + (to - now) * (1 - Math.exp(-Math.min(50, t - time) / 55));
     time = t;
     if (Math.abs(to - now) < 0.0002) now = to;
-    calm = now === to ? Math.min(1, calm + 0.12) : Math.max(0, calm - 0.2);
+    calm = now === to ? Math.min(1, calm + 0.05) : Math.max(0, calm - 0.2);
     draw(now);
     raf = calm === 1 ? 0 : requestAnimationFrame(tick);
   }
@@ -115,17 +122,17 @@ export function startOpening(el: HTMLElement): () => void {
 
   // every eighth picture first, so that a quick scroll already has something to show
   const queue: number[] = [];
-  for (const step of [8, 4, 2, 1]) for (let i = 0; i <= last; i++) if ((i % step === 0 || i === last) && !queue.includes(i)) queue.push(i);
+  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i <= last; i++) if ((i % step === 0 || i === last) && !queue.includes(i)) queue.push(i);
   const load = async () => {
     while (alive && queue.length) {
       const i = queue.shift()!;
       try {
         const r = await fetch(`/opening/${phone ? "t" : "d"}${String(i).padStart(3, "0")}.webp`, o);
-        if (r.ok) (files[i] = await r.blob()), Math.abs(i - at) < 9 && ask();
+        if (r.ok) (files[i] = await r.blob()), Math.abs(i - at) < 17 && ask();
       } catch {} // a missing picture is skipped, its neighbours are shown
     }
   };
-  const begin = () => { for (let k = 0; k < 5; k++) load(); };
+  const begin = () => { for (let k = 0; k < 8; k++) load(); };
   if (document.readyState === "complete") begin();
   else window.addEventListener("load", begin, { ...o, once: true });
 

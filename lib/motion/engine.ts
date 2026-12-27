@@ -54,7 +54,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   gsap.registerPlugin(ScrollTrigger);
   grow(gsap, cleanups);
 
-  const lenis = new Lenis({ lerp: 0.085, anchors: true });
+  const lenis = new Lenis({ lerp: 0.13, anchors: true });
   lenis.on("scroll", ScrollTrigger.update);
   const raf = (time: number) => lenis.raf(time * 1000);
   gsap.ticker.add(raf);

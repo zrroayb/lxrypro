@@ -14,65 +14,65 @@
     "openingAlt": "A two-storey house above a bay in Bodrum at dusk, cut into slices, its lights on",
     "walk": [
       [
-        "We build a small number of houses in Bodrum.",
-        "Villas, small estates and stone houses. The people who draw them also price them and build them."
+        "A few houses in Bodrum, facing the sea.",
+        "We build villas, small estates and stone houses. One team, from the first drawing to the key."
       ],
       [
-        "Three projects hang on the wall.",
-        "Let's step up to the first."
+        "Let's start in the living room.",
+        "Three houses hang on the wall. Walk through them one by one."
       ]
     ],
     "projects": "Projects",
-    "see": "See the project",
-    "materialsTitle": "The parts you touch",
-    "materialsText": "We don't ask you to choose from a catalogue. We bring the material to the site, put it in the sun and decide there.",
-    "promisesTitle": "How we work",
-    "endTitle": "Let's talk about your plot",
-    "endText": "The plot number is enough for a first conversation.",
+    "see": "Visit the house",
+    "materialsTitle": "Everything you touch",
+    "materialsText": "We choose the materials together, on your land and in daylight.",
+    "promisesTitle": "How we work with you",
+    "endTitle": "Tell us about your land",
+    "endText": "Where it is and the house you have in mind: that is enough to start. We draw the rest together.",
     "promises": [
       {
-        "title": "One person in charge",
-        "text": "The same site manager from design to handover. You know from day one who answers your questions."
+        "title": "One person to call",
+        "text": "From the first drawing to the key, you speak to the same site manager."
       },
       {
-        "title": "Open costs",
-        "text": "Quantities and unit prices for every item are attached to the contract. No change reaches the site unsigned."
+        "title": "Open accounts",
+        "text": "Every quantity and unit price is in the contract. Changes need your signature first."
       },
       {
-        "title": "Sample first",
-        "text": "Stone, windows and timber are put up on site before they go on the facade. That sample is what you approve."
+        "title": "Samples first",
+        "text": "We set up the stone, the timber and the windows on site. Once you like them, the façade begins."
       }
     ],
     "materials": [
       [
         "Plaster",
-        "The trowel marks stay. When light comes from the side, the wall wakes up."
+        "Laid by hand. Low evening sun brings out the marks of the trowel."
       ],
       [
         "Walnut",
-        "The grain runs on, so doors and wall read as one piece."
+        "The grain runs from cupboard door to wall without a break."
       ],
       [
         "Bougainvillea",
-        "Planted with the pergola, it becomes the roof in a few years."
+        "Planted before the house is finished. A few summers later it roofs the pergola."
       ],
       [
         "Stone",
-        "A mason lays the wall. Corner stones are chosen, not cut."
+        "The mason picks each one and keeps the best for the corners."
       ],
       [
         "Water",
-        "More often than not, the sea decides which way a house faces."
+        "We turn every house until it finds the sea."
       ]
     ]
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
   "next": "Next project",
-  "contactCta": "Get in touch",
+  "contactCta": "Write to us",
   "projectsPage": {
     "title": "Projects",
-    "lead": "Three fictional buildings imagined for Bodrum: a single villa, a small estate of three houses and a renovated stone house."
+    "lead": "Three imaginary projects designed for Bodrum: a villa above a bay, three neighbours on a slope and a stone house brought back to life."
   },
   "facts": {
     "kind": "Type",
@@ -83,33 +83,33 @@
   },
   "aboutPage": {
     "title": "About",
-    "lead": "Revakta was imagined as a boutique construction company building villas, small estates and stone houses in Bodrum.",
+    "lead": "A boutique builder of villas, small estates and stone houses in Bodrum. Revakta was invented for this demo site.",
     "text": [
-      "A revak is the shaded, columned front of a building, where inside meets outside. That is where our name comes from: we look after the passage from drawing board to building site.",
-      "We run only a few jobs at a time. The people who draw the project, price it and stand on site all know each other."
+      "A revak is the shaded, columned front of a building, open to the street. Inside and outside meet there. That is where our name comes from.",
+      "We build only a few houses at a time. You will know by name the people who draw yours, keep its accounts and stand on its site."
     ],
     "credit": "Sofa, armchair, coffee table, rug, floor lamp, stool and bed models in the images: Amazon Berkeley Objects, © Amazon.com, CC BY 4.0. Scale and colours were changed.",
-    "stepsTitle": "How a building moves forward",
+    "stepsTitle": "From land to key",
     "steps": [
       {
-        "title": "Plot and ground",
-        "text": "We look at zoning, neighbouring buildings and the soil survey. This is also when we say what cannot be built."
+        "title": "Land",
+        "text": "We study the zoning, the ground and the neighbouring buildings, and tell you at the start what can be built."
       },
       {
-        "title": "Design and costs",
-        "text": "Architecture, structure and services come together in one file. Quantities come from that file, prices from the quantities."
+        "title": "Drawings and costs",
+        "text": "Architecture, structure and services come together in one project. The price rests on the quantities in it."
       },
       {
         "title": "Structure",
-        "text": "Raft, columns, slabs. Steel is checked before every pour, and you get the photograph."
+        "text": "Foundations, columns and slabs. We check the steel before every pour and send you the photographs."
       },
       {
-        "title": "Facade and finishes",
-        "text": "The sample you approved stays on site, and every stone and window that arrives is held against it."
+        "title": "Façade and finishes",
+        "text": "The sample you approved stays on site. Every stone and window that arrives is held up against it."
       },
       {
-        "title": "Handover",
-        "text": "We walk through the rooms together and write the snag list together. The job is done when that list is closed."
+        "title": "Key",
+        "text": "We walk through the house together and list what is missing. When the last item is closed, the key is yours."
       }
     ],
     "alt": "Two chairs beside a pool, the bay and its islands behind"
@@ -169,7 +169,7 @@
   },
   "contactPage": {
     "title": "Contact",
-    "lead": "Tell us about your plot or the house you have in mind in a few sentences.",
+    "lead": "Tell us about your land, the house you have in mind and when you would like to begin.",
     "formNote": "This is a demo form. Nothing you type is sent or stored.",
     "name": "Full name",
     "email": "Email",

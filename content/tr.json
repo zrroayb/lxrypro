@@ -14,65 +14,65 @@
     "openingAlt": "Bodrum'da bir koya bakan iki katlı ev; akşamüstü, dilimlere ayrılmış ve ışıkları yanıyor",
     "walk": [
       [
-        "Bodrum'da az sayıda ev yaparız.",
-        "Villa, küçük site ve taş ev. Çizen, hesaplayan ve yapan aynı ekiptir."
+        "Bodrum'da, denize bakan az sayıda ev.",
+        "Villa, küçük site ve taş ev yapıyoruz. İlk çizimden anahtara kadar aynı ekiple."
       ],
       [
-        "Duvarda üç proje var.",
-        "İlkine yaklaşalım."
+        "Salondan başlayalım.",
+        "Duvardaki üç evi sırayla gezin."
       ]
     ],
     "projects": "Projeler",
-    "see": "Projeye bakın",
-    "materialsTitle": "Elinizin değdiği yerler",
-    "materialsText": "Katalogdan seçtirmeyiz. Malzemeyi şantiyeye getirir, güneşe koyar, orada karar veririz.",
-    "promisesTitle": "Nasıl çalışırız",
-    "endTitle": "Arsanızı konuşalım",
-    "endText": "Ada ve parsel numarası ilk görüşme için yeter.",
+    "see": "Evi gezin",
+    "materialsTitle": "Dokunduğunuz her yer",
+    "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
+    "promisesTitle": "Sizinle nasıl çalışırız",
+    "endTitle": "Arsanızı anlatın",
+    "endText": "Konumunu ve aklınızdaki evi yazmanız yeter. Gerisini birlikte çizeriz.",
     "promises": [
       {
-        "title": "Tek sorumlu",
-        "text": "Projeden teslime kadar aynı şantiye şefi. Sorunuzun cevabını kimden alacağınız ilk gün bellidir."
+        "title": "Tek muhatap",
+        "text": "İlk çizimden anahtar teslimine kadar aynı şantiye şefiyle konuşursunuz."
       },
       {
-        "title": "Açık keşif",
-        "text": "Her kalemin metrajı ve birim fiyatı sözleşmenin ekindedir. Değişiklik, imzalanmadan sahaya inmez."
+        "title": "Açık hesap",
+        "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar. Değişiklikler önce sizin imzanızdan geçer."
       },
       {
         "title": "Önce numune",
-        "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede kurulur. Onayınız o numuneye verilir."
+        "text": "Taşı, ahşabı ve doğramayı şantiyede örnek olarak kurarız. Siz beğenince cepheye geçeriz."
       }
     ],
     "materials": [
       [
         "Sıva",
-        "Mala izi kalır. Işık yandan vurunca duvar canlanır."
+        "Elle çekilir. Akşam güneşi yandan vurunca mala izleri belirir."
       ],
       [
         "Ceviz",
-        "Damarı takip edilir, kapak ile duvar tek parça okunur."
+        "Damarı, dolap kapağından duvara kesintisiz geçer."
       ],
       [
         "Begonvil",
-        "Pergolayla birlikte dikilir, birkaç yılda çatısı olur."
+        "Ev bitmeden dikilir. Birkaç yaz sonra pergolanın çatısı olur."
       ],
       [
         "Taş",
-        "Duvarı taşçı örer. Köşe taşı kesilmez, seçilir."
+        "Ustası tek tek seçer, en iyilerini köşelere ayırır."
       ],
       [
         "Su",
-        "Evin yönünü çoğu zaman deniz belirler."
+        "Evin yönünü denize bakarak buluruz."
       ]
     ]
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",
   "next": "Sıradaki proje",
-  "contactCta": "İletişime geçin",
+  "contactCta": "Bize yazın",
   "projectsPage": {
     "title": "Projeler",
-    "lead": "Bodrum için düşünülmüş üç hayali yapı: tek bir villa, üç evlik küçük bir site ve yenilenmiş bir taş ev."
+    "lead": "Bodrum için tasarlanmış üç hayali proje: koya bakan bir villa, yamaçta üç komşu ev ve yeniden ayağa kalkan bir taş ev."
   },
   "facts": {
     "kind": "Tür",
@@ -83,33 +83,33 @@
   },
   "aboutPage": {
     "title": "Hakkımızda",
-    "lead": "Revakta, Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması olarak kurgulandı.",
+    "lead": "Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması. Revakta, bu demo site için kurgulandı.",
     "text": [
-      "Revak, bir yapının sokağa açılan sütunlu, gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık: çizim masası ile şantiye arasındaki geçişi yönetiyoruz.",
-      "Aynı anda az sayıda iş yürütürüz. Böylece projeyi çizen, keşfi çıkaran ve sahada duran kişi birbirini tanır."
+      "Revak, bir yapının sokağa açılan sütunlu ve gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık.",
+      "Aynı anda az sayıda ev yaparız. Evinizi çizen, hesabını tutan ve şantiyesinde duran kişileri adıyla tanırsınız."
     ],
     "credit": "Görsellerdeki kanepe, koltuk, sehpa, halı, lambader, tabure ve yatak modelleri: Amazon Berkeley Objects, © Amazon.com, CC BY 4.0. Ölçek ve renkleri değiştirildi.",
-    "stepsTitle": "Bir yapı nasıl ilerler",
+    "stepsTitle": "Arsadan anahtara",
     "steps": [
       {
-        "title": "Arsa ve zemin",
-        "text": "İmar durumuna, komşu yapılara ve zemin etüdüne bakarız. Yapılamayacak olanı da bu aşamada söyleriz."
+        "title": "Arsa",
+        "text": "İmar durumunu, zemini ve komşu yapıları inceleriz. Neyin yapılabileceğini en başta açıkça söyleriz."
       },
       {
-        "title": "Proje ve keşif",
-        "text": "Mimari, statik ve tesisat tek dosyada birleşir. Metraj bu dosyadan çıkar, fiyat metrajdan."
+        "title": "Çizim ve hesap",
+        "text": "Mimari, statik ve tesisat tek projede birleşir. Fiyat, bu projeden çıkan miktarlara dayanır."
       },
       {
         "title": "Kaba yapı",
-        "text": "Temel, kolon, döşeme. Her döküm öncesi donatı kontrol edilir, fotoğrafı size gelir."
+        "text": "Temel, kolon ve döşeme. Beton dökülmeden önce demiri kontrol eder, fotoğraflarını size göndeririz."
       },
       {
         "title": "Cephe ve ince iş",
-        "text": "Onayladığınız numune sahada durur, gelen her taş ve doğrama onunla karşılaştırılır."
+        "text": "Onayladığınız numune şantiyede durur. Gelen her taş ve doğramayı onunla karşılaştırırız."
       },
       {
-        "title": "Teslim",
-        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
+        "title": "Anahtar",
+        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Son eksik kapandığında anahtar sizindir."
       }
     ],
     "alt": "Havuz kenarında iki koltuk, arkada koy ve adalar"
@@ -169,7 +169,7 @@
   },
   "contactPage": {
     "title": "İletişim",
-    "lead": "Arsanızı ya da yapmak istediğiniz evi birkaç cümleyle anlatın.",
+    "lead": "Arsanızı, aklınızdaki evi ve ne zaman başlamak istediğinizi yazın.",
     "formNote": "Bu bir demo formudur. Yazdıklarınız hiçbir yere gönderilmez ve saklanmaz.",
     "name": "Ad soyad",
     "email": "E-posta",

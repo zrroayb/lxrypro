@@ -1,5 +1,5 @@
 """Açılış karelerini siteye koyar: python scripts/marka/acilis.py <kare klasörü> <rife-ncnn-vulkan klasörü>
-Kareler: film-gun.py ile çizilen d000, d002… (bilgisayar) ve t000, t002… (telefon). Aradaki tek numaraları RIFE üretir
+Kareler: film-gun.py ile çizilen d000, d002… (bilgisayar) ve t000, t002… (telefon). Eksik tek numaraları ve sonra her iki kare arasına bir kare daha RIFE üretir
 (https://github.com/nihui/rife-ncnn-vulkan, MIT). Elle çizilmiş tek numaralı kare varsa o kullanılır."""
 import glob, os, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -17,19 +17,20 @@ def goz(im, k):
     a = np.where(a > .72, .72 + .28 * np.tanh((a - .72) / .28), a)   # parlak yerler patlamasın
     return Image.fromarray((np.clip(np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055), 0, 1) * 255 + .5).astype(np.uint8))
 out = os.path.join(here, "../../public/opening"); os.makedirs(out, exist_ok=True)
-for v, q, k0, k1 in (("d", 70, 42, 58), ("t", 66, 34, 48)):   # son iki sayı: gözün alışmaya başladığı ve alıştığı kare
-    files = sorted(glob.glob(f"{src}/{v}[0-9][0-9][02468].jpg"))
-    mid = f"{src}/ara-{v}"
-    if len(glob.glob(mid + "/*.jpg")) < 2 * len(files):
-        shutil.rmtree(mid, ignore_errors=True); os.makedirs(mid)
+def ara(files, d):
+    """aradaki kareleri RIFE üretir; bir kez üretilen saklanır. dönen liste: 2n - 1 kare"""
+    if len(glob.glob(d + "/*.jpg")) < 2 * len(files):
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
         with tempfile.TemporaryDirectory() as a:
             for i, f in enumerate(files): shutil.copy(f, f"{a}/{i:04d}.jpg")   # RIFE kısayolları görmez
-            subprocess.run([f"{rife}/rife-ncnn-vulkan", "-i", a, "-o", mid, "-m", "rife-v4.6", "-f", "%04d.jpg", "-j", "2:4:2"], cwd=rife, check=True, stderr=subprocess.DEVNULL)
+            subprocess.run([f"{rife}/rife-ncnn-vulkan", "-i", a, "-o", d, "-m", "rife-v4.6", "-f", "%04d.jpg", "-j", "2:4:2"], cwd=rife, check=True, stderr=subprocess.DEVNULL)
+    return [files[i // 2] if i % 2 == 0 else f"{d}/{i + 1:04d}.jpg" for i in range(2 * len(files) - 1)]   # RIFE birden sayar
+for v, q, k0, k1 in (("d", 64, 84, 116), ("t", 60, 68, 96)):   # son iki sayı: gözün alışmaya başladığı ve alıştığı kare
+    cift = sorted(glob.glob(f"{src}/{v}[0-9][0-9][02468].jpg"))
+    ilk = [f"{src}/{v}{i:03d}.jpg" if os.path.exists(f"{src}/{v}{i:03d}.jpg") else f for i, f in enumerate(ara(cift, f"{src}/ara-{v}"))]
+    hepsi = ara(ilk, f"{src}/ara2-{v}")
     for old in glob.glob(f"{out}/{v}*.webp"): os.remove(old)
-    n = 2 * len(files) - 1
-    for i in range(n):
-        f = f"{src}/{v}{i:03d}.jpg"
-        if not os.path.exists(f): f = f"{mid}/{i + 1:04d}.jpg"   # RIFE counts from 1
+    for i, f in enumerate(hepsi):
         t = min(1, max(0, (i - k0) / (k1 - k0)))
         ton(renk(goz(Image.open(f).convert("RGB"), t * t * (3 - 2 * t)), 0.5)).save(f"{out}/{v}{i:03d}.webp", quality=84 if i == 0 else q, method=5)
-    print(v, n, sum(os.path.getsize(x) for x in glob.glob(f"{out}/{v}*.webp")) // 1024, "KB; sayı site.config.ts içindeki home.film ile aynı olmalı")
+    print(v, len(hepsi), sum(os.path.getsize(x) for x in glob.glob(f"{out}/{v}*.webp")) // 1024, "KB; sayı site.config.ts içindeki home.film ile aynı olmalı")
