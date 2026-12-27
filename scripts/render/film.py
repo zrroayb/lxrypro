@@ -252,10 +252,10 @@ def state(t):
     ex,ez,ey,lx,lz,ly,fov,xp=v
     dx,dz=lx-ex,lz-ez;dist=math.hypot(dx,dz);pit=math.degrees(math.atan2(ly-ey,dist));sp=9*math.tanh(pit/9)
     c.angle=math.radians(fov);asp=1
-    if view=='phone':
-        c.angle=math.radians(fov*(.80 if dist<12 else .72));sp-=0
-        out=1.12 if dist>=12 else 1;ex=lx-dx*out;ez=lz-dz*out
-    c.shift_y=math.tan(math.radians(sp))/(2*math.tan(c.angle/2))-(.12*(dist>12) if view=='phone' else 0);c.shift_x=0
+    near=1.
+    if view=='phone':   # outside: further back, house in the lower half (the text of a phone is at the top); blends into the rooms
+        near=1-float(smooth(8,15,dist));c.angle=math.radians(fov*(.72+.08*near));out=1+.12*(1-near);ex=lx-dx*out;ez=lz-dz*out
+    c.shift_y=math.tan(math.radians(sp))/(2*math.tan(c.angle/2))+.17*(1-near);c.shift_x=0
     co.location=(ex,-ez,ey);PANO.location=(ex,-ez,ey);co.rotation_euler=(math.pi/2+math.radians(pit-sp),0,math.atan2(-dx,-dz));S.view_settings.exposure=xp
 import json
 VA=json.loads(os.environ.get('VARYANT','{}'));_done=[]

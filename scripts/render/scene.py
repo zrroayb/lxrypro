@@ -315,7 +315,6 @@ f0=.18
 # living room
 SOF=abo('B07HZ5PF5S',2048,1.25,.93);place(abo('B07HSF58DN',2048,.7,1.05),-4.75,-1.0,f0,1.12);place(SOF,-4.9,-3.0,f0,1.14)
 place(abo('B075ZDWPHC'),-4.7,-1.2,f0,1);place(abo('B082QDSXMN'),-2.15,-2.5,f0,1,-1.15);place(abo('B0824FB7WR',1024),-3.05,-3.75,f0,1.08,.5)
-ch=asset('mid_century_lounge_chair');place(ch,-2.3,1.75,f0,.86,2.5)
 v1=asset('ceramic_vase_01');v3=asset('ceramic_vase_03');va=asset('antique_ceramic_vase_01');pt=asset('potted_plant_01');p2=asset('potted_plant_02')
 place(v3,3.9,-.8,f0+.93,.9);place(p2,-7.15,-4.1,f0,1.3 );place(va,-1.0,.95,f0,1.2)
 bxs('kiremit',[(-4.72,-4.45,f0+.45,f0+.48,-1.2,-1.0)]);bxs('beyaz',[(-4.70,-4.47,f0+.48,f0+.505,-1.18,-1.01)])

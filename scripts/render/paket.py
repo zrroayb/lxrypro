@@ -14,10 +14,10 @@ exec(src[src.index('def pch('):src.index("KT=[k[0]")],ns);K=ns['K'];pch=ns['pch'
 PIC=[float(m) for m in re.findall(r"\((-?[.\d]+),'[a-z]+-1'\)",src)];PW,PH,PY=1.62,1.12,1.62
 def cam(t,phone,W,H):
     ex,ez,ey,lx,lz,ly,fov,_=[pch([k[0] for k in K],[k[i] for k in K],t) for i in range(1,9)]
-    dx,dz=lx-ex,lz-ez;d=math.hypot(dx,dz);pit=math.degrees(math.atan2(ly-ey,d));sp=9*math.tanh(pit/9);a=math.radians(fov)
+    dx,dz=lx-ex,lz-ez;d=math.hypot(dx,dz);pit=math.degrees(math.atan2(ly-ey,d));sp=9*math.tanh(pit/9);a=math.radians(fov);g=0
     if phone:
-        a=math.radians(fov*(.80 if d<12 else .72));o=1.12 if d>=12 else 1;ex,ez=lx-dx*o,lz-dz*o
-    sh=math.tan(math.radians(sp))/(2*math.tan(a/2))-(.12*(d>12) if phone else 0);p=math.radians(pit-sp)
+        x=min(1,max(0,(d-8)/7));g=x*x*(3-2*x);a=math.radians(fov*(.80-.08*g));o=1+.12*g;ex,ez=lx-dx*o,lz-dz*o
+    sh=math.tan(math.radians(sp))/(2*math.tan(a/2))+(.17*g if phone else 0);p=math.radians(pit-sp)
     f=np.array([dx/d*math.cos(p),math.sin(p),dz/d*math.cos(p)]);r=np.array([-dz/d,0,dx/d]);u=np.cross(r,f)
     def pr(P):
         q=np.array(P)-(ex,ey,ez);z=q@f
