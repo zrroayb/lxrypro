@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Detail({ params }: Props) {
   const { locale, section, slug } = await params;
   if (!isLocale(locale) || pageOf(locale, section) !== "projects" || !projects(locale).some((p) => p.slug === slug)) notFound();
-  return (<><Header locale={locale} place={{ page: "projects", slug }} /><ProjectPage locale={locale} slug={slug} /></>);
+  return (<><Header locale={locale} place={{ page: "projects", slug }} over /><ProjectPage locale={locale} slug={slug} /></>);
 }

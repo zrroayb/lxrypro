@@ -4,7 +4,7 @@
  * Pages only carry data-attributes:
  *  data-opening  first screen of the home page (opening.ts)
  *  data-dark     dark part of the home page: the header turns white over it
- *  data-reveal   picture that opens like a shutter when it comes into view
+ *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-head     header, stays at the top
  *  data-demo-form  answers on the page, sends nothing
@@ -17,6 +17,7 @@ import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
 import { startOpening } from "./opening";
+import { startWall } from "./wall";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -64,7 +65,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   });
   const opening = $("[data-opening]");
   if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening));
-  reveal(cleanups);
+  const wall = $("[data-wall]");
+  if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   return () => {
@@ -153,10 +155,4 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
     document.removeEventListener("click", click);
     window.removeEventListener("pageshow", show);
   });
-}
-
-function reveal(cleanups: Cleanup[]) {
-  const o = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && (e.target.classList.add("is-seen"), o.unobserve(e.target))), { rootMargin: "0px 0px -18% 0px" });
-  $$("[data-reveal]").forEach((el) => o.observe(el));
-  cleanups.push(() => o.disconnect());
 }

@@ -43,29 +43,6 @@
         "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede kurulur. Onayınız o numuneye verilir."
       }
     ],
-    "road": [
-      {
-        "title": "Arsa",
-        "text": "İmar durumuna ve zemine bakarız. Yapılamayacak olanı da söyleriz."
-      },
-      {
-        "title": "Proje",
-        "text": "Mimari, statik ve tesisat tek dosyada birleşir. Fiyat o dosyadan çıkar."
-      },
-      {
-        "title": "Kaba yapı",
-        "text": "Her döküm öncesi donatı kontrol edilir, fotoğrafı size gelir."
-      },
-      {
-        "title": "İnce iş",
-        "text": "Gelen her taş ve doğrama, onayladığınız numuneyle karşılaştırılır."
-      },
-      {
-        "title": "Teslim",
-        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmez."
-      }
-    ],
-    "roadTitle": "İlk günden teslime",
     "materials": [
       [
         "Sıva",
@@ -151,14 +128,14 @@
       "title": "Renk",
       "names": {
         "accent": "Kiremit",
-        "ink": "Gölge",
-        "paper": "Kireç"
+        "ink": "Kireç",
+        "paper": "Gölge"
       }
     },
     "type": {
       "title": "Yazı",
       "sample": "Ağaç",
-      "text": "Tek yazı ailesi: Hanken Grotesk. Başlıklar ince ve büyük, metinler normal kalınlıkta. Başlık bir cümledir ve büyük harfle bağırmaz."
+      "text": "Başlıklarda Marcellus: taşa kazınmış yazıların harfleri. Metinlerde Hanken Grotesk. Başlık bir cümledir ve büyük harfle bağırmaz."
     },
     "voice": {
       "title": "Dil",

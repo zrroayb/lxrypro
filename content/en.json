@@ -43,29 +43,6 @@
         "text": "Stone, windows and timber are put up on site before they go on the facade. That sample is what you approve."
       }
     ],
-    "road": [
-      {
-        "title": "Plot",
-        "text": "We look at zoning and the ground. We also say what cannot be built."
-      },
-      {
-        "title": "Design",
-        "text": "Architecture, structure and services meet in one file. The price comes from that file."
-      },
-      {
-        "title": "Structure",
-        "text": "Steel is checked before every pour, and you get the photograph."
-      },
-      {
-        "title": "Finishes",
-        "text": "Every stone and window that arrives is held against the sample you approved."
-      },
-      {
-        "title": "Handover",
-        "text": "We walk the house and write the snag list together. The job ends when the list is closed."
-      }
-    ],
-    "roadTitle": "From day one to handover",
     "materials": [
       [
         "Plaster",
@@ -151,14 +128,14 @@
       "title": "Colour",
       "names": {
         "accent": "Roof tile",
-        "ink": "Shade",
-        "paper": "Lime"
+        "ink": "Lime",
+        "paper": "Shade"
       }
     },
     "type": {
       "title": "Type",
       "sample": "Shade",
-      "text": "One family: Hanken Grotesk. Headlines are light and large, text is regular. A headline is a sentence and never shouts in capitals."
+      "text": "Marcellus for headlines: the letters of inscriptions cut in stone. Hanken Grotesk for text. A headline is a sentence and never shouts in capitals."
     },
     "voice": {
       "title": "Voice",

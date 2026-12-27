@@ -31,12 +31,12 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
   const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
   return (
     <main id="icerik">
-      <Picture className="hero" src={pictureOf(slug)} alt={p.text} hero />
+      <div className="hero-box" data-dark>
+        <Picture className="hero" src={pictureOf(slug)} alt="" hero />
+        <h1>{p.name}</h1>
+      </div>
       <div className="project">
-        <div>
-          <h1>{p.name}</h1>
-          <p className="lead">{p.text}</p>
-        </div>
+        <p className="lead">{p.text}</p>
         <div>
         <dl>
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

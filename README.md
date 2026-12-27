@@ -29,7 +29,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 - **Açılış:** `scripts/marka/yuru.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` ara kareleri üretip `public/opening/` içine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
-Yazı tipi Hanken Grotesk, SIL Open Font License 1.1 (`public/fonts/OFL-HankenGrotesk.txt`).
+Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).
 
 ## Performans
 

@@ -46,24 +46,25 @@ export default function Home({ locale }: { locale: Locale }) {
         {list.slice(1).map((p) => <Panel key={p.slug} p={p} locale={locale} see={h.see} />)}
       </section>
 
-      <section className="touch">
-        <div><h2>{h.materialsTitle}</h2><p>{h.materialsText}</p></div>
-        {set.materials.map((n, i) => (
-          <figure key={n} data-reveal>
-            <div><Shot src={`/photos/${n}.webp`} alt="" /></div>
-            <figcaption><b>{h.materials[i][0]}</b>{h.materials[i][1]}</figcaption>
-          </figure>
-        ))}
+      <section className="wall" data-wall data-dark>
+        <div className="wall-view">
+          <div className="wall-strip" data-strip style={{ aspectRatio: `${set.wall.long} / ${set.wall.tall}` }}>
+            <Shot src="/home/duvar.webp" alt="" />
+            <div className="wall-title"><h2>{h.materialsTitle}</h2><p>{h.materialsText}</p></div>
+            {h.materials.map(([name, text], i) => {
+              const [x, y] = set.wall.notes[i];
+              return <p key={name} className="wall-note" style={{ left: `${(x / set.wall.long) * 100}%`, top: `${(y / set.wall.tall) * 100}%` }}><b>{name}</b>{text}</p>;
+            })}
+          </div>
+        </div>
       </section>
 
       <section className="work">
-        <h2>{h.promisesTitle}</h2>
-        <dl>{h.promises.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
-      </section>
-
-      <section className="work">
-        <h2>{h.roadTitle}</h2>
-        <ol>{h.road.map((r) => <li key={r.title}><h3>{r.title}</h3><p>{r.text}</p></li>)}</ol>
+        <div className="work-picture"><Shot src={`/projects/${set.work}.webp`} alt="" /></div>
+        <div className="work-text">
+          <h2>{h.promisesTitle}</h2>
+          <dl>{h.promises.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
+        </div>
       </section>
 
       <section className="end" data-dark>
