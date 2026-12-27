@@ -84,6 +84,9 @@ export function startOpening(el: HTMLElement): () => void {
       const pick = (a: number, b: number) => a + (b - a) * k, cw = pick(pw, w), ch = pick(ph, h);
       picture.style.inset = `${(h - ch) / 2}px ${(w - cw) / 2}px`;
       picture.style.opacity = String(part(p, AT.picture - 0.004, AT.picture));
+      // on the wall it hangs in lamplight; opening, it gets its own light back
+      const lamp = 1 - Math.min(1, k * 1.4);
+      picture.style.filter = lamp > 0 ? `brightness(${1 - 0.4 * lamp}) sepia(${0.6 * lamp})` : "";
       canvas.style.transform = `scale(${Math.max(cw / pw, 1)})`;
     } else canvas.style.transform = "";
     picture.classList.toggle("is-open", k > 0.9);
