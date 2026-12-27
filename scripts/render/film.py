@@ -268,12 +268,24 @@ def variant():
     if 'q' in VA:
         ro,bg,pe=VA['q'];m2.inputs['Rotation'].default_value=(0,0,math.radians(a2+ro));n['Background'].inputs[1].default_value=bg;PEM.inputs[1].default_value=pe
     if 'ev' in VA:S.view_settings.exposure=VA['ev']
+    if VA.get('kind')=='site':
+        # olives and bushes of the open plot do not stand in the pools and houses of the neighbours
+        for o,x,z in [(p[0],p[1],p[2]) for p in PUT]+[(w[0],w[0].location.x,-w[0].location.y) for w in WILD]:
+            if -19<x<14.4 and -13<z<9.6:continue
+            if any(-19.6<x-ox<15 and -14<z-oz<10.6 for ox,oz,_ in VA['copies']):o.hide_render=True
     if _done:return
     _done.append(1);k=VA.get('kind')
     if k=='tas':
         for a in ANIM:
             if a['name']=='buildHousepanel':a['o'].data.materials[0]=M['masonry']
     if k=='site':
+        import bmesh   # no ground inside the pools of the neighbours
+        g=bpy.data.objects['land'];b=bmesh.new();b.from_mesh(g.data);dead=[]
+        for q in b.faces:
+            X=[v.co.x for v in q.verts];Z=[-v.co.y for v in q.verts]
+            if any(max(X)-ox>-16.85 and min(X)-ox<-10.55 and max(Z)-oz>-12.7 and min(Z)-oz<3.45 for ox,oz,_ in VA['copies']):dead.append((q,max(X)-min(X),max(Z)-min(Z)))
+        print('KARE ground',len(dead),max(d[1] for d in dead),max(d[2] for d in dead),flush=True)
+        bmesh.ops.delete(b,geom=[d[0] for d in dead],context='FACES');b.to_mesh(g.data);b.free()
         L=[a['o'] for a in ANIM]+[o for o,_,_ in FUR]+CUR+[v[0] for v in VEG.values()]+[WAT]+[p[0] for p in PUT if -19<p[1]<14.4 and -13<p[2]<9.6]
         for i,(ox,oz,oy) in enumerate(VA['copies']):
             for o in L:
