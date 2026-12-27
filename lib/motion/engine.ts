@@ -4,9 +4,10 @@
  * Pages only carry data-attributes:
  *  data-opening  first screen of the home page (opening.ts)
  *  data-dark     dark part of the home page: the header turns white over it
+ *  data-panels   full-screen projects that are drawn over each other (panels.ts)
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
- *  data-head     header, stays at the top
+ *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
@@ -17,6 +18,7 @@ import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
 import { startOpening } from "./opening";
+import { startPanels } from "./panels";
 import { startWall } from "./wall";
 
 export type MotionDeps = {
@@ -65,6 +67,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   });
   const opening = $("[data-opening]");
   if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening));
+  const panels = $("[data-panels]");
+  if (panels && document.documentElement.classList.contains("live")) cleanups.push(startPanels(panels));
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -85,10 +89,15 @@ function header(cleanups: Cleanup[]) {
     const y = head.offsetHeight / 2;
     head.classList.toggle("is-over", dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
   };
-  if (dark.length) {
-    over();
-    window.addEventListener("scroll", over, { passive: true });
-  }
+  // out of the way while reading on, back with the first scroll upwards
+  let last = window.scrollY;
+  const scroll = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - last) > 6 || y < 80) head.classList.toggle("is-away", y > last && y > 80 && !menu?.open), (last = y);
+    if (dark.length) over();
+  };
+  scroll();
+  window.addEventListener("scroll", scroll, { passive: true });
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" && menu?.open) {
       menu.open = false;
@@ -97,7 +106,7 @@ function header(cleanups: Cleanup[]) {
   };
   document.addEventListener("keydown", key);
   cleanups.push(() => {
-    window.removeEventListener("scroll", over);
+    window.removeEventListener("scroll", scroll);
     document.removeEventListener("keydown", key);
   });
 }

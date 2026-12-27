@@ -22,7 +22,8 @@ export function startOpening(el: HTMLElement): () => void {
   const abort = new AbortController(), files: Blob[] = [], open = new Map<number, ImageBitmap | null>();
   let at = 0, calm = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
 
-  const size = () => Math.max(1, el.offsetHeight - window.innerHeight);
+  /** during the last screen of its height the next project slides over the resting picture (app/globals.css, .walk) */
+  const size = () => Math.max(1, el.offsetHeight - 2 * window.innerHeight);
   const way = () => clamp((window.scrollY - el.offsetTop) / size());
 
   const nearest = (has: (k: number) => unknown, from: number, step: number) => {

@@ -67,8 +67,6 @@ export const site = {
      * long duvarın boyu, tall ekranda görünen yükseklik; her fotoğrafın sol kenarı ve alt kenarının üstten uzaklığı
      */
     wall: { long: 13.4, tall: 2.9, notes: [[2.75, 2.06], [4.775, 1.74], [6.95, 1.885], [8.8, 2.06], [11, 2.01]] },
-    /** çalışma şekli bölümünün resmi: public/projects */
-    work: "koy-evi-2",
     end: "gece",
   },
 };

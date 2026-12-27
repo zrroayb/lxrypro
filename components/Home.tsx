@@ -9,7 +9,8 @@ function Panel({ p, locale, see }: { p: Project; locale: Locale; see: string }) 
       <Shot src={`/home/${p.slug}.webp`} alt="" />
       <span className="panel-text">
         <h2>{p.name}</h2>
-        <span>{p.kind}<u>{see}</u></span>
+        <span>{p.kind}</span>
+        <u>{see}</u>
       </span>
     </a>
   );
@@ -42,7 +43,7 @@ export default function Home({ locale }: { locale: Locale }) {
   return (
     <main id="icerik" className="home">
       <Opening locale={locale} first={list[0]} />
-      <section className="full" aria-label={h.projects} data-dark>
+      <section className="full" aria-label={h.projects} data-dark data-panels>
         {list.slice(1).map((p) => <Panel key={p.slug} p={p} locale={locale} see={h.see} />)}
       </section>
 
@@ -60,11 +61,8 @@ export default function Home({ locale }: { locale: Locale }) {
       </section>
 
       <section className="work">
-        <div className="work-picture"><Shot src={`/projects/${set.work}.webp`} alt="" /></div>
-        <div className="work-text">
-          <h2>{h.promisesTitle}</h2>
-          <dl>{h.promises.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
-        </div>
+        <h2>{h.promisesTitle}</h2>
+        <dl>{h.promises.map((p) => <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>)}</dl>
       </section>
 
       <section className="end" data-dark>

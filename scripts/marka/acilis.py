@@ -6,6 +6,8 @@ import numpy as np
 from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, "../render"))
 from renk import renk
+sys.path.insert(0, here)
+from ton import ton
 src, rife = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 def goz(im, k):
     """içeride göz ışığa alışır: lambaların sarısı k oranında dengelenir, oda biraz açılır"""
@@ -29,5 +31,5 @@ for v, q, k0, k1 in (("d", 70, 42, 58), ("t", 66, 34, 48)):   # son iki sayı: g
         f = f"{src}/{v}{i:03d}.jpg"
         if not os.path.exists(f): f = f"{mid}/{i + 1:04d}.jpg"   # RIFE counts from 1
         t = min(1, max(0, (i - k0) / (k1 - k0)))
-        renk(goz(Image.open(f).convert("RGB"), t * t * (3 - 2 * t)), 0.5).save(f"{out}/{v}{i:03d}.webp", quality=84 if i == 0 else q, method=5)
+        ton(renk(goz(Image.open(f).convert("RGB"), t * t * (3 - 2 * t)), 0.5)).save(f"{out}/{v}{i:03d}.webp", quality=84 if i == 0 else q, method=5)
     print(v, n, sum(os.path.getsize(x) for x in glob.glob(f"{out}/{v}*.webp")) // 1024, "KB; sayı site.config.ts içindeki home.film ile aynı olmalı")

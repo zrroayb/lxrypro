@@ -30,7 +30,7 @@ def timing(name,m,x,y,z,w,h,d):
     house=name.startswith('buildHouse');cx,cz=x+w/2,z+d/2
     lin=lambda a,b,H0=-.1,H1=6.5:(1,a+(b-a)*max(0,(y-H0)/(H1-H0)),a+(b-a)*max(.02,min(1,(y+h-H0)/(H1-H0))),0,0)
     if name=='shell':return (1,.215,.25,0,0)
-    if name=='pic':return (1,.455,.475,0,0)
+    if name.startswith('pic'):return (1,.455,.475,0,0)
     if house:
         if m=='panel':return (4,.36,.38,0,0) if h<.4 and w>5 and d>4 else lin(.315,.405)
         if m=='masonry':return lin(.345,.43)
@@ -153,6 +153,34 @@ for z,f in PIC:
     else:u0,u1=0,1;v0=(1-ar/w)*.45;v1=v0+ar/w
     m=bpy.data.materials.new('p');m.use_nodes=True;n=m.node_tree.nodes;t=n.new('ShaderNodeTexImage');t.image=im;b=n['Principled BSDF'];m.node_tree.links.new(t.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.6
     PO.append(mesh('p',[(-.535,-z+PW/2,PY-PH/2),(-.535,-z-PW/2,PY-PH/2),(-.535,-z-PW/2,PY+PH/2),(-.535,-z+PW/2,PY+PH/2)],[(0,1,2,3)],m,[(u0,v0),(u1,v0),(u1,v1),(u0,v1)]))
+# ---- the living room: walnut wall under the pictures, brass picture lights, light hidden in the ceiling, long low console
+M['cevizduvar']=mat('cevizduvar','my:ceviz',2.6,(.2,.118,.066),.42,bump=.18,mixc=.3,gain=1.35,hue=.85)
+M['tavan']=mat('tavan',None,1,(.74,.69,.62),.9);M['bronz']=mat('bronz',None,1,(.045,.032,.022),.42,bevel=.003,metal=.4)
+M['traverten']=mat('traverten','my:zemin',1.1,(.6,.52,.42),.4,bump=.15,mixc=.45,hue=.6)
+WX=-.522;zs=np.linspace(-4.86,1.36,8)
+boxes('picduvar',[[WX,.15,a_+.004,.022,2.75,b_-a_-.008,1,1,1] for a_,b_ in zip(zs[:-1],zs[1:])],M['cevizduvar'],True)
+boxes('picara',[[WX+.008,.15,-4.9,.012,2.75,6.28,1,1,1]],M['bronz'])
+for a in ANIM:
+    if a['name']=='pic':a['B'][:,0]-=.024
+for o in PO:
+    for v in o.data.vertices:v.co.x-=.024
+boxes('pictavan',[[-7.0,2.79,-4.35,6.2,.05,8.2,1,1,1]],M['tavan'])       # ceiling raft; the light sits on its edge
+boxes('pickonsol',[[-.97,.36,-4.3,.45,.17,5.2,1,1,1]],M['bronz']);boxes('pickonsol2',[[-.985,.53,-4.315,.465,.028,5.23,1,1,1]],M['traverten'])
+boxes('pickitap',[[-.86,.558,-2.62,.22,.028,.3,1,1,1],[-.85,.586,-2.6,.2,.024,.26,1,1,1]],M['tavan'])
+place(asset('ceramic_vase_01'),-.76,.42,.558,1.0);cyl('traverten',-.76,-1.0,.558,.61,.07,.15);cyl('traverten',-.76,.12,.558,.70,.055,.075)
+for a in [q for q in bpy.data.objects if q.type=='MESH' and q.data and abs(q.location.x+1.0)<.02 and abs(q.location.y+.95)<.02]:a.scale=(1e-4,)*3   # the blue vase goes
+sw=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.name.startswith('l') and o.location.z>2.8 and o.location.z<2.9 and o.location.x<-3]
+for o in sw:o.location.z=2.77;o.data.size=.16;o.visible_glossy=False;o.visible_camera=False
+for i,(L,p) in enumerate(LAMPS[:3]):LAMPS[i]=(L,23)
+def serit(x,z,y,p,sx,sy,rot=(0,0,0),c=(1,.66,.36)):
+    o=lamp(x,z,y,p,sx,c);o.data.shape='RECTANGLE';o.data.size_y=sy;o.rotation_euler=rot;o.visible_camera=False;o.visible_glossy=False;return o
+serit(-.68,-1.75,2.86,46,.05,6.0,(0,math.radians(-12),0))                      # grazes the walnut
+serit(-7.12,-.25,2.86,16,.05,7.6);serit(-3.9,3.95,2.86,16,6,.05)
+serit(-.76,-1.7,.35,9,.3,5.0)                                                    # under the console
+for z,_ in PIC:
+    y=PY+PH/2+.13;cyl('pirinc',-.79,z,y,y+.001,.001)
+    b_=[[-.80,y-.012,z-.33,.024,.024,.66,1,1,1],[-.79,y-.005,z-.01,.265,.01,.02,1,1,1],[-.535,y-.05,z-.035,.012,.1,.07,1,1,1]];boxes('picisik%g'%z,b_,M['pirinc'])
+    serit(-.786,z,y-.016,3.4,.03,.6,(0,math.radians(-30),0),(1,.76,.5))
 # excavation: one height field that sinks
 px,pz=np.meshgrid(np.round(np.arange(-18.4,10.01,.2),3),np.round(np.arange(-13.6,6.41,.2),3));base=slope(px,pz)+.05*noise(px*.6,pz*.6,3,4)-.003
 n_=px.shape[1];ii=np.arange((px.shape[0]-1)*n_).reshape(-1,n_)[:,:-1].ravel();PF=np.stack([ii,ii+n_,ii+n_+1,ii+1],-1)
@@ -303,7 +331,7 @@ def dilim(p,ax=1.85,az=.95):
         for a in ANIM:
             nm=a['name'];o=a['o'];print('KARE ad',nm,a['mat'],len(a['B']),flush=True)
             if o.hide_render or a['mat'] in('line','scaf','prop','ply','steel','dug','duvar'):continue
-            if nm.startswith('buildHouse') or nm in('pic',):src.append((o,None,a['mat'] in('panel','masonry','concrete','room'),True))
+            if nm.startswith('buildHouse') or nm.startswith('pic'):src.append((o,None,a['mat'] in('panel','masonry','concrete','room'),True))
             elif nm=='tiles':src.append((o,1.0,False,False))
             elif a['mat'] in('wood',):src.append((o,.12,False,False))
         for o in [q[0] for q in FUR]+CUR+PO+[v[0] for v in VEG.values()]:
