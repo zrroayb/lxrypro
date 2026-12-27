@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda gün doğmadan dilimlenmiş bir ev durur, kaydırınca dilimler birleşir ve evin üstünden bir gün geçer; altında normal bir sayfa akar.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda akşamüstü dilimlenmiş bir ev durur, kaydırınca dilimler birleşir, kamera salona yürür ve duvardaki tablo büyüyüp ilk projeye dönüşür; altında normal bir sayfa akar.
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
 
 | Ne | Nerede |
@@ -26,7 +26,7 @@ npm run dev
 Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe durur. Betiklerin içindeki klasör yolları size göre düzeltilmelidir.
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
-- **Açılış:** `scripts/marka/yol.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` kareleri `public/opening/` içine koyar.
+- **Açılış:** `scripts/marka/yuru.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` ara kareleri üretip `public/opening/` içine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
 Yazı tipi Hanken Grotesk, SIL Open Font License 1.1 (`public/fonts/OFL-HankenGrotesk.txt`).

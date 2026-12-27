@@ -112,47 +112,45 @@ form .button { justify-self: start; }
 /* ---- home: one picture at a time ---- */
 .shot { display: contents; }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .home h1 { font-size: clamp(3.4rem, 8.6vw, 10.5rem); letter-spacing: -0.055em; line-height: 0.98; }
 .home h2 { font-size: clamp(2.5rem, 5vw, 5.8rem); letter-spacing: -0.05em; }
 
-/* the opening: a day over the house (lib/motion/opening.ts) */
-.day { position: relative; background: #0e1626; color: #fff; }
-.live .day { height: 480svh; }
-.day-view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.day img, .day canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
-.day canvas { opacity: 0; }
-.day .is-ready canvas { opacity: 1; }
-.day h1 { position: absolute; left: var(--gut); top: clamp(100px, 15svh, 170px); max-width: 5.2em; }
-.day-texts { position: absolute; left: var(--gut); bottom: 88px; display: grid; }
-.day-texts p { grid-area: 1 / 1; align-self: end; max-width: 25ch; font-size: clamp(1.35rem, 1.9vw, 2rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; opacity: 0; transition: opacity 0.5s linear; text-shadow: 0 0 24px rgb(10 16 28 / 0.45); }
-.day-texts p.is-on { opacity: 1; }
-.day-texts .day-hint { max-width: none; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; opacity: 1; transition: none; }
-.day-view::after { content: ""; position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(transparent, rgb(12 18 30 / 0.42) 55%, rgb(12 18 30 / 0.78)); pointer-events: none; }
-.day-view::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(12 24 44 / 0.42), transparent); pointer-events: none; }
-.day h1, .day-texts, .sun { z-index: 2; }
-.sun { position: absolute; left: var(--gut); right: var(--gut); bottom: 26px; display: flex; align-items: center; gap: 22px; }
-.sun input { flex: 1; height: 44px; margin: 0; padding: 0; border: 0; background: none; appearance: none; cursor: grab; min-height: 0; }
-.sun input:active { cursor: grabbing; }
-.sun input::-webkit-slider-runnable-track { height: 1px; background: rgb(255 255 255 / 0.55); }
-.sun input::-moz-range-track { height: 1px; background: rgb(255 255 255 / 0.55); }
-.sun input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -11px; border: 0; border-radius: 50%; background: #ffd9a0; }
-.sun input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #ffd9a0; }
-.sun output { min-width: 3.2em; font-size: 1.0625rem; font-variant-numeric: tabular-nums; text-align: right; }
-html:not(.live) .sun, html:not(.live) .day-texts { display: none; }
-
-.say { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(40px, 8vw, 150px); align-items: end; padding: clamp(120px, 17vw, 290px) var(--gut); }
-.say p, .touch > div p { max-width: 27rem; font-size: 1.1875rem; line-height: 1.5; }
+/* the opening: one take from the garden to the picture on the wall (lib/motion/opening.ts) */
+.walk { position: relative; background: #14131a; color: #fff; }
+.live .walk { height: 720svh; }
+.walk-view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.walk-view > picture img, .walk canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+.walk canvas { opacity: 0; }
+.walk .is-ready canvas { opacity: 1; }
+.walk-view::before, .walk-view::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(16 16 28 / 0.4), transparent); pointer-events: none; }
+.walk-view::after { inset: auto 0 0; height: 52%; background: linear-gradient(transparent, rgb(14 13 20 / 0.42) 55%, rgb(14 13 20 / 0.76)); }
+.walk h1 { position: absolute; z-index: 2; left: var(--gut); top: clamp(100px, 15svh, 170px); max-width: 5.2em; }
+.walk-text { position: absolute; z-index: 2; left: var(--gut); right: var(--gut); bottom: 44px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 12px 60px; align-items: end; opacity: 0; transition: opacity 0.45s linear; pointer-events: none; }
+.walk-text.is-on { opacity: 1; }
+.walk-text h2 { max-width: 11em; }
+.walk-text p { max-width: 26rem; font-size: 1.1875rem; line-height: 1.45; }
+.walk-picture { position: absolute; z-index: 3; inset: 0; overflow: hidden; visibility: hidden; }
+.walk-picture .panel { height: 100%; }
+.walk-picture .panel::after, .walk-picture .panel-text { opacity: 0; transition: opacity 0.4s linear; }
+.walk-picture.is-open .panel::after, .walk-picture.is-open .panel-text { opacity: 1; }
+html:not(.live) .walk-text { display: none; }
+html:not(.live) .walk-picture { position: relative; inset: auto; height: 100svh; visibility: visible; }
+html:not(.live) .walk-picture .panel::after, html:not(.live) .walk-picture .panel-text { opacity: 1; }
+html:not(.live) .walk-view { position: relative; height: auto; }
+html:not(.live) .walk-view > picture img { position: relative; height: 100svh; }
+html:not(.live) .walk-view::after { display: none; }
 
 /* projects: full screens that lie down on each other */
 .full { background: var(--ink); color: #fff; }
-.full a { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; text-decoration: none; }
-.full img { position: absolute; inset: 0; transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
-.full a:hover img { transform: scale(1.025); }
-.full a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 14 18 / 0.62)); }
-.full h2 { position: absolute; z-index: 1; left: var(--gut); bottom: 40px; font-size: clamp(3.2rem, 8.6vw, 10.5rem); letter-spacing: -0.055em; line-height: 0.9; }
-.full p { position: absolute; z-index: 1; right: var(--gut); bottom: 46px; text-align: right; font-size: 1.0625rem; }
-.full span { display: block; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.panel { position: relative; display: block; height: 100svh; overflow: hidden; text-decoration: none; }
+.full .panel { position: sticky; top: 0; }
+.panel img { position: absolute; inset: 0; transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.panel:hover img { transform: scale(1.025); }
+.panel::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 14 18 / 0.62)); }
+.panel-text { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 40px; display: flex; justify-content: space-between; align-items: end; gap: 12px 40px; }
+.panel h2 { font-size: clamp(3.2rem, 8.6vw, 10.5rem); letter-spacing: -0.055em; line-height: 0.9; }
+.panel-text > span { text-align: right; font-size: 1.0625rem; }
+.panel u { display: block; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 
 /* real photographs, set like a magazine */
 .touch { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 36px); padding: clamp(120px, 15vw, 260px) var(--gut); }
@@ -219,13 +217,12 @@ html:not(.live) .sun, html:not(.live) .day-texts { display: none; }
 
 
 @media (max-width: 767px) {
-  .say, .work, .logos, .rule, .shots { grid-template-columns: minmax(0, 1fr); }
-  .day h1 { top: 96px; font-size: min(17vw, 6rem); }
-  .day img, .day canvas { object-position: 50% 60%; }
-  .day-texts { bottom: 78px; right: var(--gut); }
-  .sun { bottom: 16px; gap: 14px; }
-  .full h2 { bottom: 92px; font-size: 16vw; }
-  .full p { left: var(--gut); right: var(--gut); bottom: 30px; display: flex; justify-content: space-between; text-align: left; }
+  .work, .logos, .rule, .shots { grid-template-columns: minmax(0, 1fr); }
+  .walk h1 { top: 96px; font-size: min(17vw, 6rem); }
+  .walk-text { grid-template-columns: minmax(0, 1fr); bottom: 30px; }
+  .panel-text { flex-direction: column; align-items: stretch; bottom: 30px; }
+  .panel h2 { font-size: 16vw; }
+  .panel-text > span { display: flex; justify-content: space-between; text-align: left; }
   .touch { row-gap: 64px; }
   .touch > div, .touch figure:nth-of-type(n) { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
   .touch figure:nth-of-type(3) { grid-column: 3 / -1; }
@@ -239,5 +236,5 @@ html:not(.live) .sun, html:not(.live) .day-texts { display: none; }
   .tones b { font-size: 1.2rem; }
 }
 /* phones on their side */
-@media (max-height: 480px) { .day h1 { top: 64px; font-size: 3rem; } .day-texts { bottom: 60px; } .sun { bottom: 6px; } }
+@media (max-height: 480px) { .walk h1 { top: 64px; font-size: 3rem; } .walk-text { bottom: 16px; } .walk-text h2 { font-size: 1.8rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } @view-transition { navigation: none; } }

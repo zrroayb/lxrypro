@@ -63,6 +63,7 @@ code=code.replace("return mesh('curtain'","return cur('curtain'").replace("def c
 code=code.replace("e.inputs[1].default_value=.5 if cam!='dusk' else .2","HZ.append(e)")
 code=code.replace("o=bpy.data.objects.new('l',L);","LAMPS.append((L,p));o=bpy.data.objects.new('l',L);")
 code=code.replace("mesh('water'","WAT=mesh('water'").replace("    mesh(name,V,F,m,colr=C)\nvine","    VEG[name]=(mesh(name,V,F,m,colr=C),np.array(V,float))\nvine")
+code=code.replace(";place(abo('B0824FB7WR',1024),-3.05,-3.75,f0,1.08,.5)","")   # floor lamp: stood between the camera and the picture
 exec(code)
 # ---- block work under the plaster
 def plaster(m):

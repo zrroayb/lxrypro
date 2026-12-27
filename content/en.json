@@ -11,42 +11,21 @@
     "contact": "Contact"
   },
   "home": {
-    "openingAlt": "A two-storey house above a bay in Bodrum before sunrise, cut into slices, its lights on",
-    "hour": "Time of day",
-    "hint": "Scroll, or drag the sun",
-    "day": [
-      "Towards noon the shadow of the pergola comes down the wall.",
-      "In the afternoon the sun reaches into the living room.",
-      "In the evening the house keeps its own light."
+    "openingAlt": "A two-storey house above a bay in Bodrum at dusk, cut into slices, its lights on",
+    "walk": [
+      [
+        "We build a small number of houses in Bodrum.",
+        "Villas, small estates and stone houses. The people who draw them also price them and build them."
+      ],
+      [
+        "Three projects hang on the wall.",
+        "Let's step up to the first."
+      ]
     ],
-    "story": "A revak is the shade in front of a house, where inside meets outside.",
-    "storyText": "It gave us our name. We build a small number of houses in Bodrum, and each one starts with the sun: which room is lit when, and which wall stays in shade.",
     "projects": "Projects",
     "see": "See the project",
     "materialsTitle": "The parts you touch",
     "materialsText": "We don't ask you to choose from a catalogue. We bring the material to the site, put it in the sun and decide there.",
-    "materials": [
-      [
-        "Plaster",
-        "The trowel marks stay. When light comes from the side, the wall wakes up."
-      ],
-      [
-        "Walnut",
-        "The grain runs on, so doors and wall read as one piece."
-      ],
-      [
-        "Shade",
-        "There is little of it in the first summer. It grows with the bougainvillea."
-      ],
-      [
-        "Stone",
-        "A mason lays the wall. Corner stones are chosen, not cut."
-      ],
-      [
-        "Water",
-        "More often than not, the sea decides which way a house faces."
-      ]
-    ],
     "promisesTitle": "How we work",
     "endTitle": "Let's talk about your plot",
     "endText": "The plot number is enough for a first conversation.",
@@ -86,7 +65,29 @@
         "text": "We walk the house and write the snag list together. The job ends when the list is closed."
       }
     ],
-    "roadTitle": "From day one to handover"
+    "roadTitle": "From day one to handover",
+    "materials": [
+      [
+        "Plaster",
+        "The trowel marks stay. When light comes from the side, the wall wakes up."
+      ],
+      [
+        "Walnut",
+        "The grain runs on, so doors and wall read as one piece."
+      ],
+      [
+        "Bougainvillea",
+        "Planted with the pergola, it becomes the roof in a few years."
+      ],
+      [
+        "Stone",
+        "A mason lays the wall. Corner stones are chosen, not cut."
+      ],
+      [
+        "Water",
+        "More often than not, the sea decides which way a house faces."
+      ]
+    ]
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",

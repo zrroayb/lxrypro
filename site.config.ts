@@ -51,10 +51,14 @@ export const site = {
   home: {
     /**
      * açılış filmi: public/opening içindeki kareler (d000… bilgisayar, t000… telefon).
-     * İlk "join" karede dilimler birleşir, kalanında bir gün geçer. from/to: birleşen evin ilk ve son saati.
+     * İlk "join" karede dilimler birleşir, sonra kamera bahçeden salona yürür ve duvardaki tablonun önünde durur.
+     * hold: kameranın salonda durduğu kare. picture: son karede tablonun ekrana oranı (en, boy).
      */
-    film: { frames: 42, join: 14, dawn: 5.73, from: 7.53, to: 20.15 },
-    /** tam ekran projeler; resimleri public/home/<proje>.webp */
+    film: {
+      desktop: { frames: 73, join: 13, hold: 60, picture: [0.566, 0.673] },
+      phone: { frames: 61, join: 13, hold: 50, picture: [0.741, 0.249] },
+    },
+    /** tam ekran projeler; resimleri public/home/<proje>.webp. İlki salonun duvarındaki tablodur */
     projects: ["koy-evi", "tas-ev", "yamac-evleri"],
     /** public/photos içindeki gerçek fotoğraflar */
     materials: ["merdiven", "ceviz", "begonvil", "yol", "koy"],

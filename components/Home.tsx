@@ -1,54 +1,49 @@
-import type { CSSProperties } from "react";
-import { projects, t } from "@/lib/content";
+import { projects, t, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import Shot from "./Shot";
 
-/** One day passes over the house while the page is scrolled (lib/motion/opening.ts). */
-function Opening({ locale }: { locale: Locale }) {
+function Panel({ p, locale, see }: { p: Project; locale: Locale; see: string }) {
+  return (
+    <a className="panel" href={href(locale, { page: "projects", slug: p.slug })}>
+      <Shot src={`/home/${p.slug}.webp`} alt="" />
+      <span className="panel-text">
+        <h2>{p.name}</h2>
+        <span>{p.kind}<u>{see}</u></span>
+      </span>
+    </a>
+  );
+}
+
+/**
+ * One take: the slices of the house join, the camera walks from the garden into the living room and up to a picture
+ * on the wall. The picture opens to the full screen and is the first project (lib/motion/opening.ts).
+ */
+function Opening({ locale, first }: { locale: Locale; first: Project }) {
   const d = t(locale), h = d.home;
   return (
-    <section className="day" data-opening={JSON.stringify(site.home.film)} data-dark>
-      <div className="day-view" data-view>
+    <section className="walk" data-opening={JSON.stringify(site.home.film)} data-dark>
+      <div className="walk-view" data-view>
         <picture>
           <source media="(max-width: 767px)" srcSet="/opening/t000.webp" />
-          <img src="/opening/d000.webp" alt={h.openingAlt} fetchPriority="high" />
+          <img src="/opening/d000.webp" alt={h.openingAlt} fetchPriority="high" data-still />
         </picture>
         <canvas aria-hidden="true" />
         <h1 data-title>{d.tagline}</h1>
-        <div className="day-texts">{h.day.map((x) => <p key={x} data-line>{x}</p>)}<p className="day-hint" data-hint>{h.hint}</p></div>
-        <label className="sun">
-          <span className="sr-only">{h.hour}</span>
-          <input type="range" min={0} max={1000} defaultValue={0} data-sun />
-          <output data-hour>05.45</output>
-        </label>
+        {h.walk.map(([title, text]) => <div key={title} className="walk-text" data-line><h2>{title}</h2><p>{text}</p></div>)}
+        <div className="walk-picture" data-picture><Panel p={first} locale={locale} see={h.see} /></div>
       </div>
     </section>
   );
 }
 
 export default function Home({ locale }: { locale: Locale }) {
-  const d = t(locale), h = d.home, set = site.home, all = projects(locale);
+  const d = t(locale), h = d.home, set = site.home, all = projects(locale), list = set.projects.map((slug) => all.find((x) => x.slug === slug)!);
   return (
     <main id="icerik" className="home">
-      <Opening locale={locale} />
-
-      <section className="say">
-        <h2>{h.story}</h2>
-        <p>{h.storyText}</p>
-      </section>
-
+      <Opening locale={locale} first={list[0]} />
       <section className="full" aria-label={h.projects} data-dark>
-        {set.projects.map((slug) => {
-          const p = all.find((x) => x.slug === slug)!;
-          return (
-            <a key={slug} href={href(locale, { page: "projects", slug })}>
-              <Shot src={`/home/${slug}.webp`} alt="" />
-              <h2>{p.name}</h2>
-              <p>{p.kind}<span>{h.see}</span></p>
-            </a>
-          );
-        })}
+        {list.slice(1).map((p) => <Panel key={p.slug} p={p} locale={locale} see={h.see} />)}
       </section>
 
       <section className="touch">

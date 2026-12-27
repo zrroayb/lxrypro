@@ -11,42 +11,21 @@
     "contact": "İletişim"
   },
   "home": {
-    "openingAlt": "Bodrum'da bir koya bakan iki katlı ev; gün doğmadan, dilimlere ayrılmış ve ışıkları yanıyor",
-    "hour": "Günün saati",
-    "hint": "Kaydırın ya da güneşi sürükleyin",
-    "day": [
-      "Öğleye doğru pergolanın gölgesi duvara iner.",
-      "İkindide güneş salonun içine kadar girer.",
-      "Akşam ev kendi ışığıyla kalır."
+    "openingAlt": "Bodrum'da bir koya bakan iki katlı ev; akşamüstü, dilimlere ayrılmış ve ışıkları yanıyor",
+    "walk": [
+      [
+        "Bodrum'da az sayıda ev yaparız.",
+        "Villa, küçük site ve taş ev. Çizen, hesaplayan ve yapan aynı ekiptir."
+      ],
+      [
+        "Duvarda üç proje var.",
+        "İlkine yaklaşalım."
+      ]
     ],
-    "story": "Revak, evin önündeki gölgedir. İçerisi ile dışarısı orada buluşur.",
-    "storyText": "Adımızı oradan aldık. Bodrum'da az sayıda ev yapar, her birine önce güneşten başlarız: hangi oda ne zaman aydınlanır, hangi duvar ne zaman gölgede kalır.",
     "projects": "Projeler",
     "see": "Projeye bakın",
     "materialsTitle": "Elinizin değdiği yerler",
     "materialsText": "Katalogdan seçtirmeyiz. Malzemeyi şantiyeye getirir, güneşe koyar, orada karar veririz.",
-    "materials": [
-      [
-        "Sıva",
-        "Mala izi kalır. Işık yandan vurunca duvar canlanır."
-      ],
-      [
-        "Ceviz",
-        "Damarı takip edilir, kapak ile duvar tek parça okunur."
-      ],
-      [
-        "Gölge",
-        "İlk yaz azdır. Begonvil büyüdükçe artar."
-      ],
-      [
-        "Taş",
-        "Duvarı taşçı örer. Köşe taşı kesilmez, seçilir."
-      ],
-      [
-        "Su",
-        "Evin yönünü çoğu zaman deniz belirler."
-      ]
-    ],
     "promisesTitle": "Nasıl çalışırız",
     "endTitle": "Arsanızı konuşalım",
     "endText": "Ada ve parsel numarası ilk görüşme için yeter.",
@@ -86,7 +65,29 @@
         "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmez."
       }
     ],
-    "roadTitle": "İlk günden teslime"
+    "roadTitle": "İlk günden teslime",
+    "materials": [
+      [
+        "Sıva",
+        "Mala izi kalır. Işık yandan vurunca duvar canlanır."
+      ],
+      [
+        "Ceviz",
+        "Damarı takip edilir, kapak ile duvar tek parça okunur."
+      ],
+      [
+        "Begonvil",
+        "Pergolayla birlikte dikilir, birkaç yılda çatısı olur."
+      ],
+      [
+        "Taş",
+        "Duvarı taşçı örer. Köşe taşı kesilmez, seçilir."
+      ],
+      [
+        "Su",
+        "Evin yönünü çoğu zaman deniz belirler."
+      ]
+    ]
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",

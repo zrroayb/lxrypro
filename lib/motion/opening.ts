@@ -1,24 +1,26 @@
 /**
- * The opening of the home page: numbered pictures (public/opening) on a canvas, driven by the scroll position.
- * First the slices of the house come together, then the sun crosses the sky. Neighbouring pictures are blended,
- * so few of them are enough. Dragging the sun moves the page. The markup is in components/Home.tsx.
+ * The opening of the home page: one take, as numbered pictures (public/opening) on a canvas, driven by the scroll position.
+ * The slices of the house join, the camera walks into the living room and stops in front of a picture on the wall. From there
+ * the picture itself, a normal part of the page, opens to the full screen. The camera rests while there is text to read.
+ * Markup: components/Home.tsx. Frame counts: site.config.ts, home.film.
  */
-type Info = { frames: number; join: number; dawn: number; from: number; to: number };
+type Film = { frames: number; join: number; hold: number; picture: [number, number] };
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-/** scroll share in which the slices come together */
-const JOIN = 0.28;
-/** scroll shares in which each line of text stands on the picture */
-const LINES = [[0.44, 0.62], [0.7, 0.85], [0.93, 2]];
-const KEEP = 7;
+const ease = (t: number) => t * t * (3 - 2 * t);
+/** scroll shares: joined, start walking, in the living room, go on, in front of the picture, picture open */
+const AT = { joined: 0.16, leave: 0.25, room: 0.58, go: 0.7, picture: 0.85, open: 0.96 };
+/** scroll shares in which each text stands on the resting picture */
+const LINES = [[0.155, 0.27], [0.57, 0.72]];
+const KEEP = 8;
 
 export function startOpening(el: HTMLElement): () => void {
-  const info = JSON.parse(el.dataset.opening!) as Info, last = info.frames - 1;
-  const q = <T extends Element>(s: string) => el.querySelector<T>(s)!;
-  const view = q<HTMLElement>("[data-view]"), title = q<HTMLElement>("[data-title]"), hint = q<HTMLElement>("[data-hint]"), sun = q<HTMLInputElement>("[data-sun]"), hour = q<HTMLElement>("[data-hour]");
-  const lines = [...el.querySelectorAll<HTMLElement>("[data-line]")], canvas = q<HTMLCanvasElement>("canvas"), pen = canvas.getContext("2d", { alpha: false })!;
   const phone = window.matchMedia("(max-width: 767px)").matches;
+  const film = (JSON.parse(el.dataset.opening!) as Record<"desktop" | "phone", Film>)[phone ? "phone" : "desktop"], last = film.frames - 1;
+  const q = <T extends Element>(s: string) => el.querySelector<T>(s)!;
+  const view = q<HTMLElement>("[data-view]"), title = q<HTMLElement>("[data-title]"), picture = q<HTMLElement>("[data-picture]");
+  const lines = [...el.querySelectorAll<HTMLElement>("[data-line]")], canvas = q<HTMLCanvasElement>("canvas"), pen = canvas.getContext("2d", { alpha: false })!;
   const abort = new AbortController(), files: Blob[] = [], open = new Map<number, ImageBitmap | null>();
-  let at = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true;
+  let at = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
 
   const size = () => Math.max(1, el.offsetHeight - window.innerHeight);
   const way = () => clamp((window.scrollY - el.offsetTop) / size());
@@ -37,7 +39,7 @@ export function startOpening(el: HTMLElement): () => void {
     if (key === drawn) return;
     drawn = key;
     const m = open.get(a)!;
-    if (canvas.width !== m.width) [canvas.width, canvas.height] = [m.width, m.height];
+    if (canvas.width !== m.width) ([canvas.width, canvas.height] = [m.width, m.height]), (ratio = m.width / m.height);
     pen.globalAlpha = 1;
     pen.drawImage(m, 0, 0);
     if (mix > 0.01) (pen.globalAlpha = mix), pen.drawImage(open.get(b)!, 0, 0);
@@ -58,40 +60,48 @@ export function startOpening(el: HTMLElement): () => void {
     const f = Math.floor(at), has = (k: number) => files[k];
     decode(nearest(has, f, -1));
     decode(nearest(has, f + 1, 1));
-    for (const s of [2, 3, -1]) decode(f + s);
+    for (const s of [2, 3, 4, -1, -2]) decode(f + s);
   }
 
+  const part = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
   function draw(p: number) {
-    at = p < JOIN ? (p / JOIN) * (info.join - 1) : info.join - 1 + ((p - JOIN) / (1 - JOIN)) * (last - info.join + 1);
+    const { join, hold } = film;
+    at = p < AT.leave ? part(p, 0, AT.joined) * (join - 1)
+      : p < AT.go ? join - 1 + ease(part(p, AT.leave, AT.room)) * (hold - join + 1)
+      : hold + ease(part(p, AT.go, AT.picture)) * (last - hold);
     ask();
     paint();
-    title.style.opacity = String(1 - clamp((p - 0.1) / 0.14));
-    hint.style.opacity = String(1 - clamp((p - 0.02) / 0.06));
+    title.style.opacity = String(1 - part(p, 0.05, 0.13));
     lines.forEach((x, i) => x.classList.toggle("is-on", p >= LINES[i][0] && p < LINES[i][1]));
-    const t = p < JOIN ? info.dawn + (p / JOIN) * (info.from - info.dawn) : info.from + ((p - JOIN) / (1 - JOIN)) * (info.to - info.from), m = Math.round((t * 60) / 5) * 5;
-    hour.textContent = `${String(Math.floor(m / 60)).padStart(2, "0")}.${String(m % 60).padStart(2, "0")}`;
-    sun.style.setProperty("--p", String(p));
-    if (document.activeElement !== sun || !held) sun.value = String(Math.round(p * 1000));
+
+    // the frames sit a little to the right at first and come to the middle for the picture on the wall
+    const w = view.clientWidth, h = view.clientHeight, wide = Math.max(w, h * ratio), side = 60 - 10 * part(p, AT.leave, AT.room), up = 60 - 10 * part(p, AT.leave, AT.room);
+    canvas.style.objectPosition = `${side}% ${up}%`;
+    const k = ease(part(p, AT.picture, AT.open)), pw = wide * film.picture[0], ph = (wide / ratio) * film.picture[1];
+    const shown = p >= AT.picture - 0.004;
+    picture.style.visibility = shown ? "visible" : "hidden";
+    if (shown) {
+      const pick = (a: number, b: number) => a + (b - a) * k, cw = pick(pw, w), ch = pick(ph, h);
+      picture.style.inset = `${(h - ch) / 2}px ${(w - cw) / 2}px`;
+      picture.style.opacity = String(part(p, AT.picture - 0.004, AT.picture));
+      canvas.style.transform = `scale(${Math.max(cw / pw, 1)})`;
+    } else canvas.style.transform = "";
+    picture.classList.toggle("is-open", k > 0.9);
   }
   function tick(t: number) {
     const to = way();
-    now = now < 0 ? to : now + (to - now) * (1 - Math.exp(-Math.min(50, t - time) / 80));
+    now = now < 0 ? to : now + (to - now) * (1 - Math.exp(-Math.min(50, t - time) / 90));
     time = t;
-    if (Math.abs(to - now) < 0.0004) now = to;
+    if (Math.abs(to - now) < 0.0002) now = to;
     draw(now);
     raf = now === to ? 0 : requestAnimationFrame(tick);
   }
   const wake = () => {
     if (!raf) (time = performance.now()), (raf = requestAnimationFrame(tick));
   };
-  let held = false;
-  const drag = () => window.scrollTo({ top: el.offsetTop + (Number(sun.value) / 1000) * size(), behavior: "instant" });
   const o = { signal: abort.signal };
-  sun.addEventListener("pointerdown", () => (held = true), o);
-  window.addEventListener("pointerup", () => (held = false), o);
-  sun.addEventListener("input", drag, o);
   window.addEventListener("scroll", wake, { ...o, passive: true });
-  window.addEventListener("resize", wake, o);
+  window.addEventListener("resize", () => draw(now), o);
   now = way();
   draw(now);
 
