@@ -64,7 +64,24 @@
       "storeys": "Kat",
       "area": "Toplam döşeme",
       "of": "ev maketi"
-    }
+    },
+    "floorsTitle": "Koy Evi'nin içi",
+    "floors": [
+      [
+        "Çatı",
+        "Üstü teras, altı yalıtım. Yazın sıcağı, kışın yağmuru burada durur."
+      ],
+      [
+        "Üst kat",
+        "Yatak odaları denize bakar. Sabah ışığı yandan girer."
+      ],
+      [
+        "Zemin kat",
+        "Salon, mutfak ve havuz aynı seviyede. Camlar açılınca tek mekân olurlar."
+      ]
+    ],
+    "projectsTitle": "Üç evin hikâyesi",
+    "see": "Evi gezin"
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",

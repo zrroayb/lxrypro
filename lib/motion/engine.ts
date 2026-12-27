@@ -4,6 +4,8 @@
  * Pages only carry data-attributes:
  *  data-dark     dark part of the home page: the header turns white over it
  *  data-show     the first screen, house models side by side (show.ts)
+ *  data-floors   the house that opens floor by floor (floors.ts)
+ *  data-deep     frame of a picture that moves a little slower than the page
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
@@ -18,6 +20,7 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
 import { startWall } from "./wall";
 import { startShow } from "./show";
+import { startFloors } from "./floors";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -62,9 +65,15 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
     $$("[data-fade]").forEach((el) => {
       gsap.to(el, { opacity: 1, duration: 1.1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
+    // pictures lie a little deeper than the page: they lag behind while scrolling by
+    if (document.documentElement.classList.contains("live")) $$("[data-deep]").forEach((el) => {
+      gsap.fromTo($("img", el), { yPercent: -5.5 }, { yPercent: 5.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+    });
   });
   const show = $("[data-show]");
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
+  const floors = $("[data-floors]");
+  if (floors && document.documentElement.classList.contains("live")) cleanups.push(startFloors(floors));
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

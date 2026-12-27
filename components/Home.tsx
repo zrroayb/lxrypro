@@ -1,6 +1,7 @@
-import { t } from "@/lib/content";
+import { projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
+import Floors from "./Floors";
 import Shot from "./Shot";
 import Showroom from "./Showroom";
 
@@ -9,6 +10,17 @@ export default function Home({ locale }: { locale: Locale }) {
   return (
     <main id="icerik" className="home">
       <Showroom locale={locale} />
+      <Floors locale={locale} />
+
+      <section className="tales" data-dark>
+        <h2>{h.projectsTitle}</h2>
+        {projects(locale).map((p) => (
+          <a key={p.slug} className="tale" data-grow href={href(locale, { page: "projects", slug: p.slug })}>
+            <figure data-deep><Shot src={`/projects/${p.slug}.webp`} alt="" /></figure>
+            <div><h3>{p.name}</h3><p>{p.text}</p><u>{h.see}</u></div>
+          </a>
+        ))}
+      </section>
 
       <section className="wall" data-wall data-dark>
         <div className="wall-view">

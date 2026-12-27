@@ -167,7 +167,7 @@ S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium Hig
 if os.environ.get('CEK'): S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ['CEK'])
 import time
 for ad in evler:
-    if all(os.path.exists(f'{outd}/{ad}-{h}{a:+04.0f}.png') for a in acilar for h in ('a', 'g')): continue
+    if not os.environ.get('KAT') and all(os.path.exists(f'{outd}/{ad}-{h}{a:+04.0f}.png') for a in acilar for h in ('a', 'g')): continue
     Q.clear(); LAMBA.clear(); OB.clear(); pre = set(bpy.data.objects); R.seed(7); boy = EV[ad]()
     for m in ('panel', 'masonry'):      # köşelerde üst üste gelen iki duvarın üstü aynı düzlemde kalmasın
         for i, b in enumerate(Q.get(m, [])): b[4] -= (i % 11) * .003
@@ -181,10 +181,26 @@ for ad in evler:
                 if a_1 - a_0 > .03: T.append([a_0 + .012, y + h - .03, zz + .012, a_1 - a_0 - .024, .03, q - .024, 1, 1, 1])
                 xx += 1.6
             zz += .8; r_ += 1
-    OB.append(boxes('qtiles', T, M['tiles'], True))
-    for m, L in Q.items(): OB.append(boxes('q' + m, L, M[m], m == 'wood'))
+    KES = [float(q) for q in os.environ['KAT'].split(',')] if os.environ.get('KAT') else []      # kat kat açılan ev: kesim yükseklikleri
+    KATOB = {}
+    def katla(ad_, L, m, w):
+        for i in range(len(KES) + 1):
+            lo, hi = ([-99] + KES)[i], (KES + [99])[i]; P = []
+            for j, q in enumerate(L):
+                if ad_ == 'qwood' and 2.6 < q[1] < 3.1:      # pergolanın kirişleri zemin katta kalır
+                    if i == 0: P.append(q)
+                    continue
+                u, v = max(q[1], lo), min(q[1] + q[4], hi - (j % 11) * .003 * (q[1] + q[4] > hi))      # kesitte üst üste gelen duvarlar titremesin
+                if v - u > .004: P.append([q[0], u, q[2], q[3], v - u, *q[5:]])
+            if P: o = boxes(ad_ + str(i), P, m, w); OB.append(o); KATOB[o] = i
+    if KES:
+        katla('qtiles', T, M['tiles'], True)
+        for m, L in Q.items(): katla('q' + m, L, M[m], m == 'wood')
+    else:
+        OB.append(boxes('qtiles', T, M['tiles'], True))
+        for m, L in Q.items(): OB.append(boxes('q' + m, L, M[m], m == 'wood'))
     for x, y, z, w in LAMBA:
-        l = bpy.data.lights.new('l', 'AREA'); l.shape = 'DISK'; l.size = 1.4; l.energy = 95 * w; l.color = (1, .68, .38); o = bpy.data.objects.new('l', l); col.objects.link(o); o.location = (x, -z, y); OB.append(o)
+        l = bpy.data.lights.new('l', 'AREA'); l.shape = 'DISK'; l.size = 1.4; l.energy = 95 * w; l.color = (1, .68, .38); o = bpy.data.objects.new('l', l); col.objects.link(o); o.location = (x, -z, y); OB.append(o); KATOB[o] = sum(y > q for q in KES)
     kok = bpy.data.objects.new('kok', None); col.objects.link(kok)
     X = [v for o in OB if o.type == 'MESH' and o.name.startswith('q') for v in ((o.matrix_basis @ Vector(b)) for b in o.bound_box)]; cx, cy = (min(v.x for v in X) + max(v.x for v in X)) / 2, (min(v.y for v in X) + max(v.y for v in X)) / 2
     for o in set(bpy.data.objects) - pre - {kok}: o.parent = kok; o.location.x -= cx; o.location.y -= cy
@@ -192,9 +208,19 @@ for ad in evler:
     A, G = [], []
     area((-26, -13, 17), (0, 0, 1), 8200, 4, 4, (1, .80, .58), A); area((4, 3, 30), (0, 0, 0), 1500, 9, 9, (1, .88, .74), A); area((24, 16, 13), (0, 0, 2), 4200, 5, 14, (1, .72, .48), A); area((12, -30, 8), (0, 0, 2), 700, 14, 10, (.9, .86, .88), A)
     area((20, 24, 16), (0, 0, 2), 2600, 5, 16, (.9, .82, .78), G); area((-24, 14, 10), (0, 0, 2), 1500, 4, 14, (1, .72, .5), G)
-    c.angle = math.radians(16.6); el = math.radians(17); d = 96; co.location = (0, -d * math.cos(el), 1.3 + d * math.sin(el)); co.rotation_euler = (math.pi / 2 - el, 0, 0)
+    c.angle = math.radians(16.6); el = math.radians(float(os.environ.get('EGIM', 17))); d = 96; co.location = (0, -d * math.cos(el), 1.3 + d * math.sin(el)); co.rotation_euler = (math.pi / 2 - el, 0, 0)
     for a in acilar:
         kok.rotation_euler = (0, 0, math.radians(a))
+        if KES:
+            for o in A: o.hide_render = False
+            for o in G: o.hide_render = True
+            BG.inputs[1].default_value = .06; S.view_settings.exposure = .38
+            for i in range(len(KES) + 1):
+                f = f'{outd}/{ad}-k{i}{a:+04.0f}.png'
+                if os.path.exists(f): continue
+                for o in OB: o.hide_render = KATOB.get(o, 0) != i
+                t0 = time.time(); S.render.filepath = f; bpy.ops.render.render(write_still=True); print('KAT', ad, i, a, round(time.time() - t0, 1), flush=True)
+            continue
         for h, ac, ka, bg, ex in (('a', A, G, .06, .38), ('g', G, A, .012, .15)):
             f = f'{outd}/{ad}-{h}{a:+04.0f}.png'
             if os.path.exists(f) or hal not in ('ikisi', {'a': 'aydinlik', 'g': 'gece'}[h]): continue

@@ -184,8 +184,57 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   .live .show::after { background: radial-gradient(110% 50% at 50% 34%, rgb(122 84 52 / 0.5), rgb(60 40 27 / 0.3) 60%, transparent); }
 }
 
+/* the house that opens (lib/motion/floors.ts) */
+.floors { background: var(--paper); }
+.floors-view { padding: 12vh var(--gut); }
+.floors-view > img { display: block; width: min(100%, 60rem); height: auto; margin: 0 auto 32px; }
+.floors dl > div { display: block; padding: 20px 0; border: 0; border-top: 1px solid var(--line); }
+.floors dt { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; color: var(--ink); }
+.floors dd { margin-top: 8px; text-align: left; font-weight: 400; color: var(--muted); }
+html:not(.live) .floors canvas { display: none; }
+.live .floors { height: 380svh; }
+.live .floors-view { position: sticky; top: 0; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: radial-gradient(48% 56% at 66% 56%, rgb(122 84 52 / 0.42), rgb(60 40 27 / 0.24) 60%, transparent); }
+.live .floors-view > img { display: none; }
+.floors canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s linear; }
+.floors.is-ready canvas { opacity: 1; }
+.live .floors-text { position: absolute; left: var(--gut); top: 50%; width: min(26vw, 23rem); translate: 0 -50%; }
+.live .floors dl { margin-top: 6svh; }
+.live .floors dl > div { opacity: 0.4; transition: opacity 0.7s linear; }
+.live .floors dl > .is-on { opacity: 1; }
+
+.tales { padding: clamp(96px, 18vh, 200px) var(--gut) 0; }
+.tales h2 { max-width: 8em; }
+.tale { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 24px clamp(16px, 2vw, 36px); margin-top: clamp(72px, 13vh, 150px); text-decoration: none; }
+.tale figure { grid-column: 1 / 9; margin: 0; overflow: hidden; }
+.tale img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: scale 1.8s var(--slow); }
+.tale:hover img { scale: 1.025; }
+.tale > div { grid-column: 9 / 13; padding-left: clamp(0px, 2vw, 40px); }
+.tale:nth-of-type(even) figure { grid-column: 5 / 13; order: 2; }
+.tale:nth-of-type(even) > div { grid-column: 1 / 5; padding: 0 clamp(0px, 2vw, 40px) 0 0; }
+.tale h3 { font-size: clamp(2.2rem, 3.6vw, 4.2rem); }
+.tale p { margin-top: 14px; }
+.tale u { display: inline-block; margin-top: 22px; padding-bottom: 5px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.8s var(--slow); }
+.tale:hover u { background-size: 38% 1px; }
+.live [data-deep] img { height: 113%; margin-top: -6.5%; transition: none; will-change: transform; }
+.live .tale figure { aspect-ratio: 3 / 2; }
+.live .tale img { aspect-ratio: auto; }
+
+@media (max-width: 767px) {
+  .tale, .tale:nth-of-type(even) { display: block; }
+  .tale > div, .tale:nth-of-type(even) > div { padding: 22px 0 0; }
+  .tale img, .live .tale figure { aspect-ratio: 4 / 5; }
+  .live .tale img { aspect-ratio: auto; }
+  .live .floors { height: 330svh; }
+  .live .floors-view { background: radial-gradient(110% 40% at 50% 40%, rgb(122 84 52 / 0.42), rgb(60 40 27 / 0.24) 60%, transparent); }
+  .live .floors-text { inset: 0 var(--gut) 7svh; top: auto; width: auto; translate: none; }
+  .live .floors-text h2 { position: absolute; top: calc(-100svh + 7svh + 100% + 92px); left: 0; }
+  .live .floors dl { display: grid; margin: 0; }
+  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; min-height: 7.5rem; opacity: 0; }
+  .live .floors dl > .is-now { opacity: 1; }
+}
+
 /* the living-room wall goes on, with real photographs on it (lib/motion/wall.ts); 1 m of wall = 1 / 2.9 of the height */
-.wall { background: #4d3e31; }
+.wall { margin-top: clamp(110px, 22vh, 240px); background: #4d3e31; }
 .live .wall { position: relative; z-index: 3; height: calc(462.07svh - 100vw + 100svh); }
 .wall-view { overflow: auto hidden; }
 .live .wall-view { position: sticky; top: 0; overflow: hidden; }

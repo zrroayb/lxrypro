@@ -62,6 +62,8 @@ export const site = {
      * sheet: gölgedeki hâlinin tek dosyadaki düzeni (sütun, kare sayısı)
      */
     show: { frames: 43, rest: 21, step: 10.5, sheet: [5, 22] },
+    /** kat kat açılan ev: public/koleksiyon/kat; ratio görselin en/boy oranı, lift zemin, üst kat ve çatının ne kadar kalktığı (ev genişliğine oranla) */
+    floors: { frames: 15, ratio: 1200 / 888, lift: [0, 0.17, 0.33] },
     end: "gece",
   },
 };

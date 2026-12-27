@@ -64,7 +64,24 @@
       "storeys": "Storeys",
       "area": "Total floor area",
       "of": "house model"
-    }
+    },
+    "floorsTitle": "Inside Koy House",
+    "floors": [
+      [
+        "Roof",
+        "A terrace above, insulation below. Summer heat and winter rain stop here."
+      ],
+      [
+        "Upper floor",
+        "The bedrooms look to the sea. Morning light comes in from the side."
+      ],
+      [
+        "Ground floor",
+        "Living room, kitchen and pool share one level. With the glass open they become one space."
+      ]
+    ],
+    "projectsTitle": "The story of three houses",
+    "see": "See the house"
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
