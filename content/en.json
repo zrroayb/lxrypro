@@ -14,7 +14,7 @@
     "materialsTitle": "Everything you touch",
     "materialsText": "We choose the materials together, on your land and in daylight.",
     "promisesTitle": "How we work with you",
-    "endTitle": "Where is your plot?",
+    "endTitle": "Tell us about your land",
     "endText": "Where it is and the house you have in mind: that is enough to start. We draw the rest together.",
     "promises": [
       {
@@ -52,38 +52,19 @@
         "We turn every house until it finds the sea."
       ]
     ],
-    "lead": "A small number of houses in Bodrum, facing the sea.",
-    "scroll": "Scroll",
-    "stillAlt": "A bay in the late afternoon; stone and white houses with lit windows along the water",
-    "bay": {
-      "title": "Houses of the bay",
+    "show": {
+      "title": "House models",
       "open": "Come closer",
-      "close": "Back to the bay",
-      "prev": "House on the left",
-      "next": "House on the right",
-      "project": "See the project",
-      "design": "Talk to us about your plot",
-      "turn": "Drag to walk around it",
-      "storeys": "Floors",
-      "area": "Total floor area"
-    },
-    "floorsTitle": "Inside Koy House",
-    "floors": [
-      [
-        "Roof",
-        "A terrace above, insulation below. Summer heat and winter rain stop here."
-      ],
-      [
-        "Upper floor",
-        "The bedrooms look to the sea. Morning light comes in from the side."
-      ],
-      [
-        "Ground floor",
-        "Living room, kitchen and pool share one level. With the glass open they become one space."
-      ]
-    ],
-    "projectsTitle": "The story of three houses",
-    "see": "See the house"
+      "close": "Step back",
+      "prev": "Previous house",
+      "next": "Next house",
+      "project": "Visit the project",
+      "design": "Talk about your land",
+      "turn": "Drag the model to turn it",
+      "storeys": "Storeys",
+      "area": "Total floor area",
+      "of": "house model"
+    }
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",

@@ -3,20 +3,21 @@
  *
  * Pages only carry data-attributes:
  *  data-dark     dark part of the home page: the header turns white over it
- *  data-bay      home page: the 3D bay behind the text, and the chapters that move its camera (bay.ts)
- *  data-deep     frame of a picture that moves a little slower than the page
+ *  data-show     the first screen, house models side by side (show.ts)
+ *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
  * With data saving, on weak devices and with "reduce motion", the "live" class is missing from <html>
- * and the same markup reads as a page with still pictures.
+ * and the same markup reads as a page with a plain row of house pictures.
  */
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
-import { startBay } from "./bay";
+import { startWall } from "./wall";
+import { startShow } from "./show";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -61,13 +62,11 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
     $$("[data-fade]").forEach((el) => {
       gsap.to(el, { opacity: 1, duration: 1.1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
-    // pictures lie a little deeper than the page: they lag behind while scrolling by
-    if (document.documentElement.classList.contains("live")) $$("[data-deep]").forEach((el) => {
-      gsap.fromTo($("img", el), { yPercent: -5.5 }, { yPercent: 5.5, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-    });
   });
-  const bay = $("[data-bay]");
-  if (bay && document.documentElement.classList.contains("live")) cleanups.push(startBay(bay));
+  const show = $("[data-show]");
+  if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
+  const wall = $("[data-wall]");
+  if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   return () => {

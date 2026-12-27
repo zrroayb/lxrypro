@@ -14,7 +14,7 @@
     "materialsTitle": "Dokunduğunuz her yer",
     "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
     "promisesTitle": "Sizinle nasıl çalışırız",
-    "endTitle": "Sizin arsanız nerede?",
+    "endTitle": "Arsanızı anlatın",
     "endText": "Konumunu ve aklınızdaki evi yazmanız yeter. Gerisini birlikte çizeriz.",
     "promises": [
       {
@@ -52,38 +52,19 @@
         "Evin yönünü denize bakarak buluruz."
       ]
     ],
-    "lead": "Bodrum'da, denize bakan az sayıda ev.",
-    "scroll": "Kaydırın",
-    "stillAlt": "Akşamüstü bir koy; kıyısında pencereleri yanan taş ve beyaz evler",
-    "bay": {
-      "title": "Koydaki evler",
+    "show": {
+      "title": "Ev maketleri",
       "open": "Eve yaklaşın",
-      "close": "Koya dönün",
-      "prev": "Soldaki ev",
-      "next": "Sağdaki ev",
+      "close": "Geri dönün",
+      "prev": "Önceki ev",
+      "next": "Sonraki ev",
       "project": "Projeyi gezin",
       "design": "Arsanız için konuşalım",
-      "turn": "Sürükleyip çevresinde dolaşın",
+      "turn": "Maketi sürükleyerek çevirin",
       "storeys": "Kat",
-      "area": "Toplam döşeme"
-    },
-    "floorsTitle": "Koy Evi'nin içi",
-    "floors": [
-      [
-        "Çatı",
-        "Üstü teras, altı yalıtım. Yazın sıcağı, kışın yağmuru burada durur."
-      ],
-      [
-        "Üst kat",
-        "Yatak odaları denize bakar. Sabah ışığı yandan girer."
-      ],
-      [
-        "Zemin kat",
-        "Salon, mutfak ve havuz aynı seviyede. Camlar açılınca tek mekân olurlar."
-      ]
-    ],
-    "projectsTitle": "Üç evin hikâyesi",
-    "see": "Evi gezin"
+      "area": "Toplam döşeme",
+      "of": "ev maketi"
+    }
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",

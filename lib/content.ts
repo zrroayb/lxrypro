@@ -10,7 +10,7 @@ const dict: Record<Locale, Dict> = { tr, en };
 export const t = (locale: Locale) => dict[locale];
 export type Project = { slug: string; name: string; kind: string; text: string; body: string[]; captions: string[]; facts: { storeys: number; height: number; area: number } };
 export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, facts: p.facts, ...p[locale] }));
-/** the houses around the bay (components/Bay.tsx), from left to right; "arsa" is the empty plot */
+/** the house models of the showroom (components/Showroom.tsx), pictures in public/koleksiyon */
 export type Model = { slug: string; project?: string; storeys: number; area: number; name: string; kind: string; text: string };
 export const collection = (locale: Locale): Model[] => models.map(({ tr: a, en: b, ...m }) => ({ ...m, ...(locale === "tr" ? a : b) }));
 /** rendered by scripts/render, see README */
