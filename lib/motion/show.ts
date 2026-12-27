@@ -103,7 +103,9 @@ export function startShow(el: HTMLElement): () => void {
     el.style.setProperty("--open", smooth(open).toFixed(3));
   };
   /** the lamp waits for the first model in the light and for a moment of dark */
-  const born = performance.now(), ready = () => seen && !!closest(mode, 0, set.rest) && first.complete && performance.now() - born > 700;
+  const born = performance.now();
+  let on = false; // once it is on it stays on, also after the first model's pictures have been let go
+  const ready = () => (on ||= seen && !!closest(mode, mod(Math.round(goal)), set.rest) && first.complete && performance.now() - born > 700);
   const tick = (t: number) => {
     raf = 0;
     const dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t;
