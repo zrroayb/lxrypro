@@ -50,7 +50,7 @@
       ],
       "captions": [
         "Yoldan evlere bakış",
-        "Akşam, deniz tarafı"
+        "Akşam, havuz tarafı"
       ]
     },
     "en": {
@@ -63,7 +63,7 @@
       ],
       "captions": [
         "The houses from the lane",
-        "Evening, sea side"
+        "Evening, pool side"
       ]
     }
   },
@@ -80,11 +80,11 @@
       "text": "Eski bir taş evin duvarları korunarak yeniden kurulması. Kalın duvar yazın serin, kışın sıcak kalır.",
       "body": [
         "Duvarlar sökülmedi, derzleri açılıp yeniden dolduruldu. Kapı ve panjurlar aynı ölçüde, masif ahşaptan yapıldı.",
-        "İçeride taş yer yer açık bırakıldı. Yeni olan her şey, eskiye değmeden yanında durur."
+        "Havuz ve teras sonradan eklendi. Yeni olan her şey, eski taşa değmeden yanında durur."
       ],
       "captions": [
         "Giriş kapısı ve taş duvar",
-        "Salon"
+        "Havuz terası"
       ]
     },
     "en": {
@@ -93,11 +93,11 @@
       "text": "An old stone house rebuilt around the walls it already had. Thick walls stay cool in summer and warm in winter.",
       "body": [
         "The walls were not taken down; their joints were opened and filled again. Door and shutters were remade in solid timber, to the same size.",
-        "Inside, the stone is left open in places. Everything new stands beside the old without touching it."
+        "The pool and the terrace were added later. Everything new stands beside the old stone without touching it."
       ],
       "captions": [
         "Front door and stone wall",
-        "Living room"
+        "Pool terrace"
       ]
     }
   }
