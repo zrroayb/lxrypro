@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekran logonun kendisidir, kaydırınca son kemer açılır ve dilimlenmiş bir ev birleşir; altında normal bir sayfa akar.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda gün doğmadan dilimlenmiş bir ev durur, kaydırınca dilimler birleşir ve evin üstünden bir gün geçer; altında normal bir sayfa akar.
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
 
 | Ne | Nerede |
@@ -11,7 +11,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
 | Açılış hareketi | `lib/motion/opening.ts` |
-| Görseller | `public/home/`, `public/brand/`, `public/opening/`, `public/projects/` |
+| Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/opening/`, `public/projects/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |
 | 3D ev, render | `scripts/render/` |
 | Dış malzemelerin lisansları | `scripts/render/KAYNAKLAR.md` |
@@ -26,10 +26,10 @@ npm run dev
 Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe durur. Betiklerin içindeki klasör yolları size göre düzeltilmelidir.
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
-- **Açılış:** `scripts/marka/yol.py` kamera yolu, `film-dilim.py` evi dilimleyip çizer, `acilis.py` kareleri `public/opening/` içine koyar.
+- **Açılış:** `scripts/marka/yol.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` kareleri `public/opening/` içine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
-Yazı tipi Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+Yazı tipi Hanken Grotesk, SIL Open Font License 1.1 (`public/fonts/OFL-HankenGrotesk.txt`).
 
 ## Performans
 
@@ -43,7 +43,7 @@ Yazı tipi Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
 2. **`site.config.ts` dosyasını doldurun.**
 3. **Metinleri yazın.** `content/tr.json` ve `content/en.json`; iki dosyada da aynı alanlar olmalı.
 4. **Projeleri girin.** `content/projects.json`; `slug` sayfa adresidir. Görseller `public/projects/` içinde 4:3 webp: `<slug>.webp`, `<slug>-2.webp`, `<slug>-3.webp` (1600×1200) ve her birinin `-small.webp` hali (1200×900).
-5. **Markayı değiştirin.** Logo, slogan, `public/brand/` ve `public/opening/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
+5. **Markayı değiştirin.** Logo, slogan, `public/brand/`, `public/photos/` ve `public/opening/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
 6. **Demo izlerini kaldırın.** `demo`, `sampleContact`, "hayali" ve "kurgulandı" ifadeleri, form notları. Form yalnızca görüntüdür; gerçek sitede bir form servisine bağlayın.
 7. **Yayına alın.** `wrangler.jsonc` içindeki `name`, `site.config.ts` içindeki `url`. Site hazır olunca `indexable: true` yapın.
 

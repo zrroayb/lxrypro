@@ -5,8 +5,8 @@ import Shot from "./Shot";
 
 /** The brand guide. Colours come from site.config.ts, so it always shows the ones in use. */
 export default function BrandPage({ locale }: { locale: Locale }) {
-  const d = t(locale), b = d.brandPage, h = d.home;
-  const shots: [string, string][] = [["masa", h.kit[1].alt], ["anahtar", h.kit[2].alt], ["numune", h.sampleAlt], ["pano", h.kit[0].alt]];
+  const d = t(locale), b = d.brandPage;
+  const shots = ["masa", "anahtar", "numune", "pano"].map((n, i) => [n, b.shade.alts[i]]);
   return (
     <main id="icerik" className="guide">
       <div className="intro"><h1>{b.title}</h1><p>{b.lead}</p></div>

@@ -27,11 +27,11 @@ export const site = {
   fonts: {
     /** public/fonts içindeki dosyalar; unicode aralığı kullanılmayan dosyanın inmesini engeller */
     files: [
-      { family: "Archivo", src: "/fonts/archivo-latin.woff2", weight: "100 900", stretch: "62% 125%", range: "U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+2190-2193,U+2212", preload: true },
-      { family: "Archivo", src: "/fonts/archivo-turkish.woff2", weight: "100 900", stretch: "62% 125%", range: "U+011E,U+011F,U+0130,U+015E,U+015F,U+20BA", preload: true },
+      { family: "Hanken Grotesk", src: "/fonts/hanken-latin.woff2", weight: "100 900", stretch: "100%", range: "U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193,U+2212", preload: true },
+      { family: "Hanken Grotesk", src: "/fonts/hanken-turkish.woff2", weight: "100 900", stretch: "100%", range: "U+011E,U+011F,U+0130,U+0131,U+015E,U+015F", preload: true },
     ],
-    display: { family: "Archivo, Arial, sans-serif", weight: 600, stretch: "88%", spacing: "-0.035em" },
-    text: { family: "Archivo, Arial, sans-serif", weight: 400 },
+    display: { family: "Hanken Grotesk, Helvetica Neue, Arial, sans-serif", weight: 300, stretch: "100%", spacing: "-0.045em" },
+    text: { family: "Hanken Grotesk, Helvetica Neue, Arial, sans-serif", weight: 400 },
   },
 
   /** sayfa adresleri, dile göre */
@@ -49,17 +49,16 @@ export const site = {
 
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
-    /** ilk ekrandaki dar kemerler (dosya adı sonuna -arch eklenir); en geniş kemerde açılış filmi durur */
-    arches: ["m-tas", "m-su", "m-begonvil"],
-    /** public/opening içindeki kare sayısı (d000… bilgisayar, t000… telefon) */
-    frames: { desktop: 3, phone: 2 },
-    work: [
-      { project: "tas-ev", picture: "t1", second: "m-ahsap" },
-      { project: "yamac-evleri", picture: "s1", second: "s3" },
-      { project: "koy-evi", picture: "salon", second: "v3" },
-    ],
-    kit: ["pano", "masa", "anahtar"],
-    materials: ["m-tas", "m-su", "m-ahsap", "m-begonvil", "m-doku"],
+    /**
+     * açılış filmi: public/opening içindeki kareler (d000… bilgisayar, t000… telefon).
+     * İlk "join" karede dilimler birleşir, kalanında bir gün geçer. from/to: birleşen evin ilk ve son saati.
+     */
+    film: { frames: 42, join: 14, dawn: 5.73, from: 7.53, to: 20.15 },
+    /** tam ekran projeler; resimleri public/home/<proje>.webp */
+    projects: ["koy-evi", "tas-ev", "yamac-evleri"],
+    /** public/photos içindeki gerçek fotoğraflar */
+    materials: ["merdiven", "ceviz", "begonvil", "yol", "koy"],
+    end: "gece",
   },
 };
 

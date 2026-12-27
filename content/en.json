@@ -11,28 +11,45 @@
     "contact": "Contact"
   },
   "home": {
-    "openingAlt": "A house cut into slices that come together as you scroll",
-    "story": [
-      "A revak is the ",
-      "shade",
-      " in front of a house, where inside meets outside. We took our name from it because we look after a passage too: from drawing board to building site."
+    "openingAlt": "A two-storey house above a bay in Bodrum before sunrise, cut into slices, its lights on",
+    "hour": "Time of day",
+    "hint": "Scroll, or drag the sun",
+    "day": [
+      "Towards noon the shadow of the pergola comes down the wall.",
+      "In the afternoon the sun reaches into the living room.",
+      "In the evening the house keeps its own light."
     ],
-    "workTitle": "What we build",
-    "work": [
-      {
-        "title": "Stone house renovation",
-        "text": "The old wall stays, the house is built again."
-      },
-      {
-        "title": "Small estates",
-        "text": "A handful of houses, each with its own view."
-      },
-      {
-        "title": "Villas",
-        "text": "One plot, one family, one team from start to finish."
-      }
+    "story": "A revak is the shade in front of a house, where inside meets outside.",
+    "storyText": "It gave us our name. We build a small number of houses in Bodrum, and each one starts with the sun: which room is lit when, and which wall stays in shade.",
+    "projects": "Projects",
+    "see": "See the project",
+    "materialsTitle": "The parts you touch",
+    "materialsText": "We don't ask you to choose from a catalogue. We bring the material to the site, put it in the sun and decide there.",
+    "materials": [
+      [
+        "Plaster",
+        "The trowel marks stay. When light comes from the side, the wall wakes up."
+      ],
+      [
+        "Walnut",
+        "The grain runs on, so doors and wall read as one piece."
+      ],
+      [
+        "Shade",
+        "There is little of it in the first summer. It grows with the bougainvillea."
+      ],
+      [
+        "Stone",
+        "A mason lays the wall. Corner stones are chosen, not cut."
+      ],
+      [
+        "Water",
+        "More often than not, the sea decides which way a house faces."
+      ]
     ],
-    "promisesTitle": "Three promises",
+    "promisesTitle": "How we work",
+    "endTitle": "Let's talk about your plot",
+    "endText": "The plot number is enough for a first conversation.",
     "promises": [
       {
         "title": "One person in charge",
@@ -47,50 +64,6 @@
         "text": "Stone, windows and timber are put up on site before they go on the facade. That sample is what you approve."
       }
     ],
-    "kitTitle": "From hoarding to key",
-    "kitText": "The arches you see in the street on our first day are in your hand on the day you get the key.",
-    "kit": [
-      {
-        "title": "Site hoarding",
-        "alt": "Site hoarding with the arches and the Turkish line for Houses with shade"
-      },
-      {
-        "title": "Cost file, letter, business card",
-        "alt": "Cost file, letterhead and business cards with the shadow of the arches across them"
-      },
-      {
-        "title": "Handover day",
-        "alt": "Brass key with a red tag that reads Koy Evi"
-      }
-    ],
-    "sampleTitle": "Sample box",
-    "sampleText": "We don't ask you to choose from a catalogue. We bring stone, render, timber and mosaic in a box. Put them in the sun, run your hand over them, then decide.",
-    "sampleAlt": "Timber box with samples of stone, render, wood and pool mosaic",
-    "materialsTitle": "Five materials",
-    "materialsText": "Every house starts from the same five things. Tap a slice to open it.",
-    "materials": [
-      {
-        "title": "Stone",
-        "text": "A mason lays the wall. Joints stay thin, and corner stones are chosen rather than cut."
-      },
-      {
-        "title": "Water",
-        "text": "The colour of the pool comes from its lining and its depth, not from paint."
-      },
-      {
-        "title": "Timber",
-        "text": "Shutters keep out the midday sun and let in the evening breeze."
-      },
-      {
-        "title": "Shade",
-        "text": "The pergola is bare in its first summer. A few years on, the bougainvillea gives the shade."
-      },
-      {
-        "title": "Texture",
-        "text": "Few things inside, plenty of texture. We think first about what your feet touch."
-      }
-    ],
-    "roadTitle": "From day one to handover",
     "road": [
       {
         "title": "Plot",
@@ -113,8 +86,7 @@
         "text": "We walk the house and write the snag list together. The job ends when the list is closed."
       }
     ],
-    "endTitle": "Let's talk about your plot",
-    "endText": "The plot number is enough for a first conversation."
+    "roadTitle": "From day one to handover"
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
@@ -162,7 +134,7 @@
         "text": "We walk through the rooms together and write the snag list together. The job is done when that list is closed."
       }
     ],
-    "alt": "The concrete frame of the two-storey house with the bay behind it"
+    "alt": "Two chairs beside a pool, the bay and its islands behind"
   },
   "brandPage": {
     "title": "Brand guide",
@@ -185,7 +157,7 @@
     "type": {
       "title": "Type",
       "sample": "Shade",
-      "text": "One family: Archivo. Headlines are semi-condensed and bold, text is set at normal width. A headline is a sentence and never shouts in capitals."
+      "text": "One family: Hanken Grotesk. Headlines are light and large, text is regular. A headline is a sentence and never shouts in capitals."
     },
     "voice": {
       "title": "Voice",
@@ -208,7 +180,13 @@
     },
     "shade": {
       "title": "Shade",
-      "text": "The shadow of the arches falls across our product photographs. Even without the logo you can tell the picture is ours."
+      "text": "The shadow of the arches falls across our product photographs. Even without the logo you can tell the picture is ours.",
+      "alts": [
+        "Letterhead, a dark folder and business cards with the shade of arches across them",
+        "Brass key with a dark tag that reads Koy Evi",
+        "Sample box with stone, render, timber and pool tile",
+        "Dark site hoarding with the slogan and the logo"
+      ]
     }
   },
   "contactPage": {

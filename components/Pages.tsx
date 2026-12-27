@@ -2,6 +2,7 @@ import { pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import Picture from "./Picture";
+import Shot from "./Shot";
 
 /** A project picture that grows into the page it leads to (lib/motion/engine.ts, data-grow). */
 function Card({ p, locale, eager }: { p: Project; locale: Locale; eager?: boolean }) {
@@ -65,10 +66,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
   return (
     <main id="icerik">
       <div className="intro"><h1>{a.title}</h1><p>{a.lead}</p></div>
-      <picture className="wide">
-        <source media="(max-width: 767px)" srcSet="/stills/rise-mobile.webp" width={780} height={1688} />
-        <img src="/stills/rise-desktop.webp" alt={a.alt} width={1600} height={1000} fetchPriority="high" />
-      </picture>
+      <div className="wide"><Shot src="/photos/teras.webp" alt={a.alt} eager /></div>
       <div className="prose">{a.text.map((x) => <p key={x}>{x}</p>)}</div>
       <section className="steps">
         <h2>{a.stepsTitle}</h2>

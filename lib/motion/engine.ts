@@ -3,8 +3,8 @@
  *
  * Pages only carry data-attributes:
  *  data-opening  first screen of the home page (opening.ts)
- *  data-slices   row of buttons, one of them open
- *  data-bow      arch with a second picture: on hover in CSS, on touch screens while it passes the middle
+ *  data-dark     dark part of the home page: the header turns white over it
+ *  data-reveal   picture that opens like a shutter when it comes into view
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-head     header, stays at the top
  *  data-demo-form  answers on the page, sends nothing
@@ -47,7 +47,6 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   const cleanups: Cleanup[] = [];
   header(cleanups);
   demoForm(cleanups);
-  slices(cleanups);
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
   gsap.registerPlugin(ScrollTrigger);
   grow(gsap, cleanups);
@@ -64,8 +63,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
     });
   });
   const opening = $("[data-opening]");
-  if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening, $("[data-head]")));
-  bows(cleanups);
+  if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening));
+  reveal(cleanups);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
   return () => {
@@ -79,6 +78,15 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
 function header(cleanups: Cleanup[]) {
   const head = $("[data-head]"), menu = $<HTMLDetailsElement>("[data-menu]");
   if (!head) return;
+  const dark = $$("[data-dark]");
+  const over = () => {
+    const y = head.offsetHeight / 2;
+    head.classList.toggle("is-over", dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; }));
+  };
+  if (dark.length) {
+    over();
+    window.addEventListener("scroll", over, { passive: true });
+  }
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" && menu?.open) {
       menu.open = false;
@@ -87,6 +95,7 @@ function header(cleanups: Cleanup[]) {
   };
   document.addEventListener("keydown", key);
   cleanups.push(() => {
+    window.removeEventListener("scroll", over);
     document.removeEventListener("keydown", key);
   });
 }
@@ -146,23 +155,8 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
   });
 }
 
-/** One slice of the row is open. A mouse opens it by pointing, everything else by pressing. */
-function slices(cleanups: Cleanup[]) {
-  for (const row of $$("[data-slices]")) {
-    const all = $$<HTMLButtonElement>("button", row);
-    const open = (e: Event) => {
-      const b = (e.target as Element).closest("button");
-      if (b && (e.type === "click" || (e as PointerEvent).pointerType === "mouse")) all.forEach((x) => x.setAttribute("aria-expanded", String(x === b)));
-    };
-    row.addEventListener("click", open);
-    row.addEventListener("pointerover", open);
-    cleanups.push(() => (row.removeEventListener("click", open), row.removeEventListener("pointerover", open)));
-  }
-}
-
-function bows(cleanups: Cleanup[]) {
-  if (!window.matchMedia("(hover: none)").matches) return;
-  const o = new IntersectionObserver((l) => l.forEach((e) => e.target.parentElement!.classList.toggle("is-on", e.isIntersecting)), { rootMargin: "-20% 0px -50% 0px" });
-  $$("[data-bow] > div").forEach((el) => o.observe(el));
+function reveal(cleanups: Cleanup[]) {
+  const o = new IntersectionObserver((l) => l.forEach((e) => e.isIntersecting && (e.target.classList.add("is-seen"), o.unobserve(e.target))), { rootMargin: "0px 0px -18% 0px" });
+  $$("[data-reveal]").forEach((el) => o.observe(el));
   cleanups.push(() => o.disconnect());
 }

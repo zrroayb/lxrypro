@@ -2,7 +2,7 @@ import { site } from "@/site.config";
 
 const PIER = 6, HEIGHT = 62, TOP = 7;
 const arch = (x: number, w: number) => `M${x} ${HEIGHT}V${TOP + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${TOP + w / 2}V${HEIGHT}Z`;
-/** The arches of the logo as shares of its width: the first screen of the home page is built from them. */
+/** Place and width of the arches. */
 export const arches = (() => {
   let x = PIER;
   const list = site.logo.arches.map((w) => { const a = { x, w }; x += w + PIER; return a; });

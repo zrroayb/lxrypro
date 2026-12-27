@@ -1,5 +1,5 @@
 import bpy,sys,math,numpy as np
-D='./render/';A=D+'ph/as/';B=D+'mk/b/'
+D='/tmp/claude-0/s/061202524305/scratchpad/';A=D+'ph/as/';B=D+'mk/b/'
 which=sys.argv[1].split(',');RW,RH,SP=map(int,sys.argv[2:5]);OUT=sys.argv[5]
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=SP;s.cycles.use_denoising=True;s.cycles.denoiser='OPENIMAGEDENOISE';s.render.resolution_x=RW;s.render.resolution_y=RH;s.render.resolution_percentage=100
@@ -50,7 +50,7 @@ def cam(e,t,f,dof=None):
 pap=lambda:mat(col=(.86,.87,.86),rough=.75)
 def masa():   # desk, units: decimetres
     plane([(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],mat('white_stucco',size=9,tint=(.86,.82,.75),bump=.6))
-    p=pap();k=mat(col=(.012,.014,.015),rough=.55);r=mat(col=(.58,.026,.009),rough=.6)
+    p=pap();k=mat(col=(.012,.014,.015),rough=.55);r=mat(col=(.012,.014,.015),rough=.6)
     for i in range(3):box(-1.95+i*.02,.25-i*.015,i*.012,2.1,2.97,.012,p,7+i*.5,0)
     box(-1.92,.24,.036,2.1,2.97,.012,p,8,0,mat(img='mektup',rough=.8))
     box(.95,.35,0,2.2,3.07,.09,k,-6,.006,mat(img='dosya',rough=.5))
@@ -60,7 +60,7 @@ def masa():   # desk, units: decimetres
     cam((.55,-5.6,6.6),(.35,-.25,0),46)
 def numune():
     plane([(-30,-30,0),(30,-30,0),(30,30,0),(-30,30,0)],mat('concrete_wall_008',size=14,tint=(1.15,1.12,1.06),bump=.4))
-    w=mat('raw_plank_wall',size=5,tint=(.95,.72,.5));r=mat(col=(.58,.026,.009),rough=.7)
+    w=mat('raw_plank_wall',size=5,tint=(.95,.72,.5));r=mat(col=(.012,.014,.015),rough=.7)
     X,Y,T,Hh=7.2,3.4,.16,.75
     box(0,0,0,X,Y,.12,w,0,.01);box(0,0,.12,X-2*T,Y-2*T,.02,r,0,0)
     for y in(-Y/2+T/2,Y/2-T/2):box(0,y,.12,X,T,Hh,w,0,.015)
@@ -78,7 +78,7 @@ def numune():
     arches(.128,(-10.5,7.2,0),-5,3);light(148,36,6.6,.85);cam((2.2,-10,9.2),(0,-.75,.2),50)
 def anahtar():
     plane([(-20,-20,0),(20,-20,0),(20,20,0),(-20,20,0)],mat('weathered_brown_planks',size=7,tint=(1.25,1,.78),bump=1.2))
-    br=mat(col=(.72,.5,.24),rough=.28,metal=1);st=mat(col=(.6,.6,.6),rough=.22,metal=1);r=mat(col=(.58,.026,.009),rough=.55)
+    br=mat(col=(.72,.5,.24),rough=.28,metal=1);st=mat(col=(.6,.6,.6),rough=.22,metal=1);r=mat(col=(.012,.014,.015),rough=.55)
     box(.95,.1,.0,1.05,2.0,.09,r,-24,.02,mat(img='etiket',rough=.5))
     def tor(x,y,z,R,q,m,rx=0,ry=0):
         bpy.ops.mesh.primitive_torus_add(location=(x,y,z),major_radius=R,minor_radius=q,major_segments=96,minor_segments=20,rotation=(rx,ry,0));o=bpy.context.object;o.data.materials.append(m);[setattr(f,'use_smooth',True) for f in o.data.polygons]

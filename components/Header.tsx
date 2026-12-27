@@ -3,7 +3,7 @@ import { href, type Place } from "@/lib/paths";
 import { Logo } from "./Mark";
 import { locales, site, type Locale } from "@/site.config";
 
-export default function Header({ locale, place = {}, over }: { locale: Locale; place?: Place; /** the opening lies under it */ over?: boolean }) {
+export default function Header({ locale, place = {}, over }: { locale: Locale; place?: Place; /** lies on the pictures of the home page */ over?: boolean }) {
   const d = t(locale), other = locales.find((l) => l !== locale);
   const links = (
     <>

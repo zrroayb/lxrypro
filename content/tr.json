@@ -11,28 +11,45 @@
     "contact": "İletişim"
   },
   "home": {
-    "openingAlt": "Dilimlere ayrılmış bir ev; kaydırınca birleşir",
-    "story": [
-      "Revak, evin önündeki ",
-      "gölgedir",
-      ". İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık, çünkü biz de bir geçişi yönetiyoruz: çizim masasından şantiyeye."
+    "openingAlt": "Bodrum'da bir koya bakan iki katlı ev; gün doğmadan, dilimlere ayrılmış ve ışıkları yanıyor",
+    "hour": "Günün saati",
+    "hint": "Kaydırın ya da güneşi sürükleyin",
+    "day": [
+      "Öğleye doğru pergolanın gölgesi duvara iner.",
+      "İkindide güneş salonun içine kadar girer.",
+      "Akşam ev kendi ışığıyla kalır."
     ],
-    "workTitle": "Ne yapıyoruz",
-    "work": [
-      {
-        "title": "Taş ev yenileme",
-        "text": "Eski duvar kalır, ev yeniden kurulur."
-      },
-      {
-        "title": "Küçük site",
-        "text": "Az sayıda ev, her birinin kendi manzarası."
-      },
-      {
-        "title": "Villa",
-        "text": "Tek arsa, tek aile, baştan sona bir ekip."
-      }
+    "story": "Revak, evin önündeki gölgedir. İçerisi ile dışarısı orada buluşur.",
+    "storyText": "Adımızı oradan aldık. Bodrum'da az sayıda ev yapar, her birine önce güneşten başlarız: hangi oda ne zaman aydınlanır, hangi duvar ne zaman gölgede kalır.",
+    "projects": "Projeler",
+    "see": "Projeye bakın",
+    "materialsTitle": "Elinizin değdiği yerler",
+    "materialsText": "Katalogdan seçtirmeyiz. Malzemeyi şantiyeye getirir, güneşe koyar, orada karar veririz.",
+    "materials": [
+      [
+        "Sıva",
+        "Mala izi kalır. Işık yandan vurunca duvar canlanır."
+      ],
+      [
+        "Ceviz",
+        "Damarı takip edilir, kapak ile duvar tek parça okunur."
+      ],
+      [
+        "Gölge",
+        "İlk yaz azdır. Begonvil büyüdükçe artar."
+      ],
+      [
+        "Taş",
+        "Duvarı taşçı örer. Köşe taşı kesilmez, seçilir."
+      ],
+      [
+        "Su",
+        "Evin yönünü çoğu zaman deniz belirler."
+      ]
     ],
-    "promisesTitle": "Üç söz veriyoruz",
+    "promisesTitle": "Nasıl çalışırız",
+    "endTitle": "Arsanızı konuşalım",
+    "endText": "Ada ve parsel numarası ilk görüşme için yeter.",
     "promises": [
       {
         "title": "Tek sorumlu",
@@ -47,50 +64,6 @@
         "text": "Taş, doğrama ve ahşap cepheye çıkmadan önce şantiyede kurulur. Onayınız o numuneye verilir."
       }
     ],
-    "kitTitle": "Panodan anahtara",
-    "kitText": "İşe başladığımız gün sokakta gördüğünüz kemer, evin anahtarını aldığınız gün elinizdedir.",
-    "kit": [
-      {
-        "title": "Şantiye panosu",
-        "alt": "Şantiye panosu: Gölgesi olan evler yazısı ve kemerler"
-      },
-      {
-        "title": "Keşif dosyası, mektup, kartvizit",
-        "alt": "Keşif dosyası, antetli kâğıt ve kartvizitler, üstlerinde kemer gölgeleri"
-      },
-      {
-        "title": "Teslim günü",
-        "alt": "Pirinç anahtar ve üzerinde Koy Evi yazan kırmızı etiket"
-      }
-    ],
-    "sampleTitle": "Numune kutusu",
-    "sampleText": "Katalogdan seçtirmeyiz. Taşı, sıvayı, ahşabı ve mozaiği bir kutuda getiririz. Güneşe koyar, elinizi sürer, öyle karar verirsiniz.",
-    "sampleAlt": "Ahşap kutuda taş, sıva, ahşap ve havuz mozaiği numuneleri",
-    "materialsTitle": "Beş malzeme",
-    "materialsText": "Her evde aynı beş şeyden yola çıkarız. Bir dilime dokunun, açılsın.",
-    "materials": [
-      {
-        "title": "Taş",
-        "text": "Duvarı taşçı örer. Derz ince kalır, köşe taşı kesilmeden seçilir."
-      },
-      {
-        "title": "Su",
-        "text": "Havuzun rengi boyadan değil, kaplamadan ve derinlikten gelir."
-      },
-      {
-        "title": "Ahşap",
-        "text": "Panjur öğle güneşini keser, akşam rüzgârını içeri bırakır."
-      },
-      {
-        "title": "Gölge",
-        "text": "Pergola ilk yaz çıplaktır. Birkaç yıl sonra gölgeyi begonvil verir."
-      },
-      {
-        "title": "Doku",
-        "text": "İçeride az eşya, çok doku. Ayağınızın bastığı yer önce düşünülür."
-      }
-    ],
-    "roadTitle": "İlk günden teslime",
     "road": [
       {
         "title": "Arsa",
@@ -113,8 +86,7 @@
         "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmez."
       }
     ],
-    "endTitle": "Arsanızı konuşalım",
-    "endText": "Ada ve parsel numarası ilk görüşme için yeter."
+    "roadTitle": "İlk günden teslime"
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",
@@ -162,7 +134,7 @@
         "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Liste kapanmadan iş bitmiş sayılmaz."
       }
     ],
-    "alt": "İki katlı evin betonarme iskeleti, arkada koy"
+    "alt": "Havuz kenarında iki koltuk, arkada koy ve adalar"
   },
   "brandPage": {
     "title": "Marka kılavuzu",
@@ -185,7 +157,7 @@
     "type": {
       "title": "Yazı",
       "sample": "Ağaç",
-      "text": "Tek yazı ailesi: Archivo. Başlıklar yarı dar ve kalın, metinler normal genişlikte. Başlık bir cümledir ve büyük harfle bağırmaz."
+      "text": "Tek yazı ailesi: Hanken Grotesk. Başlıklar ince ve büyük, metinler normal kalınlıkta. Başlık bir cümledir ve büyük harfle bağırmaz."
     },
     "voice": {
       "title": "Dil",
@@ -208,7 +180,13 @@
     },
     "shade": {
       "title": "Gölge",
-      "text": "Ürün fotoğraflarına kemerlerin gölgesi düşer. Logo görünmese de fotoğrafın bize ait olduğu bellidir."
+      "text": "Ürün fotoğraflarına kemerlerin gölgesi düşer. Logo görünmese de fotoğrafın bize ait olduğu bellidir.",
+      "alts": [
+        "Kâğıt, koyu dosya ve kartvizitler; üstlerine kemer gölgesi düşüyor",
+        "Pirinç anahtar ve üzerinde Koy Evi yazan koyu etiket",
+        "İçinde taş, sıva, ahşap ve havuz seramiği duran numune kutusu",
+        "Koyu şantiye panosunda slogan ve logo"
+      ]
     }
   },
   "contactPage": {
