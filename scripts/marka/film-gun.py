@@ -172,6 +172,14 @@ for a in [q for q in bpy.data.objects if q.type=='MESH' and q.data and abs(q.loc
 sw=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.name.startswith('l') and o.location.z>2.8 and o.location.z<2.9 and o.location.x<-3]
 for o in sw:o.location.z=2.77;o.data.size=.16;o.visible_glossy=False;o.visible_camera=False
 for i,(L,p) in enumerate(LAMPS[:3]):LAMPS[i]=(L,23)
+# travertine over the inner faces of the stone core, in tall slabs
+M['levha']=mat('levha','my:zemin',2.2,(.5,.43,.345),.5,bump=.12,mixc=.5,hue=.6)
+for a in ANIM:
+    if a['mat']=='masonry' and a['name'].startswith('buildHouse'):
+        for b in a['B']:
+            if b[0]<-.3 and b[0]+b[3]>-3 and b[2]<4.4 and b[1]<2.5:print('KARE tas',[round(float(q),2) for q in b],flush=True)
+zz=np.linspace(1.365,4.35,4)
+boxes('piclevha',[[-2.56,.15,a_+.002,.03,2.66,b_-a_-.004,1,1,1] for a_,b_ in zip(zz[:-1],zz[1:])]+[[a_+.002,.15,1.365,b_-a_-.004,2.66,.03,1,1,1] for a_,b_ in((-2.56,-1.54),(-1.54,-.53))],M['levha'],True)
 def serit(x,z,y,p,sx,sy,rot=(0,0,0),c=(1,.66,.36)):
     o=lamp(x,z,y,p,sx,c);o.data.shape='RECTANGLE';o.data.size_y=sy;o.rotation_euler=rot;o.visible_camera=False;o.visible_glossy=False;return o
 serit(-.68,-1.75,2.86,46,.05,6.0,(0,math.radians(-12),0))                      # grazes the walnut

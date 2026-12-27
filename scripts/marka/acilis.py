@@ -13,7 +13,7 @@ def goz(im, k):
     """içeride göz ışığa alışır: lambaların sarısı k oranında dengelenir, oda biraz açılır"""
     if k <= 0: return im
     a = np.asarray(im, np.float32) / 255
-    a = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4) * (1 + k * (np.array([1.2, 1.4, 1.95], np.float32) - 1))
+    a = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4) * (1 + k * (np.array([1.25, 1.36, 1.6], np.float32) - 1))
     a = np.where(a > .72, .72 + .28 * np.tanh((a - .72) / .28), a)   # parlak yerler patlamasın
     return Image.fromarray((np.clip(np.where(a <= .0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - .055), 0, 1) * 255 + .5).astype(np.uint8))
 out = os.path.join(here, "../../public/opening"); os.makedirs(out, exist_ok=True)
