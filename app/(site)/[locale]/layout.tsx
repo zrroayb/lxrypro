@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta(locale);
 }
 
-// "live" = the opening film may run; without it the first screen stands still. Decided before first paint.
+// "live" = the showroom may move; without it the models are a plain row of pictures. Decided before first paint.
 const HEAD = `(function(d,n){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.createImageBitmap&&!(n.connection&&n.connection.saveData)&&!(n.deviceMemory&&n.deviceMemory<3)&&!(n.hardwareConcurrency&&n.hardwareConcurrency<3))d.classList.add('live')})(document.documentElement,navigator)`;
 
 export default async function SiteLayout({ children, params }: Props) {

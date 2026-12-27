@@ -11,19 +11,6 @@
     "contact": "İletişim"
   },
   "home": {
-    "openingAlt": "Bodrum'da bir koya bakan iki katlı ev; akşamüstü, dilimlere ayrılmış ve ışıkları yanıyor",
-    "walk": [
-      [
-        "Bodrum'da, denize bakan az sayıda ev.",
-        "Villa, küçük site ve taş ev yapıyoruz. İlk çizimden anahtara kadar aynı ekiple."
-      ],
-      [
-        "Salondan başlayalım.",
-        "Duvardaki üç evi sırayla gezin."
-      ]
-    ],
-    "projects": "Projeler",
-    "see": "Evi gezin",
     "materialsTitle": "Dokunduğunuz her yer",
     "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
     "promisesTitle": "Sizinle nasıl çalışırız",

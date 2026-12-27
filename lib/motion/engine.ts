@@ -2,9 +2,8 @@
  * All motion for the site, in one framework-free module, started by components/Motion.tsx.
  *
  * Pages only carry data-attributes:
- *  data-opening  first screen of the home page (opening.ts)
  *  data-dark     dark part of the home page: the header turns white over it
- *  data-panels   full-screen projects that are drawn over each other (panels.ts)
+ *  data-show     the first screen, house models side by side (show.ts)
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
@@ -12,13 +11,11 @@
  *  data-fade     quiet fade when an element comes into view
  *
  * With data saving, on weak devices and with "reduce motion", the "live" class is missing from <html>
- * and the same markup reads as a page without the opening film.
+ * and the same markup reads as a page with a plain row of house pictures.
  */
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
-import { startOpening } from "./opening";
-import { startPanels } from "./panels";
 import { startWall } from "./wall";
 import { startShow } from "./show";
 
@@ -66,10 +63,6 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
       gsap.to(el, { opacity: 1, duration: 1.1, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
     });
   });
-  const opening = $("[data-opening]");
-  if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening));
-  const panels = $("[data-panels]");
-  if (panels && document.documentElement.classList.contains("live")) cleanups.push(startPanels(panels));
   const show = $("[data-show]");
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
   const wall = $("[data-wall]");

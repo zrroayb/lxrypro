@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda akşamüstü dilimlenmiş bir ev durur, kaydırınca dilimler birleşir, kamera salona yürür ve duvardaki tablo büyüyüp ilk projeye dönüşür; altında normal bir sayfa akar.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda yedi ev maketi karanlık bir sergi odasında yan yana durur; ortadaki ışıktadır, kaydırınca sıradaki öne gelir, "Eve yaklaşın" deyince büyür ve elle çevrilir. Altında normal bir sayfa akar.
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
 
 | Ne | Nerede |
@@ -10,8 +10,8 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Projeler (metin, kat, yükseklik, alan) | `content/projects.json` |
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
-| Açılış hareketi | `lib/motion/opening.ts` |
-| Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/opening/`, `public/projects/` |
+| Açılış, maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
+| Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |
 | 3D ev, render | `scripts/render/` |
 | Dış malzemelerin lisansları | `scripts/render/KAYNAKLAR.md` |
@@ -28,7 +28,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
 - **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
-- **Açılış:** `scripts/marka/yuru.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` ara kareleri üretip `public/opening/` içine koyar.
+- **Tam ekran görseller:** `scripts/marka/film-gun.py` evi günün saatine göre aydınlatıp çizer, `yuru.py` kamera yolunu verir.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
 Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).
@@ -45,7 +45,7 @@ Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open 
 2. **`site.config.ts` dosyasını doldurun.**
 3. **Metinleri yazın.** `content/tr.json` ve `content/en.json`; iki dosyada da aynı alanlar olmalı.
 4. **Projeleri girin.** `content/projects.json`; `slug` sayfa adresidir. Görseller `public/projects/` içinde 4:3 webp: `<slug>.webp`, `<slug>-2.webp`, `<slug>-3.webp` (1600×1200) ve her birinin `-small.webp` hali (1200×900).
-5. **Markayı değiştirin.** Logo, slogan, `public/brand/`, `public/photos/` ve `public/opening/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
+5. **Markayı değiştirin.** Logo, slogan, `public/brand/`, `public/photos/` ve `public/koleksiyon/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
 6. **Demo izlerini kaldırın.** `demo`, `sampleContact`, "hayali" ve "kurgulandı" ifadeleri, form notları. Form yalnızca görüntüdür; gerçek sitede bir form servisine bağlayın.
 7. **Yayına alın.** `wrangler.jsonc` içindeki `name`, `site.config.ts` içindeki `url`. Site hazır olunca `indexable: true` yapın.
 

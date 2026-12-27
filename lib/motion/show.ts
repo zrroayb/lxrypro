@@ -10,12 +10,12 @@ const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); 
 
 export function startShow(el: HTMLElement): () => void {
   const set: Set = JSON.parse(el.dataset.show!), n = set.slugs.length, abort = new AbortController(), { signal } = abort;
-  const canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d")!, items = [...el.querySelectorAll<HTMLElement>("[data-model]")];
+  const first = el.querySelector<HTMLImageElement>("[data-first]")!, canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d")!, items = [...el.querySelectorAll<HTMLElement>("[data-model]")];
   const phone = window.matchMedia("(max-width: 767px)").matches, every = phone ? 2 : 1;
   const mod = (v: number) => ((v % n) + n) % n;
   const night: (HTMLImageElement | undefined)[] = [], light = set.slugs.map(() => new Map<number, ImageBitmap | null>());
   // pos: which model is in the middle (runs on past the last one); open: 1 when it has come closer; turn: turned by hand, in frames
-  let pos = 0, speed = 0, goal = 0, open = 0, wantOpen = 0, spread = 0, seen = false, turn = 0, wantTurn = 0, active = -1;
+  let pos = 0, speed = 0, goal = 0, open = 0, wantOpen = 0, spread = 0, lamp = 0, seen = false, turn = 0, wantTurn = 0, active = -1;
   let raf = 0, last = 0, W = 0, H = 0, alive = true, near = false;
 
   // ---- pictures
@@ -69,12 +69,13 @@ export function startShow(el: HTMLElement): () => void {
     for (const { m, off } of all) {
       const p = place(off), h = p.w / RATIO, seenBy = clamp(3 - p.a) * (p.a > 0.001 ? 1 - clamp(p.a) * (1 - spread) : 1) * (1 - smooth(open) * clamp(p.a));
       if (seenBy <= 0 || p.x + p.w / 2 < 0 || p.x - p.w / 2 > W) continue;
-      const f = clamp(set.rest - off * set.step + (1 - clamp(p.a)) * turn, 0, set.frames - 1), sheet = night[m], lit = smooth(p.mid * 1.15), pic = lit > 0 ? closest(m, f) : null;
+      const f = clamp(set.rest - off * set.step + (1 - clamp(p.a)) * turn, 0, set.frames - 1), sheet = night[m], lit = smooth(p.mid * 1.15) * smooth(lamp), pic = lit > 0 ? closest(m, f) : null;
       // its shadow in the pool of light
       const sy = p.y + h * 0.36, g = pen.createRadialGradient(0, 0, 0, 0, 0, p.w * 0.46);
       g.addColorStop(0, "rgba(10,7,5,.75)"); g.addColorStop(0.6, "rgba(10,7,5,.45)"); g.addColorStop(1, "rgba(10,7,5,0)");
       pen.save(); pen.globalAlpha = seenBy * 0.9; pen.translate(p.x, sy); pen.scale(1, 0.2); pen.fillStyle = g; pen.fillRect(-p.w / 2, -p.w / 2, p.w, p.w); pen.restore();
-      if (sheet && !(pic && lit > 0.995)) {
+      if (m === 0 && lamp < 1 && first.naturalWidth) (pen.globalAlpha = seenBy), pen.drawImage(first, p.x - p.w / 2, p.y - h / 2, p.w, h);
+      else if (sheet && !(pic && lit > 0.995)) {
         const [cols, count] = set.sheet, i = clamp(Math.round(f / 2), 0, count - 1), cw = sheet.naturalWidth / cols, ch = cw / RATIO;
         pen.globalAlpha = seenBy; pen.drawImage(sheet, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, p.x - p.w / 2, p.y - h / 2, p.w, h);
       }
@@ -82,9 +83,11 @@ export function startShow(el: HTMLElement): () => void {
     }
     pen.globalAlpha = 1;
     const between = Math.abs(pos - Math.round(pos)) * 2;
-    el.style.setProperty("--lit", ((1 - 0.4 * between) * (1 - 0.75 * smooth(open))).toFixed(3));
+    el.style.setProperty("--lit", ((1 - 0.4 * between) * (1 - 0.75 * smooth(open)) * smooth(lamp)).toFixed(3));
     el.style.setProperty("--open", smooth(open).toFixed(3));
   };
+  /** the lamp waits for the first model in the light and for a moment of dark */
+  const born = performance.now(), ready = () => seen && !!closest(0, set.rest) && first.complete && performance.now() - born > 700;
   const tick = (t: number) => {
     raf = 0;
     const dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t;
@@ -93,9 +96,10 @@ export function startShow(el: HTMLElement): () => void {
       if (Math.abs(goal - pos) < 0.0004 && Math.abs(speed) < 0.002) (pos = goal), (speed = 0);
     }
     const to = (v: number, g: number, k: number) => (Math.abs(g - v) < 0.002 ? g : v + (g - v) * (1 - Math.exp(-dt * k)));
-    open = to(open, wantOpen, 4.2); spread = to(spread, seen ? 1 : 0, 2.6); turn = to(turn, wantTurn, 12);
+    open = to(open, wantOpen, 4.2); lamp = to(lamp, ready() ? 1 : 0, 1.7); spread = to(spread, seen && lamp > 0.45 ? 1 : 0, 2.2); turn = to(turn, wantTurn, 12);
     draw();
-    if (pos !== goal || speed || open !== wantOpen || spread !== (seen ? 1 : 0) || turn !== wantTurn) wake();
+    if (first.complete) el.classList.add("is-lit");
+    if (pos !== goal || speed || open !== wantOpen || (ready() && lamp !== 1) || (seen && lamp > 0.45 && spread !== 1) || turn !== wantTurn) wake();
   };
   const wake = () => { if (alive && near) raf ||= requestAnimationFrame(tick); };
 
@@ -172,8 +176,10 @@ export function startShow(el: HTMLElement): () => void {
 
   const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon.disconnect(), begin(); }, { rootMargin: "150% 0px" });
   const here = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) (seen = true), wake(); }, { threshold: 0.55 });
+  const patience = setTimeout(wake, 720);
+  first.decode().then(wake, wake);
   soon.observe(el); here.observe(el);
   window.addEventListener("resize", size, { signal });
   size(); name();
-  return () => { alive = false; abort.abort(); soon.disconnect(); here.disconnect(); cancelAnimationFrame(raf); light.forEach((m) => m.forEach((b) => b?.close())); };
+  return () => { alive = false; clearTimeout(patience); abort.abort(); soon.disconnect(); here.disconnect(); cancelAnimationFrame(raf); light.forEach((m) => m.forEach((b) => b?.close())); };
 }

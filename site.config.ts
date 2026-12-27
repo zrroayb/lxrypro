@@ -52,23 +52,12 @@ export const site = {
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
     /**
-     * açılış filmi: public/opening içindeki kareler (d000… bilgisayar, t000… telefon).
-     * İlk "join" karede dilimler birleşir, sonra kamera bahçeden salona yürür ve duvardaki tablonun önünde durur.
-     * hold: kameranın salonda durduğu kare. picture: son karede tablonun ekrana oranı (en, boy).
-     */
-    film: {
-      desktop: { frames: 73, join: 13, hold: 60, picture: [0.566, 0.673] },
-      phone: { frames: 61, join: 13, hold: 50, picture: [0.741, 0.249] },
-    },
-    /** tam ekran projeler; resimleri public/home/<proje>.webp. İlki salonun duvarındaki tablodur */
-    projects: ["koy-evi", "tas-ev", "yamac-evleri"],
-    /**
-     * salonun devamı olan duvar: public/home/duvar.webp (scripts/marka/duvar.py çizer). Ölçüler metre:
+     * fotoğraf duvarı: public/home/duvar.webp (scripts/marka/duvar.py çizer). Ölçüler metre:
      * long duvarın boyu, tall ekranda görünen yükseklik; her fotoğrafın sol kenarı ve alt kenarının üstten uzaklığı
      */
     wall: { long: 13.4, tall: 2.9, notes: [[2.75, 2.06], [4.775, 1.74], [6.95, 1.885], [8.8, 2.06], [11, 2.01]] },
     /**
-     * maket sergisi: public/koleksiyon (scripts/marka/maket.py çizer, vitrin.py hazırlar), metinleri content/collection.json.
+     * ilk ekran, maket sergisi: public/koleksiyon (scripts/marka/maket.py çizer, vitrin.py hazırlar), metinleri content/collection.json.
      * frames: bir maketin dönüş kareleri; rest: önden durduğu kare; step: yana bir adımda döndüğü kare sayısı.
      * sheet: gölgedeki hâlinin tek dosyadaki düzeni (sütun, kare sayısı)
      */

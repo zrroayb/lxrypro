@@ -2,12 +2,14 @@ import { collection, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 
-/** House models side by side in a dark room. Drag, arrow keys or buttons move the row; the middle one comes closer. */
+/** The first screen: house models side by side in a dark room. Drag, arrow keys or buttons move the row; the middle one comes closer. */
 export default function Showroom({ locale }: { locale: Locale }) {
   const d = t(locale), s = d.home.show, list = collection(locale);
   return (
     <section className="show" aria-label={s.title} data-dark data-show={JSON.stringify({ ...site.home.show, slugs: list.map((m) => m.slug) })}>
-      <h2 className="sr">{s.title}</h2>
+      <h1 className="sr">{d.tagline}</h1>
+      {/* the first model as it waits in the dark: painted before any script runs, then the lamp comes on (lib/motion/show.ts) */}
+      <img className="show-first" src="/home/ilk.webp" alt="" width={1000} height={700} fetchPriority="high" data-first />
       <canvas aria-hidden="true" />
       <ul className="show-list" aria-live="polite">
         {list.map((m) => (

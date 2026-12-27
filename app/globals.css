@@ -127,54 +127,7 @@ form .button { justify-self: start; }
 .home h1 { font-size: clamp(2.9rem, 5.8vw, 7rem); line-height: 1.02; }
 .home h2 { font-size: clamp(2rem, 3.1vw, 3.8rem); line-height: 1.1; }
 
-/* the opening: one take from the garden to the picture on the wall (lib/motion/opening.ts) */
-.walk { position: relative; background: #14131a; }
-.live .walk { height: 850svh; }
-.walk-view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.walk-view > picture img, .walk canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
-.walk canvas { opacity: 0; }
-.walk .is-ready canvas { opacity: 1; }
-.walk-view::before, .walk-view::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 150px; background: linear-gradient(rgb(18 12 8 / 0.42), transparent); pointer-events: none; }
-.walk-view::after { inset: auto 0 0; height: 44%; background: linear-gradient(transparent, rgb(18 12 8 / 0.42) 55%, rgb(18 12 8 / 0.78)); opacity: 0.35; transition: opacity 0.8s linear; }
-.walk-view:has(.is-on)::after { opacity: 1; }
-.walk h1 { position: absolute; z-index: 2; left: var(--gut); top: clamp(100px, 15svh, 170px); max-width: 5.2em; }
-.walk-text { position: absolute; z-index: 2; left: var(--gut); right: var(--gut); bottom: 8svh; display: grid; justify-items: center; gap: 14px; text-align: center; opacity: 0; transition: opacity 0.7s linear; pointer-events: none; }
-.walk-text.is-on { opacity: 1; }
-.walk-text h2 { max-width: 16em; }
-.walk-text p, .end p, .wall-note, .work dd { text-wrap: balance; }
-.walk-text p { max-width: 30rem; font-size: 1.0625rem; line-height: 1.55; }
-.walk-picture { position: absolute; z-index: 3; inset: 0; overflow: hidden; visibility: hidden; }
-.walk-picture .panel { height: 100%; }
-.live .walk-picture .shot { inset: auto; left: 50%; top: 50%; width: max(100vw, 144.643svh); aspect-ratio: 1.62 / 1.12; translate: -50% -50%; transform: scale(var(--zoom, 1)); will-change: transform; }
-/* the lamplight of the living room, on the picture until it opens */
-.walk-picture .panel::before { content: ""; position: absolute; z-index: 1; inset: 0; background: rgb(222 183 128); mix-blend-mode: multiply; opacity: var(--lamp, 0); pointer-events: none; }
-.walk-picture .panel::after, .walk-picture .panel-text { opacity: 0; transition: opacity 0.4s linear; }
-.walk-picture.is-open .panel::after, .walk-picture.is-open .panel-text { opacity: 1; }
-html:not(.live) .walk-text { display: none; }
-html:not(.live) .walk-picture { position: relative; inset: auto; height: 100svh; visibility: visible; }
-html:not(.live) .walk-picture .panel::after, html:not(.live) .walk-picture .panel-text { opacity: 1; }
-html:not(.live) .walk-view { position: relative; height: auto; }
-html:not(.live) .walk-view > picture img { position: relative; height: 100svh; }
-html:not(.live) .walk-view::after { display: none; }
-
-/* projects: each one is drawn over the one before like a curtain (lib/motion/panels.ts) */
-.full { background: var(--paper); }
-.live .full { position: relative; z-index: 2; margin-top: -100svh; background: none; }
-.live .full::after { content: ""; display: block; height: 150svh; } /* the last picture rests, then the wall slides over it */
-.panel { position: relative; display: block; height: 100svh; overflow: hidden; background: var(--paper); text-decoration: none; }
-.live .full .panel { position: sticky; top: 0; }
-.live .full .panel + .panel { margin-top: 50svh; } /* time to look at each picture */
-.panel .shot { position: absolute; inset: 0; display: block; transform: translate3d(0, var(--move, 0), 0); opacity: calc(1 - 0.62 * var(--cover, 0)); }
-.live .full .panel .shot { will-change: transform, opacity; }
-.panel img { transition: transform 2.4s var(--slow); }
-.panel:hover img { transform: scale(1.02); }
-.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(18 12 8 / 0.42), transparent 20%, transparent 56%, rgb(18 12 8 / 0.74)); pointer-events: none; }
-.panel-text { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; display: grid; justify-items: center; gap: 10px; text-align: center; }
-.live .full .panel-text { opacity: 0; transition: opacity 0.8s linear; }
-.live .full .is-in .panel-text { opacity: 1; }
-.panel h2 { font-size: clamp(2.9rem, 5.6vw, 6.8rem); line-height: 1; }
-.panel u { margin-top: 8px; padding-bottom: 6px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 50% 100% / 100% 1px no-repeat; transition: background-size 0.8s var(--slow); }
-.panel:hover u { background-size: 40% 1px; }
+.end p, .wall-note, .work dd { text-wrap: balance; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -189,16 +142,19 @@ html:not(.live) .walk-view::after { display: none; }
 .show-more dl div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); }
 .show-more dt { color: var(--muted); }
 html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .show canvas, html:not(.live) .show-more h3, html:not(.live) .show-turn { display: none; }
-.live .show { z-index: 3; height: 100svh; min-height: 620px; margin-top: -100svh; padding: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.live .show { z-index: 3; height: 100svh; min-height: 560px; padding: 0; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .live .show::before, .live .show::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 /* the lamp above and the pool of light on the floor; both dim a little while the row is moving */
-.live .show::before { opacity: var(--lit, 1); background:
+.live .show::before { opacity: var(--lit, 0); background:
   radial-gradient(var(--pool, 46% 15% at 50% 76%), rgb(214 164 108 / 0.34), rgb(170 118 72 / 0.12) 55%, transparent),
   conic-gradient(from 150deg at 50% -8%, transparent, rgb(255 214 164 / 0.03) 10deg, rgb(255 214 164 / 0.1) 21deg, rgb(255 214 164 / 0.13) 30deg, rgb(255 214 164 / 0.1) 39deg, rgb(255 214 164 / 0.03) 50deg, transparent 60deg),
   linear-gradient(transparent 58%, rgb(112 82 58 / 0.2) 78%, rgb(60 44 33 / 0.16)); }
 .live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, rgb(122 84 52 / 0.5), rgb(60 40 27 / 0.3) 60%, transparent); }
 .show canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; }
 .show canvas:active { cursor: grabbing; }
+.show-first { display: none; }
+.live .show-first { position: absolute; z-index: 1; left: 50%; top: 46%; display: block; width: min(64vw, max(68svh, 380px) * 1.42857); height: auto; translate: -50% -50%; }
+.live .show.is-lit .show-first { visibility: hidden; }
 .live .show-list { position: static; display: block; margin: 0; padding: 0; overflow: visible; }
 .live .show-list img { display: none; }
 .live .show-cap, .live .show-more { position: absolute; z-index: 2; opacity: 0; visibility: hidden; transition: opacity 0.2s linear, visibility 0s 0.2s; }
@@ -218,6 +174,7 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show-nav { transition: opacity 0.4s linear, visibility 0s; }
 .show.is-open .show-nav { opacity: 0; visibility: hidden; }
 @media (max-width: 767px) {
+  .live .show-first { top: 43%; width: min(108vw, 68svh * 1.42857); }
   .show { --pool: 74% 11% at 50% 61%; }
   .live .show-cap { bottom: 9svh; }
   .show-nav { bottom: 12svh; width: 92vw; }
@@ -283,8 +240,7 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 
 @media (max-width: 767px) {
   .logos, .rule, .shots, .work dl { grid-template-columns: minmax(0, 1fr); }
-  .walk h1 { top: 104px; font-size: min(13vw, 6rem); }
-  .panel h2, .end h2 { font-size: 12.5vw; }
+  .end h2 { font-size: 12.5vw; }
   .work { padding-block: 120px; }
   .guide { font-size: 1.125rem; }
   .logos div { padding-block: 64px; }
@@ -292,5 +248,4 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   .tones b { font-size: 1.2rem; }
 }
 /* phones on their side */
-@media (max-height: 480px) { .walk h1 { top: 64px; font-size: 3rem; } .walk-text { bottom: 16px; } .walk-text h2 { font-size: 1.8rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } @view-transition { navigation: none; } }
