@@ -53,7 +53,7 @@ Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open 
 1. **Kopyalayın.** Bu depoyu yeni bir depoya kopyalayın. Gerçek müşteri bilgisi girecekseniz depoyu özel (private) yapın.
 2. **`site.config.ts` dosyasını doldurun.**
 3. **Metinleri yazın.** `content/tr.json` ve `content/en.json`; iki dosyada da aynı alanlar olmalı.
-4. **Projeleri girin.** `content/projects.json`; `slug` sayfa adresidir. Görseller `public/projects/` içinde 4:3 webp: `<slug>.webp`, `<slug>-2.webp`, `<slug>-3.webp` (1600×1200) ve her birinin `-small.webp` hali (1200×900). Gece hâlleri aynı adla `-gece.webp` ve `-gece-small.webp`; gecesi yoksa gündüz dosyasını bu adla kopyalayın.
+4. **Projeleri girin.** `content/projects.json`; `slug` sayfa adresidir. Görseller `public/projects/` içinde 4:3 webp: `<slug>.webp`, `<slug>-2.webp`, `<slug>-3.webp`, `<slug>-4.webp` (1600×1200) ve her birinin `-small.webp` hali (1200×900). Gece hâlleri aynı adla `-gece.webp` ve `-gece-small.webp`; gecesi yoksa gündüz dosyasını bu adla kopyalayın.
 5. **Markayı değiştirin.** Logo, slogan, `public/brand/`, `public/photos/` ve `public/koleksiyon/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
 6. **Demo izlerini kaldırın.** `demo`, `sampleContact`, "hayali" ve "kurgulandı" ifadeleri, form notları. Form yalnızca görüntüdür; gerçek sitede bir form servisine bağlayın.
 7. **Yayına alın.** `wrangler.jsonc` içindeki `name`, `site.config.ts` içindeki `url`. Site hazır olunca `indexable: true` yapın.

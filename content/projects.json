@@ -12,11 +12,13 @@
       "text": "Havuz kenarından koya bakan iki katlı bir ev. Beyaz sıva, doğal taş ve akşam ışığı.",
       "body": [
         "Salon iki yandan açılır. Kapılar çekildiğinde zemin kesintisiz havuz terasına akar, oda denize doğru uzar.",
-        "Yaz akşamları pergolanın altında geçer. Mutfak hemen arkada, sofra begonvilin gölgesindedir."
+        "Yaz akşamları pergolanın altında geçer. Mutfak hemen arkada, sofra begonvilin gölgesindedir.",
+        "Havuz salon boyunca uzanır. Güneş alçalınca evin cephesi suya düşer."
       ],
       "captions": [
         "Salon, havuz terası ve deniz",
-        "Pergolanın altındaki sofra"
+        "Pergolanın altındaki sofra",
+        "Su hizasından salon cephesi"
       ]
     },
     "en": {
@@ -25,11 +27,13 @@
       "text": "A two-storey house looking over the pool to the bay. White plaster, natural stone and evening light.",
       "body": [
         "The living room opens on two sides. With the doors drawn back, the floor flows out to the pool terrace and the room reaches towards the sea.",
-        "Summer evenings are spent under the pergola. The kitchen is just behind, the table in the shade of the bougainvillea."
+        "Summer evenings are spent under the pergola. The kitchen is just behind, the table in the shade of the bougainvillea.",
+        "The pool runs the length of the living room. When the sun is low, the front of the house lies on the water."
       ],
       "captions": [
         "Living room, pool terrace and sea",
-        "The table under the pergola"
+        "The table under the pergola",
+        "The living room from water level"
       ]
     }
   },
@@ -46,11 +50,13 @@
       "text": "Zeytinlerin arasında yan yana üç ev. Her birinin kendi havuzu ve önü açık bir deniz manzarası var.",
       "body": [
         "Üç ev aynı plandan doğar, yamaca farklı yerleşir. Birer adım geri çekildikleri için her teras kendine kalır.",
-        "Taş duvarları diz boyunda tuttuk, zeytinleri yerinde bıraktık. Evler ağaçların arasına yerleşti."
+        "Taş duvarları diz boyunda tuttuk, zeytinleri yerinde bıraktık. Evler ağaçların arasına yerleşti.",
+        "Her evin havuzu kendi terasındadır. Evlerin arasında zeytinler, önlerinde koy durur."
       ],
       "captions": [
         "Yoldan evlere bakış",
-        "Havuz tarafından üç ev"
+        "Havuz tarafından üç ev",
+        "Ortadaki evin terası"
       ]
     },
     "en": {
@@ -59,11 +65,13 @@
       "text": "Three houses side by side among the olive trees. Each has its own pool and an open view of the sea.",
       "body": [
         "The three share one plan and sit differently on the slope. Each stands a step further back, so every terrace keeps to itself.",
-        "We kept the stone walls knee-high and left the olives where they were. The houses settled in among the trees."
+        "We kept the stone walls knee-high and left the olives where they were. The houses settled in among the trees.",
+        "Each house has its pool on its own terrace, with olives between the houses and the bay in front."
       ],
       "captions": [
         "The houses from the lane",
-        "The three houses from the pool side"
+        "The three houses from the pool side",
+        "Terrace of the middle house"
       ]
     }
   },
@@ -80,11 +88,13 @@
       "text": "Eski bir taş ev, kendi duvarlarının üzerinde yeniden ayağa kalktı. Kalın duvarları yazın serin, kışın sıcak tutar.",
       "body": [
         "Duvarlar yerinde kaldı, derzleri tek tek elden geçti. Kapı ve panjurlar eski ölçülerinde, masif ahşaptan yeniden yapıldı.",
-        "Havuz ve teras sonradan eklendi. Yeni parçalar eski taşın yanında sessizce durur."
+        "Havuz ve teras sonradan eklendi. Yeni parçalar eski taşın yanında sessizce durur.",
+        "İçeride taş yerini düz sıvaya bırakır. Eski duvar yalnızca pergolaya açılan camın çevresinde görünür."
       ],
       "captions": [
         "Giriş kapısı ve taş duvar",
-        "Havuz terası"
+        "Havuz terası",
+        "Salondan pergolaya bakış"
       ]
     },
     "en": {
@@ -93,11 +103,13 @@
       "text": "An old stone house stands again on its own walls. Their thickness keeps it cool in summer and warm in winter.",
       "body": [
         "The walls stayed where they were and every joint was reworked. Door and shutters were remade in solid timber, to the old measurements.",
-        "The pool and terrace came later. The new parts stand quietly beside the old stone."
+        "The pool and terrace came later. The new parts stand quietly beside the old stone.",
+        "Inside, the stone gives way to smooth plaster. The old wall shows only around the glass that opens to the pergola."
       ],
       "captions": [
         "Front door and stone wall",
-        "Pool terrace"
+        "Pool terrace",
+        "From the living room to the pergola"
       ]
     }
   }
