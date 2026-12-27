@@ -1,6 +1,7 @@
 import { projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
+import DayNight from "./DayNight";
 import Facade from "./Facade";
 import Floors from "./Floors";
 import Shot from "./Shot";
@@ -22,6 +23,8 @@ export default function Home({ locale }: { locale: Locale }) {
           </a>
         ))}
       </section>
+
+      <DayNight src={`/projects/${set.dayNight}.webp`} name={projects(locale).find((p) => set.dayNight.startsWith(p.slug))?.name ?? ""} words={d.dayNight} />
 
       <Facade locale={locale} />
 

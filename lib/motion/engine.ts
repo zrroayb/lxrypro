@@ -7,6 +7,7 @@
  *  data-floors   the house that opens floor by floor (floors.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
  *  data-facade   the visitor chooses wall and timber of a house (facade.ts)
+ *  data-day-night  one view by day and by night with a line to move (daynight.ts)
  *  data-deep     frame of a picture that moves a little slower than the page
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
@@ -26,6 +27,7 @@ import { startShow } from "./show";
 import { startFloors } from "./floors";
 import { startFacade } from "./facade";
 import { startTurn } from "./turn";
+import { startDayNight } from "./daynight";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -60,6 +62,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (document.documentElement.classList.contains("live")) $$("[data-turn]").forEach((el) => cleanups.push(startTurn(el)));
   const facade = $("[data-facade]");
   if (facade) cleanups.push(startFacade(facade));
+  $$("[data-day-night]").forEach((el) => cleanups.push(startDayNight(el)));
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
   gsap.registerPlugin(ScrollTrigger);
   grow(gsap, cleanups);

@@ -1,6 +1,7 @@
 import { collection, pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
+import DayNight from "./DayNight";
 import Picture from "./Picture";
 import Shot from "./Shot";
 
@@ -54,6 +55,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
           </figure>
         </div>
       ))}
+      <DayNight src={pictureOf(slug)} name={p.name} words={d.dayNight} />
       {model && (
         <section className="turn" data-turn={JSON.stringify({ slug: model.slug, frames, rest })}>
           <h2>{d.projectModel.title}</h2>

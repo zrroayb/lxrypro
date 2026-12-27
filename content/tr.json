@@ -233,5 +233,11 @@
   },
   "projectModel": {
     "title": "Her yanından bakın"
+  },
+  "dayNight": {
+    "title": "Gündüzü ve gecesi",
+    "day": "Gündüz",
+    "night": "Gece",
+    "label": "Gündüz ile gece arasındaki çizgiyi kaydırın"
   }
 }

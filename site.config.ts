@@ -65,6 +65,8 @@ export const site = {
     floors: { frames: 15, ratio: 1200 / 888, lift: [0, 0.17, 0.33] },
     /** cephe seçimi: public/koleksiyon/cephe/<duvar>-<ahşap>[-ay].webp ve ornek-<ad>.webp; adları content içinde aynı sırayla */
     facade: { walls: ["beyaz", "toprak", "tas"], timbers: ["ceviz", "mese", "mavi"] },
+    /** gündüz ile gecenin yan yana durduğu görsel: public/projects/<ad>.webp ve <ad>-gece.webp, ikisi aynı noktadan */
+    dayNight: "yamac-evleri-3",
     /** son bölümün görseli: public/home/<ad>.webp gündüz, <ad>-gece.webp gece */
     end: "son",
   },

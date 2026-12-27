@@ -233,5 +233,11 @@
   },
   "projectModel": {
     "title": "Look from every side"
+  },
+  "dayNight": {
+    "title": "By day and by night",
+    "day": "Day",
+    "night": "Night",
+    "label": "Move the line between day and night"
   }
 }
