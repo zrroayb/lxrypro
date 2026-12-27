@@ -176,9 +176,10 @@ html:not(.live) .walk-view::after { display: none; }
 .panel u { margin-top: 8px; padding-bottom: 6px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 50% 100% / 100% 1px no-repeat; transition: background-size 0.8s var(--slow); }
 .panel:hover u { background-size: 40% 1px; }
 
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* the showroom: house models side by side, the middle one in the light (lib/motion/show.ts) */
 .show { position: relative; padding: 16svh 0 12svh; background: var(--paper); overflow: hidden; }
-.show > h2 { padding-inline: var(--gut); text-align: center; }
 .show-list { display: flex; gap: 24px; margin: 6svh 0 0; padding: 0 var(--gut); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
 .show-list li { flex: 0 0 min(78vw, 620px); scroll-snap-align: center; }
 .show-list img { display: block; width: 100%; height: auto; }
@@ -196,7 +197,6 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   conic-gradient(from 150deg at 50% -8%, transparent, rgb(255 214 164 / 0.03) 10deg, rgb(255 214 164 / 0.1) 21deg, rgb(255 214 164 / 0.13) 30deg, rgb(255 214 164 / 0.1) 39deg, rgb(255 214 164 / 0.03) 50deg, transparent 60deg),
   linear-gradient(transparent 58%, rgb(112 82 58 / 0.2) 78%, rgb(60 44 33 / 0.16)); }
 .live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, rgb(122 84 52 / 0.5), rgb(60 40 27 / 0.3) 60%, transparent); }
-.live .show > h2 { position: absolute; z-index: 3; left: 0; right: 0; top: 11svh; transition: opacity 0.5s linear; pointer-events: none; }
 .show canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; }
 .show canvas:active { cursor: grabbing; }
 .live .show-list { position: static; display: block; margin: 0; padding: 0; overflow: visible; }
@@ -216,10 +216,9 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show-turn { position: absolute; z-index: 2; left: 64%; bottom: 7svh; translate: -50% 0; color: var(--muted); pointer-events: none; }
 .show.is-open .show-back, .show.is-open .show-turn { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.2s, visibility 0s; }
 .show-nav { transition: opacity 0.4s linear, visibility 0s; }
-.show.is-open .show-nav, .show.is-open > h2 { opacity: 0; visibility: hidden; }
+.show.is-open .show-nav { opacity: 0; visibility: hidden; }
 @media (max-width: 767px) {
   .show { --pool: 74% 11% at 50% 61%; }
-  .live .show > h2 { top: 12svh; }
   .live .show-cap { bottom: 9svh; }
   .show-nav { bottom: 12svh; width: 92vw; }
   .live .show-more { top: auto; bottom: 6svh; width: calc(100vw - 2 * var(--gut)); translate: none; }

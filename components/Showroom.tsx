@@ -7,7 +7,7 @@ export default function Showroom({ locale }: { locale: Locale }) {
   const d = t(locale), s = d.home.show, list = collection(locale);
   return (
     <section className="show" aria-label={s.title} data-dark data-show={JSON.stringify({ ...site.home.show, slugs: list.map((m) => m.slug) })}>
-      <h2>{s.title}</h2>
+      <h2 className="sr">{s.title}</h2>
       <canvas aria-hidden="true" />
       <ul className="show-list" aria-live="polite">
         {list.map((m) => (

@@ -58,10 +58,10 @@ export function startShow(el: HTMLElement): () => void {
     W = el.clientWidth; H = el.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.imageSmoothingQuality = "high"; wake();
   };
   const place = (off: number) => {
-    const a = Math.abs(off), w = Math.min(W * (phone ? 1.08 : 0.6), H * 0.61 * RATIO), o = smooth(open);
+    const a = Math.abs(off), w = Math.min(W * (phone ? 1.08 : 0.64), H * 0.68 * RATIO), o = smooth(open);
     const mid = 1 - clamp(a), x = Math.sign(off) * (clamp(a) * (phone ? 0.56 : 0.69) + Math.max(0, a - 1) * 0.47) * w * spread * (1 + o * 0.7);
     const zoom = 0.6 + 0.4 * smooth(mid) - 0.06 * clamp(a - 1) + o * mid * (phone ? 0.02 : 0.3);
-    return { w: w * zoom, x: W / 2 + x + o * mid * (phone ? 0 : 0.15 * W), y: H * (phone ? 0.47 : 0.5) - clamp(a, 0, 2) * H * 0.035 - o * mid * H * (phone ? 0.15 : 0), a, mid };
+    return { w: w * zoom, x: W / 2 + x + o * mid * (phone ? 0 : 0.15 * W), y: H * (phone ? 0.43 : 0.46) - clamp(a, 0, 2) * H * 0.035 - o * mid * H * (phone ? 0.11 : -0.04), a, mid };
   };
   const draw = () => {
     pen.clearRect(0, 0, W, H);
