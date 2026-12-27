@@ -21,7 +21,7 @@ for v, q, k0, k1 in (("d", 70, 42, 58), ("t", 66, 34, 48)):   # son iki sayı: g
     if len(glob.glob(mid + "/*.jpg")) < 2 * len(files):
         shutil.rmtree(mid, ignore_errors=True); os.makedirs(mid)
         with tempfile.TemporaryDirectory() as a:
-            for i, f in enumerate(files): os.symlink(f, f"{a}/{i:04d}.jpg")
+            for i, f in enumerate(files): shutil.copy(f, f"{a}/{i:04d}.jpg")   # RIFE kısayolları görmez
             subprocess.run([f"{rife}/rife-ncnn-vulkan", "-i", a, "-o", mid, "-m", "rife-v4.6", "-f", "%04d.jpg", "-j", "2:4:2"], cwd=rife, check=True, stderr=subprocess.DEVNULL)
     for old in glob.glob(f"{out}/{v}*.webp"): os.remove(old)
     n = 2 * len(files) - 1

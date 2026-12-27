@@ -20,7 +20,7 @@ export function startOpening(el: HTMLElement): () => void {
   const view = q<HTMLElement>("[data-view]"), title = q<HTMLElement>("[data-title]"), picture = q<HTMLElement>("[data-picture]");
   const lines = [...el.querySelectorAll<HTMLElement>("[data-line]")], canvas = q<HTMLCanvasElement>("canvas"), pen = canvas.getContext("2d", { alpha: false })!;
   const abort = new AbortController(), files: Blob[] = [], open = new Map<number, ImageBitmap | null>();
-  let at = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
+  let at = 0, calm = 0, drawn = "", now = -1, raf = 0, time = 0, alive = true, ratio = phone ? 720 / 1480 : 1600 / 930;
 
   const size = () => Math.max(1, el.offsetHeight - window.innerHeight);
   const way = () => clamp((window.scrollY - el.offsetTop) / size());
@@ -69,6 +69,8 @@ export function startOpening(el: HTMLElement): () => void {
     at = p < AT.leave ? part(p, 0, AT.joined) * (join - 1)
       : p < AT.go ? join - 1 + ease(part(p, AT.leave, AT.room)) * (hold - join + 1)
       : hold + ease(part(p, AT.go, AT.picture)) * (last - hold);
+    // at rest the nearest picture stands alone, never two on top of each other
+    at += (Math.round(at) - at) * calm;
     ask();
     paint();
     title.style.opacity = String(1 - part(p, 0.05, 0.13));
@@ -86,7 +88,7 @@ export function startOpening(el: HTMLElement): () => void {
       picture.style.opacity = String(part(p, AT.picture - 0.004, AT.picture));
       // on the wall it hangs in lamplight; opening, it gets its own light back
       const lamp = 1 - Math.min(1, k * 1.4);
-      picture.style.filter = lamp > 0 ? `brightness(${1 - 0.4 * lamp}) sepia(${0.6 * lamp})` : "";
+      picture.style.setProperty("--lamp", String(lamp));
       canvas.style.transform = `scale(${Math.max(cw / pw, 1)})`;
     } else canvas.style.transform = "";
     picture.classList.toggle("is-open", k > 0.9);
@@ -96,8 +98,9 @@ export function startOpening(el: HTMLElement): () => void {
     now = now < 0 ? to : now + (to - now) * (1 - Math.exp(-Math.min(50, t - time) / 90));
     time = t;
     if (Math.abs(to - now) < 0.0002) now = to;
+    calm = now === to ? Math.min(1, calm + 0.12) : Math.max(0, calm - 0.2);
     draw(now);
-    raf = now === to ? 0 : requestAnimationFrame(tick);
+    raf = calm === 1 ? 0 : requestAnimationFrame(tick);
   }
   const wake = () => {
     if (!raf) (time = performance.now()), (raf = requestAnimationFrame(tick));
@@ -106,6 +109,7 @@ export function startOpening(el: HTMLElement): () => void {
   window.addEventListener("scroll", wake, { ...o, passive: true });
   window.addEventListener("resize", () => draw(now), o);
   now = way();
+  calm = 1;
   draw(now);
 
   // every eighth picture first, so that a quick scroll already has something to show
