@@ -88,7 +88,7 @@ export function startShow(el: HTMLElement): () => void {
       for (const q of [0, 1]) {
         const cover = q ? moon : moon < 1 ? 1 : 0;
         if (!cover) continue;
-        const sheet = sheets[q][m], pic = lit > 0 ? closest(q, m, f) : null, wait = q ? 1 : 0.42 + 0.58 * p.mid; // by day the waiting ones stand in the haze
+        const sheet = sheets[q][m], pic = lit > 0 ? closest(q, m, f) : null, wait = (q ? 0.5 : 0.42) + (q ? 0.5 : 0.58) * p.mid; // the waiting ones stand back: in the haze by day, in the dark by night
         if (q && m === 0 && lamp < 1 && first.naturalWidth) (pen.globalAlpha = seenBy * cover), pen.drawImage(first, p.x - p.w / 2, p.y - h / 2, p.w, h);
         else if (sheet && !(pic && lit > 0.995)) {
           const [cols, count] = set.sheet, i = clamp(Math.round(f / 2), 0, count - 1), cw = sheet.naturalWidth / cols, ch = cw / RATIO;

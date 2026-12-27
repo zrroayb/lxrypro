@@ -1,4 +1,4 @@
-"""Maket karelerini siteye hazırlar: VENV python vitrin.py <aydınlık klasörü> <gece klasörü> <ay klasörü> <RIFE klasörü> [ev,ev…]
+"""Maket karelerini siteye hazırlar: VENV python vitrin.py <gündüz klasörü> <ay klasörü> <RIFE klasörü> [ev,ev…]
 4 derecelik adımlar 2 dereceye iner (aradakini RIFE çizer). public/koleksiyon içine:
 <ev>/00.webp… gündüz, <ev>-ay/00.webp… ay ışığı, <ev>.webp ve <ev>-ay.webp önden, <ev>-gun.webp ve <ev>-gece.webp yanda bekleyenler.
 Hazır olanı yeniden yapmaz; yenilemek için dosyasını silin."""
@@ -37,19 +37,19 @@ def tabaka(G, f, w=500, h=350):
     s.save(f'{f}.webp', quality=72, method=4); s.resize((w * 3, h * 3), Image.LANCZOS).save(f'{f}-small.webp', quality=70, method=4)
 
 if __name__ == '__main__':
-    isik, gece, ay, rife = map(os.path.abspath, sys.argv[1:5])
-    evler = sys.argv[5].split(',') if len(sys.argv) > 5 else ['koy', 'avlu', 'revak', 'tas', 'bag', 'teras', 'yamac']
+    isik, ay, rife = map(os.path.abspath, sys.argv[1:4])
+    evler = sys.argv[4].split(',') if len(sys.argv) > 4 else ['koy', 'avlu', 'revak', 'tas', 'bag', 'teras', 'yamac']
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/koleksiyon'); os.makedirs(out, exist_ok=True)
     for ev in evler:
         for d, h, ek in ((isik, 'a', ''), (ay, 'm', '-ay')):
             o = f'{out}/{ev}{ek}'
             try: F = oku(d, ev, h)
             except FileNotFoundError: print(ev, ek or 'gündüz', 'henüz yok', flush=True); continue
-            if not ek and not os.path.exists(o + '-gun.webp'): tabaka(F, o + '-gun')
+            yan = f"{out}/{ev}-{'gece' if ek else 'gun'}"
+            if not os.path.exists(yan + '.webp'): tabaka(F, yan)
             if os.path.exists(f'{o}/42.webp'): continue
             os.makedirs(o, exist_ok=True); top = 0
             for i, im in enumerate(kareler(F, rife)):
                 if i == 21: im.save(o + '.webp', quality=84, method=6)
                 im.save(f'{o}/{i:02d}.webp', quality=74, alpha_quality=80, method=4); top += os.path.getsize(f'{o}/{i:02d}.webp')
             print(ev, ek or 'gündüz', top // 1024, 'KB', flush=True)
-        if not os.path.exists(f'{out}/{ev}-gece.webp'): tabaka(oku(gece, ev, 'g'), f'{out}/{ev}-gece')
