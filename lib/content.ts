@@ -1,6 +1,7 @@
 import tr from "@/content/tr.json";
 import en from "@/content/en.json";
 import list from "@/content/projects.json";
+import models from "@/content/collection.json";
 import { locales, type Locale } from "@/site.config";
 
 export type Dict = typeof tr;
@@ -9,6 +10,9 @@ const dict: Record<Locale, Dict> = { tr, en };
 export const t = (locale: Locale) => dict[locale];
 export type Project = { slug: string; name: string; kind: string; text: string; body: string[]; captions: string[]; facts: { storeys: number; height: number; area: number } };
 export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, facts: p.facts, ...p[locale] }));
+/** the house models of the showroom (components/Showroom.tsx), pictures in public/koleksiyon */
+export type Model = { slug: string; project?: string; storeys: number; area: number; name: string; kind: string; text: string };
+export const collection = (locale: Locale): Model[] => models.map(({ tr: a, en: b, ...m }) => ({ ...m, ...(locale === "tr" ? a : b) }));
 /** rendered by scripts/render, see README */
 export const pictureOf = (slug: string) => `/projects/${slug}.webp`;
 /** the same picture for phones */

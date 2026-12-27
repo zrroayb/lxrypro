@@ -26,6 +26,8 @@ npm run dev
 Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe durur. Betiklerin içindeki klasör yolları size göre düzeltilmelidir.
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
+- **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
+- **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
 - **Açılış:** `scripts/marka/yuru.py` kamera yolu, `film-gun.py` evi günün saatine göre aydınlatıp çizer, `acilis.py` ara kareleri üretip `public/opening/` içine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 

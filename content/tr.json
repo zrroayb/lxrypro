@@ -64,7 +64,20 @@
         "Su",
         "Evin yönünü denize bakarak buluruz."
       ]
-    ]
+    ],
+    "show": {
+      "title": "Hangisinde uyanmak istersiniz?",
+      "open": "Eve yaklaşın",
+      "close": "Geri dönün",
+      "prev": "Önceki ev",
+      "next": "Sonraki ev",
+      "project": "Projeyi gezin",
+      "design": "Arsanız için konuşalım",
+      "turn": "Maketi sürükleyerek çevirin",
+      "storeys": "Kat",
+      "area": "Toplam döşeme",
+      "of": "ev maketi"
+    }
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",

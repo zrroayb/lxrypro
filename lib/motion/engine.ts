@@ -20,6 +20,7 @@ import type LenisType from "lenis";
 import { startOpening } from "./opening";
 import { startPanels } from "./panels";
 import { startWall } from "./wall";
+import { startShow } from "./show";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -69,6 +70,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (opening && document.documentElement.classList.contains("live")) cleanups.push(startOpening(opening));
   const panels = $("[data-panels]");
   if (panels && document.documentElement.classList.contains("live")) cleanups.push(startPanels(panels));
+  const show = $("[data-show]");
+  if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

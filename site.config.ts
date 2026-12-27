@@ -67,6 +67,12 @@ export const site = {
      * long duvarın boyu, tall ekranda görünen yükseklik; her fotoğrafın sol kenarı ve alt kenarının üstten uzaklığı
      */
     wall: { long: 13.4, tall: 2.9, notes: [[2.75, 2.06], [4.775, 1.74], [6.95, 1.885], [8.8, 2.06], [11, 2.01]] },
+    /**
+     * maket sergisi: public/koleksiyon (scripts/marka/maket.py çizer, vitrin.py hazırlar), metinleri content/collection.json.
+     * frames: bir maketin dönüş kareleri; rest: önden durduğu kare; step: yana bir adımda döndüğü kare sayısı.
+     * sheet: gölgedeki hâlinin tek dosyadaki düzeni (sütun, kare sayısı)
+     */
+    show: { frames: 43, rest: 21, step: 10.5, sheet: [5, 22] },
     end: "gece",
   },
 };

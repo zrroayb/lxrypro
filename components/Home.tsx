@@ -2,6 +2,7 @@ import { projects, t, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import Shot from "./Shot";
+import Showroom from "./Showroom";
 
 function Panel({ p, locale, see }: { p: Project; locale: Locale; see: string }) {
   return (
@@ -46,6 +47,8 @@ export default function Home({ locale }: { locale: Locale }) {
       <section className="full" aria-label={h.projects} data-dark data-panels>
         {list.slice(1).map((p) => <Panel key={p.slug} p={p} locale={locale} see={h.see} />)}
       </section>
+
+      <Showroom locale={locale} />
 
       <section className="wall" data-wall data-dark>
         <div className="wall-view">

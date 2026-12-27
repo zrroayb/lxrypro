@@ -1,0 +1,179 @@
+/**
+ * The showroom: house models in a row. The one in the middle stands in the light, the others wait in the dark with their
+ * windows on. Every model is a set of pictures of it turning (public/koleksiyon): <slug>/00.webp … in the light, and one
+ * sheet <slug>-gece.webp in the dark. Moving the row turns the models a little, coming closer lets the visitor turn one.
+ */
+type Set = { frames: number; rest: number; step: number; sheet: [number, number]; slugs: string[] };
+const RATIO = 1000 / 700;
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
+
+export function startShow(el: HTMLElement): () => void {
+  const set: Set = JSON.parse(el.dataset.show!), n = set.slugs.length, abort = new AbortController(), { signal } = abort;
+  const canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d")!, items = [...el.querySelectorAll<HTMLElement>("[data-model]")];
+  const phone = window.matchMedia("(max-width: 767px)").matches, every = phone ? 2 : 1;
+  const mod = (v: number) => ((v % n) + n) % n;
+  const night: (HTMLImageElement | undefined)[] = [], light = set.slugs.map(() => new Map<number, ImageBitmap | null>());
+  // pos: which model is in the middle (runs on past the last one); open: 1 when it has come closer; turn: turned by hand, in frames
+  let pos = 0, speed = 0, goal = 0, open = 0, wantOpen = 0, spread = 0, seen = false, turn = 0, wantTurn = 0, active = -1;
+  let raf = 0, last = 0, W = 0, H = 0, alive = true, near = false;
+
+  // ---- pictures
+  const waiting: [number, number][] = [];
+  let busy = 0;
+  const pump = () => {
+    while (alive && busy < 6 && waiting.length) {
+      const [m, f] = waiting.shift()!, map = light[m];
+      busy++;
+      fetch(`/koleksiyon/${set.slugs[m]}/${String(f).padStart(2, "0")}.webp`, { signal }).then((r) => r.blob()).then((b) => createImageBitmap(b))
+        .then((b) => { if (!alive || !map.has(f)) b.close(); else map.set(f, b), wake(); }).catch(() => map.delete(f)).finally(() => (busy--, pump()));
+    }
+  };
+  /** frames that the next move can show: the middle model both ways, its neighbours on their way in; the rest is let go */
+  const plan = () => {
+    if (!near) return;
+    const now = mod(Math.round(goal)), s = Math.ceil(set.step), want = new Map<string, [number, number]>(), add = (m: number, f: number) => { if (f >= 0 && f < set.frames) want.set(`${m}/${f}`, [m, f]); };
+    add(now, set.rest); add(mod(now + 1), set.rest); add(mod(now - 1), set.rest);
+    for (let i = 1; i <= s; i++) if (i % every === 0) for (const k of [-1, 1]) add(now, set.rest + k * i), add(mod(now + 1), set.rest - i), add(mod(now - 1), set.rest + i);
+    if (wantOpen) for (let f = 0; f < set.frames; f++) if ((f - set.rest) % every === 0) add(now, f);
+    waiting.length = 0;
+    light.forEach((map, m) => map.forEach((b, f) => { if (!want.has(`${m}/${f}`) && (b || Math.abs(m - now) > 1)) b?.close(), map.delete(f); }));
+    want.forEach(([m, f]) => { if (!light[m].get(f)) light[m].set(f, null), waiting.push([m, f]); });
+    pump();
+  };
+  const closest = (m: number, f: number) => {
+    let best: ImageBitmap | null = null, d = 99;
+    light[m].forEach((b, i) => { if (b && Math.abs(i - f) < d) (best = b), (d = Math.abs(i - f)); });
+    return best;
+  };
+  const begin = () => {
+    near = true;
+    set.slugs.forEach((s, m) => { const i = new Image(); i.decoding = "async"; i.src = `/koleksiyon/${s}-gece${phone ? "-small" : ""}.webp`; i.decode().then(() => ((night[m] = i), wake()), () => {}); });
+    plan();
+  };
+
+  // ---- drawing
+  const size = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 2 : 1.5);
+    W = el.clientWidth; H = el.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.imageSmoothingQuality = "high"; wake();
+  };
+  const place = (off: number) => {
+    const a = Math.abs(off), w = Math.min(W * (phone ? 1.08 : 0.6), H * 0.61 * RATIO), o = smooth(open);
+    const mid = 1 - clamp(a), x = Math.sign(off) * (clamp(a) * (phone ? 0.56 : 0.69) + Math.max(0, a - 1) * 0.47) * w * spread * (1 + o * 0.7);
+    const zoom = 0.6 + 0.4 * smooth(mid) - 0.06 * clamp(a - 1) + o * mid * (phone ? 0.02 : 0.3);
+    return { w: w * zoom, x: W / 2 + x + o * mid * (phone ? 0 : 0.15 * W), y: H * (phone ? 0.47 : 0.5) - clamp(a, 0, 2) * H * 0.035 - o * mid * H * (phone ? 0.15 : 0), a, mid };
+  };
+  const draw = () => {
+    pen.clearRect(0, 0, W, H);
+    const all = set.slugs.map((_, m) => { let off = mod(m - pos); if (off > n / 2) off -= n; return { m, off }; }).filter((q) => Math.abs(q.off) < 3).sort((a, b) => Math.abs(b.off) - Math.abs(a.off));
+    for (const { m, off } of all) {
+      const p = place(off), h = p.w / RATIO, seenBy = clamp(3 - p.a) * (p.a > 0.001 ? 1 - clamp(p.a) * (1 - spread) : 1) * (1 - smooth(open) * clamp(p.a));
+      if (seenBy <= 0 || p.x + p.w / 2 < 0 || p.x - p.w / 2 > W) continue;
+      const f = clamp(set.rest - off * set.step + (1 - clamp(p.a)) * turn, 0, set.frames - 1), sheet = night[m], lit = smooth(p.mid * 1.15), pic = lit > 0 ? closest(m, f) : null;
+      // its shadow in the pool of light
+      const sy = p.y + h * 0.36, g = pen.createRadialGradient(0, 0, 0, 0, 0, p.w * 0.46);
+      g.addColorStop(0, "rgba(10,7,5,.75)"); g.addColorStop(0.6, "rgba(10,7,5,.45)"); g.addColorStop(1, "rgba(10,7,5,0)");
+      pen.save(); pen.globalAlpha = seenBy * 0.9; pen.translate(p.x, sy); pen.scale(1, 0.2); pen.fillStyle = g; pen.fillRect(-p.w / 2, -p.w / 2, p.w, p.w); pen.restore();
+      if (sheet && !(pic && lit > 0.995)) {
+        const [cols, count] = set.sheet, i = clamp(Math.round(f / 2), 0, count - 1), cw = sheet.naturalWidth / cols, ch = cw / RATIO;
+        pen.globalAlpha = seenBy; pen.drawImage(sheet, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch, p.x - p.w / 2, p.y - h / 2, p.w, h);
+      }
+      if (pic) (pen.globalAlpha = seenBy * lit), pen.drawImage(pic, p.x - p.w / 2, p.y - h / 2, p.w, h);
+    }
+    pen.globalAlpha = 1;
+    const between = Math.abs(pos - Math.round(pos)) * 2;
+    el.style.setProperty("--lit", ((1 - 0.4 * between) * (1 - 0.75 * smooth(open))).toFixed(3));
+    el.style.setProperty("--open", smooth(open).toFixed(3));
+  };
+  const tick = (t: number) => {
+    raf = 0;
+    const dt = Math.min(0.04, (t - last) / 1000 || 0.016); last = t;
+    if (!drag || drag.turning) { // a spring without overshoot; two half steps keep it steady at low frame rates
+      for (let i = 0; i < 2; i++) (speed += (46 * (goal - pos) - 13.6 * speed) * (dt / 2)), (pos += speed * (dt / 2));
+      if (Math.abs(goal - pos) < 0.0004 && Math.abs(speed) < 0.002) (pos = goal), (speed = 0);
+    }
+    const to = (v: number, g: number, k: number) => (Math.abs(g - v) < 0.002 ? g : v + (g - v) * (1 - Math.exp(-dt * k)));
+    open = to(open, wantOpen, 4.2); spread = to(spread, seen ? 1 : 0, 2.6); turn = to(turn, wantTurn, 12);
+    draw();
+    if (pos !== goal || speed || open !== wantOpen || spread !== (seen ? 1 : 0) || turn !== wantTurn) wake();
+  };
+  const wake = () => { if (alive && near) raf ||= requestAnimationFrame(tick); };
+
+  // ---- moving
+  const name = () => {
+    const now = mod(Math.round(goal));
+    if (now !== active) (active = now), items.forEach((li, i) => { li.classList.toggle("is-now", i === now); li.inert = i !== now; });
+    plan(); wake();
+  };
+  const go = (k: number) => { goal = Math.round(goal) + k; name(); };
+  const come = (yes: boolean) => {
+    wantOpen = yes ? 1 : 0; wantTurn = 0; el.classList.toggle("is-open", yes); plan(); wake();
+    if (el.contains(document.activeElement)) (yes ? el.querySelector<HTMLElement>("[data-back]") : items[active].querySelector<HTMLElement>("[data-open]"))?.focus({ preventScroll: true });
+  };
+  let drag: { x: number; y: number; from: number; t: number; v: number; lx: number; moved: boolean; turning: boolean } | null = null;
+  const slot = () => Math.max(160, place(1).x - W / 2);
+  canvas.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    drag = { x: e.clientX, y: e.clientY, from: wantOpen ? wantTurn : pos, t: e.timeStamp, v: 0, lx: e.clientX, moved: false, turning: !!wantOpen };
+    canvas.setPointerCapture(e.pointerId);
+  }, { signal });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    drag.moved = true;
+    if (drag.turning) wantTurn = clamp(drag.from + dx / (W * 0.011), -set.rest, set.frames - 1 - set.rest);
+    else {
+      const dt = Math.max(1, e.timeStamp - drag.t); drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / dt) * 0.4; drag.t = e.timeStamp; drag.lx = e.clientX;
+      pos = drag.from - dx / slot(); speed = 0;
+      if (Math.round(pos) !== goal) (goal = Math.round(pos)), name();
+    }
+    wake();
+  }, { signal });
+  const drop = (e: PointerEvent) => {
+    const d = drag; drag = null;
+    if (!d) return;
+    if (d.moved && !d.turning) {
+      const v = e.timeStamp - d.t < 90 ? -d.v : 0;
+      goal = Math.round(pos + clamp(v * 0.45, -1, 1)); speed = clamp((v * 1000) / slot(), -5, 5); name();
+    } else if (!d.moved && e.type === "pointerup") {
+      const x = e.clientX - el.getBoundingClientRect().left - W / 2, half = place(0).w * 0.42;
+      if (wantOpen) { if (x < -W * 0.2 && !phone) come(false); }
+      else if (Math.abs(x) < half) come(true); else go(Math.sign(x));
+    }
+    wake();
+  };
+  canvas.addEventListener("pointerup", drop, { signal });
+  canvas.addEventListener("pointercancel", drop, { signal });
+  // two fingers sideways on a trackpad: one swipe is one step
+  let swipe = 0, quiet = 0;
+  el.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
+    e.preventDefault();
+    if (wantOpen) return;
+    if (e.timeStamp - quiet > 180) swipe = 0;
+    quiet = e.timeStamp;
+    if (Math.abs(swipe) >= 60) return;
+    swipe += e.deltaX;
+    if (Math.abs(swipe) >= 60) go(Math.sign(swipe));
+  }, { signal, passive: false });
+  el.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLElement>("[data-go],[data-open],[data-back]");
+    if (!b) return;
+    if (b.dataset.go) go(+b.dataset.go); else come("open" in b.dataset);
+  }, { signal });
+  document.addEventListener("keydown", (e) => {
+    const r = el.getBoundingClientRect(), k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (r.top > H * 0.4 || r.bottom < H * 0.6 || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === "Escape" && wantOpen) come(false);
+    else if (k && wantOpen) (wantTurn = clamp(wantTurn - k * 4, -set.rest, set.frames - 1 - set.rest)), wake();
+    else if (k) go(k);
+  }, { signal });
+
+  const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon.disconnect(), begin(); }, { rootMargin: "150% 0px" });
+  const here = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) (seen = true), wake(); }, { threshold: 0.55 });
+  soon.observe(el); here.observe(el);
+  window.addEventListener("resize", size, { signal });
+  size(); name();
+  return () => { alive = false; abort.abort(); soon.disconnect(); here.disconnect(); cancelAnimationFrame(raf); light.forEach((m) => m.forEach((b) => b?.close())); };
+}

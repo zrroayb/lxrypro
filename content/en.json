@@ -64,7 +64,20 @@
         "Water",
         "We turn every house until it finds the sea."
       ]
-    ]
+    ],
+    "show": {
+      "title": "Which one would you like to wake up in?",
+      "open": "Come closer",
+      "close": "Step back",
+      "prev": "Previous house",
+      "next": "Next house",
+      "project": "Visit the project",
+      "design": "Talk about your land",
+      "turn": "Drag the model to turn it",
+      "storeys": "Storeys",
+      "area": "Total floor area",
+      "of": "house model"
+    }
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
