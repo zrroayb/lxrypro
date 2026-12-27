@@ -49,7 +49,7 @@ export const site = {
 
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
-    /** ilk ekrandaki dar kemerler; en geniş kemerde açılış filmi durur */
+    /** ilk ekrandaki dar kemerler (dosya adı sonuna -arch eklenir); en geniş kemerde açılış filmi durur */
     arches: ["m-tas", "m-su", "m-begonvil"],
     /** public/opening içindeki kare sayısı (d000… bilgisayar, t000… telefon) */
     frames: { desktop: 3, phone: 2 },

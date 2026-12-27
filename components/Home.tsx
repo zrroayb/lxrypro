@@ -15,7 +15,7 @@ function Opening({ locale }: { locale: Locale }) {
     <section className="open" data-opening={JSON.stringify({ frames: h.frames, x: door.x / arches.width, w: door.w / arches.width })}>
       <div className="open-view" data-view>
         <h1>{d.tagline}</h1>
-        <div className="lintel">{h.arches.map((n, i) => <div key={n} style={place(i)}><Shot src={`/home/${n}.webp`} alt="" eager /></div>)}</div>
+        <div className="lintel">{h.arches.map((n, i) => <div key={n} style={place(i)}><Shot src={`/home/${n}-arch.webp`} alt="" eager /></div>)}</div>
         <div className="door" style={place(arches.list.length - 1)} data-door>
           <div data-move>
             <picture>
