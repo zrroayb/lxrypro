@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revakta Yapı önizleme</title>
+<meta name="claude:search" content="Hayali bir inşaat firmasının demo ana sayfası. Kaydırdıkça ekran dilimlere ayrılır ve her seferinde başka bir konuya geçer: plan, malzeme, taş ev, yapım aşamaları, havuz, salon, projeler, gece.">
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="dilim/acilis.webp" media="(min-width:768px)">
+<link rel="preload" as="image" href="dilim/acilis-k.webp" media="(max-width:767px)">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
+@font-face{font-family:Archivo;src:url(fonts/archivo-turkish.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+011E,U+011F,U+0130,U+015E,U+015F}
+:root{--paper:#e4e7e6;--ink:#1c1f20;--red:#c92d18;--gut:clamp(20px,5vw,88px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--ink);font:400 1.125rem/1.5 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:600;font-stretch:88%;letter-spacing:-.035em;word-spacing:.09em;line-height:1}
+h1{font-size:clamp(3.1rem,11vw,12rem)}
+h2{font-size:clamp(2.4rem,5vw,5.2rem)}
+h3{font-size:clamp(1.7rem,2.6vw,2.6rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+header{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--gut);color:#fff;font-size:1rem}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header a:hover{text-decoration:underline;text-underline-offset:7px}
+header b{font-weight:600}
+nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.pic{display:block;width:100%;height:100%;object-fit:cover}
+.scene{position:relative;min-height:100svh;overflow:hidden;color:#fff}
+.scene>.pic{position:absolute;inset:0}
+.txt{position:relative;z-index:3}
+.txt p{margin-top:1em;max-width:30rem}
+.sheet{background:var(--paper);color:var(--ink);padding:36px 40px 40px;width:min(100%,32rem)}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.button:hover{background:var(--ink)}
+.sheet small{display:block;margin-top:.3em;font-size:.9375rem;color:#4d5456}
+footer{position:relative;z-index:5;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding:32px var(--gut);background:var(--paper);font-size:1rem}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* without motion: one screen after the other */
+html:not(.live) .txt{padding:22svh var(--gut) 40px}
+html:not(.live) .sheet{margin:30svh 0 0;padding:36px var(--gut)}
+html:not(.live) .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));min-height:100svh}
+html:not(.live) .cell{position:relative;min-height:46svh}
+html:not(.live) .cell .pic{position:absolute;inset:0}
+.cell{color:#fff;text-decoration:none}
+
+/* live: one fixed screen, the scenes are cut into it slice by slice */
+.live #story{position:relative}
+.live #view{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--ink)}
+.live .scene{position:absolute;inset:0;min-height:0;visibility:hidden}
+.live .scene.on{visibility:visible}
+.live .scene>.pic{display:none}
+.strip{position:absolute;overflow:hidden;will-change:transform}
+.strip>div{position:absolute;will-change:transform}
+.strip::before{content:"";position:absolute;z-index:2;background:var(--red);opacity:var(--edge,0)}
+.up::before{left:0;right:0;top:0;height:7px}
+.down::before{left:0;right:0;bottom:0;height:7px}
+.left::before{top:0;bottom:0;left:0;width:7px}
+.right::before{top:0;bottom:0;right:0;width:7px}
+.live .txt{position:absolute;left:var(--gut);opacity:0;visibility:hidden;transition:opacity .35s linear,visibility 0s .35s}
+.live .txt.on{opacity:1;visibility:visible;transition:opacity .45s linear}
+.live .low{bottom:clamp(28px,7vh,72px)}
+.live .top{top:13svh}
+.live .sheet{left:0;bottom:0;padding-left:var(--gut);width:min(100%,28rem + var(--gut))}
+.live .sheet.r{left:auto;right:0;padding:36px var(--gut) 40px 40px}
+.live .sheet.t{bottom:auto;top:0;padding-top:88px}
+.cell:not(.time)::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:min(52%,340px);background:linear-gradient(transparent,rgba(12,16,18,.78));pointer-events:none}
+.live .cell{position:absolute;overflow:hidden;display:block}
+.live .cell .pic{position:absolute;max-width:none}
+.cell .cap{position:absolute;z-index:3;left:0;bottom:0;padding:0 24px 30px;width:min(100vw,27rem);text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.cell .cap p{margin-top:.6em;font-size:1.1875rem;line-height:1.4;transition:opacity .3s linear}
+.live .cell .cap p{opacity:0}
+.live .cell.open .cap p{opacity:1}
+.cell .cap span{display:inline-block;margin-top:.9em;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:7px}
+.time{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.time .pic{position:absolute;inset:0}
+@media(max-width:767px){.time .pic{object-position:66% 50%}}
+.mark{position:absolute;z-index:3;bottom:26px;padding-left:12px;border-left:3px solid var(--red);font-weight:600;line-height:1.2;text-shadow:0 1px 14px rgba(0,0,0,.6);transition:opacity .3s linear}
+html:not(.live) .mark{left:20px}
+#bar{display:none}
+.live #bar{display:block;position:absolute;z-index:12;right:14px;top:50%;height:150px;width:3px;margin-top:-75px;background:rgba(255,255,255,.35)}
+#bar i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleY(0)}
+@media(max-width:767px){
+ header nav a:nth-child(2){display:none}
+ .live .sheet,.live .sheet.r{left:0;right:0;width:100%;padding:26px var(--gut) 30px}
+ .live .sheet.t{padding-top:76px}
+ .cell .cap{padding:0 var(--gut) 16px}
+ .cell .cap p{font-size:1.0625rem}
+ .live .cell:not(.open) .cap p{display:none}
+ .live .mark{writing-mode:vertical-rl;transform:rotate(180deg);padding:0 0 10px;border-left:0;border-bottom:3px solid var(--red);bottom:30px}
+ body{font-size:1.0625rem}
+}
+@media(max-height:480px){.live .sheet{width:min(46vw,24rem);padding-top:18px;padding-bottom:18px;font-size:.9375rem}.live .sheet h2{font-size:1.6rem}h1{font-size:3.4rem}}
+</style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("live")</script>
+</head>
+<body>
+<header><a href="index.html"><b>Revakta Yapı</b></a><nav><a href="tr-projeler.html">Projeler</a><a href="tr-hakkimizda.html">Hakkımızda</a><a href="tr-iletisim.html">İletişim</a></nav></header>
+<main id="story"><div id="view">
+
+<section class="scene" data-hold="0.9">
+ <img class="pic" data-src="acilis" data-y=".6" alt="Bodrum'da denize bakan boş bir arsa">
+ <div class="txt top"><h1>Revakta Yapı</h1><p>Boş arsadan akşam ışığına.</p></div>
+</section>
+
+<section class="scene" data-cut="7 up step" data-hold="1.1">
+ <img class="pic" data-src="kus" data-x=".42" data-kx=".1" alt="Evin tam tepeden görünüşü: çatılar, havuz, pergola">
+ <div class="txt sheet r"><h2>Önce yer</h2><p>Havuz güneşe, teras gölgeye, uzun cephe denize. Plan çizilmeden önce arsada karar verilir.</p></div>
+</section>
+
+<section class="scene" data-cells="open" data-cut="5 mix" data-hold="5">
+ <div class="rows">
+  <div class="cell"><img class="pic" data-src="m-tas" alt="Doğal taş duvar"><div class="cap"><h3>Taş</h3><p>Duvarı taşçı örer. Derz ince kalır, köşe taşı kesilmeden seçilir.</p></div></div>
+  <div class="cell"><img class="pic" data-src="m-su" alt="Tepeden havuz suyu"><div class="cap"><h3>Su</h3><p>Havuzun rengi boyadan değil, kaplamadan ve derinlikten gelir.</p></div></div>
+  <div class="cell"><img class="pic" data-src="m-ahsap" alt="Akşam ışığında ahşap panjurlar"><div class="cap"><h3>Ahşap</h3><p>Panjur öğle güneşini keser, akşam rüzgârını içeri bırakır.</p></div></div>
+  <div class="cell"><img class="pic" data-src="m-begonvil" alt="Pergolaya sarılmış begonvil"><div class="cap"><h3>Gölge</h3><p>Pergola ilk yaz çıplaktır. Birkaç yıl sonra gölgeyi begonvil verir.</p></div></div>
+  <div class="cell"><img class="pic" data-src="m-doku" alt="Salonda dokulu halı ve ahşap sehpa"><div class="cap"><h3>Doku</h3><p>İçeride az eşya, çok doku. Ayağınızın bastığı yer önce düşünülür.</p></div></div>
+ </div>
+</section>
+
+<section class="scene" data-cut="5 side" data-hold="1.1">
+ <img class="pic" data-src="tasev" data-x=".45" data-kx=".5" alt="Taş Ev: doğal taş cephe ve pergola">
+ <div class="txt sheet"><h2>Taş Ev</h2><p>Eski bir taş evin duvarları korunarak yeniden kurulması.</p><p><a href="tr-projeler-tas-ev.html">Projeyi incele</a></p></div>
+</section>
+
+<section class="scene" data-times data-cut="6 up" data-hold="3.4">
+ <div class="rows">
+  <div class="cell time"><img class="pic" data-src="a1" alt="Kazı"><span class="mark">Kazı</span></div>
+  <div class="cell time"><img class="pic" data-src="a2" alt="Temel ve kolonlar"><span class="mark">Temel</span></div>
+  <div class="cell time"><img class="pic" data-src="a3" alt="Betonarme iskelet"><span class="mark">İskelet</span></div>
+  <div class="cell time"><img class="pic" data-src="a4" alt="Duvarlar ve iskele"><span class="mark">Duvar</span></div>
+  <div class="cell time"><img class="pic" data-src="a5" alt="Bitmiş cephe"><span class="mark">Cephe</span></div>
+  <div class="cell time"><img class="pic" data-src="a6" alt="Akşam, ışıklar yanıyor"><span class="mark">Akşam</span></div>
+ </div>
+ <div class="txt top"><h2>Aynı yer, altı an</h2></div>
+</section>
+
+<section class="scene" data-cut="12 blind" data-hold="1.1">
+ <img class="pic" data-src="su" data-x=".7" alt="Su seviyesinden havuz, arkada ada">
+ <div class="txt sheet t"><h2>Su hizası</h2><p>Havuz terasla aynı kottadır. Oturduğunuz yerden suyu değil, suyun ardındaki koyu görürsünüz.</p></div>
+</section>
+
+<section class="scene" data-cut="4 mix" data-hold="1.1">
+ <img class="pic" data-src="salon" data-x=".62" alt="Denize açılan salon">
+ <div class="txt sheet r"><h2>İçerisi</h2><p>Salonun iki cephesi açılır: biri havuza, biri denize. Yazın içerisi ile dışarısı tek oda olur.</p></div>
+</section>
+
+<section class="scene" data-cells="even" data-cut="3 up step" data-hold="1.6">
+ <div class="rows">
+  <a class="cell" href="tr-projeler-koy-evi.html"><img class="pic" data-src="p-koy" alt="Koy Evi"><div class="cap"><h3>Koy Evi</h3><span>Projeyi incele</span></div></a>
+  <a class="cell" href="tr-projeler-yamac-evleri.html"><img class="pic" data-src="p-yamac" alt="Yamaç Evleri"><div class="cap"><h3>Yamaç Evleri</h3><span>Projeyi incele</span></div></a>
+  <a class="cell" href="tr-projeler-tas-ev.html"><img class="pic" data-src="p-tas" alt="Taş Ev"><div class="cap"><h3>Taş Ev</h3><span>Projeyi incele</span></div></a>
+ </div>
+</section>
+
+<section class="scene" data-cut="9 centre" data-hold="1">
+ <img class="pic" data-src="gece" data-x=".45" data-kx=".38" alt="Gece kuşbakışı: ışıkları yanan ev ve havuz">
+ <div class="txt sheet"><h2>Arsanızı konuşalım</h2><p>Ada ve parsel numarası ilk görüşme için yeter.</p><p><b>ornek@example.com<br>+90 000 000 00 00</b><small>Örnek iletişim bilgisi</small></p><p><a class="button" href="tr-iletisim.html">İletişime geçin</a></p></div>
+</section>
+
+<div id="bar" aria-hidden="true"><i></i></div>
+</div></main>
+<footer><span>Demo site, firma ve projeler hayalidir.</span><a href="film.html">Önceki ana sayfa: tek evin filmi</a></footer>
+
+<script>
+{
+const small=innerWidth<768,root=document.documentElement;
+for(const i of document.querySelectorAll("img[data-src]")){i.src=`dilim/${i.dataset.src}${small?"-k":""}.webp`;i.decoding="async"}
+if(root.classList.contains("live"))start();
+function start(){
+ const $=(s,e=document)=>[...e.querySelectorAll(s)],story=document.getElementById("story"),view=document.getElementById("view"),bar=document.querySelector("#bar i");
+ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,soft=t=>t*t*(3-2*t);
+ const CUT=1.15; // screens of scrolling that one change takes
+ let W,H,tall,len=0;
+ const S=$(".scene",view).map((el,n)=>{const [k,mode,order]=(el.dataset.cut||"1 up").split(" ");
+  return{el,n,count:+k,mode,order,hold:+el.dataset.hold,cells:$(".cell",el),kind:el.dataset.cells||("times" in el.dataset?"times":""),text:$(".txt",el)[0],img:$(":scope>.pic",el)[0],strips:[]}});
+ for(const s of S){s.at=len;len+=(s.n?CUT:0)+s.hold}
+ story.style.height=`calc(${len*100}svh + 100svh)`;
+ // single pictures are cut into strips that all show their own part of it
+ for(const s of S)if(s.img)for(let i=0;i<s.count;i++){const o=document.createElement("div"),d=document.createElement("div"),m=s.img.cloneNode();o.className="strip";m.alt="";m.style.objectPosition=`${((small&&s.img.dataset.kx)||s.img.dataset.x||.5)*100}% ${(s.img.dataset.y||.5)*100}%`;d.append(m);o.append(d);s.el.insertBefore(o,s.img);s.strips.push({o,d})}
+ const dir=(s,i)=>s.mode==="side"||(tall&&s.mode==="blind")?(i%2?"right":"left"):s.mode==="mix"?(i%2?"down":"up"):s.mode==="blind"?"left":"up";
+ function size(){
+  W=view.clientWidth;H=view.clientHeight;tall=W/H<.9;
+  for(const s of S)s.strips.forEach(({o,d},i)=>{
+   const band=s.mode==="side"||(tall&&s.mode==="blind"),N=s.strips.length;s.band=band;
+   const a=Math.round(i/N*(band?H:W)),b=Math.round((i+1)/N*(band?H:W));
+   Object.assign(o.style,band?{left:0,top:a+"px",width:W+"px",height:b-a+"px"}:{top:0,left:a+"px",height:H+"px",width:b-a+"px"});
+   Object.assign(d.style,{width:W+"px",height:H+"px",left:band?0:-a+"px",top:band?-a+"px":0});
+   o.className="strip "+dir(s,i);
+  });
+  old=-1;
+ }
+ // each slice starts a little after its neighbour; the order depends on the scene
+ const lag=(s,i)=>{const N=s.strips.length||s.cells.length||1,q=N<2?0:i/(N-1);return s.mode==="centre"||s.mode==="mix"?Math.abs(q-.5)*2:s.order==="step"?q:s.mode==="side"?q*.8:q};
+ const part=(s,i,p)=>ease(clamp((p-lag(s,i)*.45)/.55));
+ function strips(s,p){s.strips.forEach(({o,d},i)=>{
+  const q=1-part(s,i,p),k=dir(s,i),w=s.band?W:o.offsetWidth,sx=k==="left"?1:k==="right"?-1:0,sy=k==="up"?1:k==="down"?-1:0;
+  o.style.transform=`translate3d(${sx*q*w}px,${sy*q*H}px,0)`;d.style.transform=`translate3d(${-sx*q*w*.72}px,${-sy*q*H*.72}px,0)`;o.style.setProperty("--edge",q>.001&&q<.999?1:0)})}
+ // materials: one slice opens after the other. projects: equal slices
+ function cells(s,p,h){
+  const N=s.cells.length,L=tall?H:W,f=h*N-.5,open=[];let sum=0;
+  for(let i=0;i<N;i++){const near=s.kind==="open"?soft(clamp(1.0-Math.abs(f-(i))*1.0+.12)):0;open.push(1+near*(tall?4.6:5));sum+=open[i]}
+  let x=0;
+  s.cells.forEach((c,i)=>{
+   const a=Math.round(x/sum*L);x+=open[i];const b=Math.round(x/sum*L),q=1-part(s,i,p),y=(s.mode==="mix"&&i%2?-1:1)*q,m=c.firstElementChild;
+   if(tall)Object.assign(c.style,{left:0,top:a+"px",width:W+"px",height:b-a+"px",transform:`translate3d(${y*W}px,0,0)`});
+   else Object.assign(c.style,{top:0,left:a+"px",width:b-a+"px",height:H+"px",transform:`translate3d(0,${y*H}px,0)`});
+   const iw=tall?W:Math.max(L/N,s.kind==="open"?L*.62:0),ih=tall?Math.max(L/N,s.kind==="open"?L*.62:0):H;
+   if(c.w!==iw+"x"+ih){c.w=iw+"x"+ih;m.style.width=iw+"px";m.style.height=ih+"px"}
+   m.style.transform=`translate3d(${tall?0:(b-a-iw)/2}px,${tall?(b-a-ih)/2:0}px,0)`;
+   c.classList.toggle("open",p>=1&&open[i]>(tall?3.4:3.6));
+  })}
+ // one place at six moments: the slices share one point of view, then the later moments sweep over the earlier ones
+ function times(s,p,h){
+  const N=s.cells.length,go=soft(clamp((h-.32)/.6));
+  s.cells.forEach((c,i)=>{const e=i/N*(1-go),q=(1-part(s,i,p))*100,m=c.lastElementChild;
+   c.style.clipPath=`inset(${q}% 0 0 ${e*100}%)`;m.style.left=`calc(${e*100}% + ${tall?10:18}px)`;
+   m.style.opacity=p>=1&&(go<.12||i===N-1)?1:0})}
+ let y=scrollY,old=-1,raf=0,last=0;
+ function draw(){
+  const t=clamp(y/H,0,len);let cur=0;S.forEach((s,i)=>{if(t>=s.at)cur=i});
+  S.forEach((s,i)=>{
+   const lead=i?CUT:0,p=i?clamp((t-s.at)/CUT):1,h=clamp((t-s.at-lead)/s.hold),on=i===cur||(i===cur-1&&(t-S[cur].at)/CUT<1);
+   s.el.classList.toggle("on",on);
+   if(s.text)s.text.classList.toggle("on",i===cur&&p>=.93&&!(s.kind==="times"&&h>.3)&&(i===S.length-1||t<s.at+lead+s.hold-.02));
+   if(!on)return;
+   if(s.img)strips(s,p);else if(s.kind==="times")times(s,p,h);else cells(s,p,h);
+   // the picture that is being covered drifts away a little
+   s.el.style.transform=i===cur-1?`scale(${1+.07*ease(clamp((t-S[cur].at)/CUT))})`:"";
+  });
+  bar.style.transform=`scaleY(${t/len})`;
+ }
+ function tick(now){
+  const dt=Math.min(50,now-last);last=now;const to=scrollY;
+  y+=(to-y)*(1-Math.exp(-dt/95));if(Math.abs(to-y)<.3)y=to;
+  if(y!==old){old=y;draw()}
+  raf=y===to?0:requestAnimationFrame(tick);
+ }
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ size();draw();addEventListener("scroll",wake,{passive:true});
+ addEventListener("resize",()=>{if(view.clientWidth!==W||Math.abs(view.clientHeight-H)>1){size();draw()}});
+}
+}
+</script>
+</body>
+</html>
