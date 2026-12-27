@@ -132,7 +132,7 @@ form .button { justify-self: start; }
 .bay-view img, .bay-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .bay-view canvas { opacity: 0; transition: opacity 1.4s linear; }
 .is-ready .bay-view canvas { opacity: 1; }
-.bay-view::before, .bay-view::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 170px; background: linear-gradient(rgb(24 16 11 / 0.55), transparent); pointer-events: none; }
+.bay-view::before, .bay-view::after { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 170px; background: linear-gradient(rgb(22 20 22 / 0.42), transparent); pointer-events: none; }
 .bay-view::after { inset: auto 0 0; height: 42%; background: linear-gradient(transparent, rgb(20 14 10 / 0.72)); }
 .bay-fly { height: 280svh; }
 .bay-first { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gut) 8svh; transition: opacity 0.5s linear; }
@@ -141,6 +141,8 @@ form .button { justify-self: start; }
 .is-flown .bay-first { opacity: 0; }
 .bay-cue { position: absolute; right: var(--gut); bottom: 8svh; }
 .bay-row { position: relative; height: 100svh; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.bay-row::before { content: ""; position: absolute; inset: 0 45% 0 0; background: linear-gradient(90deg, rgb(20 14 10 / 0.72) 30%, transparent); opacity: 0; transition: opacity 0.8s linear; pointer-events: none; }
+.live .is-near .bay-row::before { opacity: 1; }
 .bay-row.is-held { cursor: grabbing; }
 .live .bay-row { position: sticky; top: 0; }
 .bay-stay { height: 210svh; }
@@ -174,7 +176,8 @@ form .button { justify-self: start; }
 html:not(.live) :is(.bay-nav, .bay-back, .bay-turn, .bay-cap button, .bay-cue) { display: none; }
 .bay-open { height: 460svh; }
 .bay-floors { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.bay-floors h2 { position: absolute; left: var(--gut); bottom: 8svh; max-width: 5em; }
+.bay-floors::before { content: ""; position: absolute; inset: 0 0 0 58%; background: linear-gradient(90deg, transparent, rgb(20 14 10 / 0.62) 45%); }
+.bay-floors h2 { position: absolute; left: var(--gut); top: 17svh; max-width: 5em; }
 .bay-floors > div { position: absolute; left: 0; top: 0; width: min(23rem, 24vw); }
 .bay-floors > div > div { padding-left: 18px; translate: 0 -1.05rem; opacity: 0; transition: opacity 0.6s linear; }
 .bay-floors .is-on > div { opacity: 1; }
@@ -193,9 +196,11 @@ html:not(.live) :is(.bay-fly, .bay-stay, .bay-open, .bay-end, .bay-row) { height
 html:not(.live) .bay-list, html:not(.live) .bay-open { display: grid; gap: 64px; padding: 80px var(--gut); background: var(--paper); }
 html:not(.live) .bay-list img { width: 100%; height: auto; margin-bottom: 20px; }
 html:not(.live) .bay-cap p { color: var(--muted); }
+html:not(.live) .bay-more h2 { display: none; }
+@media (min-width: 768px) { html:not(.live) .bay-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 html:not(.live) .bay-floors { position: static; height: auto; display: grid; gap: 28px; }
 html:not(.live) .bay-floors :is(h2, div) { position: static; width: auto; max-width: 36rem; padding: 0; opacity: 1; translate: none; }
-html:not(.live) .bay-floors > div::before { display: none; }
+html:not(.live) :is(.bay-floors, .bay-floors > div)::before { display: none; }
 html:not(.live) .bay-end > div { position: relative; height: auto; padding-block: 120px; background: var(--paper); }
 
 /* what comes after the bay: a page to read, on solid ground */
@@ -244,6 +249,8 @@ html:not(.live) .bay-end > div { position: relative; height: auto; padding-block
   .bay-more p { font-size: 1rem; }
   .bay-more dl { margin-top: 8px; }
   .bay-more dl > div { padding: 8px 0; }
+  .bay-floors::before { display: none; }
+  .bay-row::before { inset: 45% 0 0; background: linear-gradient(transparent, rgb(20 14 10 / 0.78) 40%); }
   .live .bay-floors h2 { top: 96px; bottom: auto; max-width: none; }
   .live .bay-floors > div { left: var(--gut); right: var(--gut); top: auto; bottom: 7svh; width: auto; }
   .live .bay-floors > div > div { padding-left: 0; translate: none; }

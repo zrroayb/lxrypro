@@ -154,7 +154,7 @@ for ad, (yuz, su, cam, lamba, ag, cl, bg, kem, yer) in YUZ.items():
             if len(f) == 4: n = np.cross(e1, e2); n = n / (np.linalg.norm(n) + 1e-9); yuz.append((c4, tuple(n), 0, (1, 1, 1), 0, 1, 1, 'panel'))
             else:
                 from mathutils.geometry import tessellate_polygon
-                ys = c4[0][2]; n = (0, 0, 1 if ys > 2 else -1); xs = [p[0] for p in c4]; h_ = [p[1] for p in c4]
+                ys = c4[0][2]; n = (0, 0, 1 if ys > 2.45 else -1); xs = [p[0] for p in c4]; h_ = [p[1] for p in c4]
                 for tr in tessellate_polygon([[Vector((p[0], p[1], 0)) for p in c4]]):
                     t3 = [c4[i] for i in tr]; cr = (t3[1][0] - t3[0][0]) * (t3[2][1] - t3[0][1]) - (t3[1][1] - t3[0][1]) * (t3[2][0] - t3[0][0])
                     if abs(cr) < 1e-6: continue
@@ -271,6 +271,12 @@ for g_ in range(24):
 for ad, dx in (('koy', 12.6), ('tas', 16.2), ('avlu', -12), ('revak', 12), ('teras', 12.4), ('bag', -12.4)):
     for i in range(3): p = dunyaya(ad, (dx + R.uniform(-.5, .5), 0, -5 + i * 2.6)); BIT.append((p[0], float(yuk(p[0], p[2])) - .1, p[2], R.uniform(7, 9.5), 0, R.random(), 1))
 ek(2500, 2, 62, 200, (.5, 1.5), .6, .26)
+def onde(x, z):        # evle deniz arasında, manzarayı kapatan ağaç
+    for ad, v in YUZ.items():
+        t_, X_, _, Z_ = v[8]; q = [p[4] for p in PAD if p[1] == X_]; c, s_ = math.cos(t_), math.sin(t_); dx, dz = x - X_, z - Z_; lx, lz = dx * c + dz * s_, -dx * s_ + dz * c
+        if max(p[3] for p in q) - 1 < lz < 40 and min(p[0] for p in q) - 1 < lx < max(p[1] for p in q) + 1 and np.hypot(x, z) < 84: return True
+    return False
+evin = sum(len(v[4]) for v in YUZ.values()) + sum(len(v[5]) for v in YUZ.values()); BIT = BIT[:evin] + [b for b in BIT[evin:] if b[6] == 2 or not onde(b[0], b[2])]
 np.array(BIT, '<f4').tofile(f'{outd}/bitki.bin'); META['bitki'] = len(BIT); CZ = [(-7, 0, -5, 11, 3, 6.4), (4, 0, -4, 3.6, 3.3, 7), (-7, 3, -5, 6, 3, 6.4), (-6, .1, 1.4, 3.2, 2.4, 0), (-2, .1, 1.4, 3.2, 2.4, 0), (4.8, .8, 3, 2, 1.7, 0), (-6, 3.4, 1.4, 3.6, 2.2, 0), (-7, 0, 1.4, 6.5, 2.6, 2.6), (.6, .05, 4.2, 6.6, 0, 2.6)] + [(-7 + i * .8, 2.6, 1.3, 0, 0, 2.9) for i in range(1, 8)]
 SG = []
 for x, y, z, w_, h_, d_ in CZ:
@@ -282,6 +288,7 @@ for x, y, z, w_, h_, d_ in CZ:
                 a_ = [x, y, z]; a_[r_[0]] += u * e_[r_[0]]; a_[r_[1]] += v * e_[r_[1]]; b_ = list(a_); b_[ax] += e_[ax]; k_ = [round(q, 2) for q in (*a_, *b_)]
                 if k_ not in SG: SG.append(k_)
 META['cizgi'] = SG
+META['fener'] = [[round(x, 2), round(y - .23, 2), round(z, 2)] for x, y, z in FEN]
 json.dump(META, open(f'{outd}/dunya.json', 'w'), separators=(',', ':')); print('bitki', len(BIT))
 bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=.5); me = bpy.data.meshes.new('top'); bm.to_mesh(me); me.materials.append(govde)
 for x, y, z, h, _, _, t in BIT:

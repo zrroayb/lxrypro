@@ -9,7 +9,7 @@ float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * 
 vec3 sky(vec3 d) {
   float h = max(d.y, 0.0), s = max(dot(d, SUN), 0.0);
   vec3 low = mix(vec3(0.92, 0.50, 0.25), vec3(1.6, 0.72, 0.26), s * s);
-  vec3 c = mix(low, vec3(0.045, 0.115, 0.185), 1.0 - exp(-h * 5.5));
+  vec3 c = mix(low, vec3(0.035, 0.125, 0.225), 1.0 - exp(-h * 5.5));
   c += SUNC * (0.35 * pow(s, 8.0) + 0.9 * pow(s, 90.0));
   float cl = noise(vec2(d.x, d.z) / (h + 0.12) * vec2(0.9, 2.6) + 3.0) * 0.65 + noise(vec2(d.x, d.z) / (h + 0.12) * vec2(2.3, 6.5)) * 0.35;
   c += vec3(0.62, 0.27, 0.09) * smoothstep(0.52, 0.9, cl) * smoothstep(0.02, 0.2, h) * (1.0 - smoothstep(0.35, 0.8, h));
@@ -20,7 +20,7 @@ vec3 haze(vec3 c, vec3 p) {
   return mix(c, sky(normalize(vec3(v.x, 0.02, v.z))) * 0.62, 1.0 - exp(-max(d - 60.0, 0.0) * 0.0015));
 }
 vec3 film(vec3 c) { // ACES fit, a little lifted in the shadows
-  c *= 0.92; c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 0.95); c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14);
+  c *= 1.16; c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 0.95); c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.62) + 0.16);
   return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
 }
 `;
@@ -62,7 +62,7 @@ void main() {
   else if (k == 7) a = vec3(0.05, 0.045, 0.04);
   else if (k == 11) { // land
     vec3 dry = pic(5.0, P.xz / 9.0), near = pic(5.0, P.xz / 2.3 + 0.37), soil = pic(6.0, P.xz / 5.0);
-    dry = mix(vec3(dot(dry, vec3(0.33))), dry, 0.75); a = mix(dry * (0.5 + near * 1.8), soil * vec3(0.80, 0.80, 0.74), smoothstep(0.45, 0.62, C.r + (near.g - 0.2) * 0.4));
+    dry = mix(vec3(dot(dry, vec3(0.33))), dry, 0.8) * vec3(0.92, 1.04, 0.92); a = mix(dry * (0.5 + near * 1.8), soil * vec3(0.76, 0.82, 0.74), smoothstep(0.45, 0.62, C.r + (near.g - 0.2) * 0.4));
     float steep = smoothstep(0.82, 0.6, normalize(N).y); a = mix(a, pic(1.0, vec2(P.x + P.z, P.y) / 9.0) * vec3(0.95, 0.86, 0.75), steep);
     float shore = smoothstep(1.7, 0.6, P.y + near.r * 1.2); a = mix(a, pic(6.0, P.xz / 3.1) * vec3(1.5, 1.45, 1.35), shore * 0.8);
     a *= mix(1.0, 0.45, smoothstep(0.35, 0.05, P.y)); // wet edge
@@ -70,11 +70,12 @@ void main() {
   }
   else if (k == 12) { o = vec4(film(haze(vec3(0.46, 0.38, 0.30), P)), 1); return; } // the cut through a wall
   else a = tint;
-  if (k == 8 && tint.r > 0.98 && tint.b < 0.6) b = vec3(3.2, 2.2, 1.2); // lampshade
+  if (k == 8 && tint.r > 0.98 && tint.b < 0.6) b = vec3(2.6, 1.5, 0.55); // lampshade
   if (k == 5 || k == 2 || k == 4) { // a breath of sky on polished floors
     vec3 v = normalize(P - eye); float f = pow(1.0 - max(dot(-v, normalize(vec3(0, 1, 0))), 0.0), 4.0); if (n.y > 0.6) a += f * 0.14;
   }
   o = vec4(film(haze(a * b * dim, P)), 1);
+  if (k == 11) o.rgb = mix(o.rgb, vec3(0.02, 0.07, 0.08), smoothstep(-0.9, -2.6, P.y)); // the sea floor fades into the deep
 }`;
 
 export const GLASS_FS = `${COMMON}
@@ -112,7 +113,7 @@ void main() {
   float t = atan(d.x, -d.z), land = smoothstep(2.75, 2.2, abs(t)); // far ridges, layer by layer paler
   for (int i = 0; i < 3; i++) { float f = float(i), h = (0.135 - f * 0.035) * (0.35 + noise(vec2(t * (2.2 + f * 1.4) + f * 9.0, f)) * 0.75 + noise(vec2(t * 11.0 + f * 3.0, f)) * 0.12) * mix(0.32, 1.0, land);
     c = mix(c, mix(sky(normalize(vec3(d.x, 0.03, d.z))), vec3(0.13, 0.125, 0.13), 0.30 + f * 0.17), smoothstep(h + 0.0012, h - 0.0012, d.y)); if (i == 0) continue; }
-  o = vec4(film(c), 1);
+  o = vec4(mix(film(c), vec3(0.02, 0.07, 0.08), smoothstep(0.0, -0.01, d.y)), 1); // under the horizon only the deep shows through the water
 }`;
 
 export const WATER_VS = `${COMMON}
@@ -145,3 +146,9 @@ layout(location=0) in vec4 aP; uniform mat4 vp; uniform float grow; out float a;
 void main() { a = aP.w < -0.5 ? grow * 0.13 : clamp((grow * 1.25 - aP.w) * 12.0, 0.0, 1.0); gl_Position = vp * vec4(aP.xyz, 1.0); }`;
 export const LINE_FS = `#version 300 es
 precision mediump float; in float a; out vec4 o; void main() { o = vec4(1.0, 0.94, 0.86, a); }`;
+
+export const GLOW_VS = `${COMMON}
+layout(location=0) in vec3 aP; uniform mat4 vp; uniform float tall; out float a;
+void main() { gl_Position = vp * vec4(aP, 1.0); float d = gl_Position.w; gl_PointSize = clamp(1.5 * tall / d, 2.0, 220.0); a = clamp(26.0 / d, 0.25, 1.0); }`;
+export const GLOW_FS = `#version 300 es
+precision mediump float; in float a; out vec4 o; void main() { float r = length(gl_PointCoord - 0.5) * 2.0, g = max(0.0, 1.0 - r); o = vec4(vec3(1.0, 0.62, 0.26) * (g * g * 0.42 + pow(g, 9.0) * 0.8) * a, 1.0); }`;

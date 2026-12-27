@@ -4,11 +4,11 @@
  * Data: public/dunya (scripts/dunya makes it). No library: one WebGL2 context, a handful of draw calls.
  * With ?tam in the address the picture quality never steps down (used to take the still pictures).
  */
-import { GLASS_FS, LINE_FS, LINE_VS, PLANT_FS, PLANT_VS, SKY_FS, SKY_VS, SOLID_FS, SOLID_VS, WATER_FS, WATER_VS } from "./bay-shaders";
+import { GLASS_FS, GLOW_FS, GLOW_VS, LINE_FS, LINE_VS, PLANT_FS, PLANT_VS, SKY_FS, SKY_VS, SOLID_FS, SOLID_VS, WATER_FS, WATER_VS } from "./bay-shaders";
 
 type V3 = [number, number, number];
 type House = { yer: [number, number, number, number]; indis: number; kose: number; grup: [number, number, number, number][]; su: number[][] };
-type World = { evler: Record<string, House>; cevre: { indis: number; kose: number }; arazi: { indis: number; kose: number }; bitki: number; cizgi: number[][] };
+type World = { evler: Record<string, House>; cevre: { indis: number; kose: number }; arazi: { indis: number; kose: number }; bitki: number; cizgi: number[][]; fener: number[][] };
 type Set = { slugs: string[]; first: number; opens: string };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -85,7 +85,7 @@ export function startBay(el: HTMLElement): () => void {
     for (let i = 0, n = G.getProgramParameter(p, G.ACTIVE_UNIFORMS); i < n; i++) { const a = G.getActiveUniform(p, i)!; u[a.name] = G.getUniformLocation(p, a.name)!; }
     return { p, u };
   };
-  const solid = build(SOLID_VS, SOLID_FS), glass = build(SOLID_VS, GLASS_FS), green = build(PLANT_VS, PLANT_FS), air = build(SKY_VS, SKY_FS), water = build(WATER_VS, WATER_FS), ink = build(LINE_VS, LINE_FS);
+  const solid = build(SOLID_VS, SOLID_FS), glass = build(SOLID_VS, GLASS_FS), green = build(PLANT_VS, PLANT_FS), air = build(SKY_VS, SKY_FS), water = build(WATER_VS, WATER_FS), ink = build(LINE_VS, LINE_FS), glow = build(GLOW_VS, GLOW_FS);
 
   // ---- data
   const base = "/dunya/", get = (f: string) => fetch(base + f, { signal }).then((r) => { if (!r.ok) throw new Error(f); return r; });
@@ -115,7 +115,7 @@ export function startBay(el: HTMLElement): () => void {
   };
   let world: World, parts: Part[] = [], land: Part, tiles: WebGLTexture, ready = false;
   type Lod = { vao: WebGLVertexArrayObject; ids: WebGLBuffer; count: number; n: number; data: Float32Array };
-  let green_: { kind: number; list: Float32Array; lod: Lod[] }[] = [], lines: WebGLVertexArrayObject, lineCount = 0, lineFill = 0;
+  let lamps: WebGLVertexArrayObject, green_: { kind: number; list: Float32Array; lod: Lod[] }[] = [], lines: WebGLVertexArrayObject, lineCount = 0, lineFill = 0;
   const sort = (vp: M4, e: V3) => green_.forEach((g) => {
     const near2 = [58, 58, 34][g.kind] ** 2, l = g.list; g.lod.forEach((o) => (o.n = 0));
     for (let i = 0; i < l.length; i += 7) {
@@ -159,6 +159,7 @@ export function startBay(el: HTMLElement): () => void {
       for (const q of [[4, 5, 7, 6], [1, 5, 7, 3], [0, 4, 6, 2], [2, 3, 7, 6]]) for (const k of [0, 1, 2, 0, 2, 3]) lw.push(...v(q[k]), -1);
     }
     lines = G.createVertexArray()!; G.bindVertexArray(lines); G.bindBuffer(G.ARRAY_BUFFER, G.createBuffer()); G.bufferData(G.ARRAY_BUFFER, new Float32Array(lw), G.STATIC_DRAW); G.enableVertexAttribArray(0); G.vertexAttribPointer(0, 4, G.FLOAT, false, 0, 0); G.bindVertexArray(null); lineCount = world.cizgi.length * 2; lineFill = lw.length / 4 - lineCount;
+    lamps = G.createVertexArray()!; G.bindVertexArray(lamps); G.bindBuffer(G.ARRAY_BUFFER, G.createBuffer()); G.bufferData(G.ARRAY_BUFFER, new Float32Array(world.fener.flat()), G.STATIC_DRAW); G.enableVertexAttribArray(0); G.vertexAttribPointer(0, 3, G.FLOAT, false, 0, 0); G.bindVertexArray(null);
     // sea and pools
     const w: number[] = [], big = 1400; for (const [a, b] of [[-1, -1], [1, 1], [1, -1], [-1, -1], [-1, 1], [1, 1]]) w.push(a * big, 0, b * big, 0);
     for (const h of Object.values(world.evler)) for (const [x, y, z, sx, sz] of h.su) for (const [a, b] of [[0, 0], [1, 1], [1, 0], [0, 0], [0, 1], [1, 1]]) w.push(...place(h, [x + a * sx, y + 0.01, z + b * sz]), 1);
@@ -193,7 +194,7 @@ export function startBay(el: HTMLElement): () => void {
     const big = set.slugs[Math.round(pos)] === "yamac" ? 1.12 : 1;
     // from the water, low: the house, its neighbours and their reflections
     const a = turn, d = mix(76, 59, w) * big + gap * 6, house: Cam = { e: place(h, [Math.sin(-0.2 + a * 0.5) * d, mix(9, 5.2, w) + gap * 2, Math.cos(-0.2 + a * 0.5) * d]), t: place(h, [0, mix(-3, -0.6, w), 0]), f: mix(0.66, 0.68, w) };
-    const dn = mix(50, 32, w) * big, close: Cam = { e: place(h, [Math.sin(-0.5 + a) * dn, mix(21, 14.5, w), Math.cos(-0.5 + a) * dn]), t: place(h, [mix(0, -4.5, w), mix(-1, 2.6, w), 0]), f: mix(0.72, 0.62, w) };
+    const dn = mix(50, 32, w) * (big > 1 ? 1.4 : 1), close: Cam = { e: place(h, [Math.sin(-0.5 + a) * dn, mix(21, 14.5, w), Math.cos(-0.5 + a) * dn]), t: place(h, [mix(0, -7.5, w), mix(-3.5, 2.6, w), 0]), f: mix(0.72, 0.62, w) };
     let c = house;
     if (near) c = blend(c, close, smooth(near));
     if (fly < 1) { const t = smooth(fly); c = blend(start, c, t); c.e[1] -= Math.sin(t * Math.PI) * mix(4, 3.4, w); }
@@ -242,6 +243,8 @@ export function startBay(el: HTMLElement): () => void {
     G.useProgram(air.p); G.uniformMatrix4fv(air.u.inv, false, invert(vp)); G.uniform3fv(air.u.eye, eye); G.bindVertexArray(sky); G.depthFunc(G.LEQUAL); G.drawArrays(G.TRIANGLES, 0, 3); G.depthFunc(G.LESS);
   };
   const sky = G.createVertexArray()!;
+  /** lanterns along the jetty and in front of the houses */
+  const lanterns = (vp: M4, eye: V3, h: number) => { G.enable(G.BLEND); G.blendFunc(G.ONE, G.ONE); G.depthMask(false); G.useProgram(glow.p); G.uniformMatrix4fv(glow.u.vp, false, vp); if (glow.u.eye) G.uniform3fv(glow.u.eye, eye); G.uniform1f(glow.u.tall, h * 1.6); G.bindVertexArray(lamps); G.drawArrays(G.POINTS, 0, world.fener.length); G.depthMask(true); G.disable(G.BLEND); };
   const windows = (vp: M4, eye: V3) => {
     G.enable(G.BLEND); G.blendFunc(G.SRC_ALPHA, G.ONE_MINUS_SRC_ALPHA); G.depthMask(false);
     G.useProgram(glass.p); const u = glass.u; G.uniformMatrix4fv(u.vp, false, vp); G.uniform3fv(u.eye, eye); G.uniform1f(u.mirror, 0); G.uniform1f(u.scale, 0.001);
@@ -254,12 +257,12 @@ export function startBay(el: HTMLElement): () => void {
     if (mirror && quality < 3) { // the bay seen from under the water
       const e: V3 = [c.e[0], -c.e[1], c.e[2]], flip = new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
       G.bindFramebuffer(G.FRAMEBUFFER, mirror.f); G.viewport(0, 0, mirror.w, mirror.h); G.clear(G.DEPTH_BUFFER_BIT);
-      scene(mul(vp, flip), e, time, true); G.bindFramebuffer(G.FRAMEBUFFER, null);
+      scene(mul(vp, flip), e, time, true); lanterns(mul(vp, flip), e, mirror.h); G.bindFramebuffer(G.FRAMEBUFFER, null);
     }
     G.viewport(0, 0, canvas.width, canvas.height); G.clearColor(0.02, 0.07, 0.08, 1); G.clear(G.DEPTH_BUFFER_BIT | G.COLOR_BUFFER_BIT); scene(vp, c.e, time, false);
     G.enable(G.BLEND); G.blendFunc(G.SRC_ALPHA, G.ONE_MINUS_SRC_ALPHA); G.useProgram(water.p); const u = water.u; G.uniformMatrix4fv(u.vp, false, vp); G.uniform3fv(u.eye, c.e); G.uniform1f(u.time, time); G.uniform2f(u.view, canvas.width, canvas.height); G.uniform1f(u.hasRefl, mirror && quality < 3 ? 1 : 0); G.uniform1i(u.refl, 2); if (mirror) bind(2, G.TEXTURE_2D, mirror.t);
     G.bindVertexArray(sea); G.drawArrays(G.TRIANGLES, 0, seaCount); G.disable(G.BLEND);
-    windows(vp, c.e);
+    windows(vp, c.e); lanterns(vp, c.e, canvas.height);
     if (end > 0.3) { G.enable(G.BLEND); G.depthMask(false); G.useProgram(ink.p); G.uniformMatrix4fv(ink.u.vp, false, vp); G.uniform1f(ink.u.grow, smooth((end - 0.45) / 0.55)); G.bindVertexArray(lines); G.drawArrays(G.TRIANGLES, lineCount, lineFill); G.drawArrays(G.LINES, 0, lineCount); G.depthMask(true); G.disable(G.BLEND); }
   };
   const words = () => {

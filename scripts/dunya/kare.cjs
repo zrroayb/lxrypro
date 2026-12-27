@@ -1,8 +1,8 @@
 // Koyun kendi görüntüsünden sabit görseller: public/dunya/ilk(-small).webp ve ev-<slug>.webp. Önce: npm run build && npm start
-// node scripts/dunya/kare.cjs http://localhost:3000/tr/   (playwright gerekir)
+// node scripts/dunya/kare.cjs http://localhost:3000/tr/ [ilk|ev] [0-3]   (playwright gerekir)
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
-const url = process.argv[2], to = path.join(__dirname, "../../public/dunya"), only = process.argv[3];
-const HIDE = ".head,.bay-first,.bay-row,.bay-floors,.bay-view>picture{visibility:hidden!important}.bay-view::before,.bay-view::after{display:none!important}.bay-view canvas{transition:none!important}";
+const url = process.argv[2], to = path.join(__dirname, "../../public/dunya"), only = process.argv[3], [from, upto] = (process.argv[4] || "0-99").split("-").map(Number);
+const HIDE = ".head,.bay-first,.bay-row *,.bay-floors,.bay-view>picture{visibility:hidden!important}.bay-view::before,.bay-view::after{display:none!important}.bay-view canvas{transition:none!important}";
 (async () => {
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const open = async (w, h) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto(url + "?tam"); await p.waitForSelector(".bay.is-ready", { timeout: 60000 }); await p.addStyleTag({ content: HIDE }); return p; };
@@ -11,8 +11,8 @@ const HIDE = ".head,.bay-first,.bay-row,.bay-floors,.bay-view>picture{visibility
   if (only !== "ilk") {
     const p = await open(1200, 750), n = await p.locator("[data-model]").count(), names = await p.$eval("[data-bay]", (e) => JSON.parse(e.dataset.bay));
     await p.evaluate(() => { const r = document.querySelector(".bay-stay"); scrollTo({ top: r.getBoundingClientRect().top + scrollY + 60, behavior: "instant" }); });
-    for (let i = 0; i < names.first; i++) await p.evaluate(() => document.querySelector('[data-go="-1"]').click());
-    for (let i = 0; i < n; i++) { await p.waitForTimeout(5000); await save(p, "ev-" + names.slugs[i]); await p.evaluate(() => document.querySelector('[data-go="1"]').click()); }
+    for (let i = from; i !== names.first; i += Math.sign(names.first - from)) await p.evaluate((d) => document.querySelector(`[data-go="${d}"]`).click(), Math.sign(from - names.first));
+    for (let i = from; i < Math.min(n, upto + 1); i++) { await p.waitForTimeout(6000); await save(p, "ev-" + names.slugs[i]); await p.evaluate(() => document.querySelector('[data-go="1"]').click()); }
   }
   await b.close();
 })();
