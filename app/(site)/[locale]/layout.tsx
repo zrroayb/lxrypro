@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { isLocale, t } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
+import { modeOf } from "@/lib/hours";
 import { HEAD, fontFaces, themeVars } from "@/lib/theme";
 import { locales, site } from "@/site.config";
 
@@ -27,7 +28,7 @@ export default async function SiteLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} data-mode={site.firstMode} suppressHydrationWarning>
+    <html lang={locale} data-hour={site.firstHour} data-mode={modeOf(site.firstHour)} suppressHydrationWarning>
       <head>
         {site.fonts.files.filter((f) => f.preload).map((f) => <link key={f.src} rel="preload" as="font" type="font/woff2" href={f.src} crossOrigin="" />)}
         <style dangerouslySetInnerHTML={{ __html: fontFaces + themeVars }} />

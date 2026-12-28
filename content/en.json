@@ -229,9 +229,13 @@
     "home": "Back to the home page"
   },
   "menuClose": "Close",
-  "mode": {
-    "day": "See by night",
-    "night": "See by day"
+  "hours": {
+    "title": "Time of day",
+    "now": "Now",
+    "morning": "Morning",
+    "noon": "Noon",
+    "evening": "Evening",
+    "night": "Night"
   },
   "projectModel": {
     "title": "Look from every side"

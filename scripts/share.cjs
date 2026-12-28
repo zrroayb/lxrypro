@@ -8,7 +8,7 @@ const { serve } = require("./serve.cjs");
   for (const l of fs.readdirSync(OUT).filter((d) => /^[a-z]{2}$/.test(d))) {
     const { tagline } = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../content/${l}.json`), "utf8"));
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-    await page.addInitScript(() => localStorage.setItem("mode", "night"));
+    await page.addInitScript(() => localStorage.setItem("hour", "night"));
     await page.goto(`${web.url}/${l}/`);
     await page.waitForFunction(() => +document.querySelector(".show").style.getPropertyValue("--lit") > 0.99, null, { timeout: 30000 });
     await page.waitForTimeout(3500); // the neighbours come out of the dark

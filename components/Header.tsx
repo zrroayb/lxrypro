@@ -1,5 +1,6 @@
 import { t } from "@/lib/content";
 import { href, type Place } from "@/lib/paths";
+import Hours from "./Hours";
 import { Logo } from "./Mark";
 import { locales, site, type Locale } from "@/site.config";
 
@@ -17,7 +18,7 @@ export default function Header({ locale, place = {}, over }: { locale: Locale; p
     <header className={over ? "head head-over" : "head"} data-head>
       <a className="head-name" href={href(locale)} aria-label={site.name}><Logo /></a>
       <nav className="head-wide" aria-label={d.menuOpen}>{links}</nav>
-      <button type="button" className="sun" data-mode-switch><i aria-hidden="true" /><span className="by-day">{d.mode.day}</span><span className="by-night">{d.mode.night}</span></button>
+      <Hours words={d.hours} />
       <details className="head-small" data-menu>
         <summary><span>{d.menuOpen}</span><span>{d.menuClose}</span></summary>
         <nav aria-label={d.menuOpen}>{links}</nav>

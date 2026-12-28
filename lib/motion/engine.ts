@@ -12,7 +12,7 @@
  *  data-deep     frame of a picture that moves a little slower than the page
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
- *  data-mode-switch  day or night: colours, models and pictures of the whole site
+ *  data-hours    morning, noon, evening or night: colours, models and pictures of the whole site
  *  data-cursor   with a mouse a soft knob goes along with the pointer here and says what a press does (hint.ts)
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
@@ -21,6 +21,7 @@
  * With data saving, on weak devices and with "reduce motion", the "live" class is missing from <html>
  * and the same markup reads as a page with a plain row of house pictures.
  */
+import { hourNow, modeOf, type Hour } from "@/lib/hours";
 import type { gsap as GsapType } from "gsap";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
@@ -61,7 +62,7 @@ export function startMotion(deps: MotionDeps): Cleanup {
 function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   const cleanups: Cleanup[] = [];
   header(cleanups);
-  modes(cleanups);
+  hourSwitch(cleanups);
   demoForm(cleanups);
   if (document.documentElement.classList.contains("live")) $$("[data-turn]").forEach((el) => cleanups.push(startTurn(el)));
   const facade = $("[data-facade]");
@@ -137,23 +138,45 @@ function header(cleanups: Cleanup[]) {
   });
 }
 
-/** Day or night for the whole site. The colours are in site.config.ts, <html data-mode> switches them; the choice stays in this browser. */
-function modes(cleanups: Cleanup[]) {
-  const root = document.documentElement, stop = new AbortController();
-  document.addEventListener("click", (e) => {
-    if (!(e.target as Element).closest("[data-mode-switch]")) return;
+/** Morning, noon, evening or night for the whole site: by the visitor's clock, or chosen by hand (components/Hours.tsx). The colours are in site.config.ts, <html data-hour> switches them; a choice stays in this browser. */
+function hourSwitch(cleanups: Cleanup[]) {
+  const root = document.documentElement, box = $("[data-hours]"), stop = new AbortController(), { signal } = stop;
+  const chosen = () => { try { return localStorage.getItem("hour"); } catch { return null; } };
+  const mark = () => {
+    const now = hourNow();
+    if (box) $$("label", box).forEach((l) => {
+      const input = $<HTMLInputElement>("input", l)!, is = l.dataset.for === now;
+      input.checked = input.value === root.dataset.hour;
+      l.toggleAttribute("data-now", is);
+      const word = $(`b[data-for=${l.dataset.for}]`, box)!.textContent!;
+      l.title = is ? `${word} (${box.dataset.nowWord})` : word;
+    });
+  };
+  const change = (hour: Hour) => {
+    if (hour === root.dataset.hour) return mark();
     const turn = async () => {
-      root.dataset.mode = root.dataset.mode === "day" ? "night" : "day";
-      try { localStorage.setItem("mode", root.dataset.mode); } catch {}
+      root.dataset.hour = hour;
+      root.dataset.mode = modeOf(hour);
+      mark();
       window.dispatchEvent(new Event("mode"));
       // the pictures on the screen come along, unless they take too long
       const seen = $$<HTMLImageElement>("img").filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
       seen.forEach((i) => { i.loading = "eager"; });
       await Promise.race([Promise.all(seen.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 700))]);
     };
-    if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(turn).finished.catch(() => {}); else void turn();
-  }, { signal: stop.signal });
-  cleanups.push(() => stop.abort());
+    if (document.startViewTransition && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(turn).finished.catch(() => {}); else void turn();
+  };
+  box?.addEventListener("change", (e) => {
+    const hour = (e.target as HTMLInputElement).value as Hour;
+    // choosing what the clock says anyway means: go with the clock again
+    try { if (hour === hourNow()) localStorage.removeItem("hour"); else localStorage.setItem("hour", hour); } catch {}
+    change(hour);
+  }, { signal });
+  // the page stays open and the hour passes
+  const pass = () => { if (!document.hidden) (chosen() ? mark() : change(hourNow())); }, timer = window.setInterval(pass, 60000);
+  document.addEventListener("visibilitychange", pass, { signal });
+  mark();
+  cleanups.push(() => { stop.abort(); clearInterval(timer); });
 }
 
 function demoForm(cleanups: Cleanup[]) {

@@ -3,9 +3,10 @@
 /* Colours and fonts come from site.config.ts as CSS variables (lib/theme.ts). */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.9s; }
-/* day and night (site.config.ts, colors); <html data-mode> */
+/* <html data-hour> is the time of the day (site.config.ts, hours and colors), data-mode the light on the models: day or night.
+   There are two takes of everything, late sun and moonlight. The evening uses both: the models with their windows lit, the project pictures at sunset */
 [data-mode="day"] { color-scheme: light; }
-[data-mode="day"] .by-night, [data-mode="night"] .by-day { display: none !important; }
+[data-mode="day"] .by-night, [data-hour="night"] .by-day, [data-hour="evening"] :is(:not(picture).by-day, .wall .by-day, picture.by-night:not(.wall *)) { display: none !important; }
 html { color-scheme: dark; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -33,16 +34,28 @@ html:not(.js) .head-over { position: sticky; }
 .head nav [aria-current] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 .head.is-light:not(:has([open])) { color: var(--onPicture); }
 .head-wide { display: flex; gap: 40px; margin-left: auto; font-size: 0.9375rem; }
-/* the button shows what a press brings: a crescent by day, a sun with rays by night */
-.sun { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-left: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 0.9375rem; cursor: pointer; }
-.sun { --cut: 11.5px; --rays: 0; }
-@media (min-width: 960px) { .sun { min-width: 8.8rem; } }
-@media (min-width: 768px) and (max-width: 959px) { .head-wide { gap: 24px; } .sun { margin-left: 24px; } }
-[data-mode="night"] .sun { --cut: 24px; --rays: 1; }
-.sun i { flex: none; position: relative; width: 24px; height: 24px; }
-.sun i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -5deg, currentColor 0 10deg, transparent 0 45deg); mask: radial-gradient(circle, transparent 9px, #000 9.4px 11.6px, transparent 12px); opacity: var(--rays); }
-.sun i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: currentColor; scale: calc(1 - var(--rays) * 0.2); mask: radial-gradient(circle 7.4px at var(--cut) 5px, transparent 97%, #000); }
-html:not(.js) .sun { display: none; }
+/* the time of the day (components/Hours.tsx): the knob slides to the chosen one, the dot is what the clock says */
+.hours { --cell: 38px; display: flex; align-items: center; gap: 14px; min-width: 0; margin: 0 0 0 36px; padding: 0; border: 0; font-size: 0.9375rem; }
+.hours-word { display: none; }
+.hours-word b { display: none; font-weight: inherit; }
+[data-hour="morning"] { --hour: 0; } [data-hour="noon"] { --hour: 1; } [data-hour="evening"] { --hour: 2; } [data-hour="night"] { --hour: 3; }
+[data-hour="morning"] .hours-word [data-for="morning"], [data-hour="noon"] .hours-word [data-for="noon"], [data-hour="evening"] .hours-word [data-for="evening"], [data-hour="night"] .hours-word [data-for="night"] { display: inline; }
+.hours-slot { position: relative; padding: 3px; border-radius: 22px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.hours-slot > i { position: absolute; left: calc(3px + var(--hour) * var(--cell)); top: 3px; width: var(--cell); height: 36px; border-radius: 18px; background: var(--knob); box-shadow: var(--drop); view-transition-name: hour-knob; transition: left 0.5s var(--soft); }
+.hours-slot > div { position: relative; display: flex; view-transition-name: hour-icons; }
+.hours label { position: relative; display: grid; color: inherit; place-items: center; width: var(--cell); height: 36px; cursor: pointer; }
+.hours input { position: absolute; inset: -4px 0; width: 100%; height: 44px; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.hours svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: scale 0.45s var(--soft); }
+.hours label:hover svg { scale: 1.16; }
+.hours input:checked + svg { color: #1c1a17; }
+.hours label:has(:focus-visible) { border-radius: 18px; outline: 2px solid var(--accent); outline-offset: 3px; }
+.hours label[data-now]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
+::view-transition-group(hour-knob) { animation-duration: 0.55s; animation-timing-function: var(--soft); }
+html:not(.js) .hours { display: none; }
+@media (min-width: 1200px) { .hours-word { display: block; min-width: 3.6rem; text-align: right; } }
+@media (min-width: 768px) and (max-width: 959px) { .head-wide { gap: 20px; } .hours { --cell: 34px; margin-left: 20px; } }
+@media (max-width: 767px) { .hours { --cell: 35px; margin: 0 auto 0 auto; } }
+@media (max-width: 359px) { .hours { --cell: 29px; } }
 .logo { display: inline-flex; align-items: center; gap: 0.36em; font-family: var(--text); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.035em; line-height: 1; }
 .logo svg { width: auto; height: 0.95em; }
 .head-small { display: none; }
@@ -77,9 +90,11 @@ html:not(.js) .sun { display: none; }
 .card-name { margin-top: 26px; font-family: var(--display); font-weight: var(--display-weight); font-size: clamp(1.9rem, 2.9vw, 3.2rem); letter-spacing: var(--display-spacing); line-height: 1.05; }
 .hero { display: block; width: 100%; height: var(--hero); object-fit: cover; object-position: 50% 55%; }
 .hero-box { position: relative; color: var(--onPicture); }
-.hero-box::before, /* photographs taken by day step back a little at night */
+/* photographs taken by day step back a little at night */
 [data-mode="night"] .guide img { filter: brightness(0.8) saturate(0.92); }
-.hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(12 13 17 / 0.5), transparent); }
+/* a shade under the menu and one under the name */
+.hero-box::before, .hero-box::after { content: ""; position: absolute; pointer-events: none; }
+.hero-box::before { z-index: 1; inset: 0 0 auto; height: 210px; background: linear-gradient(rgb(22 26 32 / 0.5), rgb(22 26 32 / 0.34) 40%, transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
 .hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
 /* one sign for everything that can be touched: a soft light knob (lib/motion/hint.ts). In its slot (.slot) it shows which way to go; with a mouse (.cursor) it goes along. data-kind: drag, in (closer), go (to the page), down (scroll) */
@@ -161,8 +176,6 @@ form .button { justify-self: start; }
   :root { --head: 72px; --hero: 84svh; }
   .logo { font-size: 1.375rem; }
   .head-wide { display: none; }
-  .sun { margin: 0 22px 0 auto; font-size: 1rem; white-space: nowrap; }
-  @media (max-width: 359px) { .sun span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   .head-small { display: block; }
   .head-small[open] nav { position: fixed; inset: 0; z-index: -1; display: grid; align-content: center; gap: 8px; padding: 96px var(--gut) 40px; background: var(--paper); }
   .head-small[open] nav a { min-height: 56px; font-family: var(--display); font-weight: var(--display-weight); font-size: 2.4rem; letter-spacing: var(--display-spacing); }
@@ -205,16 +218,32 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   radial-gradient(var(--pool, 46% 15% at 50% 76%), rgb(150 180 240 / 0.26), rgb(96 128 200 / 0.1) 55%, transparent),
   radial-gradient(60% 74% at 30% 0%, rgb(120 152 220 / 0.2), rgb(70 96 160 / 0.08) 52%, transparent),
   linear-gradient(transparent 58%, rgb(52 70 112 / 0.24) 78%, rgb(26 36 60 / 0.2)); }
-[data-mode="day"] .live .show::before, [data-mode="day"].live .show::before { background:
+[data-mode="day"].live .show::before { background:
   radial-gradient(var(--pool, 52% 20% at 50% 74%), rgb(255 252 243 / 0.95), rgb(255 248 232 / 0.4) 55%, transparent),
   radial-gradient(70% 80% at 26% 0%, rgb(255 253 246 / 0.9), rgb(255 250 238 / 0.3) 55%, transparent),
   linear-gradient(transparent 56%, rgb(150 126 96 / 0.16) 100%); }
+[data-hour="evening"] :is(.show, .floors, .facade, .turn) { --glow: rgb(214 128 72 / 0.3), rgb(140 70 42 / 0.16) 60%, transparent; }
+[data-hour="evening"].live .show::before { background:
+  radial-gradient(var(--pool, 48% 16% at 50% 76%), rgb(248 176 112 / 0.3), rgb(206 116 66 / 0.12) 55%, transparent),
+  radial-gradient(64% 70% at 24% 0%, rgb(236 142 84 / 0.26), rgb(168 82 50 / 0.1) 52%, transparent),
+  linear-gradient(transparent 58%, rgb(120 62 40 / 0.26) 78%, rgb(60 32 24 / 0.2)); }
+[data-hour="morning"] :is(.show, .floors, .facade, .turn) { --glow: rgb(252 253 252 / 0.95), rgb(246 247 244 / 0.45) 60%, transparent; }
+[data-hour="morning"].live .show::before { background:
+  radial-gradient(var(--pool, 52% 20% at 50% 74%), rgb(253 253 250 / 0.95), rgb(246 246 242 / 0.4) 55%, transparent),
+  radial-gradient(76% 84% at 10% 0%, rgb(255 236 214 / 0.95), rgb(252 238 224 / 0.35) 52%, transparent),
+  linear-gradient(transparent 56%, rgb(104 120 122 / 0.18) 100%); }
 .live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, var(--glow)); }
 .show canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; }
 .show canvas:active { cursor: grabbing; }
 .show-first { display: none; }
-[data-mode="day"] .show-first { content: url(/home/ilk-gun.webp); filter: brightness(1.14) saturate(1.06); }
-[data-mode="day"] .show canvas, [data-mode="day"] .floors canvas { filter: brightness(1.14) saturate(1.06); }
+/* the same two takes, tuned to the hour: --sun for the models by day, --dusk for the lit ones in the evening, --air for the project pictures */
+[data-hour="morning"] { --sun: brightness(1.13) saturate(0.86) hue-rotate(-3deg); --air: brightness(1.07) saturate(0.84); }
+[data-hour="noon"] { --sun: brightness(1.2) saturate(1.04); --air: brightness(1.16) contrast(1.02); }
+[data-hour="evening"] { --air: sepia(0.12) saturate(1.28) contrast(1.03); }
+[data-hour="evening"] :is(.show canvas, .show-first, .floors canvas, .facade-view img, .turn-view > *) { filter: sepia(0.66) saturate(1.75) hue-rotate(-14deg) brightness(1.2); }
+html:not([data-hour="night"]) :is(.hero, .walk canvas, .card-picture img, .tale img, .end img) { filter: var(--air); }
+[data-mode="day"] .show-first { content: url(/home/ilk-gun.webp); filter: var(--sun); }
+[data-mode="day"] .show canvas, [data-mode="day"] .floors canvas { filter: var(--sun); }
 .live .show-first { position: absolute; z-index: 1; left: 50%; top: 46%; display: block; width: min(64vw, max(68svh, 380px) * 1.42857); height: auto; translate: -50% -50%; }
 .live .show.is-lit .show-first { visibility: hidden; }
 .live .show-list { position: static; display: block; margin: 0; padding: 0; overflow: visible; }
@@ -320,7 +349,7 @@ html:not(.live) .floors canvas { display: none; }
 .facade-view::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -17%; height: 48%; background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.5), transparent); }
 [data-mode="day"] .facade-view::after { background: radial-gradient(50% 50% at 50% 50%, rgb(112 90 62 / 0.55), transparent); }
 .facade-view img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
-[data-mode="day"] .facade-view img { filter: brightness(1.14) saturate(1.06); }
+[data-mode="day"] .facade-view img { filter: var(--sun); }
 .facade-view .facade-new { opacity: 0; transition: opacity 0.9s linear; }
 .facade-view .facade-new.is-in { opacity: 1; }
 .facade-pick { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(48px, 8vw, 130px); }
@@ -369,7 +398,7 @@ html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 .turn-view img, .turn-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .turn-view canvas { cursor: grab; touch-action: pan-y; }
 .turn-view canvas:active { cursor: grabbing; }
-[data-mode="day"] .turn-view > * { filter: brightness(1.14) saturate(1.06); }
+[data-mode="day"] .turn-view > * { filter: var(--sun); }
 .turn.is-lit img { visibility: hidden; }
 html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 @media (max-width: 767px) { .turn-view { width: 112vw; margin-left: calc(50% - 56vw); } }
@@ -377,6 +406,11 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 /* the living-room wall goes on, with real photographs on it (lib/motion/wall.ts); 1 m of wall = 1 / 2.9 of the height */
 .wall { margin-top: clamp(110px, 22vh, 240px); background: #17191e; }
 [data-mode="day"] .wall { background: #c9beae; }
+[data-hour="morning"] .wall { background: #c3c1ba; }
+[data-hour="morning"] .wall-strip img { filter: saturate(0.72) brightness(1.04) hue-rotate(6deg); }
+[data-hour="noon"] .wall-strip img { filter: brightness(1.06); }
+[data-hour="evening"] .wall-strip img { filter: sepia(0.4) saturate(1.5) hue-rotate(-12deg) brightness(1.12); }
+[data-hour="evening"] .wall { background: #241814; }
 .live .wall { position: relative; z-index: 3; height: calc(462.07svh - 100vw + 100svh); }
 .wall-view { overflow: auto hidden; }
 .live .wall-view { position: sticky; top: 0; overflow: hidden; }

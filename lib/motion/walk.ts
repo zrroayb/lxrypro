@@ -14,7 +14,7 @@ export function startWalk(el: HTMLElement, go: (y: number, seconds: number) => v
   const view = canvas.parentElement!, last = el.querySelector<HTMLElement>("[data-walk-end]")!, stop = new AbortController(), { signal } = stop;
   const narrow = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches, step = narrow ? 2 : 1, count = Math.floor((frames - 1) / step) + 1, around = narrow ? 5 : 9;
   const files: (Blob | undefined)[][] = [[], []], open: Map<number, ImageBitmap | null>[] = [new Map(), new Map()], asked = [false, false];
-  const isNight = () => +(document.documentElement.dataset.mode !== "day");
+  const isNight = () => +(document.documentElement.dataset.hour === "night");
   let mode = isNight(), W = 0, H = 0, at = 0, want = 0, raf = 0, time = 0, near = false, alive = true, shown: ImageBitmap | null = null;
 
   const load = async (q: number) => {

@@ -2,7 +2,7 @@
 
 Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda yedi ev maketi yan yana durur; ortadaki ışıktadır, kaydırınca sıradaki öne gelir, "Eve yaklaşın" deyince büyür ve elle çevrilir. Altında kat kat açılan bir ev, üç proje, cephesi seçilebilen bir ev ve fotoğraf duvarı gelir.
 
-Sitenin bir gündüzü bir gecesi vardır. Başlıktaki düğme renkleri, maketleri ve proje görsellerini birlikte değiştirir; gece evler ay ışığında, pencereleri yanık durur. İlk açılıştaki hâl `site.config.ts` içinde `firstMode`.
+Site ziyaretçinin saatine göre sabah, öğle, akşam ya da gece görünür; vakitlerin kaçta başladığı ve renkleri `site.config.ts` içinde (`hours`, `colors`). Başlıktaki düğmeyle elle de seçilir ve hatırlanır; altında nokta olan (o anki vakit) seçilirse site yine saate uyar. Çizimler iki ışıktadır: gün batımı ve ay ışığı. Akşam ikisini birlikte kullanır; sabah ve öğle, gündüz çizimlerinin renk ayarıdır (`app/globals.css`, `--sun`, `--air`).
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
 
 | Ne | Nerede |
@@ -18,7 +18,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Proje kapağından eve yürüyüş | `lib/motion/walk.ts`; hangi projede olduğu `site.config.ts` (`walks`), düğmenin adı `content` (`walkIn`) |
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
 | Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx`; ana sayfadaki görsel `site.config.ts` (`home.dayNight`) |
-| Gündüz ve gece renkleri, düğmesi | `site.config.ts` (`colors`), `components/Header.tsx`, `lib/motion/engine.ts` (`modes`) |
+| Günün vakitleri, renkleri, düğmesi | `site.config.ts` (`hours`, `colors`), `lib/hours.ts`, `components/Hours.tsx`, `lib/motion/engine.ts` (`hourSwitch`) |
 | Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |
 | 3D ev, render | `scripts/render/` |

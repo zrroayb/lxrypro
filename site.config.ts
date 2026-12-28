@@ -15,11 +15,15 @@ export const site = {
   /** demo sitede false; gerçek firmada true yapın, arama motorlarına açılır */
   indexable: false,
 
-  /** ilk gelen ziyaretçinin gördüğü hâl; ziyaretçi başlıktaki düğmeyle değiştirir, seçimi hatırlanır */
-  firstMode: "night" as "day" | "night",
-  /** gündüz ve gece renkleri; "onPicture" görsellerin üstündeki yazı, ikisinde de açık kalır */
+  /** ziyaretçinin saatine göre hangi vaktin kaçta başladığı; başlıktaki düğmeyle elle de değişir, seçim hatırlanır */
+  hours: { morning: 6, noon: 11, evening: 17, night: 20 },
+  /** betik çalışmayan tarayıcının gördüğü vakit */
+  firstHour: "night" as "morning" | "noon" | "evening" | "night",
+  /** vakitlerin renkleri; "onPicture" görsellerin üstündeki yazı, hepsinde açık kalır */
   colors: {
-    day: { paper: "#e6dfd3", ink: "#231b15", muted: "#675a4d", line: "#c3b7a5", accent: "#b82a16", onAccent: "#ffffff", onPicture: "#f3ece1" },
+    morning: { paper: "#e0e4e3", ink: "#1d2326", muted: "#56605f", line: "#b7c0bf", accent: "#b82a16", onAccent: "#ffffff", onPicture: "#f4f3ee" },
+    noon: { paper: "#ebe4d8", ink: "#231b15", muted: "#665a4c", line: "#cabfae", accent: "#b82a16", onAccent: "#ffffff", onPicture: "#f7f1e7" },
+    evening: { paper: "#1c1210", ink: "#f4e6d8", muted: "#bfa594", line: "#46322a", accent: "#e2502f", onAccent: "#ffffff", onPicture: "#f8ece0" },
     night: { paper: "#0b0e14", ink: "#e9ebef", muted: "#9ca4b3", line: "#29303d", accent: "#d63c26", onAccent: "#ffffff", onPicture: "#eef0f4" },
   },
 

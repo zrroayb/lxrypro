@@ -229,9 +229,13 @@
     "home": "Ana sayfaya dön"
   },
   "menuClose": "Kapat",
-  "mode": {
-    "day": "Geceyi gör",
-    "night": "Gündüzü gör"
+  "hours": {
+    "title": "Günün vakti",
+    "now": "Şu an",
+    "morning": "Sabah",
+    "noon": "Öğle",
+    "evening": "Akşam",
+    "night": "Gece"
   },
   "projectModel": {
     "title": "Her yanından bakın"
