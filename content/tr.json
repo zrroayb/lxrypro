@@ -5,7 +5,7 @@
   "switchTo": "English",
   "skip": "İçeriğe geç",
   "menu": {
-    "projects": "Projeler",
+    "projects": "Evlerimiz",
     "brand": "Marka",
     "about": "Hakkımızda",
     "contact": "İletişim"
@@ -13,8 +13,8 @@
   "home": {
     "materialsTitle": "Dokunduğunuz her yer",
     "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
-    "endTitle": "Arsanızı anlatın",
-    "endText": "Konumunu ve aklınızdaki evi yazmanız yeter. Gerisini birlikte çizeriz.",
+    "endTitle": "Bize ulaşın",
+    "endText": "Bir evimizi sorun ya da kendi arsanızı anlatın.",
     "materials": [
       [
         "Sıva",
@@ -43,8 +43,8 @@
       "close": "Geri dönün",
       "prev": "Önceki ev",
       "next": "Sonraki ev",
-      "project": "Projeyi gezin",
-      "design": "Arsanız için konuşalım",
+      "project": "Evi gezin",
+      "design": "Bu evi sorun",
       "turn": "Maketi sürükleyerek çevirin",
       "storeys": "Kat",
       "area": "Toplam döşeme",
@@ -52,8 +52,8 @@
       "drag": "Sürükleyin"
     },
     "projects": {
-      "title": "Projeler",
-      "all": "Bütün projeler",
+      "title": "Evlerimiz",
+      "all": "Bütün evler",
       "storeys": "kat"
     },
     "gate": {
@@ -83,18 +83,21 @@
   },
   "sampleContact": "Örnek iletişim bilgisi",
   "menuOpen": "Menü",
-  "next": "Sıradaki proje",
-  "contactCta": "Bize yazın",
+  "next": "Sıradaki ev",
+  "contactCta": "Bize ulaşın",
   "projectsPage": {
-    "title": "Projeler",
-    "lead": "Bodrum için tasarlanmış üç hayali proje: koya bakan bir villa, yamaçta üç komşu ev ve yeniden ayağa kalkan bir taş ev."
+    "title": "Evlerimiz",
+    "lead": "Beğendiğiniz evi açın, içini gezin, aklınıza takılanı sorun.",
+    "all": "Hepsi",
+    "filter": "Duruma göre süzün"
   },
   "facts": {
     "kind": "Tür",
     "storeys": "Kat",
     "height": "Yükseklik",
     "area": "Toplam döşeme",
-    "note": "Ölçüler projenin 3D modelinden yaklaşık olarak alındı."
+    "note": "Ölçüler projenin 3D modelinden yaklaşık olarak alındı.",
+    "status": "Durum"
   },
   "aboutPage": {
     "title": "Hakkımızda",
@@ -184,24 +187,20 @@
     }
   },
   "contactPage": {
-    "title": "İletişim",
-    "lead": "Arsanızı, aklınızdaki evi ve ne zaman başlamak istediğinizi yazın.",
+    "title": "Bize ulaşın",
+    "lead": "Bir evimizi sorun ya da kendi arsanızı anlatın.",
     "formNote": "Bu bir demo formudur. Yazdıklarınız hiçbir yere gönderilmez ve saklanmaz.",
     "name": "Ad soyad",
-    "email": "E-posta",
-    "kind": "Ne yapmak istiyorsunuz?",
-    "kinds": [
-      "Villa",
-      "Küçük site",
-      "Taş ev yenileme",
-      "Henüz karar vermedim"
-    ],
-    "message": "Arsa ve proje",
+    "message": "Mesajınız (isterseniz)",
     "send": "Formu dene",
     "sent": "Form çalışıyor. Demo olduğu için hiçbir şey gönderilmedi.",
-    "missing": "Adınızı ve geçerli bir e-posta adresi yazın.",
+    "missing": "Adınızı ve size ulaşabileceğimiz bir telefon ya da e-posta yazın.",
     "emailLabel": "E-posta",
-    "phoneLabel": "Telefon"
+    "phoneLabel": "Telefon",
+    "reach": "Telefon ya da e-posta",
+    "house": "Hangi ev için?",
+    "own": "Kendi arsama ev yaptıracağım",
+    "undecided": "Henüz karar vermedim"
   },
   "notFound": {
     "title": "Bu sayfa çizimde yok",
@@ -231,5 +230,22 @@
     "shade": "Gölgeye geçin",
     "terrace": "Terasa inin"
   },
-  "toFacts": "Bilgilere geç"
+  "toFacts": "Bilgilere geç",
+  "status": {
+    "sale": "Satılık",
+    "building": "Yapımda",
+    "done": "Teslim edildi"
+  },
+  "ask": {
+    "title": "Bu evi sorun",
+    "text": "Fiyatını, durumunu ve ne zaman gezebileceğinizi söyleyelim.",
+    "call": "Arayın",
+    "chat": "WhatsApp",
+    "write": "Yazın",
+    "about": "Bu evi sorun",
+    "demo": "Bu numara örnektir, demoda arama yapılmaz.",
+    "hello": "Merhaba, sitenizde gördüğüm ev hakkında bilgi almak istiyorum",
+    "like": "Böyle bir ev mi istiyorsunuz?",
+    "likeText": "Arsanızı ya da eski evinizi anlatın, birlikte bakalım."
+  }
 }

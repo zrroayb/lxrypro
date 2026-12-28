@@ -5,7 +5,7 @@
   "switchTo": "Türkçe",
   "skip": "Skip to content",
   "menu": {
-    "projects": "Projects",
+    "projects": "Our houses",
     "brand": "Brand",
     "about": "About",
     "contact": "Contact"
@@ -13,8 +13,8 @@
   "home": {
     "materialsTitle": "Everything you touch",
     "materialsText": "We choose the materials together, on your land and in daylight.",
-    "endTitle": "Tell us about your land",
-    "endText": "Where it is and the house you have in mind: that is enough to start. We draw the rest together.",
+    "endTitle": "Get in touch",
+    "endText": "Ask about one of our houses or tell us about your own land.",
     "materials": [
       [
         "Plaster",
@@ -43,8 +43,8 @@
       "close": "Step back",
       "prev": "Previous house",
       "next": "Next house",
-      "project": "Visit the project",
-      "design": "Talk about your land",
+      "project": "See the house",
+      "design": "Ask about it",
       "turn": "Drag the model to turn it",
       "storeys": "Storeys",
       "area": "Total floor area",
@@ -52,8 +52,8 @@
       "drag": "Drag"
     },
     "projects": {
-      "title": "Projects",
-      "all": "All projects",
+      "title": "Our houses",
+      "all": "All houses",
       "storeys": "storeys"
     },
     "gate": {
@@ -83,18 +83,21 @@
   },
   "sampleContact": "Sample contact details",
   "menuOpen": "Menu",
-  "next": "Next project",
-  "contactCta": "Write to us",
+  "next": "Next house",
+  "contactCta": "Contact us",
   "projectsPage": {
-    "title": "Projects",
-    "lead": "Three imaginary projects designed for Bodrum: a villa above a bay, three neighbours on a slope and a stone house brought back to life."
+    "title": "Our houses",
+    "lead": "Open a house you like, look around and ask us anything.",
+    "all": "All",
+    "filter": "Filter by status"
   },
   "facts": {
     "kind": "Type",
     "storeys": "Storeys",
     "height": "Height",
     "area": "Total floor area",
-    "note": "Approximate, taken from the project's 3D model."
+    "note": "Approximate, taken from the project's 3D model.",
+    "status": "Status"
   },
   "aboutPage": {
     "title": "About",
@@ -184,24 +187,20 @@
     }
   },
   "contactPage": {
-    "title": "Contact",
-    "lead": "Tell us about your land, the house you have in mind and when you would like to begin.",
+    "title": "Get in touch",
+    "lead": "Ask about one of our houses or tell us about your own land.",
     "formNote": "This is a demo form. Nothing you type is sent or stored.",
     "name": "Full name",
-    "email": "Email",
-    "kind": "What would you like to build?",
-    "kinds": [
-      "A villa",
-      "A small estate",
-      "Stone house renovation",
-      "Not decided yet"
-    ],
-    "message": "Plot and project",
+    "message": "Your message (optional)",
     "send": "Try the form",
     "sent": "The form works. As this is a demo, nothing was sent.",
-    "missing": "Please enter your name and a valid email address.",
+    "missing": "Please enter your name and a phone number or email where we can reach you.",
     "emailLabel": "Email",
-    "phoneLabel": "Phone"
+    "phoneLabel": "Phone",
+    "reach": "Phone or email",
+    "house": "Which house is it about?",
+    "own": "I want to build on my own land",
+    "undecided": "I have not decided yet"
   },
   "notFound": {
     "title": "This page is not in the drawings",
@@ -231,5 +230,22 @@
     "shade": "Step into the shade",
     "terrace": "Down to the terrace"
   },
-  "toFacts": "Skip to the facts"
+  "toFacts": "Skip to the facts",
+  "status": {
+    "sale": "For sale",
+    "building": "Under construction",
+    "done": "Handed over"
+  },
+  "ask": {
+    "title": "Ask about this house",
+    "text": "We will tell you the price, how far it is and when you can visit.",
+    "call": "Call",
+    "chat": "WhatsApp",
+    "write": "Write",
+    "about": "Ask about it",
+    "demo": "This is a sample number. The demo makes no calls.",
+    "hello": "Hello, I would like to know more about the house I saw on your site",
+    "like": "Would you like one like this?",
+    "likeText": "Tell us about your land or your old house and we will look at it together."
+  }
 }

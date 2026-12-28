@@ -16,12 +16,12 @@ export default function Showroom({ locale }: { locale: Locale }) {
         {list.map((m) => (
           <li key={m.slug} data-model>
             {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${m.slug}${x}.webp`} alt={`${m.name}, ${s.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
-            <div className="show-cap"><h2>{m.name}</h2><p>{m.kind}</p><button type="button" data-open><span>{s.open}</span></button></div>
+            <div className="show-cap"><h2>{m.name}</h2><p>{m.kind} · {d.status[m.status]}</p><button type="button" data-open><span>{s.open}</span></button></div>
             <div className="show-more">
               <h2>{m.name}</h2>
               <p>{m.text}</p>
               <dl><div><dt>{s.storeys}</dt><dd>{m.storeys}</dd></div><div><dt>{s.area}</dt><dd>{m.area} m²</dd></div></dl>
-              <a className="line-button" href={href(locale, m.project ? { page: "projects", slug: m.project } : { page: "contact" })}>{m.project ? s.project : s.design}</a>
+              <p className="show-links"><a className="line-button" href={href(locale, { page: "projects", slug: m.page })}>{s.project}</a>{m.status !== "done" && <a className="line-button" href={`${href(locale, { page: "contact" })}?ev=${m.page}#yazin`}>{s.design}</a>}</p>
             </div>
           </li>
         ))}

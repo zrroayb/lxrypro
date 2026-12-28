@@ -1,26 +1,26 @@
 # Site planı
 
-Her bölüm tek bir soruyu cevaplar. Ziyaretçi projelere ve "Bize yazın" düğmesine her yerden tek dokunuşla ulaşır.
+Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşmasını sağlamak**. Her sayfa bu ikisinden birine hizmet eder; ziyaretçi her yerden tek dokunuşla arar, WhatsApp'tan yazar ya da form doldurur.
 
 ## Sayfalar
 
 | Sayfa | Cevapladığı soru |
 | --- | --- |
 | Ana sayfa | Kim bunlar, ne yaparlar, bana uygunlar mı? |
-| Projeler | Hangi evleri yaptılar? |
-| Proje | Bu ev nasıl bir yer? Kapakta tür, alan ve kat yazar; isteyen evin içine yürür, isteyen "Bilgilere geç" der |
+| Evlerimiz | Hangi evleri var? Yedi ev, durumuna göre süzülür: satılık, yapımda, teslim edildi |
+| Ev | Bu ev nasıl bir yer, nasıl sorarım? Bilgiler, resimler ya da dönen maket, altında "Bu evi sorun" |
 | Hakkımızda | Kiminle çalışacağım, iş nasıl ilerler? |
-| İletişim | Nasıl yazarım? |
+| İletişim | Nasıl ulaşırım? Telefon, WhatsApp, e-posta ve form; hangi evden gelindiyse formda o ev seçili gelir |
 | Marka | Logo, renk ve dil kuralları (yalnız sayfa altından açılır) |
 
 ## Ana sayfa, yukarıdan aşağıya
 
 1. **Vitrin:** yan yana 3D evler. Kaydır, yaklaş, çevir.
-2. **Projeler:** üç ev, yan yana. Resim, ad, tür, alan. Dokununca proje açılır.
+2. **Evlerimiz:** üç ev, yan yana. Resim, durum, ad, tür, alan. "Bütün evler" hepsini açar.
 3. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar; kırmızı kemerden manzaraya geçilir. Kaydırırken ekranı tutan tek bölüm.
 4. **Arsadan anahtara:** ev üç adımda kurulur; her adım firmanın bir sözünü anlatır.
 5. **Dokunduğunuz her yer:** malzemeler, yana kaydırılan duvarda.
-6. **Arsanızı anlatın:** iletişim.
+6. **Bize ulaşın:** ara, WhatsApp, yaz. Telefonda bu üç düğme sayfa boyunca altta durur.
 
 ## Hız kuralları
 
@@ -30,19 +30,18 @@ Her bölüm tek bir soruyu cevaplar. Ziyaretçi projelere ve "Bize yazın" düğ
 
 ## Sıradaki işler
 
-Önem sırasıyla. İlk dördü ziyaretçinin bugün cevap bulamadığı sorulardır.
+Önem sırasıyla.
 
-1. **Kat planları (proje sayfası):** "Odalar nasıl yerleşmiş?" Zemin ve üst kat planı, 3D modelden çizilir; kata dokununca plan değişir.
-2. **Arsa soruları (iletişim):** Boş mesaj kutusu yerine üç kısa adım: arsa var mı, nasıl bir ev, ne zaman. Sonunda ad ve telefon.
-3. **Telefon ve WhatsApp düğmesi:** Yazmak istemeyen doğrudan arar. Demo boyunca örnek numara, tıklanınca arama yapmaz.
-4. **Sık sorulanlar (hakkımızda):** Süre, ödeme düzeni, arsası olmayan ne yapar. Rakamlar gerçek firmadan gelir, demoda uydurulmaz.
-5. **Yürüyüşler:** Taş Ev ve Yamaç Evleri kapaklarına da içeri girme. Çizimi sürüyor.
-6. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
-7. **Bağlantı atınca çıkan resim:** WhatsApp ve Instagram'da her sayfanın kendi resmi ve adı görünür.
+1. **Kat planları (ev sayfası):** "Odalar nasıl yerleşmiş?" Zemin ve üst kat planı, 3D modelden çizilir; kata dokununca plan değişir.
+2. **Sık sorulanlar (hakkımızda):** Süre, ödeme düzeni, arsası olmayan ne yapar. Rakamlar gerçek firmadan gelir, demoda uydurulmaz.
+3. **Yürüyüşler:** Taş Ev ve Yamaç Evleri kapaklarına da içeri girme. Çizimi sürüyor.
+4. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
+5. **Bağlantı atınca çıkan resim:** WhatsApp ve Instagram'da her sayfanın kendi resmi ve adı görünür.
 
 ## Gerçek firma gelince
 
-1. Ad, logo rengi, metinler, proje resimleri ve ölçüler.
+1. Ad, logo rengi, metinler; evler, durumları, resimleri ve ölçüleri (`content/collection.json`).
+1. Telefon ve WhatsApp numarası: `site.config.ts` içinde `contact`, sonra `live: true`.
 2. Çalışan form: gelen mesaj firmanın e-postasına düşer.
 3. Kendi alan adı ve arama motorlarına açma (demo boyunca kapalı).
 4. Kişisel veri ve çerez metinleri.

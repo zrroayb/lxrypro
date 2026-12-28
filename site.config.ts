@@ -51,8 +51,11 @@ export const site = {
   /** sayfanın en altındaki bağlantılar; "Bize yazın" düğmesi başlıkta ve telefonda altta hep durur */
   footMenu: ["projects", "brand", "about", "contact"] as ("projects" | "brand" | "about" | "contact")[],
 
-  /** örnek iletişim bilgisi: gerçek değildir */
-  contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
+  /**
+   * örnek iletişim bilgisi: gerçek değildir. live: false iken "Arayın" ve "WhatsApp" arama yapmaz, iletişim sayfasına götürür;
+   * gerçek numara yazılınca true yapın, düğmeler telefonu ve WhatsApp'ı açar.
+   */
+  contact: { email: "ornek@example.com", phone: "+90 000 000 00 00", live: false },
 
   /**
    * proje sayfasının kapağından eve yürüyüş: public/koleksiyon/<name>, -ay gece, -dar telefon (scripts/marka/yuruyus.py çizer, yurpak.py hazırlar).

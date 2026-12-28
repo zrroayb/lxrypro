@@ -11,8 +11,9 @@ export const t = (locale: Locale) => dict[locale];
 export type Project = { slug: string; name: string; kind: string; text: string; body: string[]; captions: string[]; facts: { storeys: number; height: number; area: number } };
 export const projects = (locale: Locale): Project[] => list.map((p) => ({ slug: p.slug, facts: p.facts, ...p[locale] }));
 /** the house models of the showroom (components/Showroom.tsx), pictures in public/koleksiyon */
-export type Model = { slug: string; project?: string; storeys: number; area: number; name: string; kind: string; text: string };
-export const collection = (locale: Locale): Model[] => models.map(({ tr: a, en: b, ...m }) => ({ ...m, ...(locale === "tr" ? a : b) }));
+export type Status = "sale" | "building" | "done";
+export type Model = { slug: string; /** address of its own page */ page: string; /** has photographs and a long text in projects.json */ project?: string; status: Status; storeys: number; area: number; name: string; kind: string; text: string };
+export const collection = (locale: Locale): Model[] => models.map(({ tr: a, en: b, status, ...m }) => ({ ...m, status: status as Status, ...(locale === "tr" ? a : b) }));
 /** rendered by scripts/render, see README */
 export const pictureOf = (slug: string) => `/projects/${slug}.webp`;
 /** the same picture at night */

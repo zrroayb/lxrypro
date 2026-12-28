@@ -15,7 +15,9 @@
  *  data-hours    morning, noon, evening or night: colours, models and pictures of the whole site
  *  data-cursor   with a mouse a soft knob goes along with the pointer here and says what a press does (hint.ts)
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
- *  data-reach    "write to us" at hand on phones, between the first and the last screen
+ *  data-reach    call, WhatsApp and write at hand on phones, except where the page itself shows them (.show, .end, data-away)
+ *  data-homes    our houses with buttons that show one status at a time
+ *  data-way      a sample number: says so instead of calling
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
@@ -66,6 +68,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   hourSwitch(cleanups);
   demoForm(cleanups);
   reach(cleanups);
+  homes(cleanups);
   if (document.documentElement.classList.contains("live")) $$("[data-turn]").forEach((el) => cleanups.push(startTurn(el)));
   $$("[data-day-night]").forEach((el) => cleanups.push(startDayNight(el)));
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
@@ -180,9 +183,21 @@ function hourSwitch(cleanups: Cleanup[]) {
   cleanups.push(() => { stop.abort(); clearInterval(timer); });
 }
 
+function homes(cleanups: Cleanup[]) {
+  const box = $("[data-homes]"), stop = new AbortController(), { signal } = stop;
+  if (box) $$("[data-pick]", box).forEach((b) => b.addEventListener("click", () => {
+    $$("[data-pick]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$("[data-status]", box).forEach((h) => { h.hidden = !!b.dataset.pick && h.dataset.status !== b.dataset.pick; });
+  }, { signal }));
+  // on the contact page a press on the sample number says that it is one
+  const note = $("[data-sample]"), say = () => { if (note) note.textContent = note.dataset.sample!, note.classList.add("is-said"); };
+  if (note) $$("[data-way]", note.parentElement!).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); say(); }, { signal }));
+  cleanups.push(() => stop.abort());
+}
+
 /** The button stays out of the way on the first screen and where the page itself asks to write. */
 function reach(cleanups: Cleanup[]) {
-  const button = $("[data-reach]"), away = [$(".show"), $(".end")].filter(Boolean) as HTMLElement[];
+  const button = $("[data-reach]"), away = $$(".show, .end, .foot, [data-away]");
   if (!button) return;
   const seen = new Set<Element>(), watch = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); button.classList.toggle("is-on", !seen.size); }, { threshold: 0.12 });
   away.forEach((a) => watch.observe(a));
@@ -192,10 +207,13 @@ function reach(cleanups: Cleanup[]) {
 function demoForm(cleanups: Cleanup[]) {
   const form = $<HTMLFormElement>("[data-demo-form]"), result = form && $("[data-result]", form);
   if (!form || !result) return;
+  // "ask about this house" brings the house along in the address
+  const house = $<HTMLSelectElement>("[data-house]", form), wish = new URLSearchParams(window.location.search).get("ev");
+  if (house && wish && [...house.options].some((o) => o.value === wish)) house.value = wish;
   const submit = (e: Event) => {
     e.preventDefault();
     const bad = $$<HTMLInputElement>("input", form).filter((i) => {
-      const wrong = !i.checkValidity() || !i.value.trim();
+      const v = i.value.trim(), wrong = !v || ("reachable" in i.dataset && !/^\S+@\S+\.\S+$/.test(v) && v.replace(/\D/g, "").length < 7);
       i.setAttribute("aria-invalid", String(wrong));
       return wrong;
     });

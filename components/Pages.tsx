@@ -1,37 +1,86 @@
-import { collection, growOf, pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
+import { collection, pictureOf, projects, t, viewOf, type Model } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import DayNight from "./DayNight";
+import House from "./House";
 import Picture from "./Picture";
+import Reach, { Ways } from "./Reach";
 import Shot from "./Shot";
 
-/** A project picture that grows into the page it leads to (lib/motion/engine.ts, data-grow). */
-function Card({ p, locale, eager }: { p: Project; locale: Locale; eager?: boolean }) {
+/** All our houses; the buttons above them show one status at a time (lib/motion/engine.ts, data-homes). */
+export function ProjectsPage({ locale }: { locale: Locale }) {
+  const d = t(locale), w = d.projectsPage, list = collection(locale), of = (s: string) => list.filter((m) => m.status === s).length;
   return (
-    <a className="card" href={href(locale, { page: "projects", slug: p.slug })} data-grow={growOf(p.slug)}>
-      <span className="card-picture" data-cursor="go"><Picture src={pictureOf(p.slug)} alt="" eager={eager} /></span>
-      <span className="card-name">{p.name}</span>
-      <span className="muted">{p.kind}</span>
-    </a>
+    <main id="icerik">
+      <div className="intro homes-top"><h1>{w.title}</h1><p>{w.lead}</p></div>
+      <section data-homes>
+        <div className="pick" role="group" aria-label={w.filter}>
+          <button type="button" aria-pressed="true" data-pick="">{w.all} <small>{list.length}</small></button>
+          {(["sale", "building", "done"] as const).map((s) => <button key={s} type="button" aria-pressed="false" data-pick={s}>{d.status[s]} <small>{of(s)}</small></button>)}
+        </div>
+        <div className="houses">{list.map((m) => <House key={m.slug} m={m} locale={locale} ask />)}</div>
+      </section>
+      <Reach locale={locale} />
+    </main>
   );
 }
 
-export function ProjectsPage({ locale }: { locale: Locale }) {
-  const d = t(locale).projectsPage;
+/** Below every house: how to ask about this one. */
+function Ask({ m, locale }: { m: Model; locale: Locale }) {
+  const d = t(locale), gone = m.status === "done"; // already lived in: ask for one like it
+  return (
+    <section className="ask" data-away>
+      <h2>{gone ? d.ask.like : d.ask.title}</h2>
+      <p>{gone ? d.ask.likeText : d.ask.text}</p>
+      <div className="ways"><Ways locale={locale} house={gone ? "arsa" : m.page} name={m.name} /></div>
+      {!site.contact.live && <p className="muted small">{d.sampleContact}</p>}
+    </section>
+  );
+}
+
+function Next({ m, locale }: { m: Model; locale: Locale }) {
+  const list = collection(locale), next = list[(list.findIndex((x) => x.slug === m.slug) + 1) % list.length];
+  return <section className="next"><h2>{t(locale).next}</h2><House m={next} locale={locale} /></section>;
+}
+
+function Turn({ m, locale, children }: { m: Model; locale: Locale; children?: React.ReactNode }) {
+  const d = t(locale), { frames, rest } = site.home.show, alt = `${m.name}, ${d.home.show.of}`;
+  return (
+    <section className={children ? "turn turn-top" : "turn"} data-turn={JSON.stringify({ slug: m.slug, frames, rest })}>
+      {children ?? <h2>{d.projectModel.title}</h2>}
+      <div className="turn-view">
+        {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${m.slug}${x}.webp`} alt={alt} width={1000} height={700} loading={children ? "eager" : "lazy"} decoding="async" />)}
+        <canvas data-cursor="drag" tabIndex={0} role="img" aria-label={alt} />
+      </div>
+      <p className="turn-hint"><i className="slot" data-kind="drag" aria-hidden="true" /><span>{d.home.show.turn}</span></p>
+    </section>
+  );
+}
+
+/** A house without photographs yet: its model is the picture. */
+export function ModelPage({ locale, slug }: { locale: Locale; slug: string }) {
+  const d = t(locale), m = collection(locale).find((x) => x.page === slug)!, nf = new Intl.NumberFormat(locale);
+  const facts = [[d.facts.status, d.status[m.status]], [d.facts.kind, m.kind], [d.facts.storeys, m.storeys], [d.facts.area, `${nf.format(m.area)} m²`]];
   return (
     <main id="icerik">
-      <div className="intro"><h1>{d.title}</h1><p>{d.lead}</p></div>
-      <div className="cards">{projects(locale).map((p, i) => <Card key={p.slug} p={p} locale={locale} eager={!i} />)}</div>
+      <Turn m={m} locale={locale}><h1>{m.name}</h1><p className="muted">{m.kind} · {nf.format(m.area)} m² · {d.status[m.status]}</p></Turn>
+      <div className="project" id="ozet">
+        <p className="lead">{m.text}</p>
+        <div><dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p className="muted small note">{d.facts.note}</p></div>
+      </div>
+      <Ask m={m} locale={locale} />
+      <Next m={m} locale={locale} />
+      <Reach locale={locale} house={m.page} name={m.name} />
     </main>
   );
 }
 
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) {
-  const d = t(locale), list = projects(locale), i = list.findIndex((p) => p.slug === slug), p = list[i], next = list[(i + 1) % list.length];
-  const model = collection(locale).find((m) => m.project === slug), { frames, rest } = site.home.show, walk = site.walks[slug];
+  const d = t(locale), p = projects(locale).find((x) => x.slug === slug)!;
+  const m = collection(locale).find((x) => x.project === slug)!, walk = site.walks[slug];
   const nf = new Intl.NumberFormat(locale), f = p.facts;
-  const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
-  const brief = `${p.kind} · ${nf.format(f.area)} m² · ${f.storeys} ${d.home.projects.storeys}`;
+  const facts: [string, string][] = [[d.facts.status, d.status[m.status]], [d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
+  const brief = `${p.kind} · ${nf.format(f.area)} m² · ${f.storeys} ${d.home.projects.storeys} · ${d.status[m.status]}`;
   return (
     <main id="icerik">
       {walk ? (
@@ -69,20 +118,10 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
         </div>
       ))}
       <DayNight src={pictureOf(slug)} name={p.name} words={d.dayNight} />
-      {model && (
-        <section className="turn" data-turn={JSON.stringify({ slug: model.slug, frames, rest })}>
-          <h2>{d.projectModel.title}</h2>
-          <div className="turn-view">
-            {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${model.slug}${x}.webp`} alt={`${p.name}, ${d.home.show.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
-            <canvas data-cursor="drag" tabIndex={0} role="img" aria-label={`${p.name}, ${d.home.show.of}`} />
-          </div>
-          <p className="turn-hint"><i className="slot" data-kind="drag" aria-hidden="true" /><span>{d.home.show.turn}</span></p>
-        </section>
-      )}
-      <section className="next">
-        <h2>{d.next}</h2>
-        <Card p={next} locale={locale} />
-      </section>
+      <Turn m={m} locale={locale} />
+      <Ask m={m} locale={locale} />
+      <Next m={m} locale={locale} />
+      <Reach locale={locale} house={m.status === "done" ? "arsa" : slug} name={p.name} />
     </main>
   );
 }
@@ -100,6 +139,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
       </section>
       <p className="cta"><a className="button" href={href(locale, { page: "contact" })}>{d.contactCta}</a></p>
       <p className="muted small credit"><a href="https://creativecommons.org/licenses/by/4.0/">{a.credit}</a></p>
+      <Reach locale={locale} />
     </main>
   );
 }
@@ -110,23 +150,23 @@ export function ContactPage({ locale }: { locale: Locale }) {
   return (
     <main id="icerik">
       <div className="intro"><h1>{c.title}</h1><p>{c.lead}</p></div>
-      <div className="contact-page">
+      <div className="contact-grid">
+      <div className="ways contact-ways" id="telefon">
+        <Ways locale={locale} here />
+        <dl><div><dt>{c.phoneLabel}</dt><dd>{site.contact.phone}</dd></div><div><dt>{c.emailLabel}</dt><dd>{site.contact.email}</dd></div></dl>
+        {!site.contact.live && <p className="muted small" role="status" data-sample={d.ask.demo}>{d.sampleContact}</p>}
+      </div>
+      <div className="contact-page" id="yazin">
         <form data-demo-form data-sent={c.sent} data-missing={c.missing} noValidate>
           <p className="notice">{c.formNote}</p>
+          <label>{c.house}<select data-house><option value="">{c.undecided}</option>{collection(locale).filter((m) => m.status !== "done").map((m) => <option key={m.page} value={m.page}>{m.name}</option>)}<option value="arsa">{c.own}</option></select></label>
           <label>{c.name}<input type="text" autoComplete="name" required /></label>
-          <label>{c.email}<input type="email" autoComplete="email" required /></label>
-          <label>{c.kind}<select>{c.kinds.map((k) => <option key={k}>{k}</option>)}</select></label>
-          <label>{c.message}<textarea rows={5} /></label>
+          <label>{c.reach}<input type="text" inputMode="email" autoComplete="tel" required data-reachable /></label>
+          <label>{c.message}<textarea rows={4} /></label>
           <button className="button" type="submit">{c.send}</button>
           <p className="result" role="status" data-result />
         </form>
-        <div>
-        <dl>
-          <div><dt>{c.emailLabel}</dt><dd>{site.contact.email}</dd></div>
-          <div><dt>{c.phoneLabel}</dt><dd>{site.contact.phone}</dd></div>
-        </dl>
-        <p className="muted small note">{d.sampleContact}</p>
-        </div>
+      </div>
       </div>
     </main>
   );
