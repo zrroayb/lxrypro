@@ -85,6 +85,8 @@ M['duvar']=mat('duvar','my:duvar',6.5,(.5,.45,.38),.9,bump=1.2,mixc=.05,hue=.95,
 M['parke']=mat('parke','my:ceviz',2.4,(.45,.31,.19),.35,bump=.25,mixc=.25,gain=2.3,hue=.8)
 M['fayans']=mat('fayans','my:zemin',1.6,(.58,.53,.46),.16,bump=.1,mixc=.5,hue=.55,gain=.85)
 J=json.load(open(D+'house.json'))
+for g_ in J['buildHouse']:
+    if isinstance(g_[1],list):g_[1]=[b_ for b_ in g_[1] if b_[:4]!=[-7.3,.18,-2.7,4.6]]   # eski halı, yenisinin altından taşıyordu
 for part in J:
     for m,L in J[part]:
         if m=='tiles':
