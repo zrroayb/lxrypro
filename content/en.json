@@ -131,7 +131,34 @@
       }
     ],
     "alt": "Two chairs beside a pool, the bay and its islands behind",
-    "altNight": "A house with its lights on beside the pool at night"
+    "altNight": "A house with its lights on beside the pool at night",
+    "faqTitle": "Common questions",
+    "faq": [
+      {
+        "q": "Can I see a house in person?",
+        "a": "Yes. Tell us which one and we will choose a day together. We also show houses that are still being built."
+      },
+      {
+        "q": "How do I find out the price?",
+        "a": "Use \"Ask about this house\" on its page. We will talk you through the current price and payment plan in person."
+      },
+      {
+        "q": "Would you build on my own land?",
+        "a": "We would. First we visit the land and check its zoning. If something cannot be done, we say so before any drawing begins."
+      },
+      {
+        "q": "I have no land yet. Can we still talk?",
+        "a": "Of course. Describe the house and the area you have in mind, and we will tell you what to look for."
+      },
+      {
+        "q": "How long does a house take?",
+        "a": "It depends on the land, the permit and the size of the house. You get the timetable in writing before you sign."
+      },
+      {
+        "q": "Do you renovate old stone houses?",
+        "a": "Yes. We look at the walls first. What is sound stays, and the new parts are added beside it."
+      }
+    ]
   },
   "brandPage": {
     "title": "Brand guide",
@@ -247,5 +274,29 @@
     "hello": "Hello, I would like to know more about the house I saw on your site",
     "like": "Would you like one like this?",
     "likeText": "Tell us about your land or your old house and we will look at it together."
+  },
+  "plan": {
+    "title": "Floor plan",
+    "lead": "The numbers match the list. The front of the house faces down.",
+    "each": "All three houses share this plan. The numbers match the list, the front of the house faces down.",
+    "floors": [
+      "Ground floor",
+      "Upper floor"
+    ],
+    "rooms": {
+      "living": "Living room",
+      "kitchen": "Kitchen and dining",
+      "livingKitchen": "Living room and kitchen",
+      "hall": "Hall",
+      "bath": "Bathroom",
+      "guest": "Guest room",
+      "master": "Main bedroom",
+      "bedroom": "Bedroom",
+      "landing": "Landing",
+      "court": "Courtyard",
+      "study": "Study",
+      "sitting": "Sitting room",
+      "arcade": "Arcade"
+    }
   }
 }

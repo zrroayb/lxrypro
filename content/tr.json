@@ -131,7 +131,34 @@
       }
     ],
     "alt": "Havuz kenarında iki koltuk, arkada koy ve adalar",
-    "altNight": "Gece havuz kenarında ışıkları yanan bir ev"
+    "altNight": "Gece havuz kenarında ışıkları yanan bir ev",
+    "faqTitle": "Sık sorulanlar",
+    "faq": [
+      {
+        "q": "Evi yerinde görebilir miyim?",
+        "a": "Evet. Bize hangi evi görmek istediğinizi yazın, birlikte bir gün seçelim. Yapımı süren evleri de gezdiririz."
+      },
+      {
+        "q": "Fiyatı nasıl öğrenirim?",
+        "a": "Evin sayfasındaki \"Bu evi sorun\" bölümünden ulaşın. Evin güncel fiyatını ve ödeme düzenini doğrudan sizinle konuşuruz."
+      },
+      {
+        "q": "Kendi arsama ev yapar mısınız?",
+        "a": "Yaparız. Önce arsayı görür, imar durumuna bakarız. Yapılamayacak bir şey varsa bunu çizime başlamadan söyleriz."
+      },
+      {
+        "q": "Arsam yok, yine de konuşabilir miyiz?",
+        "a": "Elbette. Aklınızdaki evi ve bölgeyi anlatın, arsa ararken nelere bakmanız gerektiğini söyleyelim."
+      },
+      {
+        "q": "Bir ev ne kadar sürede biter?",
+        "a": "Arsaya, ruhsata ve evin büyüklüğüne göre değişir. Takvimi sözleşmeden önce yazılı veririz."
+      },
+      {
+        "q": "Eski taş evimi yeniler misiniz?",
+        "a": "Evet. Önce duvarların durumuna bakarız. Sağlam olan yerinde kalır, yeni parçalar onun yanına eklenir."
+      }
+    ]
   },
   "brandPage": {
     "title": "Marka kılavuzu",
@@ -247,5 +274,29 @@
     "hello": "Merhaba, sitenizde gördüğüm ev hakkında bilgi almak istiyorum",
     "like": "Böyle bir ev mi istiyorsunuz?",
     "likeText": "Arsanızı ya da eski evinizi anlatın, birlikte bakalım."
+  },
+  "plan": {
+    "title": "Kat planı",
+    "lead": "Odaların adı listede. Evin önü çizimin altındadır.",
+    "each": "Üç evin planı aynıdır. Odaların adı listede, evin önü çizimin altındadır.",
+    "floors": [
+      "Zemin kat",
+      "Üst kat"
+    ],
+    "rooms": {
+      "living": "Salon",
+      "kitchen": "Mutfak ve yemek",
+      "livingKitchen": "Salon ve mutfak",
+      "hall": "Hol",
+      "bath": "Banyo",
+      "guest": "Misafir odası",
+      "master": "Büyük yatak odası",
+      "bedroom": "Yatak odası",
+      "landing": "Kat holü",
+      "court": "Avlu",
+      "study": "Çalışma odası",
+      "sitting": "Oturma odası",
+      "arcade": "Revak"
+    }
   }
 }

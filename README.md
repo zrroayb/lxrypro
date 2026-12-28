@@ -11,6 +11,8 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Metinler | `content/tr.json`, `content/en.json` |
 | Evler: ad, durum (`sale`, `building`, `done`), kat, alan | `content/collection.json` |
 | Fotoğraflı evlerin uzun metni | `content/projects.json` |
+| Kat planları | `content/plans.json`; `python3 scripts/marka/plan.py` çizer, oda adları `content/<dil>.json` içinde `plan` |
+| Bağlantı atınca çıkan resimler | `public/share-*.jpg`; `npm run build && npm run share && npm run build` |
 | Telefon, WhatsApp, e-posta | `site.config.ts` (`contact`); düğmeler `components/Reach.tsx` |
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |

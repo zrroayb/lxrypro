@@ -189,6 +189,11 @@ function homes(cleanups: Cleanup[]) {
     $$("[data-pick]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $$("[data-status]", box).forEach((h) => { h.hidden = !!b.dataset.pick && h.dataset.status !== b.dataset.pick; });
   }, { signal }));
+  // floor plans: a room and its line in the list light up together
+  $$("[data-plan]").forEach((plan) => {
+    const mark = (e: Event) => { const at = (e.target as Element).closest<HTMLElement>("[data-room]")?.dataset.room; plan.querySelectorAll<HTMLElement>("[data-room]").forEach((x) => x.classList.toggle("is-on", x.dataset.room === at)); };
+    for (const type of ["pointerover", "pointerleave", "click"]) plan.addEventListener(type, mark, { signal });
+  });
   // on the contact page a press on the sample number says that it is one
   const note = $("[data-sample]"), say = () => { if (note) note.textContent = note.dataset.sample!, note.classList.add("is-said"); };
   if (note) $$("[data-way]", note.parentElement!).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); say(); }, { signal }));

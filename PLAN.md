@@ -8,8 +8,8 @@ Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşması
 | --- | --- |
 | Ana sayfa | Kim bunlar, ne yaparlar, bana uygunlar mı? |
 | Evlerimiz | Hangi evleri var? Yedi ev, durumuna göre süzülür: satılık, yapımda, teslim edildi |
-| Ev | Bu ev nasıl bir yer, nasıl sorarım? Bilgiler, resimler ya da dönen maket, altında "Bu evi sorun" |
-| Hakkımızda | Kiminle çalışacağım, iş nasıl ilerler? |
+| Ev | Bu ev nasıl bir yer, nasıl sorarım? Bilgiler, resimler ya da dönen maket, kat planı, altında "Bu evi sorun" |
+| Hakkımızda | Kiminle çalışacağım, iş nasıl ilerler? Altında sık sorulanlar |
 | İletişim | Nasıl ulaşırım? Telefon, WhatsApp, e-posta ve form; hangi evden gelindiyse formda o ev seçili gelir |
 | Marka | Logo, renk ve dil kuralları (yalnız sayfa altından açılır) |
 
@@ -32,11 +32,8 @@ Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşması
 
 Önem sırasıyla.
 
-1. **Kat planları (ev sayfası):** "Odalar nasıl yerleşmiş?" Zemin ve üst kat planı, 3D modelden çizilir; kata dokununca plan değişir.
-2. **Sık sorulanlar (hakkımızda):** Süre, ödeme düzeni, arsası olmayan ne yapar. Rakamlar gerçek firmadan gelir, demoda uydurulmaz.
-3. **Yürüyüşler:** Taş Ev ve Yamaç Evleri kapaklarına da içeri girme. Çizimi sürüyor.
-4. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
-5. **Bağlantı atınca çıkan resim:** WhatsApp ve Instagram'da her sayfanın kendi resmi ve adı görünür.
+1. **Yamaç Evleri'ne yürüyüş:** Koy Evi ve Taş Ev'inki sitede, bununki çiziliyor.
+2. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
 
 ## Gerçek firma gelince
 

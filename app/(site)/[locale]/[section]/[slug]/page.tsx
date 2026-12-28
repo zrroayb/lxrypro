@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import { ModelPage, ProjectPage } from "@/components/Pages";
-import { collection, isLocale, pictureOf } from "@/lib/content";
+import { collection, isLocale } from "@/lib/content";
 import { pageOf } from "@/lib/paths";
 import { pageMeta } from "@/lib/seo";
 import { locales, site } from "@/site.config";
@@ -13,7 +13,7 @@ type Props = { params: Promise<{ locale: string; section: string; slug: string }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params, p = isLocale(locale) && collection(locale).find((x) => x.page === slug);
-  return p ? pageMeta(locale as "tr", { page: "projects", slug }, { title: p.name, description: p.text, ...(p.project && { image: pictureOf(slug) }) }) : {};
+  return p ? pageMeta(locale as "tr", { page: "projects", slug }, { title: p.name, description: p.text, image: `/share-${slug}-${locale}.jpg` }) : {};
 }
 
 export default async function Detail({ params }: Props) {

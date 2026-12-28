@@ -4,6 +4,7 @@ import { site, type Locale } from "@/site.config";
 import DayNight from "./DayNight";
 import House from "./House";
 import Picture from "./Picture";
+import Plan from "./Plan";
 import Reach, { Ways } from "./Reach";
 import Shot from "./Shot";
 
@@ -68,6 +69,7 @@ export function ModelPage({ locale, slug }: { locale: Locale; slug: string }) {
         <p className="lead">{m.text}</p>
         <div><dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p className="muted small note">{d.facts.note}</p></div>
       </div>
+      <Plan m={m} locale={locale} />
       <Ask m={m} locale={locale} />
       <Next m={m} locale={locale} />
       <Reach locale={locale} house={m.page} name={m.name} />
@@ -117,6 +119,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
           </figure>
         </div>
       ))}
+      <Plan m={m} locale={locale} />
       <DayNight src={pictureOf(slug)} name={p.name} words={d.dayNight} />
       <Turn m={m} locale={locale} />
       <Ask m={m} locale={locale} />
@@ -136,6 +139,10 @@ export function AboutPage({ locale }: { locale: Locale }) {
       <section className="steps">
         <h2>{a.stepsTitle}</h2>
         <ol>{a.steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+      </section>
+      <section className="steps faq">
+        <h2>{a.faqTitle}</h2>
+        <div>{a.faq.map((q) => <details key={q.q}><summary>{q.q}<i aria-hidden="true" /></summary><p>{q.a}</p></details>)}</div>
       </section>
       <p className="cta"><a className="button" href={href(locale, { page: "contact" })}>{d.contactCta}</a></p>
       <p className="muted small credit"><a href="https://creativecommons.org/licenses/by/4.0/">{a.credit}</a></p>

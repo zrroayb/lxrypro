@@ -61,7 +61,7 @@ export const site = {
    * proje sayfasının kapağından eve yürüyüş: public/koleksiyon/<name>, -ay gece, -dar telefon (scripts/marka/yuruyus.py çizer, yurpak.py hazırlar).
    * words: düğmenin yazısı, content içinde "walkIn" altında. Olmayan projede kapak sabit durur.
    */
-  walks: { "koy-evi": { name: "yuru", frames: 81 } } as Record<string, { name: string; frames: number; words?: "in" | "shade" | "terrace" } | undefined>,
+  walks: { "koy-evi": { name: "yuru", frames: 81 }, "tas-ev": { name: "yuru-tas", frames: 81, words: "shade" } } as Record<string, { name: string; frames: number; words?: "in" | "shade" | "terrace" } | undefined>,
 
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
