@@ -8,7 +8,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="foot">
       <a className="foot-name" href={href(locale)} aria-label={site.name}><Logo /></a>
-      <nav>{site.menu.map((page) => <a key={page} href={href(locale, { page })}>{d.menu[page]}</a>)}</nav>
+      <nav>{site.footMenu.map((page) => <a key={page} href={href(locale, { page })}>{d.menu[page]}</a>)}</nav>
       <p>{d.demo}</p>
     </footer>
   );

@@ -47,7 +47,9 @@ export const site = {
     contact: { tr: "iletisim", en: "contact" },
   },
   /** menü sırası; etiketler content/<dil>.json içinde "menu" altında */
-  menu: ["projects", "brand", "about", "contact"] as ("projects" | "brand" | "about" | "contact")[],
+  menu: ["projects", "about"] as ("projects" | "brand" | "about" | "contact")[],
+  /** sayfanın en altındaki bağlantılar; "Bize yazın" düğmesi başlıkta ve telefonda altta hep durur */
+  footMenu: ["projects", "brand", "about", "contact"] as ("projects" | "brand" | "about" | "contact")[],
 
   /** örnek iletişim bilgisi: gerçek değildir */
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
@@ -71,14 +73,15 @@ export const site = {
      * sheet: gölgedeki hâlinin tek dosyadaki düzeni (sütun, kare sayısı)
      */
     show: { frames: 43, rest: 21, step: 10.5, sheet: [5, 22] },
-    /** kat kat açılan ev: public/koleksiyon/kat; ratio görselin en/boy oranı, lift zemin, üst kat ve çatının ne kadar kalktığı (ev genişliğine oranla) */
-    floors: { frames: 15, ratio: 1200 / 888, lift: [0, 0.17, 0.33] },
-    /** cephe seçimi: public/koleksiyon/cephe/<duvar>-<ahşap>[-ay].webp ve ornek-<ad>.webp; adları content içinde aynı sırayla */
-    facade: { walls: ["beyaz", "toprak", "tas"], timbers: ["ceviz", "mese", "mavi"] },
-    /** gündüz ile gecenin yan yana durduğu görsel: public/projects/<ad>.webp ve <ad>-gece.webp, ikisi aynı noktadan */
-    dayNight: "yamac-evleri-3",
-    /** son bölümün görseli: public/home/<ad>.webp gündüz, <ad>-gece.webp gece */
-    end: "son",
+    /**
+     * revak: logonun kemerleri, public/koleksiyon/kemer[-aksam|-ay][-dik] (scripts/marka/revak.py çizer, revakpak.py hazırlar);
+     * view: kemerlerin arkasındaki manzara, gündüz, akşam ve gece
+     */
+    gate: { frames: 41, view: { day: "/photos/teras.webp", evening: "/projects/yamac-evleri-3.webp", night: "/projects/yamac-evleri-3-gece.webp" } },
+    /** kat kat kurulan ev: public/koleksiyon/kat; ratio görselin en/boy oranı */
+    build: { frames: 15, ratio: 1200 / 888 },
+    /** son bölümün görseli: <ad>.webp gündüz, <ad>-gece.webp gece */
+    end: "/projects/tas-ev-3",
   },
 };
 

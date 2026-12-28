@@ -4,17 +4,18 @@
  * Pages only carry data-attributes:
  *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"
  *  data-show     the first screen, house models side by side (show.ts)
- *  data-floors   the house that opens floor by floor (floors.ts)
+ *  data-gate     the arches of the logo as a wall; the page walks through (gate.ts)
+ *  data-build    a house that goes up step by step (build.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
  *  data-walk     the cover of a project page walks into the house (walk.ts)
- *  data-facade   the visitor chooses wall and timber of a house (facade.ts)
  *  data-day-night  one view by day and by night with a line to move (daynight.ts)
  *  data-deep     frame of a picture that moves a little slower than the page
- *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
+ *  data-wall     the long wall of the home page, to drag sideways (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-hours    morning, noon, evening or night: colours, models and pictures of the whole site
  *  data-cursor   with a mouse a soft knob goes along with the pointer here and says what a press does (hint.ts)
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
+ *  data-reach    "write to us" at hand on phones, between the first and the last screen
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
  *
@@ -27,8 +28,8 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
 import { startWall } from "./wall";
 import { startShow } from "./show";
-import { startFloors } from "./floors";
-import { startFacade } from "./facade";
+import { startBuild } from "./build";
+import { startGate } from "./gate";
 import { startTurn } from "./turn";
 import { startDayNight } from "./daynight";
 import { startWalk } from "./walk";
@@ -64,9 +65,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   header(cleanups);
   hourSwitch(cleanups);
   demoForm(cleanups);
+  reach(cleanups);
   if (document.documentElement.classList.contains("live")) $$("[data-turn]").forEach((el) => cleanups.push(startTurn(el)));
-  const facade = $("[data-facade]");
-  if (facade) cleanups.push(startFacade(facade));
   $$("[data-day-night]").forEach((el) => cleanups.push(startDayNight(el)));
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => cleanups.forEach((f) => f());
   gsap.registerPlugin(ScrollTrigger);
@@ -89,8 +89,9 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   });
   const show = $("[data-show]");
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
-  const floors = $("[data-floors]");
-  if (floors && document.documentElement.classList.contains("live")) cleanups.push(startFloors(floors));
+  const gate = $("[data-gate]"), build = $("[data-build]");
+  if (gate && document.documentElement.classList.contains("live")) cleanups.push(startGate(gate));
+  if (build && document.documentElement.classList.contains("live")) cleanups.push(startBuild(build));
   const walk = $("[data-walk]");
   if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
   if (document.documentElement.classList.contains("live")) cleanups.push(startCursor());
@@ -177,6 +178,15 @@ function hourSwitch(cleanups: Cleanup[]) {
   document.addEventListener("visibilitychange", pass, { signal });
   mark();
   cleanups.push(() => { stop.abort(); clearInterval(timer); });
+}
+
+/** The button stays out of the way on the first screen and where the page itself asks to write. */
+function reach(cleanups: Cleanup[]) {
+  const button = $("[data-reach]"), away = [$(".show"), $(".end")].filter(Boolean) as HTMLElement[];
+  if (!button) return;
+  const seen = new Set<Element>(), watch = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); button.classList.toggle("is-on", !seen.size); }, { threshold: 0.12 });
+  away.forEach((a) => watch.observe(a));
+  cleanups.push(() => watch.disconnect());
 }
 
 function demoForm(cleanups: Cleanup[]) {

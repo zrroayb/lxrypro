@@ -41,13 +41,15 @@ export function startShow(el: HTMLElement): () => void {
     if (!near) return;
     const light = lights[mode], now = mod(Math.round(goal)), s = Math.ceil(set.step), want = new Map<string, [number, number]>(), add = (m: number, f: number) => { if (f >= 0 && f < set.frames) want.set(`${m}/${f}`, [m, f]); };
     add(now, set.rest); add(mod(now + 1), set.rest); add(mod(now - 1), set.rest);
-    for (let i = 1; i <= s; i++) if (i % every === 0) for (const k of [-1, 1]) add(now, set.rest + k * i), add(mod(now + 1), set.rest - i), add(mod(now - 1), set.rest + i);
+    for (let i = 1; i <= s; i++) if (i % every === 0) for (const k of [-1, 1]) if (i % 2 === 0 || i < 7) add(now, set.rest + k * i), i % 2 || (add(mod(now + 1), set.rest - i), add(mod(now - 1), set.rest + i));
     if (wantOpen) for (let f = 0; f < set.frames; f++) if ((f - set.rest) % every === 0) add(now, f);
     waiting.length = 0;
     light.forEach((map, m) => map.forEach((b, f) => { if (!want.has(`${m}/${f}`) && (b || Math.abs(m - now) > 1)) b?.close(), map.delete(f); }));
     want.forEach(([m, f]) => { if (!light[m].get(f)) light[m].set(f, null), waiting.push([m, f, mode]); });
     pump();
   };
+  /** decoded frames are large: the other light goes once it is no longer shown, all of them while the visitor is further down */
+  const release = (q: number) => lights[q].forEach((map) => { map.forEach((b) => b?.close()); map.clear(); });
   const closest = (q: number, m: number, f: number) => {
     let best: ImageBitmap | null = null, d = 99;
     lights[q][m].forEach((b, i) => { if (b && Math.abs(i - f) < d) (best = b), (d = Math.abs(i - f)); });
@@ -119,6 +121,7 @@ export function startShow(el: HTMLElement): () => void {
     const to = (v: number, g: number, k: number) => (Math.abs(g - v) < 0.002 ? g : v + (g - v) * (1 - Math.exp(-dt * k)));
     open = to(open, wantOpen, 4.2); lamp = to(lamp, ready() ? 1 : 0, 1.7); spread = to(spread, seen && lamp > 0.45 ? 1 : 0, 2.2); turn = to(turn, wantTurn, 12);
     if (closest(mode, mod(Math.round(goal)), set.rest)) moon = to(moon, mode, 3.2);
+    if (moon === mode && lights[1 - mode].some((map) => map.size)) release(1 - mode);
     draw();
     if (first.complete) el.classList.add("is-lit");
     if (spread > 0.98) hint.ready();
@@ -207,11 +210,11 @@ export function startShow(el: HTMLElement): () => void {
   // ---- day and night
   window.addEventListener("mode", () => {
     mode = isNight();
-    if (!near) { moon = mode; return; }
+    if (!near) { moon = mode; fetchSheets(); return; }
     fetchSheets(); plan(); wake();
   }, { signal });
 
-  const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon.disconnect(), begin(); }, { rootMargin: "150% 0px" });
+  const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) begin(), wake(); else if (near) (near = false), cancelAnimationFrame(raf), (raf = 0), (waiting.length = 0), release(0), release(1); }, { rootMargin: "60% 0px" });
   const here = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) (seen = true), wake(); }, { threshold: 0.55 });
   const patience = setTimeout(wake, 720);
   first.decode().then(wake, wake);

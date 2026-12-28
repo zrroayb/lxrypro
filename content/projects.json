@@ -1,39 +1,39 @@
 [
   {
-    "slug": "koy-evi",
+    "slug": "tas-ev",
     "facts": {
       "storeys": 2,
       "height": 6.5,
       "area": 230
     },
     "tr": {
-      "name": "Koy Evi",
-      "kind": "Villa",
-      "text": "Havuz kenarından koya bakan iki katlı bir ev. Beyaz sıva, doğal taş ve akşam ışığı.",
+      "name": "Taş Ev",
+      "kind": "Taş ev yenileme",
+      "text": "Eski bir taş ev, kendi duvarlarının üzerinde yeniden ayağa kalktı. Kalın duvarları yazın serin, kışın sıcak tutar.",
       "body": [
-        "Salon iki yandan açılır. Kapılar çekildiğinde zemin kesintisiz havuz terasına akar, oda denize doğru uzar.",
-        "Yaz akşamları pergolanın altında geçer. Mutfak hemen arkada, sofra begonvilin gölgesindedir.",
-        "Havuz salon boyunca uzanır. Güneş alçalınca evin cephesi suya düşer."
+        "Duvarlar yerinde kaldı, derzleri tek tek elden geçti. Kapı ve panjurlar eski ölçülerinde, masif ahşaptan yeniden yapıldı.",
+        "Havuz ve teras sonradan eklendi. Yeni parçalar eski taşın yanında sessizce durur.",
+        "İçeride taş yerini düz sıvaya bırakır. Eski duvar yalnızca pergolaya açılan camın çevresinde görünür."
       ],
       "captions": [
-        "Salon, havuz terası ve deniz",
-        "Pergolanın altındaki sofra",
-        "Su hizasından salon cephesi"
+        "Giriş kapısı ve taş duvar",
+        "Havuz terası",
+        "Salondan pergolaya bakış"
       ]
     },
     "en": {
-      "name": "Koy House",
-      "kind": "Villa",
-      "text": "A two-storey house looking over the pool to the bay. White plaster, natural stone and evening light.",
+      "name": "Taş House",
+      "kind": "Stone house renovation",
+      "text": "An old stone house stands again on its own walls. Their thickness keeps it cool in summer and warm in winter.",
       "body": [
-        "The living room opens on two sides. With the doors drawn back, the floor flows out to the pool terrace and the room reaches towards the sea.",
-        "Summer evenings are spent under the pergola. The kitchen is just behind, the table in the shade of the bougainvillea.",
-        "The pool runs the length of the living room. When the sun is low, the front of the house lies on the water."
+        "The walls stayed where they were and every joint was reworked. Door and shutters were remade in solid timber, to the old measurements.",
+        "The pool and terrace came later. The new parts stand quietly beside the old stone.",
+        "Inside, the stone gives way to smooth plaster. The old wall shows only around the glass that opens to the pergola."
       ],
       "captions": [
-        "Living room, pool terrace and sea",
-        "The table under the pergola",
-        "The living room from water level"
+        "Front door and stone wall",
+        "Pool terrace",
+        "From the living room to the pergola"
       ]
     }
   },
@@ -76,40 +76,40 @@
     }
   },
   {
-    "slug": "tas-ev",
+    "slug": "koy-evi",
     "facts": {
       "storeys": 2,
       "height": 6.5,
       "area": 230
     },
     "tr": {
-      "name": "Taş Ev",
-      "kind": "Taş ev yenileme",
-      "text": "Eski bir taş ev, kendi duvarlarının üzerinde yeniden ayağa kalktı. Kalın duvarları yazın serin, kışın sıcak tutar.",
+      "name": "Koy Evi",
+      "kind": "Villa",
+      "text": "Havuz kenarından koya bakan iki katlı bir ev. Beyaz sıva, doğal taş ve akşam ışığı.",
       "body": [
-        "Duvarlar yerinde kaldı, derzleri tek tek elden geçti. Kapı ve panjurlar eski ölçülerinde, masif ahşaptan yeniden yapıldı.",
-        "Havuz ve teras sonradan eklendi. Yeni parçalar eski taşın yanında sessizce durur.",
-        "İçeride taş yerini düz sıvaya bırakır. Eski duvar yalnızca pergolaya açılan camın çevresinde görünür."
+        "Salon iki yandan açılır. Kapılar çekildiğinde zemin kesintisiz havuz terasına akar, oda denize doğru uzar.",
+        "Yaz akşamları pergolanın altında geçer. Mutfak hemen arkada, sofra begonvilin gölgesindedir.",
+        "Havuz salon boyunca uzanır. Güneş alçalınca evin cephesi suya düşer."
       ],
       "captions": [
-        "Giriş kapısı ve taş duvar",
-        "Havuz terası",
-        "Salondan pergolaya bakış"
+        "Salon, havuz terası ve deniz",
+        "Pergolanın altındaki sofra",
+        "Su hizasından salon cephesi"
       ]
     },
     "en": {
-      "name": "Taş House",
-      "kind": "Stone house renovation",
-      "text": "An old stone house stands again on its own walls. Their thickness keeps it cool in summer and warm in winter.",
+      "name": "Koy House",
+      "kind": "Villa",
+      "text": "A two-storey house looking over the pool to the bay. White plaster, natural stone and evening light.",
       "body": [
-        "The walls stayed where they were and every joint was reworked. Door and shutters were remade in solid timber, to the old measurements.",
-        "The pool and terrace came later. The new parts stand quietly beside the old stone.",
-        "Inside, the stone gives way to smooth plaster. The old wall shows only around the glass that opens to the pergola."
+        "The living room opens on two sides. With the doors drawn back, the floor flows out to the pool terrace and the room reaches towards the sea.",
+        "Summer evenings are spent under the pergola. The kitchen is just behind, the table in the shade of the bougainvillea.",
+        "The pool runs the length of the living room. When the sun is low, the front of the house lies on the water."
       ],
       "captions": [
-        "Front door and stone wall",
-        "Pool terrace",
-        "From the living room to the pergola"
+        "Living room, pool terrace and sea",
+        "The table under the pergola",
+        "The living room from water level"
       ]
     }
   }

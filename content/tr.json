@@ -13,23 +13,8 @@
   "home": {
     "materialsTitle": "Dokunduğunuz her yer",
     "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
-    "promisesTitle": "Sizinle nasıl çalışırız",
     "endTitle": "Arsanızı anlatın",
     "endText": "Konumunu ve aklınızdaki evi yazmanız yeter. Gerisini birlikte çizeriz.",
-    "promises": [
-      {
-        "title": "Tek muhatap",
-        "text": "İlk çizimden anahtar teslimine kadar aynı şantiye şefiyle konuşursunuz."
-      },
-      {
-        "title": "Açık hesap",
-        "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar. Değişiklikler önce sizin imzanızdan geçer."
-      },
-      {
-        "title": "Önce numune",
-        "text": "Taşı, ahşabı ve doğramayı şantiyede örnek olarak kurarız. Siz beğenince cepheye geçeriz."
-      }
-    ],
     "materials": [
       [
         "Sıva",
@@ -66,38 +51,33 @@
       "of": "ev maketi",
       "drag": "Sürükleyin"
     },
-    "floorsTitle": "Koy Evi'nin içi",
-    "floors": [
-      [
-        "Çatı",
-        "Üstü teras, altı yalıtım. Yazın sıcağı, kışın yağmuru burada durur."
-      ],
-      [
-        "Üst kat",
-        "Yatak odaları denize bakar. Sabah ışığı yandan girer."
-      ],
-      [
-        "Zemin kat",
-        "Salon, mutfak ve havuz aynı seviyede. Camlar açılınca tek mekân olurlar."
-      ]
-    ],
-    "projectsTitle": "Üç evin hikâyesi",
-    "see": "Evi gezin",
-    "facade": {
-      "title": "Cephesini siz seçin",
-      "text": "Aynı ev, dokuz ayrı yüz. Duvarı ve ahşabı değiştirin, ev önünüzde değişsin.",
-      "alt": "Seçtiğiniz duvar ve ahşapla Koy Evi",
-      "wallTitle": "Duvar",
-      "walls": [
-        "Beyaz sıva",
-        "Toprak sıva",
-        "Taş"
-      ],
-      "timberTitle": "Ahşap",
-      "timbers": [
-        "Ceviz",
-        "Meşe",
-        "Bodrum mavisi"
+    "projects": {
+      "title": "Projeler",
+      "all": "Bütün projeler",
+      "storeys": "kat"
+    },
+    "gate": {
+      "title": "Gölgesi olan evler",
+      "text": "Revak, evin önündeki kemerli gölgeliktir. Adımızı oradan aldık.",
+      "endTitle": "Önce gölgeyi çizeriz",
+      "endText": "Öğlen nerede oturulur, akşam nereye bakılır? Evi bu soruların çevresinde kurarız.",
+      "more": "Bizi tanıyın"
+    },
+    "build": {
+      "title": "Arsadan anahtara",
+      "steps": [
+        {
+          "title": "Zemin",
+          "text": "Arsanıza geliriz, evin yönünü güneşe ve denize bakarak kurarız. İlk günden sona aynı şantiye şefiyle konuşursunuz."
+        },
+        {
+          "title": "Katlar",
+          "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar. Değişiklik önce sizin imzanızdan geçer."
+        },
+        {
+          "title": "Çatı ve cephe",
+          "text": "Taşı, ahşabı ve doğramayı şantiyede örnek olarak kurarız. Siz beğenince cepheye geçeriz."
+        }
       ]
     }
   },
@@ -250,5 +230,6 @@
     "in": "Eve girin",
     "shade": "Gölgeye geçin",
     "terrace": "Terasa inin"
-  }
+  },
+  "toFacts": "Bilgilere geç"
 }

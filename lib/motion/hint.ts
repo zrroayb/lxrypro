@@ -27,7 +27,7 @@ export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 
     if (e.isIntersecting === seen) return;
     seen = e.isIntersecting;
     if (seen) begin(); else if (!over) halt(), move(0);
-  }, { threshold: 0.45 });
+  }, { threshold: 0.4 });
   watch.observe(el);
   return {
     ready: () => { if (!on) (on = true), begin(); },

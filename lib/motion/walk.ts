@@ -12,7 +12,7 @@ const END = 0.84;
 export function startWalk(el: HTMLElement, go: (y: number, seconds: number) => void): () => void {
   const { name, frames }: Set = JSON.parse(el.dataset.walk!), canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d", { alpha: false })!;
   const view = canvas.parentElement!, last = el.querySelector<HTMLElement>("[data-walk-end]")!, stop = new AbortController(), { signal } = stop;
-  const narrow = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches, step = narrow ? 2 : 1, count = Math.floor((frames - 1) / step) + 1, around = narrow ? 5 : 9;
+  const narrow = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches, step = narrow ? 2 : 1, count = Math.floor((frames - 1) / step) + 1, around = narrow ? 5 : 7;
   const files: (Blob | undefined)[][] = [[], []], open: Map<number, ImageBitmap | null>[] = [new Map(), new Map()], asked = [false, false];
   const isNight = () => +(document.documentElement.dataset.hour === "night");
   let mode = isNight(), W = 0, H = 0, at = 0, want = 0, raf = 0, time = 0, near = false, alive = true, shown: ImageBitmap | null = null;
@@ -36,7 +36,7 @@ export function startWalk(el: HTMLElement, go: (y: number, seconds: number) => v
   /** decode what lies around, let go of what lies far away */
   const keep = (q: number, f: number) => {
     const set = open[q];
-    for (const [i, b] of set) if (Math.abs(i - f) > around + 2 && i % 8 && b && b !== shown) b.close(), set.delete(i);
+    for (const [i, b] of set) if (Math.abs(i - f) > around + 2 && i % 16 && b && b !== shown) b.close(), set.delete(i);
     for (let d = 0; d <= around; d++) for (const i of [f + d, f - d]) {
       const file = files[q][i];
       if (!file || set.has(i)) continue;
@@ -74,7 +74,7 @@ export function startWalk(el: HTMLElement, go: (y: number, seconds: number) => v
     W = canvas.width = Math.round(view.clientWidth * dpr); H = canvas.height = Math.round(view.clientHeight * dpr);
     pen.imageSmoothingQuality = "high"; shown = null; scroll();
   };
-  const see = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) scroll(); });
+  const see = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) scroll(); else open.forEach((s) => { s.forEach((b) => { if (b !== shown) b?.close(); }); s.clear(); }), shown?.close(), (shown = null); });
   see.observe(el);
   // the page itself comes first: frames are fetched once it has loaded
   const begin = () => void load(mode);

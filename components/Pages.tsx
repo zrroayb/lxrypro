@@ -31,6 +31,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
   const model = collection(locale).find((m) => m.project === slug), { frames, rest } = site.home.show, walk = site.walks[slug];
   const nf = new Intl.NumberFormat(locale), f = p.facts;
   const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
+  const brief = `${p.kind} · ${nf.format(f.area)} m² · ${f.storeys} ${d.home.projects.storeys}`;
   return (
     <main id="icerik">
       {walk ? (
@@ -39,17 +40,17 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
             <Picture className="hero" src={pictureOf(slug)} alt="" hero />
             <canvas aria-hidden="true" />
             <div className="walk-last" data-walk-end aria-hidden="true"><Picture className="hero" src={viewOf(slug, 1)} alt="" /></div>
-            <div className="walk-title"><h1>{p.name}</h1><button type="button" className="walk-go" data-walk-go><i className="slot" data-kind="down" aria-hidden="true" /><span>{d.walkIn[walk.words ?? "in"]}</span></button></div>
+            <div className="walk-title"><h1>{p.name}</h1><p className="cover-facts">{brief}<a href="#ozet">{d.toFacts}</a></p><button type="button" className="walk-go" data-walk-go><i className="slot" data-kind="down" aria-hidden="true" /><span>{d.walkIn[walk.words ?? "in"]}</span></button></div>
             <p className="walk-text">{p.body[0]}</p>
           </div>
         </section>
       ) : (
         <div className="hero-box" data-dark>
           <Picture className="hero" src={pictureOf(slug)} alt="" hero />
-          <h1>{p.name}</h1>
+          <div className="cover-name"><h1>{p.name}</h1><p className="cover-facts">{brief}</p></div>
         </div>
       )}
-      <div className="project">
+      <div className="project" id="ozet">
         <p className="lead">{p.text}</p>
         <div>
         <dl>

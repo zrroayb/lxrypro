@@ -96,7 +96,9 @@ html:not(.js) .hours { display: none; }
 .hero-box::before, .hero-box::after { content: ""; position: absolute; pointer-events: none; }
 .hero-box::before { z-index: 1; inset: 0 0 auto; height: 210px; background: linear-gradient(rgb(22 26 32 / 0.5), rgb(22 26 32 / 0.34) 40%, transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
-.hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
+.cover-facts { margin-top: 14px; }
+.cover-facts a { display: inline-block; margin-left: 18px; padding: 10px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.cover-name { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
 /* one sign for everything that can be touched: a soft light knob (lib/motion/hint.ts). In its slot (.slot) it shows which way to go; with a mouse (.cursor) it goes along. data-kind: drag, in (closer), go (to the page), down (scroll) */
 :root { --knob: #fffdf8; --drop: 0 1px 2px rgb(20 16 12 / 0.18), 0 6px 18px rgb(20 16 12 / 0.22); --soft: cubic-bezier(0.34, 1.7, 0.5, 1); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14.5l-5.5 5.5 5.5 5.5M24 14.5l5.5 5.5-5.5 5.5'/%3E%3C/svg%3E"); }
 [data-kind="in"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13v14M13 20h14'/%3E%3C/svg%3E"); }
@@ -112,7 +114,7 @@ html:not(.js) .hours { display: none; }
 .cursor.is-on::before { opacity: 1; scale: 1; }
 .cursor.is-on.is-down::before { scale: 0.84; }
 html:not(.live) .cursor { display: none; }
-.has-cursor [data-cursor], .has-cursor .tale:hover, .has-cursor .card:hover { cursor: none; }
+.has-cursor [data-cursor], .has-cursor .card:hover, .has-cursor .trio a:hover { cursor: none; }
 
 /* the cover that walks into the house (lib/motion/walk.ts) */
 .walk canvas, .walk-last, .walk-text, html:not(.live) .walk button { display: none; }
@@ -194,7 +196,7 @@ form .button { justify-self: start; }
 .home h1 { font-size: clamp(2.9rem, 5.8vw, 7rem); line-height: 1.02; }
 .home h2 { font-size: clamp(2rem, 3.1vw, 3.8rem); line-height: 1.1; }
 
-.end p, .wall-note, .work dd { text-wrap: balance; }
+.end p, .wall-note { text-wrap: balance; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -217,21 +219,21 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .live .show::before { opacity: var(--lit, 0); background:
   radial-gradient(var(--pool, 46% 15% at 50% 76%), rgb(150 180 240 / 0.26), rgb(96 128 200 / 0.1) 55%, transparent),
   radial-gradient(60% 74% at 30% 0%, rgb(120 152 220 / 0.2), rgb(70 96 160 / 0.08) 52%, transparent),
-  linear-gradient(transparent 58%, rgb(52 70 112 / 0.24) 78%, rgb(26 36 60 / 0.2)); }
+  linear-gradient(transparent 58%, rgb(52 70 112 / 0.24) 78%, transparent); }
 [data-mode="day"].live .show::before { background:
   radial-gradient(var(--pool, 52% 20% at 50% 74%), rgb(255 252 243 / 0.95), rgb(255 248 232 / 0.4) 55%, transparent),
   radial-gradient(70% 80% at 26% 0%, rgb(255 253 246 / 0.9), rgb(255 250 238 / 0.3) 55%, transparent),
-  linear-gradient(transparent 56%, rgb(150 126 96 / 0.16) 100%); }
-[data-hour="evening"] :is(.show, .floors, .facade, .turn) { --glow: rgb(214 128 72 / 0.3), rgb(140 70 42 / 0.16) 60%, transparent; }
+  linear-gradient(transparent 56%, rgb(150 126 96 / 0.13) 84%, transparent); }
+[data-hour="evening"] :is(.show, .build, .turn) { --glow: rgb(214 128 72 / 0.3), rgb(140 70 42 / 0.16) 60%, transparent; }
 [data-hour="evening"].live .show::before { background:
   radial-gradient(var(--pool, 48% 16% at 50% 76%), rgb(248 176 112 / 0.3), rgb(206 116 66 / 0.12) 55%, transparent),
   radial-gradient(64% 70% at 24% 0%, rgb(236 142 84 / 0.26), rgb(168 82 50 / 0.1) 52%, transparent),
-  linear-gradient(transparent 58%, rgb(120 62 40 / 0.26) 78%, rgb(60 32 24 / 0.2)); }
-[data-hour="morning"] :is(.show, .floors, .facade, .turn) { --glow: rgb(252 253 252 / 0.95), rgb(246 247 244 / 0.45) 60%, transparent; }
+  linear-gradient(transparent 58%, rgb(120 62 40 / 0.26) 78%, transparent); }
+[data-hour="morning"] :is(.show, .build, .turn) { --glow: rgb(252 253 252 / 0.95), rgb(246 247 244 / 0.45) 60%, transparent; }
 [data-hour="morning"].live .show::before { background:
   radial-gradient(var(--pool, 52% 20% at 50% 74%), rgb(253 253 250 / 0.95), rgb(246 246 242 / 0.4) 55%, transparent),
   radial-gradient(76% 84% at 10% 0%, rgb(255 236 214 / 0.95), rgb(252 238 224 / 0.35) 52%, transparent),
-  linear-gradient(transparent 56%, rgb(104 120 122 / 0.18) 100%); }
+  linear-gradient(transparent 56%, rgb(104 120 122 / 0.15) 84%, transparent); }
 .live .show::after { opacity: var(--open, 0); background: radial-gradient(70% 70% at 64% 58%, var(--glow)); }
 .show canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: grab; }
 .show canvas:active { cursor: grabbing; }
@@ -240,10 +242,10 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 [data-hour="morning"] { --sun: brightness(1.13) saturate(0.86) hue-rotate(-3deg); --air: brightness(1.07) saturate(0.84); }
 [data-hour="noon"] { --sun: brightness(1.2) saturate(1.04); --air: brightness(1.16) contrast(1.02); }
 [data-hour="evening"] { --air: sepia(0.12) saturate(1.28) contrast(1.03); }
-[data-hour="evening"] :is(.show canvas, .show-first, .floors canvas, .facade-view img, .turn-view > *) { filter: sepia(0.66) saturate(1.75) hue-rotate(-14deg) brightness(1.2); }
-html:not([data-hour="night"]) :is(.hero, .walk canvas, .card-picture img, .tale img, .end img) { filter: var(--air); }
+[data-hour="evening"] :is(.show canvas, .show-first, .build canvas, .turn-view > *) { filter: sepia(0.66) saturate(1.75) hue-rotate(-14deg) brightness(1.2); }
+html:not([data-hour="night"]) :is(.hero, .walk canvas, .card-picture img, .trio img, .end img) { filter: var(--air); }
 [data-mode="day"] .show-first { content: url(/home/ilk-gun.webp); filter: var(--sun); }
-[data-mode="day"] .show canvas, [data-mode="day"] .floors canvas { filter: var(--sun); }
+[data-mode="day"] .show canvas, [data-mode="day"] .build canvas { filter: var(--sun); }
 .live .show-first { position: absolute; z-index: 1; left: 50%; top: 46%; display: block; width: min(64vw, max(68svh, 380px) * 1.42857); height: auto; translate: -50% -50%; }
 .live .show.is-lit .show-first { visibility: hidden; }
 .live .show-list { position: static; display: block; margin: 0; padding: 0; overflow: visible; }
@@ -289,87 +291,77 @@ html:not(.live) .hint { display: none; }
   .live .show::after { background: radial-gradient(110% 50% at 50% 34%, var(--glow)); }
 }
 
-/* the house that opens (lib/motion/floors.ts) */
-.floors { --glow: rgb(74 100 156 / 0.36), rgb(38 54 92 / 0.2) 60%, transparent; background: var(--paper); }
-[data-mode="day"] .floors { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
-.floors-view { padding: 12vh var(--gut); }
-.floors-view > img { display: block; width: min(100%, 60rem); height: auto; margin: 0 auto 32px; }
-.floors dl > div { display: block; padding: 20px 0; border: 0; border-top: 1px solid var(--line); }
-.floors dt { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; color: var(--ink); }
-.floors dd { margin-top: 8px; text-align: left; font-weight: 400; color: var(--muted); }
-html:not(.live) .floors canvas { display: none; }
-.live .floors { height: 380svh; }
-.live .floors-view { position: sticky; top: 0; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: radial-gradient(44% 48% at 66% 51%, var(--glow)); }
-.live .floors-view > img { display: none; }
-.floors canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s linear; }
-.floors.is-ready canvas { opacity: 1; }
-.live .floors-text { position: absolute; left: var(--gut); top: 50%; width: min(26vw, 23rem); translate: 0 -50%; }
-.live .floors dl { margin-top: 6svh; }
-.live .floors dl > div { opacity: 0.4; transition: opacity 0.7s linear; }
-.live .floors dl > .is-on { opacity: 1; }
+/* the three projects, side by side (Home.tsx) */
+.trio { padding: clamp(88px, 15vh, 170px) var(--gut) clamp(88px, 15vh, 170px); }
+.trio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 5vh, 52px); }
+.trio-head .line-button { margin: 0; }
+.trio-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 36px); }
+.trio-list a { display: block; text-decoration: none; }
+.trio figure { margin: 0 0 22px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+.trio img { display: block; transition: scale 1.8s var(--slow); }
+.trio a:hover img { scale: 1.03; }
+.trio h3 { font-size: clamp(1.7rem, 2.3vw, 2.8rem); margin-bottom: 8px; }
+.trio a p { color: var(--muted); }
 
-.tales { padding: clamp(96px, 18vh, 200px) var(--gut) 0; }
-.tales h2 { max-width: 8em; }
-.tale { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 24px clamp(16px, 2vw, 36px); margin-top: clamp(72px, 13vh, 150px); text-decoration: none; }
-.tale figure { grid-column: 1 / 9; margin: 0; overflow: hidden; }
-.tale img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: scale 1.8s var(--slow); }
-.tale:hover img { scale: 1.025; }
-.tale > div { grid-column: 9 / 13; padding-left: clamp(0px, 2vw, 40px); }
-.tale:nth-of-type(even) figure { grid-column: 5 / 13; order: 2; }
-.tale:nth-of-type(even) > div { grid-column: 1 / 5; padding: 0 clamp(0px, 2vw, 40px) 0 0; }
-.tale h3 { font-size: clamp(2.2rem, 3.6vw, 4.2rem); }
-.tale p { margin-top: 14px; }
-.tale u { display: inline-block; margin-top: 22px; padding-bottom: 5px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.8s var(--slow); }
-.tale:hover u { background-size: 38% 1px; }
-.live [data-deep] img { height: 113%; margin-top: -6.5%; transition: none; will-change: transform; }
-.live .tale figure { aspect-ratio: 3 / 2; }
-.live .tale img { aspect-ratio: auto; }
+/* the arches of the logo, walked through (lib/motion/gate.ts) */
+.gate { position: relative; background: var(--paper); }
+[data-mode="day"] .at-evening, [data-mode="day"] .at-night, [data-hour="evening"] .at-day, [data-hour="evening"] .at-night, [data-hour="night"] .at-day, [data-hour="night"] .at-evening { display: none; }
+.gate-sight img { display: block; width: 100%; height: 72svh; object-fit: cover; object-position: 50% 55%; }
+.gate-title, .gate-text { padding: 7vh var(--gut); text-align: center; }
+.gate p { max-width: 30rem; margin: 1.1em auto 0; text-wrap: balance; }
+.gate .pill { margin-top: 26px; }
+html:not(.live) .gate canvas { display: none; }
+.live .gate { z-index: 3; height: 270svh; }
+.live .gate-view { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: hidden; }
+.live .gate-view > canvas, .live .gate-sight, .live .gate-sight img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live .gate-sight { inset: -6% -5% 0; width: 110%; height: 106%; transform-origin: 50% 0; opacity: 0; }
+.live .gate-view > canvas { opacity: 0; transition: opacity 0.7s linear; pointer-events: none; }
+.live .is-ready .gate-sight, .live .is-ready .gate-view > canvas { opacity: 1; }
+/* the wall comes out of the page, and the view darkens under its text */
+.live .gate-view::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 34%; background: linear-gradient(var(--paper), transparent); transition: opacity 0.5s linear; pointer-events: none; }
+.live .gate-view::after { content: ""; position: absolute; inset: 24% 0 0; background: linear-gradient(transparent, rgb(12 13 17 / 0.62) 58%, rgb(12 13 17 / 0.86)); opacity: 0; transition: opacity 0.6s linear; pointer-events: none; }
+.live .is-on-way .gate-view::before { opacity: 0; }
+.live .is-through .gate-view::after { opacity: 1; }
+.live .gate-title, .live .gate-text { position: absolute; z-index: 2; left: 0; right: 0; transition: opacity 0.45s linear, visibility 0s; }
+.live .gate-title { top: 9svh; padding-block: 0; }
+.live .gate-text { bottom: 9svh; padding-block: 0; color: var(--onPicture); }
+.live .gate-title h2 { font-size: clamp(2.4rem, 4.6vw, 5.4rem); }
+.live .is-on-way .gate-title, .live .gate:not(.is-through) .gate-text { opacity: 0; visibility: hidden; transition: opacity 0.3s linear, visibility 0s 0.3s; }
+[data-hour="morning"] .gate-view > canvas { filter: saturate(0.72) brightness(1.05); }
 
-@media (max-width: 767px) and (min-height: 541px), (max-width: 1023px) and (orientation: portrait) {
-  .tale, .tale:nth-of-type(even) { display: block; }
-  .tale > div, .tale:nth-of-type(even) > div { padding: 22px 0 0; }
-  .tale img, .live .tale figure { aspect-ratio: 4 / 5; }
-  .live .tale img { aspect-ratio: auto; }
-  .live .floors { height: 330svh; }
-  .live .floors-view { background: radial-gradient(110% 44% at 50% 44%, var(--glow)); }
-  .live .floors-text { inset: 0 var(--gut) 7svh; top: auto; width: auto; translate: none; }
-  .live .floors-text h2 { position: absolute; top: calc(-100svh + 7svh + 100% + 92px); left: 0; }
-  .live .floors dl { display: grid; margin: 0; }
-  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; min-height: 7.5rem; opacity: 0; transition: opacity 0.2s linear; }
-  .live .floors dl > .is-now { opacity: 1; transition: opacity 0.4s 0.2s linear; }
-}
+/* a house goes up beside the way we work (lib/motion/build.ts) */
+.build { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; gap: clamp(24px, 4vw, 72px); padding: clamp(88px, 15vh, 170px) var(--gut) 0; }
+.build { --glow: rgb(74 100 156 / 0.36), rgb(38 54 92 / 0.2) 60%, transparent; }
+[data-mode="day"] .build { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
+.build ol { margin-top: clamp(20px, 4vh, 44px); }
+.build button { position: relative; display: block; width: 100%; padding: 20px 0 20px 40px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.build b { display: block; margin-bottom: 6px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+.build button span { display: block; color: var(--muted); }
+/* the slot of the steps: a line with the knob at the present one */
+.build li { position: relative; }
+.build button::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 6px; background: color-mix(in srgb, var(--ink) 13%, transparent); }
+.build li:first-child button::before { border-radius: 3px 3px 0 0; } .build li:last-child button::before { border-radius: 0 0 3px 3px; }
+.build button::after { content: ""; position: absolute; left: 0; top: 24px; width: 24px; height: 24px; border-radius: 50%; background: var(--knob); box-shadow: var(--drop); scale: 0.34; transition: scale 0.45s var(--soft); }
+.build button:hover::after { scale: 0.6; }
+.build button[aria-pressed="true"]::after { scale: 1; }
+.build-view { position: relative; aspect-ratio: 1.3; max-height: 84svh; background: radial-gradient(50% 50% at 50% 50%, var(--glow)); }
+.build-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.build-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s linear; }
+.build.is-ready canvas { opacity: 1; }
+.live .build-view img { display: none; }
+html:not(.live) .build canvas, html:not(.live) .build button::after { display: none; }
 
-/* the visitor dresses the house (lib/motion/facade.ts) */
-.facade { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; position: relative; overflow: hidden; padding: clamp(120px, 24vh, 260px) var(--gut) 0; text-align: center; }
-[data-mode="day"] .facade { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
-.facade-text { position: relative; z-index: 1; }
-.facade-text p { max-width: 27rem; margin: 1.2em auto 0; color: var(--muted); text-wrap: balance; }
-.facade-view { position: relative; aspect-ratio: 1219 / 510; width: min(100%, 122svh); margin: 6svh auto 8svh; }
-.facade-view::before { content: ""; position: absolute; inset: -34% -14%; background: radial-gradient(50% 50% at 50% 50%, var(--glow)); }
-.facade-view::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -17%; height: 48%; background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.5), transparent); }
-[data-mode="day"] .facade-view::after { background: radial-gradient(50% 50% at 50% 50%, rgb(112 90 62 / 0.55), transparent); }
-.facade-view img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
-[data-mode="day"] .facade-view img { filter: var(--sun); }
-.facade-view .facade-new { opacity: 0; transition: opacity 0.9s linear; }
-.facade-view .facade-new.is-in { opacity: 1; }
-.facade-pick { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(48px, 8vw, 130px); }
-.facade fieldset { display: flex; gap: clamp(18px, 2vw, 30px); min-width: 0; margin: 0; padding: 0; border: 0; }
-.facade legend { width: 100%; margin-bottom: 14px; color: var(--muted); text-align: center; }
-.facade label { position: relative; display: grid; justify-items: center; gap: 10px; min-width: 84px; color: var(--ink); cursor: pointer; }
-.facade input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
-.facade label i { --edge: color-mix(in srgb, var(--ink) 22%, transparent); width: 60px; height: 60px; border-radius: 50%; background-size: cover; box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px transparent; transition: box-shadow 0.4s linear; }
-.facade label:hover i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--line); }
-.facade input:checked + i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
-.facade input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 8px; }
-.facade label i { position: relative; pointer-events: none; }
-.facade-pick.is-hinting label i { animation: here 0.7s calc(0.4s + var(--n, 0) * 0.11s) 2; }
-.facade label:active i { scale: 0.92; }
-@keyframes here { 0%, 100% { transform: none; } 30% { transform: translateY(-9px) scale(1.08); } 62% { transform: translateY(0) scale(1.05, 0.93); } 80% { transform: scale(0.98, 1.03); } }
-.facade label span { font-size: 0.9375rem; }
-html:not(.js) .facade { display: none; }
-html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 @media (max-width: 767px) {
-  .facade-view { width: 104vw; margin-left: calc(50% - 52vw); }
+  .trio-list { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .trio figure { aspect-ratio: 4 / 3; margin-bottom: 16px; }
+  .live .gate { height: 240svh; }
+}
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .build { grid-template-columns: minmax(0, 1fr); }
+  .build-text { display: contents; }
+  .build h2 { text-align: center; }
+  .build ol { order: 1; margin: 0; }
+  .build-view { width: calc(100% + 2 * var(--gut)); margin-left: calc(-1 * var(--gut)); aspect-ratio: 1.12; }
 }
 
 /* one view by day and by night (lib/motion/daynight.ts); 28px = half the slider's thumb */
@@ -404,35 +396,40 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 @media (max-width: 767px) { .turn-view { width: 112vw; margin-left: calc(50% - 56vw); } }
 
 /* the living-room wall goes on, with real photographs on it (lib/motion/wall.ts); 1 m of wall = 1 / 2.9 of the height */
-.wall { margin-top: clamp(110px, 22vh, 240px); background: #17191e; }
-[data-mode="day"] .wall { background: #c9beae; }
-[data-hour="morning"] .wall { background: #c3c1ba; }
 [data-hour="morning"] .wall-strip img { filter: saturate(0.72) brightness(1.04) hue-rotate(6deg); }
 [data-hour="noon"] .wall-strip img { filter: brightness(1.06); }
 [data-hour="evening"] .wall-strip img { filter: sepia(0.4) saturate(1.5) hue-rotate(-12deg) brightness(1.12); }
-[data-hour="evening"] .wall { background: #241814; }
-.live .wall { position: relative; z-index: 3; height: calc(462.07svh - 100vw + 100svh); }
-.wall-view { overflow: auto hidden; }
-.live .wall-view { position: sticky; top: 0; overflow: hidden; }
-.wall-strip { position: relative; height: 100svh; color: var(--ink); will-change: transform; }
+.wall { position: relative; padding-top: clamp(100px, 17vh, 190px); }
+.wall-view { overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; user-select: none; -webkit-user-select: none; }
+.wall-view::-webkit-scrollbar { display: none; }
+.wall .hint { top: auto; bottom: 4.5svh; }
+/* the wall begins just before its first picture */
+.wall-strip { --tall: 82svh; position: relative; height: var(--tall); margin-left: calc(var(--tall) * -0.8); color: var(--ink); }
 .wall-strip img { display: block; }
-.wall-title { position: absolute; left: var(--gut); top: 31svh; width: 40svh; }
-.wall-title h2 { font-size: 5.8svh; line-height: 1.08; }
-.wall-title p { max-width: 19rem; margin-top: 1.6em; }
-.wall-note { position: absolute; width: 38svh; margin-top: 4.4svh; line-height: 1.45; }
+.wall-title { padding: 0 var(--gut) clamp(36px, 6vh, 64px); text-align: center; }
+.wall-title p { max-width: 27rem; margin: 1.2em auto 0; color: var(--muted); text-wrap: balance; }
+.wall-note { position: absolute; width: 38svh; margin-top: 2.6svh; line-height: 1.45; }
 .wall-note b { display: block; margin-bottom: 0.1em; font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.01em; }
 
-.work { padding: clamp(120px, 26vh, 300px) var(--gut); }
-.work h2 { text-align: center; }
-.work dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(40px, 6vw, 110px); max-width: 1280px; margin: clamp(64px, 13vh, 150px) auto 0; }
-.work dl > div { display: block; padding: 28px 0 0; border: 0; border-top: 1px solid var(--line); }
-.work dt { font-family: var(--display); font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
-.work dd { margin-top: 14px; font-weight: 400; text-align: left; color: var(--muted); }
+/* a soft button, the same in every place that leads to us */
+.pill, .write { display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 26px; background: var(--knob); color: #1c1a17; text-decoration: none; box-shadow: var(--drop); transition: scale 0.45s var(--soft); }
+.pill:hover, .head .write:hover { scale: 1.05; }
+.pill:active { scale: 0.96; }
+.head .write { min-height: 42px; padding: 0 20px; background: var(--accent); color: var(--onAccent); box-shadow: none; text-decoration: none; transition: scale 0.45s var(--soft); }
+.end .pill { margin-top: 30px; }
+.end-lines { margin-top: 26px; }
+.end-lines span { font-size: 0.9375rem; opacity: 0.8; }
+/* on phones the way to us stays at hand (reach in lib/motion/engine.ts) */
+.reach { display: none; }
+@media (max-width: 767px) {
+  .reach { position: fixed; z-index: 15; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 25px; background: var(--accent); color: var(--onAccent); text-decoration: none; box-shadow: var(--drop); opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity 0.3s linear, translate 0.45s var(--soft), visibility 0s 0.3s; }
+  .reach.is-on { opacity: 1; visibility: visible; translate: none; transition: opacity 0.3s linear, translate 0.45s var(--soft), visibility 0s; }
+}
 
 .end { color: var(--onPicture); position: relative; display: grid; align-items: end; text-align: center; min-height: 100svh; background: var(--paper); }
 .end img { position: absolute; inset: 0; }
-.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 13 17 / 0.1), rgb(12 13 17 / 0.74)); }
-[data-mode="day"] .end::after { background: linear-gradient(transparent 20%, rgb(24 18 14 / 0.66)); }
+.end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 13 17 / 0.1), rgb(12 13 17 / 0.5) 58%, rgb(12 13 17 / 0.84)); }
+[data-mode="day"] .end::after { background: linear-gradient(transparent 20%, rgb(24 18 14 / 0.5) 58%, rgb(24 18 14 / 0.82)); }
 .end > div { position: relative; z-index: 1; padding: 120px var(--gut) 9svh; }
 .end h2 { font-size: clamp(2.9rem, 5.6vw, 6.8rem); line-height: 1; }
 .end p { margin-top: 1.4em; }
@@ -463,9 +460,8 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 
 
 @media (max-width: 767px) {
-  .logos, .rule, .shots, .work dl { grid-template-columns: minmax(0, 1fr); }
+  .logos, .rule, .shots { grid-template-columns: minmax(0, 1fr); }
   .end h2 { font-size: 12.5vw; }
-  .work { padding-block: 120px; }
   .guide { font-size: 1.125rem; }
   .logos div { padding-block: 64px; }
   .tones div { height: 250px; padding: 14px 12px; font-size: 0.9375rem; }
@@ -475,7 +471,11 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
 /* a phone on its side: little height, so the pinned scenes say less at a time */
 @media (max-height: 540px) and (orientation: landscape) {
   .dn-view { height: 86svh; }
-  .live .show, .live .floors-view { min-height: 0; }
+  .live .show, .live .gate-view { min-height: 0; }
+  .live .gate-title { top: 34px; }
+  .live .gate-title h2 { font-size: 1.5rem; }
+  .gate .gate-title p { display: none; }
+  .trio figure { aspect-ratio: 4 / 3; }
   .live .show-cap { bottom: 2svh; gap: 0; }
   .show-cap p { display: none; }
   .show .show-cap h2, .show .show-more h2 { font-size: 1.6rem; }
@@ -486,12 +486,11 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
   .show-more p { margin-top: 0.6em; font-size: 0.9375rem; line-height: 1.45; }
   .show-more dl { margin: 0.8em 0 0.4em; }
   .show-more dl div { padding: 6px 0; }
-  .live .floors dl { display: grid; margin-top: 5svh; }
-  .live .floors dl > div, .live .floors dl > .is-on { grid-area: 1 / 1; opacity: 0; transition: opacity 0.2s linear; }
-  .live .floors dl > .is-now { opacity: 1; transition: opacity 0.4s 0.2s linear; }
-  .wall-title p, .wall-note { font-size: 0.8125rem; line-height: 1.35; }
-  .wall-title p { margin-top: 0.8em; }
+  .wall-note { font-size: 0.8125rem; line-height: 1.35; }
+  .wall-strip { --tall: 100svh; }
   .wall-note { width: 52svh; margin-top: 2.5svh; }
   .wall-note b { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } @view-transition { navigation: none; } }
+/* small white words on the evening and night red need a deeper red */
+[data-mode="night"] :is(.head .write, .reach) { background: color-mix(in srgb, var(--accent) 84%, #000); }

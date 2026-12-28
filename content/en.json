@@ -13,23 +13,8 @@
   "home": {
     "materialsTitle": "Everything you touch",
     "materialsText": "We choose the materials together, on your land and in daylight.",
-    "promisesTitle": "How we work with you",
     "endTitle": "Tell us about your land",
     "endText": "Where it is and the house you have in mind: that is enough to start. We draw the rest together.",
-    "promises": [
-      {
-        "title": "One person to call",
-        "text": "From the first drawing to the key, you speak to the same site manager."
-      },
-      {
-        "title": "Open accounts",
-        "text": "Every quantity and unit price is in the contract. Changes need your signature first."
-      },
-      {
-        "title": "Samples first",
-        "text": "We set up the stone, the timber and the windows on site. Once you like them, the façade begins."
-      }
-    ],
     "materials": [
       [
         "Plaster",
@@ -66,38 +51,33 @@
       "of": "house model",
       "drag": "Drag"
     },
-    "floorsTitle": "Inside Koy House",
-    "floors": [
-      [
-        "Roof",
-        "A terrace above, insulation below. Summer heat and winter rain stop here."
-      ],
-      [
-        "Upper floor",
-        "The bedrooms look to the sea. Morning light comes in from the side."
-      ],
-      [
-        "Ground floor",
-        "Living room, kitchen and pool share one level. With the glass open they become one space."
-      ]
-    ],
-    "projectsTitle": "The story of three houses",
-    "see": "See the house",
-    "facade": {
-      "title": "Choose the face of the house",
-      "text": "One house, nine faces. Change the wall and the timber and watch it change.",
-      "alt": "Koy House with the wall and timber you chose",
-      "wallTitle": "Wall",
-      "walls": [
-        "White plaster",
-        "Earth plaster",
-        "Stone"
-      ],
-      "timberTitle": "Timber",
-      "timbers": [
-        "Walnut",
-        "Oak",
-        "Bodrum blue"
+    "projects": {
+      "title": "Projects",
+      "all": "All projects",
+      "storeys": "storeys"
+    },
+    "gate": {
+      "title": "Houses with shade",
+      "text": "A revak is the arcade that shades the front of a house. It gave us our name.",
+      "endTitle": "We draw the shade first",
+      "endText": "Where do you sit at noon, where do you look in the evening? We build the house around these questions.",
+      "more": "Get to know us"
+    },
+    "build": {
+      "title": "From the land to the key",
+      "steps": [
+        {
+          "title": "Ground floor",
+          "text": "We come to your land and set the house by the sun and the sea. You talk to the same site manager from the first day to the last."
+        },
+        {
+          "title": "Upper floor",
+          "text": "The contract lists the quantity and unit price of every item. Nothing changes before you have signed for it."
+        },
+        {
+          "title": "Roof and front",
+          "text": "We set up samples of the stone, the timber and the frames on site. Once you like them, we start on the front."
+        }
       ]
     }
   },
@@ -250,5 +230,6 @@
     "in": "Walk in",
     "shade": "Step into the shade",
     "terrace": "Down to the terrace"
-  }
+  },
+  "toFacts": "Skip to the facts"
 }

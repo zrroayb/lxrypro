@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda yedi ev maketi yan yana durur; ortadaki ışıktadır, kaydırınca sıradaki öne gelir, "Eve yaklaşın" deyince büyür ve elle çevrilir. Altında kat kat açılan bir ev, üç proje, cephesi seçilebilen bir ev ve fotoğraf duvarı gelir.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site bir evi değil markayı anlatır: ilk ekranda yedi ev maketi yan yana durur; ortadaki ışıktadır, kaydırınca sıradaki öne gelir, "Eve yaklaşın" deyince büyür ve elle çevrilir. Altında üç proje, markanın kemerlerinden geçilen revak, adım adım kurulan bir ev, malzeme duvarı ve iletişim gelir. Telefonda "Bize yazın" düğmesi hep elin altındadır.
 
 Site ziyaretçinin saatine göre sabah, öğle, akşam ya da gece görünür; vakitlerin kaçta başladığı ve renkleri `site.config.ts` içinde (`hours`, `colors`). Başlıktaki düğmeyle elle de seçilir ve hatırlanır; altında nokta olan (o anki vakit) seçilirse site yine saate uyar. Çizimler iki ışıktadır: gün batımı ve ay ışığı. Akşam ikisini birlikte kullanır; sabah ve öğle, gündüz çizimlerinin renk ayarıdır (`app/globals.css`, `--sun`, `--air`).
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
@@ -13,11 +13,13 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
 | Açılış, maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
-| Kat kat açılan ev | `lib/motion/floors.ts`, `components/Floors.tsx` |
-| Cephe seçimi | `lib/motion/facade.ts`, `components/Facade.tsx` |
+| Kemerlerden geçiş (revak) | `lib/motion/gate.ts`, `components/Gate.tsx` |
+| Adım adım kurulan ev, çalışma biçimi | `lib/motion/build.ts`, `components/Build.tsx` |
+| Malzeme duvarı | `lib/motion/wall.ts` |
+| Karelerin bellekte tutulması | `lib/motion/frames.ts` |
 | Proje kapağından eve yürüyüş | `lib/motion/walk.ts`; hangi projede olduğu `site.config.ts` (`walks`), düğmenin adı `content` (`walkIn`) |
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
-| Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx`; ana sayfadaki görsel `site.config.ts` (`home.dayNight`) |
+| Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx` |
 | Günün vakitleri, renkleri, düğmesi | `site.config.ts` (`hours`, `colors`), `lib/hours.ts`, `components/Hours.tsx`, `lib/motion/engine.ts` (`hourSwitch`) |
 | Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |
@@ -35,7 +37,8 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
 - **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
-- **Kat kat açılan ev ve cephe seçenekleri:** aynı `maket.py`, `KAT=` ve `CEPHE=1` ayarlarıyla çizer; `katlar.py` ve `cephe.py` siteye hazırlar.
+- **Kat kat kurulan ev:** aynı `maket.py`, `KAT=` ayarıyla çizer; `katlar.py` siteye hazırlar.
+- **Revak:** `scripts/marka/revak.py` kemerli duvarı saydam karelerle çizer, `revakpak.py` `public/koleksiyon/kemer…` klasörlerine koyar; arkadaki manzara `site.config.ts` içinde `home.gate.view`.
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
 - **Tam ekran görseller:** `scripts/marka/film-gun.py` evi günün saatine göre aydınlatıp çizer, `yuru.py` kamera yolunu verir.
