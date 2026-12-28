@@ -79,7 +79,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
   return (
     <main id="icerik">
       <div className="intro"><h1>{a.title}</h1><p>{a.lead}</p></div>
-      <div className="wide"><Shot src="/photos/teras.webp" alt={a.alt} eager /></div>
+      <div className="wide"><Shot src="/photos/teras.webp" alt={a.alt} eager modes night={{ src: viewOf("koy-evi", 3).replace(".webp", "-gece.webp"), alt: a.altNight }} /></div>
       <div className="prose">{a.text.map((x) => <p key={x}>{x}</p>)}</div>
       <section className="steps">
         <h2>{a.stepsTitle}</h2>

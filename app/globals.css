@@ -78,7 +78,7 @@ html:not(.js) .sun { display: none; }
 .hero { display: block; width: 100%; height: var(--hero); object-fit: cover; object-position: 50% 55%; }
 .hero-box { position: relative; color: var(--onPicture); }
 .hero-box::before, /* photographs taken by day step back a little at night */
-[data-mode="night"] .wide img, [data-mode="night"] .guide img { filter: brightness(0.8) saturate(0.92); }
+[data-mode="night"] .guide img { filter: brightness(0.8) saturate(0.92); }
 .hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(12 13 17 / 0.5), transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
 .hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
