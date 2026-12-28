@@ -32,8 +32,7 @@ Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşması
 
 Önem sırasıyla.
 
-1. **Yamaç Evleri'ne yürüyüş:** Koy Evi ve Taş Ev'inki sitede, bununki çiziliyor.
-2. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
+1. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
 
 ## Gerçek firma gelince
 
