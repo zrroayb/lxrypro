@@ -13,6 +13,7 @@
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-mode-switch  day or night: colours, models and pictures of the whole site
+ *  data-cursor   with a mouse a ring goes along with the pointer here and says what a press does (hint.ts)
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view
@@ -30,6 +31,7 @@ import { startFacade } from "./facade";
 import { startTurn } from "./turn";
 import { startDayNight } from "./daynight";
 import { startWalk } from "./walk";
+import { startCursor } from "./hint";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -90,6 +92,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (floors && document.documentElement.classList.contains("live")) cleanups.push(startFloors(floors));
   const walk = $("[data-walk]");
   if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
+  if (document.documentElement.classList.contains("live")) cleanups.push(startCursor());
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

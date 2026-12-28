@@ -82,11 +82,27 @@ html:not(.js) .sun { display: none; }
 .hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(12 13 17 / 0.5), transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
 .hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
+/* one sign for everything that can be touched: a thin ring (lib/motion/hint.ts). data-kind: drag, in (closer), go (to the page), down (scroll) */
+.ring { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M21 20l-7 7 7 7M33 20l7 7-7 7'/%3E%3C/svg%3E"); position: relative; flex: none; display: block; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; background: color-mix(in srgb, var(--paper) 46%, transparent); }
+.ring::before { content: ""; position: absolute; inset: -1px; background: currentColor; mask: var(--glyph) center / 100% no-repeat; -webkit-mask: var(--glyph) center / 100% no-repeat; }
+.ring[data-kind="in"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M27 18v18M18 27h18'/%3E%3C/svg%3E"); }
+.ring[data-kind="go"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M17 27h20M30 20l7 7-7 7'/%3E%3C/svg%3E"); }
+.ring[data-kind="down"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M27 17v20M20 30l7 7 7-7'/%3E%3C/svg%3E"); }
+[data-dark]:not([data-dark="plain"]) .ring { background: rgb(12 16 26 / 0.34); }
+.cursor { position: fixed; z-index: 40; left: -33px; top: -33px; width: 66px; height: 66px; color: #fff; background: rgb(12 16 26 / 0.44); pointer-events: none; opacity: 0; transition: opacity 0.3s linear, scale 0.45s var(--slow); }
+.cursor.is-on { opacity: 1; }
+.cursor.is-down { scale: 0.82; }
+html:not(.live) .cursor { display: none; }
+.has-cursor [data-cursor], .has-cursor .tale:hover, .has-cursor .card:hover { cursor: none; }
+
 /* the cover that walks into the house (lib/motion/walk.ts) */
 .walk canvas, .walk-last, .walk-text, html:not(.live) .walk button { display: none; }
 .walk h1 { position: static; }
 .walk-title { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 6svh; text-align: center; transition: opacity 0.5s linear; }
-.walk .line-button { margin-top: 14px; padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.walk-go { display: inline-grid; justify-items: center; gap: 10px; margin-top: 20px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.walk-go .ring { transition: background-color 0.3s linear; animation: nod 2.4s 1.6s 3 cubic-bezier(0.45, 0, 0.55, 1); }
+.walk .walk-go:hover .ring { background: rgb(12 16 26 / 0.66); }
+@keyframes nod { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(9px); } }
 .live .walk { --hero: 100svh; height: 560svh; }
 .live .walk .hero-box { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .live .walk canvas, .live .walk-last { pointer-events: none; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
@@ -207,10 +223,18 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show-cap button span, .show-back span { padding-bottom: 5px; border-bottom: 1px solid currentColor; }
 .show-nav { position: absolute; z-index: 3; left: 50%; bottom: 9svh; display: flex; justify-content: space-between; width: min(84vw, 44rem); translate: -50% 0; pointer-events: none; }
 .show-nav button { display: grid; place-items: center; width: 56px; height: 56px; pointer-events: auto; }
-.show-nav svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1; }
+.show-nav button::before { content: ""; position: absolute; width: 54px; height: 54px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 50%; transition: border-color 0.3s linear; }
+.show-nav button:hover::before { border-color: currentColor; }
+.show-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1; }
 .show .show-back { position: absolute; z-index: 4; right: var(--gut); top: 11svh; }
 .show .show-back, .show-turn { opacity: 0; visibility: hidden; transition: opacity 0.5s linear, visibility 0s 0.5s; }
-.show-turn { position: absolute; z-index: 2; left: 64%; bottom: 7svh; translate: -50% 0; color: var(--muted); pointer-events: none; }
+.show-turn { position: absolute; z-index: 2; left: 64%; bottom: 5svh; display: flex; align-items: center; gap: 14px; translate: -50% 0; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.show-turn .ring, .turn-hint .ring { color: var(--ink); }
+/* the ring under the first model, until the visitor has touched it */
+.hint { position: absolute; z-index: 2; left: 50%; top: calc(46% + min(64vw, 97svh) * 0.215); display: grid; justify-items: center; gap: 8px; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 0.5s linear; }
+.hint span { font-size: 0.9375rem; color: var(--muted); }
+.is-hinting > .hint { opacity: 1; transition: opacity 0.9s linear; }
+html:not(.live) .hint { display: none; }
 .show.is-open .show-back, .show.is-open .show-turn { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.2s, visibility 0s; }
 .show-nav { transition: opacity 0.4s linear, visibility 0s; }
 .show.is-open .show-nav { opacity: 0; visibility: hidden; }
@@ -221,7 +245,9 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
   .show-nav { bottom: 12svh; width: 92vw; }
   .live .show-more { top: auto; bottom: 6svh; width: calc(100vw - 2 * var(--gut)); translate: none; }
   .show-more dl { margin: 1.4em 0; max-width: none; }
-  .show-turn { left: var(--gut); bottom: auto; top: calc(11svh + 10px); translate: none; }
+  .show-turn { left: var(--gut); bottom: auto; top: 11svh; translate: none; }
+  .show-turn span { display: none; }
+  .hint { top: calc(43% + min(108vw, 97svh) * 0.24); }
   .live .show::after { background: radial-gradient(110% 50% at 50% 34%, var(--glow)); }
 }
 
@@ -297,6 +323,10 @@ html:not(.live) .floors canvas { display: none; }
 .facade label:hover i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--line); }
 .facade input:checked + i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
 .facade input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 8px; }
+.facade label i { position: relative; }
+.facade label i::after { content: ""; position: absolute; inset: -5px; border: 1px solid var(--ink); border-radius: 50%; opacity: 0; }
+.facade-pick.is-hinting label i::after { animation: here 1.7s calc(0.5s + var(--n, 0) * 0.16s) 2 ease-out; }
+@keyframes here { 0% { opacity: 0; scale: 1; } 25% { opacity: 0.8; } 100% { opacity: 0; scale: 1.42; } }
 .facade label span { font-size: 0.9375rem; }
 html:not(.js) .facade { display: none; }
 html:not(.live) .floors-text h2 { margin-bottom: 1em; }
@@ -324,7 +354,7 @@ html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 /* the model on a project page (lib/motion/turn.ts) */
 .turn { --glow: rgb(74 100 156 / 0.34), rgb(38 54 92 / 0.18) 60%, transparent; margin-top: clamp(90px, 18vh, 200px); padding: 0 var(--gut); text-align: center; overflow: hidden; }
 [data-mode="day"] .turn { --glow: rgb(255 252 244 / 0.95), rgb(255 249 236 / 0.45) 60%, transparent; }
-.turn > p { margin: 0 0 clamp(70px, 13vh, 150px); }
+.turn-hint { display: grid; justify-items: center; gap: 12px; margin: -3svh 0 clamp(70px, 13vh, 150px); color: var(--muted); }
 .turn-view { position: relative; width: min(100%, 108svh); margin: 0 auto; aspect-ratio: 10 / 7; background: radial-gradient(50% 50% at 50% 54%, var(--glow)); }
 .turn-view img, .turn-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .turn-view canvas { cursor: grab; touch-action: pan-y; }
@@ -406,7 +436,7 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
   .show-cap p { display: none; }
   .show .show-cap h2, .show .show-more h2 { font-size: 1.6rem; }
   .show .show-back { top: calc(var(--head) - 8px); }
-  .show-turn { display: none; }
+  .show-turn, .hint { display: none; }
   .live .show-more { width: min(27vw, 24rem); }
   .live .show-more { top: calc(50% + var(--head) / 2 - 6px); }
   .show-more p { margin-top: 0.6em; font-size: 0.9375rem; line-height: 1.45; }
@@ -420,4 +450,4 @@ html:not(.live) .turn canvas, html:not(.live) .turn > p { display: none; }
   .wall-note { width: 52svh; margin-top: 2.5svh; }
   .wall-note b { font-size: 1.1rem; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } @view-transition { navigation: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } @view-transition { navigation: none; } }

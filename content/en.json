@@ -63,7 +63,8 @@
       "turn": "Drag the model to turn it",
       "storeys": "Storeys",
       "area": "Total floor area",
-      "of": "house model"
+      "of": "house model",
+      "drag": "Drag"
     },
     "floorsTitle": "Inside Koy House",
     "floors": [
@@ -241,5 +242,9 @@
     "night": "Night",
     "label": "Move the line between day and night"
   },
-  "walkIn": "Walk in"
+  "walkIn": {
+    "in": "Walk in",
+    "shade": "Step into the shade",
+    "terrace": "Down to the terrace"
+  }
 }

@@ -9,7 +9,7 @@ import Shot from "./Shot";
 function Card({ p, locale, eager }: { p: Project; locale: Locale; eager?: boolean }) {
   return (
     <a className="card" href={href(locale, { page: "projects", slug: p.slug })} data-grow={growOf(p.slug)}>
-      <span className="card-picture"><Picture src={pictureOf(p.slug)} alt="" eager={eager} /></span>
+      <span className="card-picture" data-cursor="go"><Picture src={pictureOf(p.slug)} alt="" eager={eager} /></span>
       <span className="card-name">{p.name}</span>
       <span className="muted">{p.kind}</span>
     </a>
@@ -39,7 +39,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
             <Picture className="hero" src={pictureOf(slug)} alt="" hero />
             <canvas aria-hidden="true" />
             <div className="walk-last" data-walk-end aria-hidden="true"><Picture className="hero" src={viewOf(slug, 1)} alt="" /></div>
-            <div className="walk-title"><h1>{p.name}</h1><button type="button" className="line-button" data-walk-go>{d.walkIn}</button></div>
+            <div className="walk-title"><h1>{p.name}</h1><button type="button" className="walk-go" data-walk-go><i className="ring" data-kind="down" aria-hidden="true" /><span>{d.walkIn[walk.words ?? "in"]}</span></button></div>
             <p className="walk-text">{p.body[0]}</p>
           </div>
         </section>
@@ -73,9 +73,9 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
           <h2>{d.projectModel.title}</h2>
           <div className="turn-view">
             {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${model.slug}${x}.webp`} alt={`${p.name}, ${d.home.show.of}`} width={1000} height={700} loading="lazy" decoding="async" />)}
-            <canvas tabIndex={0} role="img" aria-label={`${p.name}, ${d.home.show.of}`} />
+            <canvas data-cursor="drag" tabIndex={0} role="img" aria-label={`${p.name}, ${d.home.show.of}`} />
           </div>
-          <p className="muted small">{d.home.show.turn}</p>
+          <p className="turn-hint"><i className="ring" data-kind="drag" aria-hidden="true" /><span>{d.home.show.turn}</span></p>
         </section>
       )}
       <section className="next">

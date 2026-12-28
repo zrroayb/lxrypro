@@ -18,7 +18,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <h2>{h.projectsTitle}</h2>
         {projects(locale).map((p) => (
           <a key={p.slug} className="tale" data-grow={growOf(p.slug)} href={href(locale, { page: "projects", slug: p.slug })}>
-            <figure data-deep><Shot src={`/projects/${p.slug}.webp`} alt="" modes /></figure>
+            <figure data-deep data-cursor="go"><Shot src={`/projects/${p.slug}.webp`} alt="" modes /></figure>
             <div><h3>{p.name}</h3><p>{p.text}</p><u>{h.see}</u></div>
           </a>
         ))}

@@ -4,6 +4,8 @@
  * in the moonlight, and a small sheet of the whole turn for the waiting ones, <slug>-gun.webp and <slug>-gece.webp. The page is in
  * one of the two modes; when the visitor changes it, the light on the models goes over with it. Moving the row turns the models a little, coming closer lets the visitor turn one.
  */
+import { startHint } from "./hint";
+
 type Set = { frames: number; rest: number; step: number; sheet: [number, number]; slugs: string[] };
 const RATIO = 1000 / 700;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -119,18 +121,21 @@ export function startShow(el: HTMLElement): () => void {
     if (closest(mode, mod(Math.round(goal)), set.rest)) moon = to(moon, mode, 3.2);
     draw();
     if (first.complete) el.classList.add("is-lit");
+    if (spread > 0.98) hint.ready();
     if (pos !== goal || speed || open !== wantOpen || (ready() && lamp !== 1) || (seen && lamp > 0.45 && spread !== 1) || turn !== wantTurn || (moon !== mode && closest(mode, mod(Math.round(goal)), set.rest))) wake();
   };
   const wake = () => { if (alive && near) raf ||= requestAnimationFrame(tick); };
 
   // ---- moving
+  const hint = startHint(el, (v) => { if (drag || (wantOpen && v)) return; wantTurn = v * 6; wake(); });
   const name = () => {
     const now = mod(Math.round(goal));
     if (now !== active) (active = now), items.forEach((li, i) => { li.classList.toggle("is-now", i === now); li.inert = i !== now; });
     plan(); wake();
   };
-  const go = (k: number) => { goal = Math.round(goal) + k; name(); };
+  const go = (k: number) => { hint.done(); goal = Math.round(goal) + k; name(); };
   const come = (yes: boolean) => {
+    hint.done();
     wantOpen = yes ? 1 : 0; wantTurn = 0; el.classList.toggle("is-open", yes); plan(); wake();
     if (el.contains(document.activeElement)) (yes ? el.querySelector<HTMLElement>("[data-back]") : items[active].querySelector<HTMLElement>("[data-open]"))?.focus({ preventScroll: true });
   };
@@ -142,9 +147,14 @@ export function startShow(el: HTMLElement): () => void {
     canvas.setPointerCapture(e.pointerId);
   }, { signal });
   canvas.addEventListener("pointermove", (e) => {
-    if (!drag) return;
+    if (!drag) { // over the house a press comes closer, beside it the row moves
+      canvas.dataset.cursor = !wantOpen && Math.abs(e.clientX - el.getBoundingClientRect().left - W / 2) < place(0).w * 0.42 ? "in" : "drag";
+      return;
+    }
+    canvas.dataset.cursor = "drag";
     const dx = e.clientX - drag.x;
     if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) hint.done();
     drag.moved = true;
     if (drag.turning) wantTurn = clamp(drag.from + dx / (W * 0.011), -set.rest, set.frames - 1 - set.rest);
     else {
@@ -208,5 +218,5 @@ export function startShow(el: HTMLElement): () => void {
   soon.observe(el); here.observe(el);
   window.addEventListener("resize", size, { signal });
   size(); name();
-  return () => { alive = false; clearTimeout(patience); abort.abort(); soon.disconnect(); here.disconnect(); cancelAnimationFrame(raf); lights.forEach((l) => l.forEach((m) => m.forEach((b) => b?.close()))); };
+  return () => { alive = false; hint.stop(); clearTimeout(patience); abort.abort(); soon.disconnect(); here.disconnect(); cancelAnimationFrame(raf); lights.forEach((l) => l.forEach((m) => m.forEach((b) => b?.close()))); };
 }

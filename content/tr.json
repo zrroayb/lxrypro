@@ -63,7 +63,8 @@
       "turn": "Maketi sürükleyerek çevirin",
       "storeys": "Kat",
       "area": "Toplam döşeme",
-      "of": "ev maketi"
+      "of": "ev maketi",
+      "drag": "Sürükleyin"
     },
     "floorsTitle": "Koy Evi'nin içi",
     "floors": [
@@ -241,5 +242,9 @@
     "night": "Gece",
     "label": "Gündüz ile gece arasındaki çizgiyi kaydırın"
   },
-  "walkIn": "Eve girin"
+  "walkIn": {
+    "in": "Eve girin",
+    "shade": "Gölgeye geçin",
+    "terrace": "Terasa inin"
+  }
 }

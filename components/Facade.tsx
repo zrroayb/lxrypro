@@ -12,11 +12,11 @@ export default function Facade({ locale }: { locale: Locale }) {
         {(["day", "night"] as const).map((m) => <img key={m} className={`by-${m}`} src={`/koleksiyon/cephe/${walls[0]}-${timbers[0]}${m === "night" ? "-ay" : ""}.webp`} alt={f.alt} width={1219} height={510} loading="lazy" decoding="async" />)}
       </div>
       <form className="facade-pick">
-        {groups.map(([key, title, ids, names]) => (
+        {groups.map(([key, title, ids, names], g) => (
           <fieldset key={key}>
             <legend>{title}</legend>
             {ids.map((id, i) => (
-              <label key={id}><input type="radio" name={key} value={id} defaultChecked={!i} /><i style={{ backgroundImage: `url(/koleksiyon/cephe/ornek-${id}.webp)` }} /><span>{names[i]}</span></label>
+              <label key={id}><input type="radio" name={key} value={id} defaultChecked={!i} /><i style={{ backgroundImage: `url(/koleksiyon/cephe/ornek-${id}.webp)`, "--n": g * walls.length + i } as React.CSSProperties} /><span>{names[i]}</span></label>
             ))}
           </fieldset>
         ))}
