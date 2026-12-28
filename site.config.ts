@@ -48,6 +48,12 @@ export const site = {
   /** örnek iletişim bilgisi: gerçek değildir */
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00" },
 
+  /**
+   * proje sayfasının kapağından eve yürüyüş: public/koleksiyon/<name>, -ay gece, -dar telefon (scripts/marka/yuruyus.py çizer, yurpak.py hazırlar).
+   * Olmayan projede kapak sabit durur.
+   */
+  walks: {} as Record<string, { name: string; frames: number } | undefined>,
+
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
     /**

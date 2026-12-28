@@ -240,5 +240,6 @@
     "day": "Day",
     "night": "Night",
     "label": "Move the line between day and night"
-  }
+  },
+  "walkIn": "Walk in"
 }

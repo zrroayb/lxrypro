@@ -1,4 +1,4 @@
-import { collection, pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
+import { collection, growOf, pictureOf, projects, t, viewOf, type Project } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import DayNight from "./DayNight";
@@ -8,7 +8,7 @@ import Shot from "./Shot";
 /** A project picture that grows into the page it leads to (lib/motion/engine.ts, data-grow). */
 function Card({ p, locale, eager }: { p: Project; locale: Locale; eager?: boolean }) {
   return (
-    <a className="card" href={href(locale, { page: "projects", slug: p.slug })} data-grow>
+    <a className="card" href={href(locale, { page: "projects", slug: p.slug })} data-grow={growOf(p.slug)}>
       <span className="card-picture"><Picture src={pictureOf(p.slug)} alt="" eager={eager} /></span>
       <span className="card-name">{p.name}</span>
       <span className="muted">{p.kind}</span>
@@ -28,15 +28,27 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
 
 export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) {
   const d = t(locale), list = projects(locale), i = list.findIndex((p) => p.slug === slug), p = list[i], next = list[(i + 1) % list.length];
-  const model = collection(locale).find((m) => m.project === slug), { frames, rest } = site.home.show;
+  const model = collection(locale).find((m) => m.project === slug), { frames, rest } = site.home.show, walk = site.walks[slug];
   const nf = new Intl.NumberFormat(locale), f = p.facts;
   const facts: [string, string][] = [[d.facts.kind, p.kind], [d.facts.storeys, String(f.storeys)], [d.facts.height, `${nf.format(f.height)} m`], [d.facts.area, `${nf.format(f.area)} m²`]];
   return (
     <main id="icerik">
-      <div className="hero-box" data-dark>
-        <Picture className="hero" src={pictureOf(slug)} alt="" hero />
-        <h1>{p.name}</h1>
-      </div>
+      {walk ? (
+        <section className="walk" data-dark data-walk={JSON.stringify(walk)}>
+          <div className="hero-box">
+            <Picture className="hero" src={pictureOf(slug)} alt="" hero />
+            <canvas aria-hidden="true" />
+            <div className="walk-last" data-walk-end aria-hidden="true"><Picture className="hero" src={viewOf(slug, 1)} alt="" /></div>
+            <div className="walk-title"><h1>{p.name}</h1><button type="button" className="line-button" data-walk-go>{d.walkIn}</button></div>
+            <p className="walk-text">{p.body[0]}</p>
+          </div>
+        </section>
+      ) : (
+        <div className="hero-box" data-dark>
+          <Picture className="hero" src={pictureOf(slug)} alt="" hero />
+          <h1>{p.name}</h1>
+        </div>
+      )}
       <div className="project">
         <p className="lead">{p.text}</p>
         <div>
@@ -47,7 +59,7 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
         </div>
       </div>
       {p.body.map((text, k) => (
-        <div key={k} className={k % 2 ? "part part-left" : "part"}>
+        <div key={k} className={`part${k % 2 ? " part-left" : ""}${walk && !k ? " walk-part" : ""}`}>
           <p>{text}</p>
           <figure>
             <Picture src={viewOf(slug, k + 1)} alt={p.captions[k]} />

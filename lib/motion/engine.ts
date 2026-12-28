@@ -6,6 +6,7 @@
  *  data-show     the first screen, house models side by side (show.ts)
  *  data-floors   the house that opens floor by floor (floors.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
+ *  data-walk     the cover of a project page walks into the house (walk.ts)
  *  data-facade   the visitor chooses wall and timber of a house (facade.ts)
  *  data-day-night  one view by day and by night with a line to move (daynight.ts)
  *  data-deep     frame of a picture that moves a little slower than the page
@@ -28,6 +29,7 @@ import { startFloors } from "./floors";
 import { startFacade } from "./facade";
 import { startTurn } from "./turn";
 import { startDayNight } from "./daynight";
+import { startWalk } from "./walk";
 
 export type MotionDeps = {
   gsap: typeof GsapType;
@@ -86,6 +88,8 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
   const floors = $("[data-floors]");
   if (floors && document.documentElement.classList.contains("live")) cleanups.push(startFloors(floors));
+  const walk = $("[data-walk]");
+  if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -178,7 +182,7 @@ function grow(gsap: MotionDeps["gsap"], cleanups: Cleanup[]) {
     e.preventDefault();
     const to = link.href, go = () => window.location.assign(to);
     layer = document.createElement("div");
-    layer.className = "grow";
+    layer.className = `grow ${link.dataset.grow}`;
     const img = new Image();
     img.src = src;
     img.alt = "";

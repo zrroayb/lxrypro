@@ -1,4 +1,4 @@
-import { projects, t } from "@/lib/content";
+import { growOf, projects, t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
 import DayNight from "./DayNight";
@@ -17,7 +17,7 @@ export default function Home({ locale }: { locale: Locale }) {
       <section className="tales" data-dark="plain">
         <h2>{h.projectsTitle}</h2>
         {projects(locale).map((p) => (
-          <a key={p.slug} className="tale" data-grow href={href(locale, { page: "projects", slug: p.slug })}>
+          <a key={p.slug} className="tale" data-grow={growOf(p.slug)} href={href(locale, { page: "projects", slug: p.slug })}>
             <figure data-deep><Shot src={`/projects/${p.slug}.webp`} alt="" modes /></figure>
             <div><h3>{p.name}</h3><p>{p.text}</p><u>{h.see}</u></div>
           </a>

@@ -240,5 +240,6 @@
     "day": "Gündüz",
     "night": "Gece",
     "label": "Gündüz ile gece arasındaki çizgiyi kaydırın"
-  }
+  },
+  "walkIn": "Eve girin"
 }

@@ -405,7 +405,7 @@ def gun(h):
     lo=1-float(smooth(3,26,el));ni=float(smooth(0,1,min(1,down)))
     ev=float(smooth(.66,.90,h)) if h>.4 else 1-float(smooth(-.03,.13,h))
     n['Background'].inputs[1].default_value=.11*(1+.9*lo)*(1+1.8*ni)
-    S.view_settings.exposure=-.72+.9*lo+.42*ni
+    S.view_settings.exposure=-.72+.9*lo+.42*ni+VA.get('evek',0)   # evek: içeri girince göz karanlığa alışır
     PMIX.inputs[0].default_value=ev;PEM.inputs[1].default_value=(1.05-.3*lo)*(1-ev)+(1.4-.55*ni)*ev
     for e in HZ:e.inputs[0].default_value=[.5+.14*lo,.6-.12*lo,.74-.34*lo,1];e.inputs[1].default_value=.42-.2*lo-.1*ni
     on=float(smooth(.78,.93,h)) if h>.4 else 1-float(smooth(-.02,.08,h));FILL.energy=0

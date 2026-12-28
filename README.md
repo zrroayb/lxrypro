@@ -15,6 +15,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Açılış, maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
 | Kat kat açılan ev | `lib/motion/floors.ts`, `components/Floors.tsx` |
 | Cephe seçimi | `lib/motion/facade.ts`, `components/Facade.tsx` |
+| Proje kapağından eve yürüyüş | `lib/motion/walk.ts`; hangi projede olduğu `site.config.ts` (`walks`), düğmenin adı `content` (`walkIn`) |
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
 | Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx`; ana sayfadaki görsel `site.config.ts` (`home.dayNight`) |
 | Gündüz ve gece renkleri, düğmesi | `site.config.ts` (`colors`), `components/Header.tsx`, `lib/motion/engine.ts` (`modes`) |
@@ -38,6 +39,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
 - **Tam ekran görseller:** `scripts/marka/film-gun.py` evi günün saatine göre aydınlatıp çizer, `yuru.py` kamera yolunu verir.
+- **Eve yürüyüş:** `yuruyus.py` kamera yolunu `VARYANT` olarak verir, `film-gun.py` çizer, `yurpak.py` ara kareleri tamamlayıp `public/koleksiyon/yuru*` klasörlerine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
 Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).

@@ -2,7 +2,7 @@ import tr from "@/content/tr.json";
 import en from "@/content/en.json";
 import list from "@/content/projects.json";
 import models from "@/content/collection.json";
-import { locales, type Locale } from "@/site.config";
+import { locales, site, type Locale } from "@/site.config";
 
 export type Dict = typeof tr;
 
@@ -21,3 +21,5 @@ export const nightOf = (src: string) => src.replace(/\.webp$/, "-gece.webp");
 export const smallOf = (src: string) => src.replace(/\.webp$/, "-small.webp");
 export const viewOf = (slug: string, i: number) => `/projects/${slug}${i ? `-${i + 1}` : ""}.webp`;
 export const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
+/** the cover of a project with a walk fills the whole screen on phones too (.grow in globals.css) */
+export const growOf = (slug: string) => (site.walks[slug] ? "grow-full" : "");
