@@ -231,8 +231,9 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show-turn { position: absolute; z-index: 2; left: 64%; bottom: 5svh; display: flex; align-items: center; gap: 14px; translate: -50% 0; color: var(--muted); white-space: nowrap; pointer-events: none; }
 .show-turn .ring, .turn-hint .ring { color: var(--ink); }
 /* the ring under the first model, until the visitor has touched it */
-.hint { position: absolute; z-index: 2; left: 50%; top: calc(46% + min(64vw, 97svh) * 0.215); display: grid; justify-items: center; gap: 8px; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 0.5s linear; }
+.hint { position: absolute; z-index: 2; left: 50%; top: calc(46% + min(64vw, 97svh) * 0.205); display: grid; justify-items: center; gap: 8px; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 0.5s linear; }
 .hint span { font-size: 0.9375rem; color: var(--muted); }
+@media (min-width: 768px) and (orientation: landscape) { .hint span { position: absolute; left: calc(100% + 32px); top: 50%; translate: 0 -50%; white-space: nowrap; } }
 .is-hinting > .hint { opacity: 1; transition: opacity 0.9s linear; }
 html:not(.live) .hint { display: none; }
 .show.is-open .show-back, .show.is-open .show-turn { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.2s, visibility 0s; }
@@ -323,7 +324,7 @@ html:not(.live) .floors canvas { display: none; }
 .facade label:hover i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--line); }
 .facade input:checked + i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
 .facade input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 8px; }
-.facade label i { position: relative; }
+.facade label i { position: relative; pointer-events: none; }
 .facade label i::after { content: ""; position: absolute; inset: -5px; border: 1px solid var(--ink); border-radius: 50%; opacity: 0; }
 .facade-pick.is-hinting label i::after { animation: here 1.7s calc(0.5s + var(--n, 0) * 0.16s) 2 ease-out; }
 @keyframes here { 0% { opacity: 0; scale: 1; } 25% { opacity: 0.8; } 100% { opacity: 0; scale: 1.42; } }
