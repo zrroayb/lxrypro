@@ -28,7 +28,7 @@ export function startFacade(el: HTMLElement): () => void {
     form.querySelectorAll<HTMLInputElement>("input[name=timber]").forEach((i) => { new Image().src = src(get("wall"), i.value); });
   }, { rootMargin: "40% 0px" });
   near.observe(el);
-  // a ring runs over the choices once: these are buttons
+  // the choices hop one after another: these are buttons
   const show = new IntersectionObserver(([e]) => { if (e.isIntersecting) show.disconnect(), form.classList.add("is-hinting"); }, { threshold: 0.8 });
   show.observe(form);
   return () => { stop.abort(); near.disconnect(); show.disconnect(); };

@@ -11,7 +11,7 @@ export default function Showroom({ locale }: { locale: Locale }) {
       {/* the first model as it waits in the dark: painted before any script runs, then the lamp comes on (lib/motion/show.ts) */}
       <img className="show-first" src="/home/ilk.webp" alt="" width={1000} height={700} fetchPriority="high" data-first />
       <canvas aria-hidden="true" data-cursor="drag" />
-      <p className="hint" aria-hidden="true"><i className="ring" data-kind="drag" /><span>{s.drag}</span></p>
+      <p className="hint" aria-hidden="true"><i className="slot" data-kind="drag" /><span>{s.drag}</span></p>
       <ul className="show-list" aria-live="polite">
         {list.map((m) => (
           <li key={m.slug} data-model>
@@ -31,7 +31,7 @@ export default function Showroom({ locale }: { locale: Locale }) {
         <button type="button" aria-label={s.next} data-go="1"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="m11 5 10 10-10 10" /></svg></button>
       </div>
       <button type="button" className="show-back" data-back><span>{s.close}</span></button>
-      <p className="show-turn"><i className="ring" data-kind="drag" aria-hidden="true" /><span>{s.turn}</span></p>
+      <p className="show-turn"><i className="slot" data-kind="drag" aria-hidden="true" /><span>{s.turn}</span></p>
     </section>
   );
 }

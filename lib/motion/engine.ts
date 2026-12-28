@@ -13,7 +13,7 @@
  *  data-wall     the long wall of the home page: scrolling walks along it (wall.ts)
  *  data-grow     link to a project: its picture grows into the opening of that page
  *  data-mode-switch  day or night: colours, models and pictures of the whole site
- *  data-cursor   with a mouse a ring goes along with the pointer here and says what a press does (hint.ts)
+ *  data-cursor   with a mouse a soft knob goes along with the pointer here and says what a press does (hint.ts)
  *  data-head     header; leaves while scrolling down, comes back while scrolling up
  *  data-demo-form  answers on the page, sends nothing
  *  data-fade     quiet fade when an element comes into view

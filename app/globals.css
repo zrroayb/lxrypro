@@ -82,16 +82,20 @@ html:not(.js) .sun { display: none; }
 .hero-box::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(12 13 17 / 0.5), transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
 .hero-box h1 { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
-/* one sign for everything that can be touched: a thin ring (lib/motion/hint.ts). data-kind: drag, in (closer), go (to the page), down (scroll) */
-.ring { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M21 20l-7 7 7 7M33 20l7 7-7 7'/%3E%3C/svg%3E"); position: relative; flex: none; display: block; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; background: color-mix(in srgb, var(--paper) 46%, transparent); }
-.ring::before { content: ""; position: absolute; inset: -1px; background: currentColor; mask: var(--glyph) center / 100% no-repeat; -webkit-mask: var(--glyph) center / 100% no-repeat; }
-.ring[data-kind="in"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M27 18v18M18 27h18'/%3E%3C/svg%3E"); }
-.ring[data-kind="go"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M17 27h20M30 20l7 7-7 7'/%3E%3C/svg%3E"); }
-.ring[data-kind="down"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M27 17v20M20 30l7 7 7-7'/%3E%3C/svg%3E"); }
-[data-dark]:not([data-dark="plain"]) .ring { background: rgb(12 16 26 / 0.34); }
-.cursor { position: fixed; z-index: 40; left: -33px; top: -33px; width: 66px; height: 66px; color: #fff; background: rgb(12 16 26 / 0.44); pointer-events: none; opacity: 0; transition: opacity 0.3s linear, scale 0.45s var(--slow); }
-.cursor.is-on { opacity: 1; }
-.cursor.is-down { scale: 0.82; }
+/* one sign for everything that can be touched: a soft light knob (lib/motion/hint.ts). In its slot (.slot) it shows which way to go; with a mouse (.cursor) it goes along. data-kind: drag, in (closer), go (to the page), down (scroll) */
+:root { --knob: #fffdf8; --drop: 0 1px 2px rgb(20 16 12 / 0.18), 0 6px 18px rgb(20 16 12 / 0.22); --soft: cubic-bezier(0.34, 1.7, 0.5, 1); --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14.5l-5.5 5.5 5.5 5.5M24 14.5l5.5 5.5-5.5 5.5'/%3E%3C/svg%3E"); }
+[data-kind="in"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13v14M13 20h14'/%3E%3C/svg%3E"); }
+[data-kind="go"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 20h15M21.5 14l6 6-6 6'/%3E%3C/svg%3E"); }
+[data-kind="down"] { --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%231c1a17' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13v14M14.5 21.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E"); }
+.slot { --v: 0; --s: 0; position: relative; flex: none; display: block; width: 116px; height: 48px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.slot::before { content: ""; position: absolute; top: 4px; left: 50%; width: calc(40px + var(--s) * 16px); height: 40px; border-radius: 20px; background: var(--knob) var(--glyph) center no-repeat; box-shadow: var(--drop); transform: translateX(calc(-50% + var(--v) * 26px)); }
+.slot[data-kind="down"] { width: 48px; height: 80px; background: rgb(255 253 248 / 0.26); }
+.slot[data-kind="down"]::before { left: 4px; width: 40px; transform: none; }
+.cursor { position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; }
+.cursor::before { content: ""; position: absolute; left: 0; top: 0; width: 60px; height: 60px; border-radius: 30px; background: var(--knob) var(--glyph) center no-repeat; box-shadow: var(--drop); translate: -50% -50%; opacity: 0; scale: 0.3; transition: opacity 0.2s linear, scale 0.45s var(--soft), width 0.45s var(--soft), height 0.45s var(--soft); }
+.cursor[data-kind="drag"]::before { width: 84px; height: 48px; }
+.cursor.is-on::before { opacity: 1; scale: 1; }
+.cursor.is-on.is-down::before { scale: 0.84; }
 html:not(.live) .cursor { display: none; }
 .has-cursor [data-cursor], .has-cursor .tale:hover, .has-cursor .card:hover { cursor: none; }
 
@@ -100,9 +104,10 @@ html:not(.live) .cursor { display: none; }
 .walk h1 { position: static; }
 .walk-title { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 6svh; text-align: center; transition: opacity 0.5s linear; }
 .walk-go { display: inline-grid; justify-items: center; gap: 10px; margin-top: 20px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.walk-go .ring { transition: background-color 0.3s linear; animation: nod 2.4s 1.6s 3 cubic-bezier(0.45, 0, 0.55, 1); }
-.walk .walk-go:hover .ring { background: rgb(12 16 26 / 0.66); }
-@keyframes nod { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(9px); } }
+.walk-go .slot { transition: background-color 0.3s linear; }
+.walk-go .slot::before { animation: nod 2.2s 1.4s 4; }
+.walk-go:hover .slot { background: rgb(255 253 248 / 0.44); }
+@keyframes nod { 0%, 75%, 100% { transform: none; height: 40px; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 14% { height: 56px; } 32%, 48% { transform: translateY(32px); height: 40px; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); } }
 .live .walk { --hero: 100svh; height: 560svh; }
 .live .walk .hero-box { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .live .walk canvas, .live .walk-last { pointer-events: none; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
@@ -220,20 +225,23 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .live .show:not(.is-open) .is-now .show-cap, .live .show.is-open .is-now .show-more { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.3s, visibility 0s 0.2s; }
 .show-cap p { color: var(--muted); }
 .show button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.show-cap button span, .show-back span { padding-bottom: 5px; border-bottom: 1px solid currentColor; }
+.show-cap button span, .show-back span { display: block; padding: 10px 22px 11px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 11%, transparent); transition: background-color 0.25s linear, color 0.25s linear, scale 0.45s var(--soft); }
+.show-cap button:hover span, .show-back:hover span { background: var(--knob); color: #1c1a17; scale: 1.05; }
+.show-cap button:active span, .show-back:active span { scale: 0.95; }
 .show-nav { position: absolute; z-index: 3; left: 50%; bottom: 9svh; display: flex; justify-content: space-between; width: min(84vw, 44rem); translate: -50% 0; pointer-events: none; }
 .show-nav button { display: grid; place-items: center; width: 56px; height: 56px; pointer-events: auto; }
-.show-nav button::before { content: ""; position: absolute; width: 54px; height: 54px; border: 1px solid color-mix(in srgb, currentColor 34%, transparent); border-radius: 50%; transition: border-color 0.3s linear; }
-.show-nav button:hover::before { border-color: currentColor; }
-.show-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1; }
+.show-nav button::before { content: ""; position: absolute; z-index: -1; width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 11%, transparent); transition: background-color 0.25s linear, scale 0.45s var(--soft); }
+.show-nav button:hover { color: #1c1a17; }
+.show-nav button:hover::before { background: var(--knob); scale: 1.1; }
+.show-nav button:active::before { scale: 0.92; }
+.show-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .show .show-back { position: absolute; z-index: 4; right: var(--gut); top: 11svh; }
 .show .show-back, .show-turn { opacity: 0; visibility: hidden; transition: opacity 0.5s linear, visibility 0s 0.5s; }
 .show-turn { position: absolute; z-index: 2; left: 64%; bottom: 5svh; display: flex; align-items: center; gap: 14px; translate: -50% 0; color: var(--muted); white-space: nowrap; pointer-events: none; }
-.show-turn .ring, .turn-hint .ring { color: var(--ink); }
-/* the ring under the first model, until the visitor has touched it */
+/* the knob under the first model, until the visitor has touched it */
 .hint { position: absolute; z-index: 2; left: 50%; top: calc(46% + min(64vw, 97svh) * 0.205); display: grid; justify-items: center; gap: 8px; translate: -50% 0; opacity: 0; pointer-events: none; transition: opacity 0.5s linear; }
 .hint span { font-size: 0.9375rem; color: var(--muted); }
-@media (min-width: 768px) and (orientation: landscape) { .hint span { position: absolute; left: calc(100% + 32px); top: 50%; translate: 0 -50%; white-space: nowrap; } }
+@media (min-width: 768px) and (orientation: landscape) { .hint span { position: absolute; left: calc(100% + 18px); top: 50%; translate: 0 -50%; white-space: nowrap; } }
 .is-hinting > .hint { opacity: 1; transition: opacity 0.9s linear; }
 html:not(.live) .hint { display: none; }
 .show.is-open .show-back, .show.is-open .show-turn { opacity: 1; visibility: visible; transition: opacity 0.6s linear 0.2s, visibility 0s; }
@@ -325,9 +333,9 @@ html:not(.live) .floors canvas { display: none; }
 .facade input:checked + i { box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 4px var(--paper), 0 0 0 5px var(--ink); }
 .facade input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 8px; }
 .facade label i { position: relative; pointer-events: none; }
-.facade label i::after { content: ""; position: absolute; inset: -5px; border: 1px solid var(--ink); border-radius: 50%; opacity: 0; }
-.facade-pick.is-hinting label i::after { animation: here 1.7s calc(0.5s + var(--n, 0) * 0.16s) 2 ease-out; }
-@keyframes here { 0% { opacity: 0; scale: 1; } 25% { opacity: 0.8; } 100% { opacity: 0; scale: 1.42; } }
+.facade-pick.is-hinting label i { animation: here 0.7s calc(0.4s + var(--n, 0) * 0.11s) 2; }
+.facade label:active i { scale: 0.92; }
+@keyframes here { 0%, 100% { transform: none; } 30% { transform: translateY(-9px) scale(1.08); } 62% { transform: translateY(0) scale(1.05, 0.93); } 80% { transform: scale(0.98, 1.03); } }
 .facade label span { font-size: 0.9375rem; }
 html:not(.js) .facade { display: none; }
 html:not(.live) .floors-text h2 { margin-bottom: 1em; }
@@ -342,8 +350,9 @@ html:not(.live) .floors-text h2 { margin-bottom: 1em; }
 .dn-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .dn-view picture + picture img { clip-path: inset(0 0 0 var(--at)); }
 .dn-view i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 1px; background: rgb(255 255 255 / 0.85); pointer-events: none; }
-.dn-view i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; translate: -50% -50%; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 50%; background: rgb(12 16 26 / 0.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='white' stroke-width='1.4'%3E%3Cpath d='M21 20l-7 7 7 7M33 20l7 7-7 7'/%3E%3C/svg%3E"); transition: background-color 0.3s linear; }
-.dn-view:has(input:hover) i::after { background-color: rgb(12 16 26 / 0.66); }
+.dn-view i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 76px; height: 46px; translate: -50% -50%; border-radius: 23px; background: var(--knob) var(--glyph) center no-repeat; box-shadow: var(--drop); transition: scale 0.45s var(--soft); }
+.dn-view:has(input:hover) i::after { scale: 1.1; }
+.dn-view:has(input:active) i::after { scale: 1.16 0.9; }
 .dn-view:has(input:focus-visible) i::after { outline: 2px solid #fff; outline-offset: 4px; }
 .dn-view:has(input[hidden]) i::after { display: none; }
 .dn-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; appearance: none; }
