@@ -13,9 +13,9 @@ for i in range(1,son,2):
     subprocess.run([f'{rife}/rife-ncnn-vulkan','-0',no[i-1],'-1',no[i+1],'-o',o,'-m',f'{rife}/rife-v4.6','-g','-1'],check=True,capture_output=True)
 def yaz(i):
     im=Image.open(no.get(i) or f'{ara}/{m}{i:03d}.png').convert('RGB');im=im if ek else ton(im);ad=f'{i:02d}.webp'
-    im.save(f'{K}/yuru{ek}/{ad}',quality=70,method=5)
+    im.save(f'{K}/yuru{ek}/{ad}',quality=80,method=5)
     if i%2==0:
-        w,h=im.size;x=(w-h*3//4)//2;im.crop((x,0,x+h*3//4,h)).resize((660,880),Image.LANCZOS).save(f'{K}/yuru-dar{ek}/{ad}',quality=68,method=5)
+        w,h=im.size;x=(w-h*3//4)//2;im.crop((x,0,x+h*3//4,h)).resize((660,880),Image.LANCZOS).save(f'{K}/yuru-dar{ek}/{ad}',quality=76,method=5)
 for d in('yuru','yuru-dar'):os.makedirs(f'{K}/{d}{ek}',exist_ok=True)
 with ThreadPoolExecutor(4) as p:list(p.map(yaz,range(son+1)))
 for d in('yuru','yuru-dar'):print(d+ek,len(os.listdir(f'{K}/{d}{ek}')),round(sum(os.path.getsize(f) for f in glob.glob(f'{K}/{d}{ek}/*'))/1e6,2),'MB')
