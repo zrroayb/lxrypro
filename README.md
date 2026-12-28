@@ -50,6 +50,10 @@ Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open 
 - Telefon için ayrı, dikey kareler ve küçük görseller vardır.
 - Cihaz zayıfsa, veri tasarrufu ya da "hareketi azalt" açıksa ilk ekran sabit durur, kareler hiç inmez.
 
+## Demo linki (GitHub Pages)
+
+`node scripts/pages.cjs <hesap> <depo> <boş klasör>` siteyi alt klasöre göre derler; çıkan klasör `gh-pages` dalına gönderilir. Depo ayarlarında Settings > Pages altında dal olarak `gh-pages` seçilidir.
+
 ## Bu şablondan yeni firma sitesi nasıl yapılır
 
 1. **Kopyalayın.** Bu depoyu yeni bir depoya kopyalayın. Gerçek müşteri bilgisi girecekseniz depoyu özel (private) yapın.
