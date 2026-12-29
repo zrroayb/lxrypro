@@ -228,8 +228,8 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 .show canvas:active { cursor: grabbing; }
 .show-first { display: none; }
 /* the same two takes, tuned to the hour: --sun for the models by day, --dusk for the lit ones in the evening, --air for the project pictures */
-[data-hour="morning"] { --sun: brightness(1.13) saturate(0.86) hue-rotate(-3deg); --air: brightness(1.07) saturate(0.84); }
-[data-hour="noon"] { --sun: brightness(1.2) saturate(1.04); --air: brightness(1.16) contrast(1.02); }
+[data-hour="morning"] { --sun: brightness(1.13) saturate(0.86) hue-rotate(-3deg); --air: brightness(1.03) saturate(0.84); }
+[data-hour="noon"] { --sun: brightness(1.2) saturate(1.04); --air: brightness(1.04) saturate(1.08); }
 [data-hour="evening"] { --air: sepia(0.12) saturate(1.28) contrast(1.03); }
 [data-hour="evening"] :is(.show canvas, .show-first, .build canvas, .turn-view > *) { filter: sepia(0.66) saturate(1.75) hue-rotate(-14deg) brightness(1.2); }
 html:not([data-hour="night"]) :is(.hero, .walk canvas, .house img, .end img) { filter: var(--air); }
