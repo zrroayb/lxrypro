@@ -255,7 +255,10 @@
   "walkIn": {
     "in": "Eve girin",
     "shade": "Gölgeye geçin",
-    "terrace": "Terasa inin"
+    "terrace": "Terasa inin",
+    "court": "Avluya girin",
+    "arcade": "Kemerlerin altına geçin",
+    "stairs": "Terasa çıkın"
   },
   "toFacts": "Bilgilere geç",
   "status": {

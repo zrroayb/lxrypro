@@ -76,6 +76,158 @@
     }
   },
   {
+    "slug": "avlulu-ev",
+    "facts": {
+      "storeys": 2,
+      "height": 6.3,
+      "area": 165
+    },
+    "tr": {
+      "name": "Avlulu Ev",
+      "kind": "Avlulu villa",
+      "text": "Dışarıya taş duvar, içeriye cam. Bütün odalar bir zeytinin ve dar bir havuzun çevresinde toplanır.",
+      "body": [
+        "Taş kapıdan girince sokağın sesi arkada kalır. Önünüzde havuz, yanında zeytin, karşıda boydan boya camlı salon durur.",
+        "Yatak odaları avlunun iki yanındadır. Sabah perdeyi açınca karşınıza havuz ve ağaç çıkar.",
+        "Sofra avlunun tam karşısına kurulur. Cam çekilince salon ile avlu tek bir yer olur."
+      ],
+      "captions": [
+        "Kapıdan girince avlu",
+        "Salonun önünden taş kapıya bakış",
+        "Sofradan avluya bakış"
+      ]
+    },
+    "en": {
+      "name": "Courtyard House",
+      "kind": "Villa around a courtyard",
+      "text": "Stone to the street, glass to the inside. Every room gathers around an olive tree and a narrow pool.",
+      "body": [
+        "Once through the stone gate, the street falls quiet behind you. The pool lies ahead, the olive beside it, the glazed living room across the court.",
+        "The bedrooms stand on either side of the court. Draw the curtain in the morning and you face the pool and the tree.",
+        "The table stands right across from the court. With the glass drawn back, living room and courtyard become one place."
+      ],
+      "captions": [
+        "The courtyard from the gate",
+        "From the living room to the stone gate",
+        "The courtyard from the table"
+      ]
+    }
+  },
+  {
+    "slug": "revakli-ev",
+    "facts": {
+      "storeys": 2,
+      "height": 6.5,
+      "area": 115
+    },
+    "tr": {
+      "name": "Revaklı Ev",
+      "kind": "Kemerli villa",
+      "text": "Adımızın geldiği yer. Soldan sağa genişleyen dört kemer salonun önünde serin bir gölge tutar.",
+      "body": [
+        "Revak evin en sevilen köşesidir. Öğlen gölgesinde oturulur, akşam denizin rengi buradan izlenir.",
+        "Salon kemerlerin hemen arkasındadır. Cam açılınca koltuk ile deniz arasında bir tek havuz kalır.",
+        "Kemerler beyaz sıvalı, üst kat ve yatak odası taştır. Akşam güneşi kemerlerin içinden arkadaki duvara kadar girer."
+      ],
+      "captions": [
+        "Revaktan denize bakış",
+        "Salondan kemerlere bakış",
+        "Havuz başından kemerler"
+      ]
+    },
+    "en": {
+      "name": "Arcade House",
+      "kind": "Villa with arches",
+      "text": "Where our name comes from. Four arches, each wider than the last, keep a cool shade in front of the living room.",
+      "body": [
+        "The arcade is the best-loved corner of the house. You sit in its shade at noon and watch the colour of the sea from here in the evening.",
+        "The living room is just behind the arches. With the glass open, only the pool lies between the sofa and the sea.",
+        "The arches are white plaster; the upper floor and the bedroom are stone. Evening sun reaches through the arches to the wall behind."
+      ],
+      "captions": [
+        "From the arcade to the sea",
+        "The arches from the living room",
+        "The arches from the pool"
+      ]
+    }
+  },
+  {
+    "slug": "bag-evi",
+    "facts": {
+      "storeys": 1,
+      "height": 3.6,
+      "area": 85
+    },
+    "tr": {
+      "name": "Bağ Evi",
+      "kind": "Tek katlı bağ evi",
+      "text": "Tek katta iki küçük kütle ve uzun bir pergola. Yazın bütün gün asmanın gölgesinde geçer.",
+      "body": [
+        "Sofra asmanın altına kurulur. Bir yanında evin taş duvarı, ucunda deniz vardır.",
+        "Salon ile mutfak tek odadır. Yemek yapan kişi koltukta oturanla da, pergoladakiyle de konuşur.",
+        "Yatak odası ayrı bir kütlede, havuzun hemen önündedir. Sabah kapıyı açınca suya birkaç adım kalır."
+      ],
+      "captions": [
+        "Asmanın altındaki sofra",
+        "Mutfaktan salona ve denize bakış",
+        "Yatak odasının önündeki havuz"
+      ]
+    },
+    "en": {
+      "name": "Vineyard House",
+      "kind": "Single-storey country house",
+      "text": "Two small volumes on one floor and a long pergola. Summer days are spent in the shade of the vine.",
+      "body": [
+        "The table is laid under the vine, with the stone wall of the house on one side and the sea at the end.",
+        "Living room and kitchen share one room. Whoever is cooking can talk to the sofa and to the pergola alike.",
+        "The bedroom stands in its own volume, right by the pool. Open the door in the morning and the water is a few steps away."
+      ],
+      "captions": [
+        "The table under the vine",
+        "From the kitchen to the living room and the sea",
+        "The pool outside the bedroom"
+      ]
+    }
+  },
+  {
+    "slug": "teras-ev",
+    "facts": {
+      "storeys": 2,
+      "height": 5.9,
+      "area": 145
+    },
+    "tr": {
+      "name": "Teras Ev",
+      "kind": "Teraslı villa",
+      "text": "Yamaca basamak gibi oturur. Alt katın çatısı, üst katın havuz terasıdır. Yapımı sürüyor, görseller evin bitmiş hâlini gösterir.",
+      "body": [
+        "Havuz alt katın çatısında durur. Kenarına oturunca önünüzde koy ve adalar açılır.",
+        "Salon üst kattadır. Cam açılınca sofraya, oradan havuza yürürsünüz.",
+        "Sofra pergolanın altında, salonun kapısının önündedir. Alt terasa taş merdivenle inilir."
+      ],
+      "captions": [
+        "Çatıdaki havuzdan koya bakış",
+        "Üst kattaki salondan denize bakış",
+        "Pergoladaki sofradan havuza bakış"
+      ]
+    },
+    "en": {
+      "name": "Terrace House",
+      "kind": "Terraced villa",
+      "text": "It sits on the slope like a step. The roof of the lower floor is the pool terrace of the upper one. It is still being built; the pictures show it finished.",
+      "body": [
+        "The pool stands on the roof of the lower floor. Sit on its edge and the bay and its islands open in front of you.",
+        "The living room is on the upper floor. With the glass open you walk to the table, and from there to the pool.",
+        "The table is under the pergola, just outside the living room door. A stone stair leads down to the lower terrace."
+      ],
+      "captions": [
+        "From the rooftop pool to the bay",
+        "From the upper living room to the sea",
+        "From the table to the pool"
+      ]
+    }
+  },
+  {
     "slug": "koy-evi",
     "facts": {
       "storeys": 2,

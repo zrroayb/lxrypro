@@ -46,6 +46,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
 - **Tam ekran görseller:** `scripts/marka/film-gun.py` evi günün saatine göre aydınlatıp çizer, `yuru.py` kamera yolunu verir.
+- **Avlulu, Revaklı, Bağ ve Teras evleri:** `scripts/marka/ev.py` bu evleri maketteki ölçülerle gerçek yüzey, eşya, bahçe ve koy içinde çizer; `evkare.py` hem proje görsellerinin hem kapaktan yürüyüşlerin çekim listesini verir.
 - **Eve yürüyüş:** `yuruyus.py` kamera yolunu `VARYANT` olarak verir, `film-gun.py` çizer, `yurpak.py` ara kareleri tamamlayıp `public/koleksiyon/yuru*` klasörlerine koyar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 

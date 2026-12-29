@@ -255,7 +255,10 @@
   "walkIn": {
     "in": "Walk in",
     "shade": "Step into the shade",
-    "terrace": "Down to the terrace"
+    "terrace": "Down to the terrace",
+    "court": "Step into the courtyard",
+    "arcade": "Step under the arches",
+    "stairs": "Climb to the terrace"
   },
   "toFacts": "Skip to the facts",
   "status": {
