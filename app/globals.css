@@ -84,6 +84,8 @@ html:not(.js) .hours { display: none; }
 .hero-box::before, .hero-box::after { content: ""; position: absolute; pointer-events: none; }
 .hero-box::before { z-index: 1; inset: 0 0 auto; height: 210px; background: linear-gradient(rgb(22 26 32 / 0.5), rgb(22 26 32 / 0.34) 40%, transparent); }
 .hero-box::after { inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(12 13 17 / 0.72)); }
+/* açık renk taşın üstünde kapak yazısı: gündüz görselinde yazının arkası yumuşakça koyulaşır */
+[data-mode="day"] :is(.walk .hero-box, .hero-box:has(.cover-name))::after { height: 66%; background: radial-gradient(58% 62% at 50% 72%, rgb(20 16 13 / 0.56), rgb(20 16 13 / 0.3) 52%, transparent), linear-gradient(transparent, rgb(16 14 14 / 0.74)); }
 .cover-facts { margin-top: 14px; }
 .cover-facts a { display: inline-block; margin-left: 18px; padding: 10px 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .cover-name { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 7svh; text-align: center; }
