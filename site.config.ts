@@ -62,7 +62,8 @@ export const site = {
    * words: düğmenin yazısı, content içinde "walkIn" altında. Olmayan projede kapak sabit durur.
    */
   walks: { "koy-evi": { name: "yuru", frames: 81 }, "tas-ev": { name: "yuru-tas", frames: 81, words: "shade" }, "yamac-evleri": { name: "yuru-yamac", frames: 81, words: "terrace" },
-    "avlulu-ev": { name: "yuru-avlu", frames: 81, words: "court" } } as Record<string, { name: string; frames: number; words?: "in" | "shade" | "terrace" | "court" | "arcade" | "stairs" } | undefined>,
+    "avlulu-ev": { name: "yuru-avlu", frames: 81, words: "court" },
+    "revakli-ev": { name: "yuru-revak", frames: 81, words: "arcade" } } as Record<string, { name: string; frames: number; words?: "in" | "shade" | "terrace" | "court" | "arcade" | "stairs" } | undefined>,
 
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {
