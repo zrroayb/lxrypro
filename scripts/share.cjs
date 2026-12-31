@@ -10,7 +10,7 @@ const { serve } = require("./serve.cjs");
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.addInitScript(() => localStorage.setItem("hour", "noon"));
     await page.goto(`${web.url}/${l}/`);
-    await page.waitForSelector(".rise.is-built", { timeout: 30000 });
+    await page.waitForSelector(".rise[data-film=over]", { timeout: 30000 });
     await page.waitForTimeout(1200);
     await page.evaluate(() => document.querySelectorAll(".head nav, .head-small, .hours, .rise-act").forEach((n) => n.remove()));
     await page.screenshot({ path: path.resolve(__dirname, `../public/share-${l}.jpg`), type: "jpeg", quality: 88 });
