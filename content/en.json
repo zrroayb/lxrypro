@@ -11,6 +11,83 @@
     "contact": "Contact"
   },
   "home": {
+    "rise": {
+      "title": "We turn bare land into a home.",
+      "text": "A construction company building villas, small estates and stone houses in Bodrum.",
+      "ask": "Tell us about your land",
+      "result": "Houses we have built",
+      "scroll": "Scroll and the house goes up",
+      "first": "Land",
+      "sizes": [
+        "16.00 m",
+        "9.50 m"
+      ],
+      "stages": [
+        {
+          "name": "Ground",
+          "title": "First we get to know the ground.",
+          "text": "We test the soil and set the house by the sun and the sea. Only then do we dig."
+        },
+        {
+          "name": "Structure",
+          "title": "No concrete before the steel is checked.",
+          "text": "Foundation, columns and slabs. The steel is checked before every pour, and the photographs come to you."
+        },
+        {
+          "name": "Front",
+          "title": "You choose the stone and the timber.",
+          "text": "We build the sample on site. The one you approve stays there until the work is done."
+        },
+        {
+          "name": "Key",
+          "title": "The last flaw is fixed, the key is yours.",
+          "text": "We walk through the house together and write the list together."
+        }
+      ]
+    },
+    "works": {
+      "title": "What we build",
+      "list": [
+        {
+          "name": "Villas",
+          "text": "Drawn for your land. Handed over with the pool, the garden and its walls."
+        },
+        {
+          "name": "Small estates",
+          "text": "A few houses, one building site. Each has its own pool and an open view."
+        },
+        {
+          "name": "Stone house renovation",
+          "text": "A sound wall stays where it is. New parts stand beside it without imitating it."
+        },
+        {
+          "name": "Land survey",
+          "text": "We look at it with you before you buy: zoning, soil, access and view."
+        }
+      ]
+    },
+    "word": {
+      "title": "How we work",
+      "alt": "A house in scaffolding with its walls going up",
+      "list": [
+        {
+          "name": "One person to talk to",
+          "text": "The same site manager from the first day to the key."
+        },
+        {
+          "name": "Open figures",
+          "text": "The contract lists the quantity and unit price of every item."
+        },
+        {
+          "name": "No unsigned changes",
+          "text": "Every change comes to you first and reaches the site after you approve it."
+        },
+        {
+          "name": "A written schedule",
+          "text": "You know what will be finished when, before you sign."
+        }
+      ]
+    },
     "materialsTitle": "Everything you touch",
     "materialsText": "We choose the materials together, on your land and in daylight.",
     "endTitle": "Get in touch",
@@ -52,7 +129,7 @@
       "drag": "Drag"
     },
     "projects": {
-      "title": "Our houses",
+      "title": "The houses that came of it",
       "all": "All houses",
       "storeys": "storeys"
     },
@@ -62,23 +139,6 @@
       "endTitle": "We draw the shade first",
       "endText": "Where do you sit at noon, where do you look in the evening? We build the house around these questions.",
       "more": "Get to know us"
-    },
-    "build": {
-      "title": "From the land to the key",
-      "steps": [
-        {
-          "title": "Ground floor",
-          "text": "We come to your land and set the house by the sun and the sea. You talk to the same site manager from the first day to the last."
-        },
-        {
-          "title": "Upper floor",
-          "text": "The contract lists the quantity and unit price of every item. Nothing changes before you have signed for it."
-        },
-        {
-          "title": "Roof and front",
-          "text": "We set up samples of the stone, the timber and the frames on site. Once you like them, we start on the front."
-        }
-      ]
     }
   },
   "sampleContact": "Sample contact details",

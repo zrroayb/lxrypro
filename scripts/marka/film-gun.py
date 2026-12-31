@@ -398,6 +398,8 @@ def gun(h):
         q.sun_disc=True;q.sun_size=math.radians(1.1);l.new(q.outputs[0],n['Background'].inputs[0]);SKY.append(q)
         for a,b in(('air_density',1.1),('aerosol_density',1.4),('dust_density',1.4)):
             if hasattr(q,a):setattr(q,a,b)
+    for a in ANIM:
+        if a['name']=='xline':a['o'].hide_render=bool(VA.get('cizgisiz'))
     q=SKY[0];u=min(max(h,0)/.86,1);el=47*math.sin(math.pi*u)*(1-.12*u) if 0<u<1 else 0
     down=max(-h/.14,(h-.86)/.14,0)          # how deep the night is, morning or evening
     el=max(el,1.2)-7*down;az=VA.get('az0',95)+VA.get('daz',232)*u
@@ -409,7 +411,7 @@ def gun(h):
     PMIX.inputs[0].default_value=ev;PEM.inputs[1].default_value=(1.05-.3*lo)*(1-ev)+(1.4-.55*ni)*ev
     for e in HZ:e.inputs[0].default_value=[.5+.14*lo,.6-.12*lo,.74-.34*lo,1];e.inputs[1].default_value=.42-.2*lo-.1*ni
     on=float(smooth(.78,.93,h)) if h>.4 else 1-float(smooth(-.02,.08,h));FILL.energy=0
-    for L,p in LAMPS:L.energy=p*on
+    for L,p in LAMPS:L.energy=p*on*VA.get('lamba',1)   # inşaat filmi: ışık, ev yükseldikçe açılır
     if VA.get('ay'):      # gece hâli: yandan gelen soğuk ay ışığı
         if not AYI:
             l_=bpy.data.lights.new('ay','SUN');l_.color=(.46,.63,1);l_.angle=math.radians(1.2);AYI.append(l_);o=bpy.data.objects.new('ay',l_);col.objects.link(o);o.rotation_euler=(math.radians(52),0,math.radians(VA.get('ayaz',-62)))

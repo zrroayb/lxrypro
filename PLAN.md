@@ -1,6 +1,6 @@
 # Site planı
 
-Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşmasını sağlamak**. Her sayfa bu ikisinden birine hizmet eder; ziyaretçi her yerden tek dokunuşla arar, WhatsApp'tan yazar ya da form doldurur.
+Biz inşaat firmasıyız; evler yaptığımız işin sonucudur. Sitenin iki işi var: **ne yaptığımızı ve nasıl çalıştığımızı göstermek** ve **insanların bize ulaşmasını sağlamak**. Her sayfa bu ikisinden birine hizmet eder; ziyaretçi her yerden tek dokunuşla arar, WhatsApp'tan yazar ya da form doldurur.
 
 ## Sayfalar
 
@@ -15,18 +15,19 @@ Sitenin iki işi var: **evlerimizi göstermek** ve **insanların bize ulaşması
 
 ## Ana sayfa, yukarıdan aşağıya
 
-1. **Vitrin:** yan yana 3D evler. Kaydır, yaklaş, çevir.
-2. **Evlerimiz:** üç ev, yan yana. Resim, durum, ad, tür, alan. "Bütün evler" hepsini açar.
-3. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar; kırmızı kemerden manzaraya geçilir. Kaydırırken ekranı tutan tek bölüm.
-4. **Arsadan anahtara:** ev üç adımda kurulur; her adım firmanın bir sözünü anlatır.
-5. **Dokunduğunuz her yer:** malzemeler, yana kaydırılan duvarda.
-6. **Bize ulaşın:** ara, WhatsApp, yaz. Telefonda bu üç düğme sayfa boyunca altta durur.
+1. **Boş arsayı eve çeviririz:** boş arsa, havada çizilen ölçüler; kaydırdıkça ev yükselir. Beş aşama: arsa, zemin, kaba yapı, cephe, anahtar.
+2. **Ne yaparız:** villa, küçük site, taş ev yenileme, arsa incelemesi.
+3. **Nasıl çalışırız:** tek muhatap, açık hesap, imzasız değişiklik yok, yazılı takvim.
+4. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
+5. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
+6. **Dokunduğunuz her yer:** malzemeler, yana kaydırılan duvarda.
+7. **Bize ulaşın:** ara, WhatsApp, yaz. Telefonda bu üç düğme sayfa boyunca altta durur.
 
 ## Hız kuralları
 
 - Yalnız ekrandaki ve komşu kareler açık durur; bölümden uzaklaşınca bırakılır (`lib/motion/frames.ts`).
 - Azaltılmış hareket isteyen cihazda kareler hiç indirilmez, durağan resimler kalır.
-- Yeni bölüm eklenirse ekranı tutmaz; o hak kemerlerde kullanıldı.
+- Ekranı yalnız açılış ve kemerler tutar; yeni bölüm eklenirse tutmaz.
 
 ## Sıradaki işler
 

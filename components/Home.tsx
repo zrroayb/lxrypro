@@ -1,29 +1,25 @@
-import { collection, t } from "@/lib/content";
+import { t } from "@/lib/content";
 import { href } from "@/lib/paths";
 import { site, type Locale } from "@/site.config";
-import Build from "./Build";
 import Gate from "./Gate";
-import House from "./House";
+import Rise from "./Rise";
 import Reach, { Ways } from "./Reach";
 import Shot from "./Shot";
 import Showroom from "./Showroom";
+import { Word, Works } from "./Work";
 
-/** One question per section: which houses, who are they, how do they work, what do they build with, how do I reach them. Only the gate holds the page while scrolling. */
+/** A construction company first: the building goes up, what they build, how they work. The houses follow as the result of it. */
 export default function Home({ locale }: { locale: Locale }) {
-  const d = t(locale), h = d.home, set = site.home, list = collection(locale);
+  const d = t(locale), h = d.home, set = site.home;
   return (
     <main id="icerik" className="home">
+      <Rise locale={locale} />
+      <Works locale={locale} />
+      <Word locale={locale} />
+
+      <div className="result-head" id="evler"><h2>{h.projects.title}</h2><a className="line-button" href={href(locale, { page: "projects" })}>{h.projects.all}</a></div>
       <Showroom locale={locale} />
-
-      <section className="trio" data-dark="plain">
-        <div className="trio-head"><h2>{h.projects.title}</h2><a className="line-button" href={href(locale, { page: "projects" })}>{h.projects.all}</a></div>
-        <div className="trio-list">
-          {["yamac-evleri", "koy-evi", "tas-ev"].map((page) => <House key={page} m={list.find((m) => m.page === page)!} locale={locale} />)}
-        </div>
-      </section>
-
       <Gate locale={locale} />
-      <Build locale={locale} />
 
       <section className="wall" data-wall data-dark="plain">
         <div className="wall-title"><h2>{h.materialsTitle}</h2><p>{h.materialsText}</p></div>

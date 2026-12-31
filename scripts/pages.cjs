@@ -10,7 +10,7 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), "pages-"));
 for (const f of ["app", "components", "content", "lib", "public"]) fs.cpSync(path.join(from, f), path.join(work, f), { recursive: true });
 for (const f of fs.readdirSync(from)) if (/\.(ts|mjs|js|json)$/.test(f)) fs.copyFileSync(path.join(from, f), path.join(work, f));
 fs.symlinkSync(path.join(from, "node_modules"), path.join(work, "node_modules"));
-const root = /(["'`(])\/(?=(?:koleksiyon|projects|home|photos|brand|fonts|favicon|share-|\$\{locale\}\/|\$\{site\.defaultLocale\}\/))/g;
+const root = /(["'`(])\/(?=(?:koleksiyon|insaat|projects|home|photos|brand|fonts|favicon|share-|\$\{locale\}\/|\$\{site\.defaultLocale\}\/))/g;
 let count = 0;
 const change = (f, fn) => { const p = path.join(work, f), s = fs.readFileSync(p, "utf8"), n = fn(s); if (n !== s) fs.writeFileSync(p, n); };
 for (const d of ["app", "components", "lib"]) for (const f of fs.readdirSync(path.join(work, d), { recursive: true })) if (/\.(tsx?|css)$/.test(f)) change(path.join(d, f), (s) => s.replace(root, (_, a) => (count++, `${a}/${repo}/`)));

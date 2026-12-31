@@ -2,10 +2,11 @@
  * All motion for the site, in one framework-free module, started by components/Motion.tsx.
  *
  * Pages only carry data-attributes:
- *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"
- *  data-show     the first screen, house models side by side (show.ts)
+ *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"; "hour": light in the evening and at night only
+ *  data-rise     the first screen, a house that is built on bare ground (rise.ts)
+ *  data-works    what the firm builds; the picture goes with the line under the pointer
+ *  data-show     house models side by side (show.ts)
  *  data-gate     the arches of the logo as a wall; the page walks through (gate.ts)
- *  data-build    a house that goes up step by step (build.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
  *  data-walk     the cover of a project page walks into the house (walk.ts)
  *  data-day-night  one view by day and by night with a line to move (daynight.ts)
@@ -30,7 +31,7 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import type LenisType from "lenis";
 import { startWall } from "./wall";
 import { startShow } from "./show";
-import { startBuild } from "./build";
+import { startRise } from "./rise";
 import { startGate } from "./gate";
 import { startTurn } from "./turn";
 import { startDayNight } from "./daynight";
@@ -92,9 +93,9 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   });
   const show = $("[data-show]");
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
-  const gate = $("[data-gate]"), build = $("[data-build]");
+  const gate = $("[data-gate]"), rise = $("[data-rise]");
   if (gate && document.documentElement.classList.contains("live")) cleanups.push(startGate(gate));
-  if (build && document.documentElement.classList.contains("live")) cleanups.push(startBuild(build));
+  if (rise && document.documentElement.classList.contains("live")) cleanups.push(startRise(rise, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
   const walk = $("[data-walk]");
   if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
   if (document.documentElement.classList.contains("live")) cleanups.push(startCursor());
@@ -118,7 +119,7 @@ function header(cleanups: Cleanup[]) {
     const y = head.offsetHeight / 2;
     const now = dark.find((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
     head.classList.toggle("is-over", !!now);
-    head.classList.toggle("is-light", !!now && now.dataset.dark !== "plain");
+    head.classList.toggle("is-light", !!now && now.dataset.dark !== "plain" && (now.dataset.dark !== "hour" || document.documentElement.dataset.mode !== "day"));
   };
   // out of the way while reading on, back with the first scroll upwards
   let last = window.scrollY;
@@ -129,6 +130,7 @@ function header(cleanups: Cleanup[]) {
   };
   scroll();
   window.addEventListener("scroll", scroll, { passive: true });
+  window.addEventListener("mode", over);
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" && menu?.open) {
       menu.open = false;
@@ -138,6 +140,7 @@ function header(cleanups: Cleanup[]) {
   document.addEventListener("keydown", key);
   cleanups.push(() => {
     window.removeEventListener("scroll", scroll);
+    window.removeEventListener("mode", over);
     document.removeEventListener("keydown", key);
   });
 }
@@ -189,6 +192,8 @@ function homes(cleanups: Cleanup[]) {
     $$("[data-pick]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $$("[data-status]", box).forEach((h) => { h.hidden = !!b.dataset.pick && h.dataset.status !== b.dataset.pick; });
   }, { signal }));
+  // what we build: the picture beside the list belongs to the line under the pointer
+  $$("[data-work]").forEach((li, _, all) => li.addEventListener("pointerenter", () => all.forEach((x) => x.classList.toggle("is-now", x === li)), { signal }));
   // floor plans: a room and its line in the list light up together
   $$("[data-plan]").forEach((plan) => {
     const mark = (e: Event) => { const at = (e.target as Element).closest<HTMLElement>("[data-room]")?.dataset.room; plan.querySelectorAll<HTMLElement>("[data-room]").forEach((x) => x.classList.toggle("is-on", x.dataset.room === at)); };
@@ -202,7 +207,7 @@ function homes(cleanups: Cleanup[]) {
 
 /** The button stays out of the way on the first screen and where the page itself asks to write. */
 function reach(cleanups: Cleanup[]) {
-  const button = $("[data-reach]"), away = $$(".show, .end, .foot, [data-away]");
+  const button = $("[data-reach]"), away = $$(".rise, .show, .end, .foot, [data-away]");
   if (!button) return;
   const seen = new Set<Element>(), watch = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); button.classList.toggle("is-on", !seen.size); }, { threshold: 0.12 });
   away.forEach((a) => watch.observe(a));

@@ -11,6 +11,83 @@
     "contact": "İletişim"
   },
   "home": {
+    "rise": {
+      "title": "Boş arsayı eve çeviririz.",
+      "text": "Bodrum'da villa, küçük site ve taş ev yapan inşaat firması.",
+      "ask": "Arsanızı anlatın",
+      "result": "Yaptığımız evler",
+      "scroll": "Kaydırın, ev yükselsin",
+      "first": "Arsa",
+      "sizes": [
+        "16,00 m",
+        "9,50 m"
+      ],
+      "stages": [
+        {
+          "name": "Zemin",
+          "title": "Önce toprağı tanırız.",
+          "text": "Zemini inceler, evin yönünü güneşe ve denize göre belirleriz. Kazı ondan sonra başlar."
+        },
+        {
+          "name": "Kaba yapı",
+          "title": "Demiri görmeden beton dökmeyiz.",
+          "text": "Temel, kolon ve döşeme. Her dökümden önce demir kontrol edilir, fotoğrafları size gelir."
+        },
+        {
+          "name": "Cephe",
+          "title": "Taşı ve ahşabı siz seçersiniz.",
+          "text": "Numuneyi şantiyede kurarız. Onayladığınız örnek iş bitene kadar orada durur."
+        },
+        {
+          "name": "Anahtar",
+          "title": "Son eksik kapanır, anahtar sizin.",
+          "text": "Evi birlikte gezer, eksikleri birlikte yazarız."
+        }
+      ]
+    },
+    "works": {
+      "title": "Ne yaparız",
+      "list": [
+        {
+          "name": "Villa",
+          "text": "Arsanıza göre çizilir. Havuzu, bahçesi ve bahçe duvarıyla birlikte teslim edilir."
+        },
+        {
+          "name": "Küçük site",
+          "text": "Az sayıda ev, tek şantiye. Her evin kendi havuzu ve önü açık manzarası olur."
+        },
+        {
+          "name": "Taş ev yenileme",
+          "text": "Sağlam duvar yerinde kalır. Yeni parça onun yanına, onu taklit etmeden eklenir."
+        },
+        {
+          "name": "Arsa incelemesi",
+          "text": "Almadan önce birlikte bakarız: imar, zemin, yol ve manzara."
+        }
+      ]
+    },
+    "word": {
+      "title": "Nasıl çalışırız",
+      "alt": "İskelesi kurulu, duvarları örülen ev",
+      "list": [
+        {
+          "name": "Tek muhatap",
+          "text": "İlk günden anahtara kadar aynı şantiye şefiyle konuşursunuz."
+        },
+        {
+          "name": "Açık hesap",
+          "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar."
+        },
+        {
+          "name": "İmzasız değişiklik yok",
+          "text": "Değişen her şey önce size gelir, onayınızdan sonra sahaya iner."
+        },
+        {
+          "name": "Yazılı takvim",
+          "text": "Hangi işin ne zaman biteceğini sözleşmeden önce veririz."
+        }
+      ]
+    },
     "materialsTitle": "Dokunduğunuz her yer",
     "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
     "endTitle": "Bize ulaşın",
@@ -52,7 +129,7 @@
       "drag": "Sürükleyin"
     },
     "projects": {
-      "title": "Evlerimiz",
+      "title": "Ortaya çıkan evler",
       "all": "Bütün evler",
       "storeys": "kat"
     },
@@ -62,23 +139,6 @@
       "endTitle": "Önce gölgeyi çizeriz",
       "endText": "Öğlen nerede oturulur, akşam nereye bakılır? Evi bu soruların çevresinde kurarız.",
       "more": "Bizi tanıyın"
-    },
-    "build": {
-      "title": "Arsadan anahtara",
-      "steps": [
-        {
-          "title": "Zemin",
-          "text": "Arsanıza geliriz, evin yönünü güneşe ve denize bakarak kurarız. İlk günden sona aynı şantiye şefiyle konuşursunuz."
-        },
-        {
-          "title": "Katlar",
-          "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar. Değişiklik önce sizin imzanızdan geçer."
-        },
-        {
-          "title": "Çatı ve cephe",
-          "text": "Taşı, ahşabı ve doğramayı şantiyede örnek olarak kurarız. Siz beğenince cepheye geçeriz."
-        }
-      ]
     }
   },
   "sampleContact": "Örnek iletişim bilgisi",

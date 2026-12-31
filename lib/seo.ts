@@ -5,7 +5,7 @@ import { locales, site, type Locale } from "@/site.config";
 
 /** Title, description, canonical, language versions and share picture of one page. */
 export function pageMeta(locale: Locale, place: Place = {}, o: { title?: string; description?: string; image?: string } = {}): Metadata {
-  const d = t(locale), title = o.title ? `${o.title} · ${site.name}` : `${site.name} · ${d.tagline}`, description = o.description ?? d.description;
+  const d = t(locale), title = o.title ? `${o.title} · ${site.name}` : `${site.name} · ${d.home.rise.title}`, description = o.description ?? d.description;
   const languages = { ...Object.fromEntries(locales.map((l) => [l, href(l, place)])), "x-default": href(site.defaultLocale, place) };
   return {
     metadataBase: new URL(site.url),
