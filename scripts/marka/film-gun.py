@@ -419,13 +419,40 @@ def gun(h):
 S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.06 if spp<20 else .04 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
 S.render.resolution_x=W;S.render.resolution_y=Hh;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=92
 os.makedirs(outd,exist_ok=True)
-if VA.get('shots'):
-    ns={k:v for k,v in VA.items() if k!='shots'}
-    for sh in VA['shots']:
-        if os.path.exists(f"{outd}/{sh['name']}.jpg"):continue
+_son=[None]
+def kur(sh):
+    """bir çekimin sahnesi; aynı f için ev yeniden örülmez"""
+    if _son[0]!=sh['f'] or VA.get('look_dir') is not None:state(sh['f']/(TOT-1));_son[0]=sh['f']
+    variant();('h' in sh and gun(sh['h']))
+    if 'dil' in sh:
+        dilim(sh['dil'],*sh.get('ara',(1.85,.95)));LINE.outputs[0].default_value=99   # havadaki dilimlerin sıvası tamamdır
+def cek(shots,ns):
+    for sh in shots:
+        p=f"{outd}/{sh['name']}.jpg"
+        if os.path.exists(p):continue
         VA.clear();VA.update(ns);VA.update(sh)
-        if VA.get('look_dir') is None:state(sh['f']/(TOT-1));variant();('h' in sh and gun(sh['h']));('dil' in sh and dilim(sh['dil'],*sh.get('ara',(1.85,.95))))
-        p=f"{outd}/{sh['name']}.jpg";S.render.resolution_x,S.render.resolution_y=sh.get('res',(W,Hh));t0=time.time();S.render.filepath=p;bpy.ops.render.render(write_still=True);print('KARE',sh['name'],round(time.time()-t0,1),flush=True)
+        S.render.use_motion_blur='iz' in sh
+        if 'iz' in sh:      # iz: örtücü açılırken ve kapanırken göz, bakış, dilim; aradaki hareket resme yumuşak iz bırakır
+            ob=[co,PANO]+DIL;[o.animation_data_clear() for o in ob];c.animation_data_clear();S.render.motion_blur_shutter=1;S.render.motion_blur_position='CENTER'
+            for fr_,a in zip((1,2),sh['iz']):
+                VA.update(a);kur({**sh,**a})
+                for o in [co,PANO]+DIL:o.keyframe_insert('location',frame=fr_);o.keyframe_insert('rotation_euler',frame=fr_)
+                c.keyframe_insert('shift_y',frame=fr_)
+            S.frame_set(1,subframe=.5)
+        else:kur(sh)
+        if sh.get('py'):exec(sh['py'],globals())
+        S.render.resolution_x,S.render.resolution_y=sh.get('res',(W,Hh));t0=time.time();S.render.filepath=p;bpy.ops.render.render(write_still=True);print('KARE',sh['name'],round(time.time()-t0,1),flush=True)
+if VA.get('shots'):
+    ns={k:v for k,v in VA.items() if k!='shots'};cek(VA['shots'],ns)
+    q_=os.environ.get('BEKLE');m_=0          # BEKLE=dosya: sahne açık kalır, dosya değiştikçe yeni listeyi çizer; "dur" yazınca kapanır
+    while q_:
+        if os.path.exists(q_) and os.path.getmtime(q_)!=m_:
+            m_=os.path.getmtime(q_);y_=open(q_).read()
+            if y_.strip()=='dur':break
+            try:C_.samples=json.loads(y_).get('spp',spp);cek(json.loads(y_)['shots'],{})
+            except Exception as e_:print('KARE hata error',repr(e_),flush=True)
+            print('KARE bitti',flush=True)
+        time.sleep(1)
     sys.exit()
 fr=[int(q) for q in only.split(',')] if only else range(f0_,f1_,st_)
 for f in fr:
