@@ -4,7 +4,6 @@
  * Pages only carry data-attributes:
  *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"; "hour": light in the evening and at night only
  *  data-rise     the first screen, a house that is built on bare ground (rise.ts)
- *  data-works    what the firm builds; the picture goes with the line under the pointer
  *  data-show     house models side by side (show.ts)
  *  data-gate     the arches of the logo as a wall; the page walks through (gate.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
@@ -192,8 +191,6 @@ function homes(cleanups: Cleanup[]) {
     $$("[data-pick]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $$("[data-status]", box).forEach((h) => { h.hidden = !!b.dataset.pick && h.dataset.status !== b.dataset.pick; });
   }, { signal }));
-  // what we build: the picture beside the list belongs to the line under the pointer
-  $$("[data-work]").forEach((li, _, all) => li.addEventListener("pointerenter", () => all.forEach((x) => x.classList.toggle("is-now", x === li)), { signal }));
   // floor plans: a room and its line in the list light up together
   $$("[data-plan]").forEach((plan) => {
     const mark = (e: Event) => { const at = (e.target as Element).closest<HTMLElement>("[data-room]")?.dataset.room; plan.querySelectorAll<HTMLElement>("[data-room]").forEach((x) => x.classList.toggle("is-on", x.dataset.room === at)); };

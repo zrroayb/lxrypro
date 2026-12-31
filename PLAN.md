@@ -15,13 +15,14 @@ Biz inşaat firmasıyız; evler yaptığımız işin sonucudur. Sitenin iki işi
 
 ## Ana sayfa, yukarıdan aşağıya
 
-1. **Boş arsayı eve çeviririz:** boş arsa, havada çizilen ölçüler; kaydırdıkça ev yükselir. Beş aşama: arsa, zemin, kaba yapı, cephe, anahtar.
-2. **Ne yaparız:** villa, küçük site, taş ev yenileme, arsa incelemesi.
-3. **Nasıl çalışırız:** tek muhatap, açık hesap, imzasız değişiklik yok, yazılı takvim.
-4. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
-5. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
-6. **Dokunduğunuz her yer:** malzemeler, yana kaydırılan duvarda.
-7. **Bize ulaşın:** ara, WhatsApp, yaz. Telefonda bu üç düğme sayfa boyunca altta durur.
+1. **Arsadan anahtara:** boş arsa, havada çizilen ölçüler; kaydırdıkça ev yükselir. Beş aşama, her birinde tek kısa başlık.
+2. **İşlerimiz:** villa, küçük site, taş ev yenileme, kendi arsanıza ev; dört resim, dört ad.
+3. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
+4. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
+5. **Dokunduğunuz her yer:** malzemeler, yana kaydırılan duvarda.
+6. **Bize ulaşın:** ara, WhatsApp, yaz. Telefonda bu üç düğme sayfa boyunca altta durur.
+
+Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır; yazı kısadır, işi resim anlatır.
 
 ## Hız kuralları
 

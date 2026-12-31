@@ -12,10 +12,10 @@
   },
   "home": {
     "rise": {
-      "title": "We turn bare land into a home.",
-      "text": "A construction company building villas, small estates and stone houses in Bodrum.",
+      "title": "From land to key.",
+      "text": "Villas, small estates and stone houses built in Bodrum.",
       "ask": "Tell us about your land",
-      "result": "Houses we have built",
+      "result": "See the houses",
       "scroll": "Scroll and the house goes up",
       "first": "Land",
       "sizes": [
@@ -25,71 +25,33 @@
       "stages": [
         {
           "name": "Ground",
-          "title": "First we get to know the ground.",
-          "text": "We test the soil and set the house by the sun and the sea. Only then do we dig."
+          "title": "Digging and foundations"
         },
         {
           "name": "Structure",
-          "title": "No concrete before the steel is checked.",
-          "text": "Foundation, columns and slabs. The steel is checked before every pour, and the photographs come to you."
+          "title": "Columns and slabs"
         },
         {
           "name": "Front",
-          "title": "You choose the stone and the timber.",
-          "text": "We build the sample on site. The one you approve stays there until the work is done."
+          "title": "Stone, timber, glass"
         },
         {
           "name": "Key",
-          "title": "The last flaw is fixed, the key is yours.",
-          "text": "We walk through the house together and write the list together."
+          "title": "Handover"
         }
       ]
     },
     "works": {
-      "title": "What we build",
+      "title": "Our work",
       "list": [
-        {
-          "name": "Villas",
-          "text": "Drawn for your land. Handed over with the pool, the garden and its walls."
-        },
-        {
-          "name": "Small estates",
-          "text": "A few houses, one building site. Each has its own pool and an open view."
-        },
-        {
-          "name": "Stone house renovation",
-          "text": "A sound wall stays where it is. New parts stand beside it without imitating it."
-        },
-        {
-          "name": "Land survey",
-          "text": "We look at it with you before you buy: zoning, soil, access and view."
-        }
-      ]
-    },
-    "word": {
-      "title": "How we work",
-      "alt": "A house in scaffolding with its walls going up",
-      "list": [
-        {
-          "name": "One person to talk to",
-          "text": "The same site manager from the first day to the key."
-        },
-        {
-          "name": "Open figures",
-          "text": "The contract lists the quantity and unit price of every item."
-        },
-        {
-          "name": "No unsigned changes",
-          "text": "Every change comes to you first and reaches the site after you approve it."
-        },
-        {
-          "name": "A written schedule",
-          "text": "You know what will be finished when, before you sign."
-        }
+        "Villas",
+        "Small estates",
+        "Stone house renovation",
+        "A house on your land"
       ]
     },
     "materialsTitle": "Everything you touch",
-    "materialsText": "We choose the materials together, on your land and in daylight.",
+    "materialsText": "Stone, walnut, plaster, water.",
     "endTitle": "Get in touch",
     "endText": "Ask about one of our houses or tell us about your own land.",
     "materials": [
@@ -111,7 +73,7 @@
       ],
       [
         "Water",
-        "We turn every house until it finds the sea."
+        "The end of the pool faces the bay."
       ]
     ],
     "show": {
@@ -135,10 +97,10 @@
     },
     "gate": {
       "title": "Houses with shade",
-      "text": "A revak is the arcade that shades the front of a house. It gave us our name.",
-      "endTitle": "We draw the shade first",
-      "endText": "Where do you sit at noon, where do you look in the evening? We build the house around these questions.",
-      "more": "Get to know us"
+      "text": "Revak: the shaded arcade in front of a house.",
+      "endTitle": "Shade at noon, sea at dusk",
+      "endText": "The name Revakta comes from here.",
+      "more": "About the company"
     }
   },
   "sampleContact": "Sample contact details",
@@ -163,31 +125,31 @@
     "title": "About",
     "lead": "A boutique builder of villas, small estates and stone houses in Bodrum. Revakta was invented for this demo site.",
     "text": [
-      "A revak is the shaded, columned front of a building, open to the street. Inside and outside meet there. That is where our name comes from.",
-      "We build only a few houses at a time. You will know by name the people who draw yours, keep its accounts and stand on its site."
+      "A revak is the shaded, columned front of a building, open to the street. Inside and outside meet there. The name Revakta comes from it.",
+      "A few houses at a time, one contact for each."
     ],
     "credit": "Sofa, armchair, coffee table, rug, floor lamp, stool and bed models in the images: Amazon Berkeley Objects, © Amazon.com, CC BY 4.0. Scale and colours were changed.",
     "stepsTitle": "From land to key",
     "steps": [
       {
         "title": "Land",
-        "text": "We study the zoning, the ground and the neighbouring buildings, and tell you at the start what can be built."
+        "text": "Zoning, ground and neighbouring buildings."
       },
       {
         "title": "Drawings and costs",
-        "text": "Architecture, structure and services come together in one project. The price rests on the quantities in it."
+        "text": "Architecture, structure and services in one project. The price rests on its quantities."
       },
       {
         "title": "Structure",
-        "text": "Foundations, columns and slabs. We check the steel before every pour and send you the photographs."
+        "text": "Foundations, columns and slabs. The steel is checked before every pour."
       },
       {
         "title": "Façade and finishes",
-        "text": "The sample you approved stays on site. Every stone and window that arrives is held up against it."
+        "text": "The approved sample stays on site until the work is done."
       },
       {
         "title": "Key",
-        "text": "We walk through the house together and list what is missing. When the last item is closed, the key is yours."
+        "text": "A last walk through, a closed list, the key."
       }
     ],
     "alt": "Two chairs beside a pool, the bay and its islands behind",
@@ -196,27 +158,27 @@
     "faq": [
       {
         "q": "Can I see a house in person?",
-        "a": "Yes. Tell us which one and we will choose a day together. We also show houses that are still being built."
+        "a": "Yes, including houses still being built. Just write which one you would like to see."
       },
       {
         "q": "How do I find out the price?",
-        "a": "Use \"Ask about this house\" on its page. We will talk you through the current price and payment plan in person."
+        "a": "Use \"Ask about this house\" on its page for the current price and payment plan."
       },
       {
         "q": "Would you build on my own land?",
-        "a": "We would. First we visit the land and check its zoning. If something cannot be done, we say so before any drawing begins."
+        "a": "Yes. The first step is to visit the land and check its zoning."
       },
       {
         "q": "I have no land yet. Can we still talk?",
-        "a": "Of course. Describe the house and the area you have in mind, and we will tell you what to look for."
+        "a": "Of course. Write about the house and the area you have in mind."
       },
       {
         "q": "How long does a house take?",
-        "a": "It depends on the land, the permit and the size of the house. You get the timetable in writing before you sign."
+        "a": "It depends on the land, the permit and the size of the house. The timetable comes in writing before you sign."
       },
       {
         "q": "Do you renovate old stone houses?",
-        "a": "Yes. We look at the walls first. What is sound stays, and the new parts are added beside it."
+        "a": "Yes. Sound walls stay where they are and new parts are added beside them."
       }
     ]
   },

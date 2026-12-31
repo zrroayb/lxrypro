@@ -6,16 +6,15 @@ import Rise from "./Rise";
 import Reach, { Ways } from "./Reach";
 import Shot from "./Shot";
 import Showroom from "./Showroom";
-import { Word, Works } from "./Work";
+import Works from "./Work";
 
-/** A construction company first: the building goes up, what they build, how they work. The houses follow as the result of it. */
+/** A construction company first: the building goes up, what they build. The houses follow as the result of it. */
 export default function Home({ locale }: { locale: Locale }) {
   const d = t(locale), h = d.home, set = site.home;
   return (
     <main id="icerik" className="home">
       <Rise locale={locale} />
       <Works locale={locale} />
-      <Word locale={locale} />
 
       <div className="result-head" id="evler"><h2>{h.projects.title}</h2><a className="line-button" href={href(locale, { page: "projects" })}>{h.projects.all}</a></div>
       <Showroom locale={locale} />

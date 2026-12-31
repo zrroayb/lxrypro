@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: ilk ekranda boş bir arsa durur, evin ölçüleri kırmızı çizgilerle havada belirir, sayfa kaydıkça ev aynı yerde yükselir (zemin, kaba yapı, cephe, anahtar). Ardından ne yaptığı ve nasıl çalıştığı gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: ilk ekranda boş bir arsa durur, evin ölçüleri kırmızı çizgilerle havada belirir, sayfa kaydıkça ev aynı yerde yükselir (zemin, kaba yapı, cephe, anahtar). Ardından dört resimle ne inşa ettiği gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
 
 Site ziyaretçinin saatine göre sabah, öğle, akşam ya da gece görünür; vakitlerin kaçta başladığı ve renkleri `site.config.ts` içinde (`hours`, `colors`). Başlıktaki düğmeyle elle de seçilir ve hatırlanır; altında nokta olan (o anki vakit) seçilirse site yine saate uyar. Çizimler iki ışıktadır: gün batımı ve ay ışığı. Akşam ikisini birlikte kullanır; sabah ve öğle, gündüz çizimlerinin renk ayarıdır (`app/globals.css`, `--sun`, `--air`).
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
@@ -17,7 +17,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
 | Açılış, arsada yükselen ev | `lib/motion/rise.ts`, `components/Rise.tsx`; ölçü çizgileri ve aşamalar `site.config.ts` (`home.rise`) |
-| Ne yaparız, nasıl çalışırız | `components/Work.tsx` |
+| İşlerimiz | `components/Work.tsx` |
 | Maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
 | Kemerlerden geçiş (revak) | `lib/motion/gate.ts`, `components/Gate.tsx` |
 | Malzeme duvarı | `lib/motion/wall.ts` |

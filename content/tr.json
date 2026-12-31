@@ -12,10 +12,10 @@
   },
   "home": {
     "rise": {
-      "title": "Boş arsayı eve çeviririz.",
-      "text": "Bodrum'da villa, küçük site ve taş ev yapan inşaat firması.",
+      "title": "Arsadan anahtara.",
+      "text": "Bodrum'da villa, küçük site ve taş ev inşaatı.",
       "ask": "Arsanızı anlatın",
-      "result": "Yaptığımız evler",
+      "result": "Evleri görün",
       "scroll": "Kaydırın, ev yükselsin",
       "first": "Arsa",
       "sizes": [
@@ -25,71 +25,33 @@
       "stages": [
         {
           "name": "Zemin",
-          "title": "Önce toprağı tanırız.",
-          "text": "Zemini inceler, evin yönünü güneşe ve denize göre belirleriz. Kazı ondan sonra başlar."
+          "title": "Kazı ve temel"
         },
         {
           "name": "Kaba yapı",
-          "title": "Demiri görmeden beton dökmeyiz.",
-          "text": "Temel, kolon ve döşeme. Her dökümden önce demir kontrol edilir, fotoğrafları size gelir."
+          "title": "Kolon ve döşeme"
         },
         {
           "name": "Cephe",
-          "title": "Taşı ve ahşabı siz seçersiniz.",
-          "text": "Numuneyi şantiyede kurarız. Onayladığınız örnek iş bitene kadar orada durur."
+          "title": "Taş, ahşap, cam"
         },
         {
           "name": "Anahtar",
-          "title": "Son eksik kapanır, anahtar sizin.",
-          "text": "Evi birlikte gezer, eksikleri birlikte yazarız."
+          "title": "Anahtar teslim"
         }
       ]
     },
     "works": {
-      "title": "Ne yaparız",
+      "title": "İşlerimiz",
       "list": [
-        {
-          "name": "Villa",
-          "text": "Arsanıza göre çizilir. Havuzu, bahçesi ve bahçe duvarıyla birlikte teslim edilir."
-        },
-        {
-          "name": "Küçük site",
-          "text": "Az sayıda ev, tek şantiye. Her evin kendi havuzu ve önü açık manzarası olur."
-        },
-        {
-          "name": "Taş ev yenileme",
-          "text": "Sağlam duvar yerinde kalır. Yeni parça onun yanına, onu taklit etmeden eklenir."
-        },
-        {
-          "name": "Arsa incelemesi",
-          "text": "Almadan önce birlikte bakarız: imar, zemin, yol ve manzara."
-        }
-      ]
-    },
-    "word": {
-      "title": "Nasıl çalışırız",
-      "alt": "İskelesi kurulu, duvarları örülen ev",
-      "list": [
-        {
-          "name": "Tek muhatap",
-          "text": "İlk günden anahtara kadar aynı şantiye şefiyle konuşursunuz."
-        },
-        {
-          "name": "Açık hesap",
-          "text": "Her kalemin miktarı ve birim fiyatı sözleşmede yazar."
-        },
-        {
-          "name": "İmzasız değişiklik yok",
-          "text": "Değişen her şey önce size gelir, onayınızdan sonra sahaya iner."
-        },
-        {
-          "name": "Yazılı takvim",
-          "text": "Hangi işin ne zaman biteceğini sözleşmeden önce veririz."
-        }
+        "Villa",
+        "Küçük site",
+        "Taş ev yenileme",
+        "Kendi arsanıza ev"
       ]
     },
     "materialsTitle": "Dokunduğunuz her yer",
-    "materialsText": "Malzemeyi arsanızda, gün ışığının altında birlikte seçeriz.",
+    "materialsText": "Taş, ceviz, sıva, su.",
     "endTitle": "Bize ulaşın",
     "endText": "Bir evimizi sorun ya da kendi arsanızı anlatın.",
     "materials": [
@@ -111,7 +73,7 @@
       ],
       [
         "Su",
-        "Evin yönünü denize bakarak buluruz."
+        "Havuzun ucu koya bakar."
       ]
     ],
     "show": {
@@ -135,10 +97,10 @@
     },
     "gate": {
       "title": "Gölgesi olan evler",
-      "text": "Revak, evin önündeki kemerli gölgeliktir. Adımızı oradan aldık.",
-      "endTitle": "Önce gölgeyi çizeriz",
-      "endText": "Öğlen nerede oturulur, akşam nereye bakılır? Evi bu soruların çevresinde kurarız.",
-      "more": "Bizi tanıyın"
+      "text": "Revak: evin önündeki kemerli gölgelik.",
+      "endTitle": "Öğlen gölge, akşam deniz",
+      "endText": "Revakta adı buradan gelir.",
+      "more": "Firmayı tanıyın"
     }
   },
   "sampleContact": "Örnek iletişim bilgisi",
@@ -163,31 +125,31 @@
     "title": "Hakkımızda",
     "lead": "Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması. Revakta, bu demo site için kurgulandı.",
     "text": [
-      "Revak, bir yapının sokağa açılan sütunlu ve gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Adımızı oradan aldık.",
-      "Aynı anda az sayıda ev yaparız. Evinizi çizen, hesabını tutan ve şantiyesinde duran kişileri adıyla tanırsınız."
+      "Revak, bir yapının sokağa açılan sütunlu ve gölgeli önüdür. İçerisi ile dışarısı orada buluşur. Revakta adı oradan gelir.",
+      "Aynı anda az sayıda ev, her evde tek muhatap."
     ],
     "credit": "Görsellerdeki kanepe, koltuk, sehpa, halı, lambader, tabure ve yatak modelleri: Amazon Berkeley Objects, © Amazon.com, CC BY 4.0. Ölçek ve renkleri değiştirildi.",
     "stepsTitle": "Arsadan anahtara",
     "steps": [
       {
         "title": "Arsa",
-        "text": "İmar durumunu, zemini ve komşu yapıları inceleriz. Neyin yapılabileceğini en başta açıkça söyleriz."
+        "text": "İmar durumu, zemin ve komşu yapılar."
       },
       {
         "title": "Çizim ve hesap",
-        "text": "Mimari, statik ve tesisat tek projede birleşir. Fiyat, bu projeden çıkan miktarlara dayanır."
+        "text": "Mimari, statik ve tesisat tek projede. Fiyat, projeden çıkan miktarlara dayanır."
       },
       {
         "title": "Kaba yapı",
-        "text": "Temel, kolon ve döşeme. Beton dökülmeden önce demiri kontrol eder, fotoğraflarını size göndeririz."
+        "text": "Temel, kolon ve döşeme. Her dökümden önce demir kontrolü."
       },
       {
         "title": "Cephe ve ince iş",
-        "text": "Onayladığınız numune şantiyede durur. Gelen her taş ve doğramayı onunla karşılaştırırız."
+        "text": "Onaylı numune iş bitene kadar şantiyede durur."
       },
       {
         "title": "Anahtar",
-        "text": "Evi birlikte gezer, eksikleri birlikte yazarız. Son eksik kapandığında anahtar sizindir."
+        "text": "Birlikte son tur, kapanan eksik listesi, anahtar."
       }
     ],
     "alt": "Havuz kenarında iki koltuk, arkada koy ve adalar",
@@ -196,27 +158,27 @@
     "faq": [
       {
         "q": "Evi yerinde görebilir miyim?",
-        "a": "Evet. Bize hangi evi görmek istediğinizi yazın, birlikte bir gün seçelim. Yapımı süren evleri de gezdiririz."
+        "a": "Evet, yapımı süren evler de gezilebilir. Görmek istediğiniz evi yazmanız yeter."
       },
       {
         "q": "Fiyatı nasıl öğrenirim?",
-        "a": "Evin sayfasındaki \"Bu evi sorun\" bölümünden ulaşın. Evin güncel fiyatını ve ödeme düzenini doğrudan sizinle konuşuruz."
+        "a": "Evin sayfasındaki \"Bu evi sorun\" bölümünden. Güncel fiyat ve ödeme düzeni oradan sorulur."
       },
       {
         "q": "Kendi arsama ev yapar mısınız?",
-        "a": "Yaparız. Önce arsayı görür, imar durumuna bakarız. Yapılamayacak bir şey varsa bunu çizime başlamadan söyleriz."
+        "a": "Evet. İlk iş arsayı görmek ve imar durumuna bakmaktır."
       },
       {
         "q": "Arsam yok, yine de konuşabilir miyiz?",
-        "a": "Elbette. Aklınızdaki evi ve bölgeyi anlatın, arsa ararken nelere bakmanız gerektiğini söyleyelim."
+        "a": "Elbette. Aklınızdaki evi ve bölgeyi yazın."
       },
       {
         "q": "Bir ev ne kadar sürede biter?",
-        "a": "Arsaya, ruhsata ve evin büyüklüğüne göre değişir. Takvimi sözleşmeden önce yazılı veririz."
+        "a": "Arsaya, ruhsata ve evin büyüklüğüne göre değişir. Takvim sözleşmeden önce yazılı verilir."
       },
       {
         "q": "Eski taş evimi yeniler misiniz?",
-        "a": "Evet. Önce duvarların durumuna bakarız. Sağlam olan yerinde kalır, yeni parçalar onun yanına eklenir."
+        "a": "Evet. Sağlam duvar yerinde kalır, yeni parça onun yanına eklenir."
       }
     ]
   },

@@ -15,7 +15,7 @@ const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / 
 /** the building starts and ends here on the way through the section; after it the finished house stands for a moment */
 const FROM = 0.05, TO = 0.9;
 /** how high the work has come at a point of the film, in metres */
-const HEIGHT: At[] = [[0, 0], [0.12, 0], [0.21, -1.4], [0.33, -1.4], [0.37, 0], [0.47, 3.2], [0.57, 6.2], [0.66, 6.2], [0.75, 6.5], [1, 6.5]];
+const HEIGHT: At[] = [[0, 0], [0.13, 0], [0.19, -1.4], [0.335, -1.4], [0.375, 0], [0.44, 3.9], [0.49, 3.9], [0.535, 6.2], [0.7, 6.2], [0.79, 6.5], [1, 6.5]];
 const heightAt = (q: number) => { const i = HEIGHT.findIndex(([x]) => x >= q); if (i < 1) return HEIGHT[0][1]; const [a, u] = HEIGHT[i - 1], [b, v] = HEIGHT[i]; return u + (v - u) * smooth(a, b, q); };
 
 export function startRise(el: HTMLElement, to: (y: number, duration: number) => void): () => void {
@@ -69,9 +69,9 @@ export function startRise(el: HTMLElement, to: (y: number, duration: number) => 
     const L = set.lines[kind];
     pen.lineCap = "round";
     // each outline goes when what it stands for has been built
-    box(L.pool, smooth(0.3, 1, drawn), 1 - smooth(0.2, 0.38, q));
-    box(L.ground, smooth(0, 0.85, drawn), 1 - smooth(0.4, 0.5, q));
-    box(L.upper, smooth(0.25, 1, drawn), 1 - smooth(0.52, 0.62, q));
+    box(L.pool, smooth(0.3, 1, drawn), 1 - smooth(0.17, 0.25, q));
+    box(L.ground, smooth(0, 0.85, drawn), 1 - smooth(0.38, 0.44, q));
+    box(L.upper, smooth(0.25, 1, drawn), 1 - smooth(0.5, 0.55, q));
     const ends: [At, At][] = [[L.ground[0], L.ground[1]], [L.ground[0], L.ground[3]]], early = smooth(0.8, 1, drawn) * (1 - smooth(0.1, 0.17, q));
     ends.forEach(([a, b], i) => { const [ax, ay] = px(a), [bx, by] = px(b); put(sizes[i], (ax + bx) / 2, (ay + by) / 2 + 20, early); });
     // the level staff beside the house

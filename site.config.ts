@@ -91,15 +91,20 @@ export const site = {
      * level: kot çubuğu [soldan, sıfır kotunun yeri, bir metrenin boyu]
      */
     rise: {
-      frames: { wide: 49, tall: 33 }, ratio: { wide: 16 / 9, tall: 0.5 }, stops: [0, 0.1, 0.235, 0.58, 0.85],
+      frames: { wide: 49, tall: 33 }, ratio: { wide: 16 / 9, tall: 0.5 }, stops: [0, 0.12, 0.365, 0.59, 0.87],
       lines: {
         wide: { ground: [[0.589, 0.8764], [0.9081, 0.7659], [0.6864, 0.7239], [0.3645, 0.7938], [0.589, 0.5763], [0.9081, 0.5598], [0.6864, 0.5535], [0.3645, 0.564]], upper: [[0.7399, 0.5661], [0.8832, 0.5591], [0.6864, 0.5535], [0.5374, 0.5584], [0.7399, 0.4088], [0.8832, 0.4278], [0.6864, 0.4428], [0.5374, 0.4298]], pool: [[0.225, 0.9665], [0.4628, 0.8903], [0.1772, 0.7646], [-0.005, 0.7953]] },
         tall: { ground: [[0.557, 0.6895], [0.9767, 0.6431], [0.6865, 0.6262], [0.2538, 0.6584], [0.557, 0.582], [0.9766, 0.566], [0.6865, 0.5602], [0.2538, 0.5713]], upper: [[0.7523, 0.5724], [0.945, 0.5654], [0.6865, 0.5602], [0.4839, 0.5654], [0.7523, 0.5145], [0.945, 0.5161], [0.6865, 0.5174], [0.4839, 0.5161]], pool: [[0.1106, 0.7256], [0.3974, 0.6958], [-0.013, 0.6472], [-0.2569, 0.6616]] },
       },
       level: { wide: [0.935, 0.7626, 0.0515], tall: [0.2, 0.6566, 0.0218] },
     },
-    /** "Ne yaparız" görselleri, metinlerle aynı sırada */
-    works: ["/projects/koy-evi.webp", "/projects/yamac-evleri.webp", "/projects/tas-ev.webp", "/insaat/ilk.webp"],
+    /** "İşlerimiz" görselleri, metinlerle aynı sırada; house: açtığı ev, yoksa iletişim */
+    works: [
+      { src: "/projects/koy-evi.webp", house: "koy-evi" },
+      { src: "/projects/yamac-evleri.webp", house: "yamac-evleri" },
+      { src: "/projects/tas-ev.webp", house: "tas-ev" },
+      { src: "/insaat/iskele.webp", house: "" },
+    ],
     /** son bölümün görseli: <ad>.webp gündüz, <ad>-gece.webp gece */
     end: "/projects/tas-ev-3",
   },

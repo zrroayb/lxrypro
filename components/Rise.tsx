@@ -22,7 +22,6 @@ export default function Rise({ locale }: { locale: Locale }) {
           {r.stages.map((s, i) => (
             <li key={s.name} data-stage>
               <h2>{s.title}</h2>
-              <p>{s.text}</p>
               {i === r.stages.length - 1 && <p className="rise-act"><a className="pill" href="#evler">{r.result}</a></p>}
             </li>
           ))}

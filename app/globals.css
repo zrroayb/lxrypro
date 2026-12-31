@@ -260,25 +260,15 @@ html:not(.live) .rise-view::after { display: none; }
   .rise .rise-act { margin-top: 0.9em; }
 }
 
-/* what we build, and the promises that go with it (components/Work.tsx) */
-.works { position: relative; padding: clamp(96px, 17vh, 190px) var(--gut); }
-.works > h2, .word h2 { margin-bottom: clamp(28px, 5vh, 56px); }
-.works li > div { width: min(48vw, 46rem); padding: clamp(18px, 3vh, 32px) 0; }
-.works h3 { font-size: clamp(2.3rem, 4.5vw, 5.4rem); line-height: 1.04; transition: color 0.35s linear; }
-.works li p { max-width: 27rem; margin-top: 0.7em; color: var(--muted); font-size: 1.125rem; }
-.works figure { margin: 0; overflow: hidden; }
-@media (min-width: 768px) {
-  .works figure { position: absolute; right: var(--gut); top: clamp(96px, 17vh, 190px); bottom: clamp(96px, 17vh, 190px); width: min(38vw, 46rem); opacity: 0; transition: opacity 0.6s linear; }
-  .works .is-now figure { opacity: 1; }
-  .works li:not(.is-now) h3 { color: color-mix(in srgb, var(--ink) 46%, var(--paper)); }
-}
-.word { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: center; padding-right: var(--gut); }
-.word figure { margin: 0; height: min(92svh, 60vw); overflow: hidden; }
-.word figure img { object-position: 72% 100%; }
-.word dl > div { display: block; padding: 20px 0; }
-.word dt { color: var(--ink); font-family: var(--display); font-size: 1.6rem; line-height: 1.2; }
-.word dd { margin-top: 6px; color: var(--muted); font-weight: inherit; text-align: left; }
-html:not([data-hour="night"]) :is(.works img, .word img) { filter: var(--air); }
+/* what we build: four pictures, four names (components/Work.tsx) */
+.works { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 50svh; gap: 6px; padding-top: 6px; background: var(--paper); }
+.works a { position: relative; overflow: hidden; color: var(--onPicture); text-decoration: none; }
+.works img { object-position: 50% 62%; transition: scale 1.8s var(--slow); }
+.works a:hover img { scale: 1.03; }
+.works a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(16 13 10 / 0.72)); pointer-events: none; }
+.works h2 { position: absolute; z-index: 1; left: var(--gut); right: 16px; bottom: clamp(18px, 3.4vh, 36px); font-size: clamp(1.9rem, 3.2vw, 4rem); line-height: 1.05; }
+.works a:nth-child(even) h2 { left: clamp(20px, 2.4vw, 44px); }
+html:not([data-hour="night"]) .works img { filter: var(--air); }
 .result-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: clamp(96px, 17vh, 190px) var(--gut) 0; }
 .result-head .line-button { margin: 0; }
 @media (max-width: 767px) {
@@ -289,12 +279,8 @@ html:not([data-hour="night"]) :is(.works img, .word img) { filter: var(--air); }
   .rise-size { font-size: 0.8125rem; }
   .rise-lines .rise-level { font-size: 0.875rem; }
   .rise-view::before { background: linear-gradient(rgb(255 255 255 / 0.34), transparent); }
-  .works li > div { width: auto; padding: 18px 0 44px; }
-  .works figure { aspect-ratio: 4 / 3; }
-  .word { grid-template-columns: minmax(0, 1fr); padding: 0; }
-  .word > div { padding: 0 var(--gut); }
-  .word figure { height: auto; aspect-ratio: 1; }
-  .word figure img { object-position: 60% 62%; }
+  .works { grid-template-columns: 1fr; grid-auto-rows: 40svh; }
+  .works a:nth-child(n) h2 { left: var(--gut); }
   .result-head { flex-wrap: wrap; }
 }
 
