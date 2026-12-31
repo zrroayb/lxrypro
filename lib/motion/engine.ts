@@ -3,7 +3,7 @@
  *
  * Pages only carry data-attributes:
  *  data-dark     the header lies open over this part; its text turns light, unless the value is "plain"; "hour": light in the evening and at night only
- *  data-rise     the first screen, a house that is built on bare ground (rise.ts)
+ *  data-rise     the first screen, a house stands up on bare ground in one move (rise.ts)
  *  data-show     house models side by side (show.ts)
  *  data-gate     the arches of the logo as a wall; the page walks through (gate.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
@@ -94,7 +94,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (show && document.documentElement.classList.contains("live")) cleanups.push(startShow(show));
   const gate = $("[data-gate]"), rise = $("[data-rise]");
   if (gate && document.documentElement.classList.contains("live")) cleanups.push(startGate(gate));
-  if (rise && document.documentElement.classList.contains("live")) cleanups.push(startRise(rise, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
+  if (rise && document.documentElement.classList.contains("live")) cleanups.push(startRise(rise));
   const walk = $("[data-walk]");
   if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
   if (document.documentElement.classList.contains("live")) cleanups.push(startCursor());

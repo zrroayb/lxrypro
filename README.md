@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: ilk ekranda boş bir arsa durur, evin ölçüleri kırmızı çizgilerle havada belirir, sayfa kaydıkça ev aynı yerde yükselir (zemin, kaba yapı, cephe, anahtar). Ardından dört resimle ne inşa ettiği gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: site açılınca ev boş arsada iki saniyede, tek harekette yükselir. Ardından dört resimle ne inşa ettiği gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
 
 Site ziyaretçinin saatine göre sabah, öğle, akşam ya da gece görünür; vakitlerin kaçta başladığı ve renkleri `site.config.ts` içinde (`hours`, `colors`). Başlıktaki düğmeyle elle de seçilir ve hatırlanır; altında nokta olan (o anki vakit) seçilirse site yine saate uyar. Çizimler iki ışıktadır: gün batımı ve ay ışığı. Akşam ikisini birlikte kullanır; sabah ve öğle, gündüz çizimlerinin renk ayarıdır (`app/globals.css`, `--sun`, `--air`).
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
@@ -16,7 +16,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Telefon, WhatsApp, e-posta | `site.config.ts` (`contact`); düğmeler `components/Reach.tsx` |
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
-| Açılış, arsada yükselen ev | `lib/motion/rise.ts`, `components/Rise.tsx`; ölçü çizgileri ve aşamalar `site.config.ts` (`home.rise`) |
+| Açılış, arsada yükselen ev | `lib/motion/rise.ts`, `components/Rise.tsx`; üç resim: `public/insaat/` ilk, kaba, son |
 | İşlerimiz | `components/Work.tsx` |
 | Maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
 | Kemerlerden geçiş (revak) | `lib/motion/gate.ts`, `components/Gate.tsx` |
@@ -42,7 +42,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
 - **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
-- **Açılış filmi:** `scripts/marka/insaat.py` çekim listesini verir, `film-gun.py` çizer, `insaatpak.py` `public/insaat/` içine koyar; `insaat.py nokta` ölçü çizgilerinin yerini hesaplar.
+- **Açılış:** `scripts/marka/insaat.py` çekim listesini verir, `film-gun.py` çizer, `insaatpak.py` üç anı `public/insaat/` içine koyar.
 - **Revak:** `scripts/marka/revak.py` kemerli duvarı saydam karelerle çizer, `revakpak.py` `public/koleksiyon/kemer…` klasörlerine koyar; arkadaki manzara `site.config.ts` içinde `home.gate.view`.
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.

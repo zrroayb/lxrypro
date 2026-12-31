@@ -15,7 +15,7 @@ Biz inşaat firmasıyız; evler yaptığımız işin sonucudur. Sitenin iki işi
 
 ## Ana sayfa, yukarıdan aşağıya
 
-1. **Arsadan anahtara:** boş arsa, havada çizilen ölçüler; kaydırdıkça ev yükselir. Beş aşama, her birinde tek kısa başlık.
+1. **Arsadan anahtara:** boş arsada ev iki saniyede, tek harekette yükselir. Aşama, ölçü, açıklama yok; sayfa hemen kayar.
 2. **İşlerimiz:** villa, küçük site, taş ev yenileme, kendi arsanıza ev; dört resim, dört ad.
 3. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
 4. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
@@ -28,7 +28,7 @@ Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır
 
 - Yalnız ekrandaki ve komşu kareler açık durur; bölümden uzaklaşınca bırakılır (`lib/motion/frames.ts`).
 - Azaltılmış hareket isteyen cihazda kareler hiç indirilmez, durağan resimler kalır.
-- Ekranı yalnız açılış ve kemerler tutar; yeni bölüm eklenirse tutmaz.
+- Ekranı yalnız kemerler tutar; yeni bölüm eklenirse tutmaz.
 
 ## Sıradaki işler
 

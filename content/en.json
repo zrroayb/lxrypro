@@ -14,32 +14,7 @@
     "rise": {
       "title": "From land to key.",
       "text": "Villas, small estates and stone houses built in Bodrum.",
-      "ask": "Tell us about your land",
-      "result": "See the houses",
-      "scroll": "Scroll and the house goes up",
-      "first": "Land",
-      "sizes": [
-        "16.00 m",
-        "9.50 m"
-      ],
-      "stages": [
-        {
-          "name": "Ground",
-          "title": "Digging and foundations"
-        },
-        {
-          "name": "Structure",
-          "title": "Columns and slabs"
-        },
-        {
-          "name": "Front",
-          "title": "Stone, timber, glass"
-        },
-        {
-          "name": "Key",
-          "title": "Handover"
-        }
-      ]
+      "ask": "Tell us about your land"
     },
     "works": {
       "title": "Our work",

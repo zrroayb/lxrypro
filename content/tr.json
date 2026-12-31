@@ -14,32 +14,7 @@
     "rise": {
       "title": "Arsadan anahtara.",
       "text": "Bodrum'da villa, küçük site ve taş ev inşaatı.",
-      "ask": "Arsanızı anlatın",
-      "result": "Evleri görün",
-      "scroll": "Kaydırın, ev yükselsin",
-      "first": "Arsa",
-      "sizes": [
-        "16,00 m",
-        "9,50 m"
-      ],
-      "stages": [
-        {
-          "name": "Zemin",
-          "title": "Kazı ve temel"
-        },
-        {
-          "name": "Kaba yapı",
-          "title": "Kolon ve döşeme"
-        },
-        {
-          "name": "Cephe",
-          "title": "Taş, ahşap, cam"
-        },
-        {
-          "name": "Anahtar",
-          "title": "Anahtar teslim"
-        }
-      ]
+      "ask": "Arsanızı anlatın"
     },
     "works": {
       "title": "İşlerimiz",

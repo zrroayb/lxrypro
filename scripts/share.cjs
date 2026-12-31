@@ -1,4 +1,4 @@
-// Share pictures (Open Graph) for every language: public/share-<locale>.jpg, the first screen: bare land with the measures of the house in the air.
+// Share pictures (Open Graph) for every language: public/share-<locale>.jpg, the first screen with the finished house.
 // And one for every house, public/share-<house>-<locale>.jpg: its photograph or its model, with name, kind and size.
 // Usage: npm run build && npm run share && npm run build
 const fs = require("node:fs"), path = require("node:path");
@@ -10,9 +10,9 @@ const { serve } = require("./serve.cjs");
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.addInitScript(() => localStorage.setItem("hour", "noon"));
     await page.goto(`${web.url}/${l}/`);
-    await page.waitForSelector(".rise.is-ready", { timeout: 30000 });
-    await page.waitForTimeout(4500); // the red lines have been drawn
-    await page.evaluate(() => document.querySelectorAll(".head nav, .head-small, .hours, .rise-bar, .rise-down, .rise-act").forEach((n) => n.remove()));
+    await page.waitForSelector(".rise.is-built", { timeout: 30000 });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => document.querySelectorAll(".head nav, .head-small, .hours, .rise-act").forEach((n) => n.remove()));
     await page.screenshot({ path: path.resolve(__dirname, `../public/share-${l}.jpg`), type: "jpeg", quality: 88 });
     // the houses: a clean page with the fonts and colours of the site
     const d = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../content/${l}.json`), "utf8"));

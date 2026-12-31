@@ -18,10 +18,6 @@ export class Frames {
     this.line = urls.filter((u) => !this.open.has(u));
     this.pump();
   }
-  /** fetch these quietly, one after the other, so that a later jump finds them; they stay compressed */
-  async ahead(urls: string[]) {
-    for (const u of urls) { if (this.over) return; if (!this.files.has(u)) try { await this.file(u); } catch { return; } }
-  }
   drop() { this.need([]); }
   end() { this.over = true; this.drop(); this.files.clear(); }
 
@@ -33,14 +29,13 @@ export class Frames {
       this.load(u).then((b) => { if (this.over || !this.open.has(u)) b.close(); else this.open.get(u)?.close(), this.open.set(u, b), this.came(); }, () => { if (!this.open.get(u)) this.open.delete(u); }).finally(() => { this.busy--; this.pump(); });
     }
   }
-  private async file(u: string) {
+  private async load(u: string) {
     let file = this.files.get(u);
     if (!file) {
       const r = await fetch(u, { signal: this.signal });
       if (!r.ok) throw new Error(u);
       this.files.set(u, (file = await r.blob()));
     }
-    return file;
+    return createImageBitmap(file);
   }
-  private load = async (u: string) => createImageBitmap(await this.file(u));
 }
