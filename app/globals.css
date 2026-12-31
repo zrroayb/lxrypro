@@ -206,20 +206,22 @@ form .button { justify-self: start; }
 .rise::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; pointer-events: none; background: linear-gradient(rgb(10 11 17 / 0.42), transparent); }
 .rise-lead { position: absolute; z-index: 2; left: var(--gut); right: var(--gut); bottom: clamp(1.6rem, 5svh, 3.6rem); display: grid; grid-template-columns: 1fr auto; column-gap: 3rem; align-items: end; }
 .rise h1 { grid-row: 1 / 3; font-size: clamp(3rem, min(6.4vw, 13svh), 8.2rem); line-height: 0.98; }
-.rise-lead > p { max-width: 21rem; font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
+.rise-lead > p { max-width: 11.5em; font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.45; text-wrap: balance; }
 .rise .rise-act { margin-top: 1.1em; }
 .rise-act .pill { font-size: 1.0625rem; }
 @media (max-width: 1023px) {
   .rise-lead { display: block; }
-  .rise-lead > p { margin-top: 0.8em; }
+  .rise-lead > p { max-width: 24rem; margin-top: 0.8em; }
 }
 /* upright: the picture above, the words below it */
 @media (max-aspect-ratio: 9/10) {
   .rise-view { bottom: auto; height: 70svh; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
   .rise img, .rise video { object-position: 50% 50%; }
   .rise::after { display: none; }
+  .rise h1 { font-size: clamp(3rem, 11vw, 6rem); }
 }
 @media (max-height: 540px) and (orientation: landscape) {
+  .rise { min-height: 320px; }
   .rise h1 { font-size: 2.6rem; }
   .rise-lead > p { max-width: 24rem; margin-top: 0.4em; font-size: 1rem; }
   .rise .rise-act { margin-top: 0.7em; }

@@ -16,7 +16,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Telefon, WhatsApp, e-posta | `site.config.ts` (`contact`); düğmeler `components/Reach.tsx` |
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
-| Açılış, arsada yükselen ev | `lib/motion/rise.ts`, `components/Rise.tsx`; üç resim: `public/insaat/` ilk, kaba, son |
+| Açılış, drone filmi | `lib/motion/film.ts`, `components/Rise.tsx`; `public/acilis/`: film (geniş ve telefon), ilk kare, son karenin gündüz, akşam ve gece hali |
 | İşlerimiz | `components/Work.tsx` |
 | Maket sergisi | `lib/motion/show.ts`, `components/Showroom.tsx` |
 | Kemerlerden geçiş (revak) | `lib/motion/gate.ts`, `components/Gate.tsx` |
@@ -26,7 +26,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
 | Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx` |
 | Günün vakitleri, renkleri, düğmesi | `site.config.ts` (`hours`, `colors`), `lib/hours.ts`, `components/Hours.tsx`, `lib/motion/engine.ts` (`hourSwitch`) |
-| Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/`, `public/insaat/` |
+| Görseller | `public/home/`, `public/photos/` (gerçek fotoğraflar), `public/brand/`, `public/koleksiyon/`, `public/projects/`, `public/insaat/`, `public/acilis/` |
 | Marka parçalarının baskıları ve 3D sahneleri | `scripts/marka/` |
 | 3D ev, render | `scripts/render/` |
 | Dış malzemelerin lisansları | `scripts/render/KAYNAKLAR.md` |
@@ -42,7 +42,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
 - **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
-- **Açılış:** `scripts/marka/insaat.py` çekim listesini verir, `film-gun.py` çizer, `insaatpak.py` üç anı `public/insaat/` içine koyar.
+- **Açılış:** aile çekimi Kling ile yapıldı (ilk kareyi `aile.py` hazırlar), drone yükselişi kendi sahnemizden: `film-gun.py` çizer, `yol.py` bahçe yolunu kurar. `filmpak.py` ikisini tek filmde birleştirir. Aile hayalidir.
 - **Revak:** `scripts/marka/revak.py` kemerli duvarı saydam karelerle çizer, `revakpak.py` `public/koleksiyon/kemer…` klasörlerine koyar; arkadaki manzara `site.config.ts` içinde `home.gate.view`.
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.

@@ -10,7 +10,7 @@ export function startFilm(el: HTMLElement): () => void {
   let started = false;
   const still = () => { clearTimeout(late); film.pause(); set("still"); };
   const late = window.setTimeout(() => { if (!started) still(); }, WAIT);
-  const seen = () => { if (!started) { started = true; clearTimeout(late); set("plays"); } };
+  const seen = () => { if (!started && film.currentTime > 0 && !film.error && el.dataset.film !== "still") { started = true; clearTimeout(late); set("plays"); } };
   const end = () => set("over");
   const turned = () => { if (!film.ended) film.pause(); };
   if (window.scrollY > window.innerHeight * 0.5) { still(); return () => {}; }
