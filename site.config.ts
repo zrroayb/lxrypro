@@ -58,14 +58,14 @@ export const site = {
   contact: { email: "ornek@example.com", phone: "+90 000 000 00 00", live: false },
 
   /**
-   * proje sayfasının kapağından eve yürüyüş: public/koleksiyon/<name>, -ay gece, -dar telefon (scripts/marka/yuruyus.py çizer, yurpak.py hazırlar).
+   * proje sayfasının kapağından eve yürüyüş: public/koleksiyon/<name>.mp4, -ay gece, -dar telefon (scripts/marka/yuruyus.py çizer, yurpak.py filme çevirir).
    * words: düğmenin yazısı, content içinde "walkIn" altında. Olmayan projede kapak sabit durur.
    */
-  walks: { "koy-evi": { name: "yuru", frames: 81 }, "tas-ev": { name: "yuru-tas", frames: 81, words: "shade" }, "yamac-evleri": { name: "yuru-yamac", frames: 81, words: "terrace" },
-    "avlulu-ev": { name: "yuru-avlu", frames: 81, words: "court" },
-    "revakli-ev": { name: "yuru-revak", frames: 81, words: "arcade" },
-    "bag-evi": { name: "yuru-bag", frames: 81, words: "shade" },
-    "teras-ev": { name: "yuru-teras", frames: 81, words: "stairs" } } as Record<string, { name: string; frames: number; words?: "in" | "shade" | "terrace" | "court" | "arcade" | "stairs" } | undefined>,
+  walks: { "koy-evi": { name: "yuru" }, "tas-ev": { name: "yuru-tas", words: "shade" }, "yamac-evleri": { name: "yuru-yamac", words: "terrace" },
+    "avlulu-ev": { name: "yuru-avlu", words: "court" },
+    "revakli-ev": { name: "yuru-revak", words: "arcade" },
+    "bag-evi": { name: "yuru-bag", words: "shade" },
+    "teras-ev": { name: "yuru-teras", words: "stairs" } } as Record<string, { name: string; words?: "in" | "shade" | "terrace" | "court" | "arcade" | "stairs" } | undefined>,
 
   /** ana sayfa görselleri; metinleri content/<dil>.json içinde "home" altında, aynı sırayla */
   home: {

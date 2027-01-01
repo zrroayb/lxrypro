@@ -107,7 +107,7 @@ html:not(.live) .cursor { display: none; }
 .has-cursor [data-cursor], .has-cursor .house a:hover [data-cursor] { cursor: none; }
 
 /* the cover that walks into the house (lib/motion/walk.ts) */
-.walk canvas, .walk-last, .walk-text, html:not(.live) .walk button { display: none; }
+.walk video, .walk-last, .walk-text, html:not(.live) .walk button { display: none; }
 .walk h1 { position: static; }
 .walk-title { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); bottom: 6svh; text-align: center; transition: opacity 0.5s linear; }
 .walk-go { display: inline-grid; justify-items: center; gap: 10px; margin-top: 20px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -115,9 +115,11 @@ html:not(.live) .cursor { display: none; }
 .walk-go .slot::before { animation: nod 2.2s 1.4s 4; }
 .walk-go:hover .slot { background: rgb(255 253 248 / 0.44); }
 @keyframes nod { 0%, 75%, 100% { transform: none; height: 40px; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 14% { height: 56px; } 32%, 48% { transform: translateY(32px); height: 40px; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); } }
-.live .walk { --hero: 100svh; height: 560svh; }
-.live .walk .hero-box { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.live .walk canvas, .live .walk-last { pointer-events: none; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.live .walk { --hero: 100svh; }
+.live .walk .hero-box { position: relative; height: 100svh; overflow: hidden; }
+.live .walk video, .live .walk-last { pointer-events: none; display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s linear; }
+.live .walk.has-film video, .live .walk.is-in .walk-last { opacity: 1; }
+.live .walk.has-film video { transition-duration: 0.2s; }
 .live .walk-text { display: block; position: absolute; z-index: 1; left: var(--gut); margin-right: var(--gut); bottom: 8svh; max-width: 25em; font-family: var(--display); font-size: clamp(1.35rem, 1.9vw, 2.1rem); line-height: 1.34; text-wrap: balance; opacity: 0; pointer-events: none; transition: opacity 0.6s linear; }
 .walk.is-in .walk-text { opacity: 1; }
 .is-walking .walk-title { opacity: 0; visibility: hidden; transition: opacity 0.5s linear, visibility 0s 0.5s; }
@@ -287,7 +289,7 @@ html:not(.live) .show-cap button, html:not(.live) .show-nav, html:not(.live) .sh
 [data-hour="noon"] { --sun: brightness(1.2) saturate(1.04); --air: brightness(1.04) saturate(1.08); }
 [data-hour="evening"] { --air: sepia(0.12) saturate(1.28) contrast(1.03); }
 [data-hour="evening"] :is(.show canvas, .show-first, .turn-view > *) { filter: sepia(0.66) saturate(1.75) hue-rotate(-14deg) brightness(1.2); }
-html:not([data-hour="night"]) :is(.hero, .walk canvas, .house img, .end img) { filter: var(--air); }
+html:not([data-hour="night"]) :is(.hero, .house img, .end img) { filter: var(--air); }
 [data-mode="day"] .show-first { content: url(/home/ilk-gun.webp); filter: var(--sun); }
 [data-mode="day"] .show canvas { filter: var(--sun); }
 .live .show-first { position: absolute; z-index: 1; left: 50%; top: 46%; display: block; width: min(64vw, max(68svh, 380px) * 1.42857); height: auto; translate: -50% -50%; }

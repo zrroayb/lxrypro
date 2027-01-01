@@ -25,7 +25,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Kemerlerden geçiş (revak) | `lib/motion/gate.ts`, `components/Gate.tsx` |
 | Malzeme duvarı | `lib/motion/wall.ts` |
 | Karelerin bellekte tutulması | `lib/motion/frames.ts` |
-| Proje kapağından eve yürüyüş | `lib/motion/walk.ts`; hangi projede olduğu `site.config.ts` (`walks`), düğmenin adı `content` (`walkIn`) |
+| Proje kapağından eve yürüyüş: tek kaydırma yeter, film kendi gider | `lib/motion/walk.ts`; hangi projede olduğu `site.config.ts` (`walks`), düğmenin adı `content` (`walkIn`) |
 | Proje sayfasında dönen maket | `lib/motion/turn.ts` |
 | Gündüz ile gecenin yan yana durduğu görsel | `lib/motion/daynight.ts`, `components/DayNight.tsx` |
 | Günün vakitleri, renkleri, düğmesi | `site.config.ts` (`hours`, `colors`), `lib/hours.ts`, `components/Hours.tsx`, `lib/motion/engine.ts` (`hourSwitch`) |
@@ -51,7 +51,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
 - **Tam ekran görseller:** `scripts/marka/film-gun.py` evi günün saatine göre aydınlatıp çizer, `yuru.py` kamera yolunu verir.
 - **Avlulu, Revaklı, Bağ ve Teras evleri:** `scripts/marka/ev.py` bu evleri maketteki ölçülerle gerçek yüzey, eşya, bahçe ve koy içinde çizer; `evkare.py` hem proje görsellerinin hem kapaktan yürüyüşlerin çekim listesini verir.
-- **Eve yürüyüş:** `yuruyus.py` kamera yolunu `VARYANT` olarak verir, `film-gun.py` çizer, `yurpak.py` ara kareleri tamamlayıp `public/koleksiyon/yuru*` klasörlerine koyar.
+- **Eve yürüyüş:** `yuruyus.py` kamera yolunu `VARYANT` olarak verir, `film-gun.py` çizer, `yurpak.py` ara kareleri tamamlayıp `public/koleksiyon/yuru*.mp4` filmlerini yapar.
 - **Paylaşım görselleri:** `npm run build && npm run share && npm run build`
 
 Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).

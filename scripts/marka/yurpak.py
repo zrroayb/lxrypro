@@ -1,21 +1,22 @@
-"""Yürüyüş karelerini siteye koyar: python yurpak.py <film-gun.py çıktısı> <rife klasörü> gun|ay [ad] [kalite]
-Çift numaralı kareler çizilir, aradakini RIFE tamamlar. Çizilmiş tek numaralı kare varsa o kullanılır.
-Bilgisayar: public/koleksiyon/<ad>[-ay], ad verilmezse yuru, 1280x960. Telefon: <ad>-dar[-ay], her ikinci kare, ortadan 3:4."""
+"""Eve yürüyüşü siteye film olarak koyar: python yurpak.py <film-gun.py çıktısı> <rife klasörü> gun|ay [ad] [kalite]
+Çift numaralı kareler çizilir (0-80), çizilmiş tek numaralı kare varsa o da kullanılır. RIFE aradakileri tamamlar: 241 kare, saniyede 30, 8 saniye.
+Bilgisayar: public/koleksiyon/<ad>[-ay].mp4, ad verilmezse yuru, 1280x960. Telefon: <ad>-dar[-ay].mp4, ortadan 3:4, 660x880."""
 import glob,os,subprocess,sys
-from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
-from ton import ton
-src,rife,m=sys.argv[1:4];AD=sys.argv[4] if len(sys.argv)>4 else 'yuru';KA=int(sys.argv[5]) if len(sys.argv)>5 else 80;ek='-ay' if m=='ay' else '';K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/koleksiyon')
-no={int(os.path.basename(f)[len(m):-4]):f for f in glob.glob(f'{src}/{m}[0-9]*.jpg')};son=max(no);ara=f'{src}/ara';os.makedirs(ara,exist_ok=True)
-for i in range(1,son,2):
-    o=f'{ara}/{m}{i:03d}.png'
-    if i in no or os.path.exists(o):continue
-    subprocess.run([f'{rife}/rife-ncnn-vulkan','-0',no[i-1],'-1',no[i+1],'-o',o,'-m',f'{rife}/rife-v4.6','-g','-1'],check=True,capture_output=True)
-def yaz(i):
-    im=Image.open(no.get(i) or f'{ara}/{m}{i:03d}.png').convert('RGB');im=im if ek else ton(im);ad=f'{i:02d}.webp'
-    im.save(f'{K}/{AD}{ek}/{ad}',quality=KA,method=5)
-    if i%2==0:
-        w,h=im.size;x=(w-h*3//4)//2;im.crop((x,0,x+h*3//4,h)).resize((660,880),Image.LANCZOS).save(f'{K}/{AD}-dar{ek}/{ad}',quality=KA-4,method=5)
-for d in(AD,AD+'-dar'):os.makedirs(f'{K}/{d}{ek}',exist_ok=True)
-with ThreadPoolExecutor(4) as p:list(p.map(yaz,range(son+1)))
-for d in(AD,AD+'-dar'):print(d+ek,len(os.listdir(f'{K}/{d}{ek}')),round(sum(os.path.getsize(f) for f in glob.glob(f'{K}/{d}{ek}/*'))/1e6,2),'MB')
+K=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/koleksiyon')
+def film(kareler,ad,ek='',kalite=23):
+    """kareler: 0001.jpg, 0002.jpg ..."""
+    renk='out_color_matrix=bt709:out_range=tv'
+    for dar,vf,crf in(('',f'scale=1280:960:{renk}',kalite),('-dar',f'crop=iw*9/16:ih,scale=660:880:flags=lanczos:{renk}',kalite+1)):
+        subprocess.run(f'ffmpeg -loglevel error -y -framerate 30 -i {kareler}/%04d.jpg -vf {vf},format=yuv420p,setsar=1 -c:v libx264 -preset slow -crf {crf} -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -an {K}/{ad}{dar}{ek}.mp4'.split(),check=True)
+if __name__=='__main__':
+    from PIL import Image
+    from ton import ton
+    src,rife,m=sys.argv[1:4];ad=sys.argv[4] if len(sys.argv)>4 else 'yuru';kalite=int(sys.argv[5]) if len(sys.argv)>5 else 23;ek='-ay' if m=='ay' else ''
+    no={int(os.path.basename(f)[len(m):-4]):f for f in glob.glob(f'{src}/{m}[0-9]*.jpg')};son=max(no);rife=os.path.abspath(rife)
+    if any(i not in no for i in range(1,son,2)):no={i:f for i,f in no.items() if i%2==0}   # aralık hep eşit olmalı
+    gir,cik=(os.path.abspath(f'{src}/{x}-{m}') for x in('gir','cik'))
+    for d in(gir,cik):os.makedirs(d,exist_ok=True)
+    for s,i in enumerate(sorted(no)):
+        im=Image.open(no[i]).convert('RGB');(im if ek else ton(im)).save(f'{gir}/{s:04d}.png')
+    subprocess.run([f'{rife}/rife-ncnn-vulkan','-i',gir,'-o',cik,'-n',str(son*3+1),'-m','rife-v4.6','-g','-1','-f','%04d.jpg'],cwd=rife,check=True)
+    film(cik,ad,ek,kalite)
