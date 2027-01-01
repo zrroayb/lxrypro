@@ -1,9 +1,10 @@
 /**
  * The sign for "you can touch this" is the same everywhere: a soft light knob (.slot and .cursor in app/globals.css).
  * startHint: the knob of a section slides in its slot once or twice and the thing it belongs to moves with it, then it waits; the first touch ends it.
+ * startKnob: the knob in its slot can be taken hold of as well, and the thing it belongs to follows.
  * startCursor: with a mouse the knob goes along with the pointer over everything that carries data-cursor ("drag", "in" or "go").
  */
-export type Hint = { ready: () => void; done: () => void; stop: () => void };
+export type Hint = { ready: () => void; done: (keep?: boolean) => void; stop: () => void };
 
 export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 2, pause = 4200 } = {}): Hint {
   const slot = el.querySelector<HTMLElement>(".slot");
@@ -31,9 +32,25 @@ export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 
   watch.observe(el);
   return {
     ready: () => { if (!on) (on = true), begin(); },
-    done: () => { if (over) return; over = true; halt(); move(0); el.classList.remove("is-hinting"); el.classList.add("is-known"); },
+    // keep: the visitor is using the knob itself, so it stays where it is
+    done: (keep = false) => { if (!keep) el.classList.remove("is-hinting"); if (over) return; over = true; halt(); move(0); el.classList.add("is-known"); },
     stop: () => { over = true; halt(); watch.disconnect(); },
   };
+}
+
+/** pull gets the way of the finger in px. The knob goes along as far as its slot allows and returns to the middle when it is let go; the finger may go on beyond the slot. */
+export function startKnob(slot: HTMLElement, hint: Hint, on: { grab: (e: PointerEvent) => void; pull: (dx: number, e: PointerEvent) => void; drop: (e: PointerEvent) => void }, signal: AbortSignal) {
+  let hold: { id: number; x: number; v: number } | null = null;
+  const show = (v: number) => slot.style.setProperty("--v", Math.min(1.3, Math.max(-1.3, v)).toFixed(3)); // 1.3: the end of the slot
+  slot.addEventListener("pointerdown", (e) => {
+    if (e.button || hold) return;
+    hold = { id: e.pointerId, x: e.clientX, v: +slot.style.getPropertyValue("--v") || 0 }; // it may be on its way just now
+    hint.done(true);
+    slot.classList.add("is-held"); slot.setPointerCapture(e.pointerId);
+    show(hold.v); on.grab(e);
+  }, { signal });
+  slot.addEventListener("pointermove", (e) => { if (hold?.id !== e.pointerId) return; const dx = e.clientX - hold.x; show(hold.v + dx / 26); on.pull(dx, e); }, { signal });
+  for (const n of ["pointerup", "pointercancel"] as const) slot.addEventListener(n, (e) => { if (hold?.id !== e.pointerId) return; hold = null; slot.classList.remove("is-held"); show(0); on.drop(e); }, { signal });
 }
 
 export function startCursor(): () => void {
