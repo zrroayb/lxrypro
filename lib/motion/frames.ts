@@ -18,6 +18,13 @@ export class Frames {
     this.line = urls.filter((u) => !this.open.has(u));
     this.pump();
   }
+  /** fetch these ahead, one after the other, without decoding them */
+  async warm(urls: string[]) {
+    for (const u of urls) {
+      if (this.over) return;
+      if (!this.files.has(u)) await fetch(u, { signal: this.signal }).then(async (r) => { if (r.ok) this.files.set(u, await r.blob()); }).catch(() => {});
+    }
+  }
   drop() { this.need([]); }
   end() { this.over = true; this.drop(); this.files.clear(); }
 

@@ -4,7 +4,7 @@
  * in the moonlight, and a small sheet of the whole turn for the waiting ones, <slug>-gun.webp and <slug>-gece.webp. The page is in
  * one of the two modes; when the visitor changes it, the light on the models goes over with it. Moving the row turns the models a little, coming closer lets the visitor turn one.
  */
-import { startHint, startKnob } from "./hint";
+import { REACH, startHint, startKnob } from "./hint";
 
 type Set = { frames: number; rest: number; step: number; sheet: [number, number]; slugs: string[] };
 const RATIO = 1000 / 700;
@@ -50,8 +50,8 @@ export function startShow(el: HTMLElement): () => void {
   };
   /** decoded frames are large: the other light goes once it is no longer shown, all of them while the visitor is further down */
   const release = (q: number) => lights[q].forEach((map) => { map.forEach((b) => b?.close()); map.clear(); });
-  const closest = (q: number, m: number, f: number) => {
-    let best: ImageBitmap | null = null, d = 99;
+  const closest = (q: number, m: number, f: number, far = 99) => {
+    let best: ImageBitmap | null = null, d = far;
     lights[q][m].forEach((b, i) => { if (b && Math.abs(i - f) < d) (best = b), (d = Math.abs(i - f)); });
     return best;
   };
@@ -93,7 +93,7 @@ export function startShow(el: HTMLElement): () => void {
       for (const q of [0, 1]) {
         const cover = q ? moon : moon < 1 ? 1 : 0;
         if (!cover) continue;
-        const sheet = sheets[q][m], pic = lit > 0 ? closest(q, m, f) : null, wait = (q ? 0.5 : 0.42) + (q ? 0.5 : 0.58) * p.mid; // the waiting ones stand back: in the haze by day, in the dark by night
+        const sheet = sheets[q][m], pic = lit > 0 ? closest(q, m, f, sheet ? every + 0.6 : 99) : null, wait = (q ? 0.5 : 0.42) + (q ? 0.5 : 0.58) * p.mid; // the waiting ones stand back: in the haze by day, in the dark by night
         if (q && m === 0 && lamp < 1 && first.naturalWidth) (pen.globalAlpha = seenBy * cover), pen.drawImage(first, p.x - p.w / 2, p.y - h / 2, p.w, h);
         else if (sheet && !(pic && lit > 0.995)) {
           const [cols, count] = set.sheet, i = clamp(Math.round(f / 2), 0, count - 1), cw = sheet.naturalWidth / cols, ch = cw / RATIO;
@@ -119,7 +119,8 @@ export function startShow(el: HTMLElement): () => void {
       if (Math.abs(goal - pos) < 0.0004 && Math.abs(speed) < 0.002) (pos = goal), (speed = 0);
     }
     const to = (v: number, g: number, k: number) => (Math.abs(g - v) < 0.002 ? g : v + (g - v) * (1 - Math.exp(-dt * k)));
-    open = to(open, wantOpen, 4.2); lamp = to(lamp, ready() ? 1 : 0, 1.7); spread = to(spread, seen && lamp > 0.45 ? 1 : 0, 2.2); turn = to(turn, wantTurn, 12);
+    open = to(open, wantOpen, 4.2); lamp = to(lamp, ready() ? 1 : 0, 1.7); spread = to(spread, seen && lamp > 0.45 ? 1 : 0, 2.2); turn = to(turn, wantTurn, drag?.turning ? 40 : 12);
+    turner.style.setProperty("--v", ((turn / set.rest) * (REACH / 26) * wantOpen).toFixed(3));
     if (closest(mode, mod(Math.round(goal)), set.rest)) moon = to(moon, mode, 3.2);
     if (moon === mode && lights[1 - mode].some((map) => map.size)) release(1 - mode);
     draw();
@@ -144,6 +145,7 @@ export function startShow(el: HTMLElement): () => void {
   };
   let drag: { x: number; from: number; t: number; v: number; lx: number; moved: boolean; turning: boolean } | null = null;
   const slot = () => Math.max(160, place(1).x - W / 2);
+  const turner = el.querySelector<HTMLElement>(".show-turn .slot")!;
   const take = (x: number, t: number) => { drag = { x, from: wantOpen ? wantTurn : pos, t, v: 0, lx: x, moved: false, turning: !!wantOpen }; };
   const pull = (x: number, t: number, knob = false) => {
     if (!drag) return;
@@ -187,8 +189,9 @@ export function startShow(el: HTMLElement): () => void {
   };
   canvas.addEventListener("pointerup", drop, { signal });
   canvas.addEventListener("pointercancel", drop, { signal });
-  // the knobs under the row and beside an open house: the same short pull on every screen, 110 px for the next house, 3 px for a step of the turn
-  for (const k of el.querySelectorAll<HTMLElement>(".slot")) startKnob(k, hint, { grab: (e) => take(0, e.timeStamp), pull: (dx, e) => pull(dx * (wantOpen ? (W * 0.011) / 3 : slot() / 110), e.timeStamp, true), drop: (e) => { if (drag) drag.v = 0; drop(e); } }, signal);
+  // the knob under the row: at the end of its slot the next house stands in the middle. The one beside an open house: the ends of its slot are the ends of the turn
+  startKnob(el.querySelector<HTMLElement>(".hint .slot")!, hint, { grab: (e) => take(0, e.timeStamp), pull: (dx, e) => pull((clamp(dx, -REACH, REACH) / REACH) * slot(), e.timeStamp, true), drop: (e) => { if (drag) drag.v = 0; drop(e); } }, signal);
+  startKnob(turner, hint, { grab: (e) => take(0, e.timeStamp), pull: (dx, e) => pull((dx / REACH) * set.rest * W * 0.011, e.timeStamp), drop }, signal, true);
   // two fingers sideways on a trackpad: one swipe is one step
   let swipe = 0, quiet = 0;
   el.addEventListener("wheel", (e) => {

@@ -45,9 +45,9 @@ function Next({ m, locale }: { m: Model; locale: Locale }) {
 }
 
 function Turn({ m, locale, children }: { m: Model; locale: Locale; children?: React.ReactNode }) {
-  const d = t(locale), { frames, rest } = site.home.show, alt = `${m.name}, ${d.home.show.of}`;
+  const d = t(locale), { frames, rest, sheet } = site.home.show, alt = `${m.name}, ${d.home.show.of}`;
   return (
-    <section className={children ? "turn turn-top" : "turn"} data-turn={JSON.stringify({ slug: m.slug, frames, rest })}>
+    <section className={children ? "turn turn-top" : "turn"} data-turn={JSON.stringify({ slug: m.slug, frames, rest, sheet })}>
       {children ?? <h2>{d.projectModel.title}</h2>}
       <div className="turn-view">
         {["", "-ay"].map((x) => <img key={x} className={x ? "by-night" : "by-day"} src={`/koleksiyon/${m.slug}${x}.webp`} alt={alt} width={1000} height={700} loading={children ? "eager" : "lazy"} decoding="async" />)}
