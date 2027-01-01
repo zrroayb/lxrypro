@@ -37,7 +37,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const k = kalip(brand, (src, css) => `<img alt="" src="${pub}/${src}" style="${css}">`);
   const faces = site.fonts.files.map((f) => `@font-face{font-family:"${f.family}";src:url(${pub}${f.src});font-weight:${f.weight};unicode-range:${f.range}}`).join("");
   const { chromium } = createRequire(import.meta.url)("playwright");
-  const browser = await chromium.launch(), page = await browser.newPage(), tmp = path.join(out, ".sayfa.html");
+  const browser = await chromium.launch(), page = await browser.newPage(), tmp = path.join(out, `.sayfa-${process.pid}.html`);
   let bad = 0;
   for (const [id, w, h, html] of jobs(k)) {
     if (only && id !== only) continue;
