@@ -228,11 +228,11 @@ function demoForm(cleanups: Cleanup[]) {
   const submit = (e: Event) => {
     e.preventDefault();
     const bad = $$<HTMLInputElement>("input", form).filter((i) => {
-      const v = i.value.trim(), wrong = !v || ("reachable" in i.dataset && !/^\S+@\S+\.\S+$/.test(v) && v.replace(/\D/g, "").length < 7);
+      const v = i.value.trim(), wrong = i.type === "checkbox" ? !i.checked : !v || ("reachable" in i.dataset && !/^\S+@\S+\.\S+$/.test(v) && v.replace(/\D/g, "").length < 7);
       i.setAttribute("aria-invalid", String(wrong));
       return wrong;
     });
-    result.textContent = (bad.length ? form.dataset.missing : form.dataset.sent) ?? "";
+    result.textContent = (!bad.length ? form.dataset.sent : bad[0].type === "checkbox" ? form.dataset.unread : form.dataset.missing) ?? "";
     bad[0]?.focus();
   };
   form.addEventListener("submit", submit);

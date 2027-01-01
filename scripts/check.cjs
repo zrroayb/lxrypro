@@ -14,6 +14,7 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     const p = await (await b.newContext(o)).newPage();
     p.on("pageerror", (e) => bad.push(`${p.url()} ${e.message}`));
     p.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && bad.push(`${p.url()} ${m.text().slice(0, 200)}`));
+    p.on("request", (r) => /^http/.test(r.url()) && !r.url().startsWith(s.url) && bad.push(`the page calls another server: ${r.url()}`));
     p.on("response", (r) => r.status() >= 400 && !r.url().includes("/yok/") && bad.push(`${r.status()} ${r.url()}`));
     return p;
   };
@@ -36,6 +37,10 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
       titles.set(x.title, u);
       x.links.forEach((l) => links.add(l));
     }
+    // the cookie page says: no cookies, one record in the browser, nobody else involved
+    const left = await p.context().storageState();
+    ok(`the site sets cookies: ${left.cookies.map((c) => c.name)}`, !left.cookies.length);
+    ok(`the site stores more than the cookie page says: ${JSON.stringify(left.origins)}`, left.origins.every((g) => g.localStorage.every((e) => e.name === "hour")));
   };
   const half = Math.ceil(pages.length / 2);
   const film = async () => {
@@ -70,6 +75,13 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     await p.goto(`${s.url}/tr/iletisim/`);
     await p.click("form button");
     ok("the empty form says nothing", (await p.textContent("[data-result]")).length > 3);
+    await p.fill("form input[autocomplete=name]", "Deneme");
+    await p.fill("[data-reachable]", "deneme@example.com");
+    await p.click("form button");
+    ok("the form goes without the privacy notice", (await p.textContent("[data-result]")) === (await p.getAttribute("form", "data-unread")));
+    await p.check("form [type=checkbox]");
+    await p.click("form button");
+    ok("the complete form does not go", (await p.textContent("[data-result]")) === (await p.getAttribute("form", "data-sent")));
     const r = await p.goto(`${s.url}/tr/yok/`);
     ok("a missing page is not a 404", r.status() === 404 && (await p.locator("h1").count()) === 1);
     ok("no content rules", /default-src/.test((await p.request.get(`${s.url}/tr/`)).headers()["content-security-policy"] ?? ""));

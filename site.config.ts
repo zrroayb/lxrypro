@@ -45,11 +45,36 @@ export const site = {
     brand: { tr: "marka", en: "brand" },
     about: { tr: "hakkimizda", en: "about" },
     contact: { tr: "iletisim", en: "contact" },
+    privacy: { tr: "kisisel-veriler", en: "privacy" },
+    cookies: { tr: "cerezler", en: "cookies" },
   },
   /** menü sırası; etiketler content/<dil>.json içinde "menu" altında */
   menu: ["about", "projects"] as ("projects" | "brand" | "about" | "contact")[],
   /** sayfanın en altındaki bağlantılar; "Bize yazın" düğmesi başlıkta ve telefonda altta hep durur */
   footMenu: ["about", "projects", "brand", "contact"] as ("projects" | "brand" | "about" | "contact")[],
+  /** en alttaki yasal metinler */
+  legalMenu: ["privacy", "cookies"] as ("privacy" | "cookies")[],
+
+  /**
+   * Kişisel veri (KVKK) metnindeki firma bilgileri; metnin kendisi content/<dil>.json içinde "legal" altında.
+   * Boş bırakılan yer sayfada köşeli parantezle görünür. contact.live ya da indexable true iken boş varsa site kurulmaz (lib/legal.ts).
+   */
+  legal: {
+    /** ticaret unvanı, kısaltmadan */
+    company: "",
+    /** tebligat adresi */
+    address: "",
+    /** ticaret sicil ya da MERSİS numarası */
+    registry: "",
+    /** kişisel veri başvurularının geleceği e-posta */
+    email: "",
+    /** formdan gelen bilgiyi firma adına tutan hizmet ve ülkesi, dile göre */
+    formHost: { tr: "", en: "" },
+    /** sözleşmeye dönmeyen talep kaç ay sonra silinir: firma karar verir, gerçekten silinmelidir */
+    months: 12,
+    /** metnin son değiştiği gün */
+    updated: "2027-01-02",
+  },
 
   /**
    * örnek iletişim bilgisi: gerçek değildir. live: false iken "Arayın" ve "WhatsApp" arama yapmaz, iletişim sayfasına götürür;

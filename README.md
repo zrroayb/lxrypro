@@ -17,6 +17,7 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 | Kat planları | `content/plans.json`; `python3 scripts/marka/plan.py` çizer, oda adları `content/<dil>.json` içinde `plan` |
 | Bağlantı atınca çıkan resimler | `public/share-*.jpg`; `npm run build && npm run share && npm run build` |
 | Telefon, WhatsApp, e-posta | `site.config.ts` (`contact`); düğmeler `components/Reach.tsx` |
+| Kişisel veri (KVKK) ve çerez metinleri | firma bilgileri `site.config.ts` (`legal`), metinler `content/<dil>.json` (`legal`), sayfalar `components/Legal.tsx` |
 | Logo | `components/Mark.tsx`, `public/favicon.svg` |
 | Ana sayfa, marka kılavuzu, diğer sayfalar | `components/Home.tsx`, `components/Brand.tsx`, `components/Pages.tsx` |
 | Açılış, drone filmi | `lib/motion/film.ts`, `components/Rise.tsx`; `public/acilis/`: film (geniş ve telefon), ilk kare, son karenin gündüz, akşam ve gece hali |
@@ -74,7 +75,8 @@ Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open 
 4. **Projeleri girin.** `content/projects.json`; `slug` sayfa adresidir. Görseller `public/projects/` içinde 4:3 webp: `<slug>.webp`, `<slug>-2.webp`, `<slug>-3.webp`, `<slug>-4.webp` (1600×1200) ve her birinin `-small.webp` hali (1200×900). Gece hâlleri aynı adla `-gece.webp` ve `-gece-small.webp`; gecesi yoksa gündüz dosyasını bu adla kopyalayın.
 5. **Markayı değiştirin.** Logo, slogan, `public/brand/`, `public/photos/` ve `public/koleksiyon/` bu demoya aittir. Ev, yüzey ve manzara fotoğrafları kullanım izni olanlarla değiştirilmelidir.
 6. **Demo izlerini kaldırın.** `demo`, `sampleContact`, "hayali" ve "kurgulandı" ifadeleri, form notları. Form yalnızca görüntüdür; gerçek sitede bir form servisine bağlayın.
-7. **Yayına alın.** `wrangler.jsonc` içindeki `name`, `site.config.ts` içindeki `url`. Site hazır olunca `indexable: true` yapın.
+7. **Yasal metinleri tamamlayın.** `site.config.ts` içinde `legal` alanlarını doldurun; gerçek iletişim açılınca boş alanla site kurulmaz. Form bir servise bağlanınca `formHost` o servisi ve ülkesini yazar; veri yurt dışında duruyorsa KVKK madde 9 için standart sözleşme gerekir. Site sayaç, harita, video ya da reklam kodu eklenene kadar çerezsizdir; eklenirse `cookies` metni değişir ve izin gerekiyorsa önce izin penceresi yapılır (`npm run check` haber verir). Metinler avukat onayından geçmemiştir, yayından önce firmanın avukatı okumalıdır.
+8. **Yayına alın.** `wrangler.jsonc` içindeki `name`, `site.config.ts` içindeki `url`. Site hazır olunca `indexable: true` yapın.
 
 ## Yayın (Cloudflare Workers, statik dosyalar)
 
