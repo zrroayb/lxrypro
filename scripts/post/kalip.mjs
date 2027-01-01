@@ -55,7 +55,7 @@ export function kalip(brand, img) {
     SIZES, mark, arcade, shade, grounds, display, text, arches,
 
     /** ev: fotoğraf bütün alanı kaplar, adı gökyüzüne yazılır */
-    ev: (d, [w, h], story) => root(w, h, on, full(d.photo, d.pos) + fade(true, h * 0.45) + fade(false, h * 0.26)
+    ev: (d, [w, h], story) => root(w, h, on, full(d.photo, d.pos) + fade(true, h * 0.62) + fade(false, h * 0.26)
       + `<div style="position: absolute; left: ${M}px; right: ${M}px; top: ${story ? 270 : M}px; display: flex; flex-direction: column; gap: 20px; color: #ffffff">${h1(story ? 128 : 116, d.title)}${p(on, d.text)}</div>` + sign(on, d.place, story ? 340 : M)),
 
     /** kemer: fotoğraf logonun kemerlerinden görünür */
