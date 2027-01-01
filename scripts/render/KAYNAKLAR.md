@@ -24,3 +24,4 @@ Ev yüzeyleri ve manzara bu fotoğraflardan kesildi (`yuzey.py`, `manzara.py`): 
 Ev, havuz, teras, begonvil ve mobilyaların bir kısmı bu projede kodla üretildi (`house.json`, `scene.py`). Render: Blender 5.3 (`pip install bpy`), Cycles.
 
 - **RIFE (rife-ncnn-vulkan, v4.6):** MIT. Yalnız açılış filminin ara karelerini üretmek için kullanıldı, sitede kod ya da model olarak yer almaz. https://github.com/nihui/rife-ncnn-vulkan
+- **Real-ESRGAN (x2plus):** BSD-3-Clause. Yalnız açılış filminde yürüyenleri ve kendi fotoğraflarımızdan kesilen yüzeyleri netleştirmek için kullanıldı, sitede kod ya da model olarak yer almaz. https://github.com/xinntao/Real-ESRGAN

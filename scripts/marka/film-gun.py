@@ -416,6 +416,7 @@ def gun(h):
         if not AYI:
             l_=bpy.data.lights.new('ay','SUN');l_.color=(.46,.63,1);l_.angle=math.radians(1.2);AYI.append(l_);o=bpy.data.objects.new('ay',l_);col.objects.link(o);o.rotation_euler=(math.radians(52),0,math.radians(VA.get('ayaz',-62)))
         AYI[0].energy=VA['ay']
+    elif AYI:AYI[0].energy=0      # geceden sonra çizilen gündüz karesine ay ışığı kalmasın
 S.render.engine='CYCLES';C_=S.cycles;C_.samples=spp;C_.use_adaptive_sampling=True;C_.adaptive_threshold=.06 if spp<20 else .04 if spp<30 else .03;C_.use_denoising=True;C_.denoiser='OPENIMAGEDENOISE';C_.max_bounces=6;C_.transparent_max_bounces=40;C_.sample_clamp_indirect=5;C_.caustics_reflective=False;C_.caustics_refractive=False;S.render.use_persistent_data=True;C_.seed=7
 S.render.resolution_x=W;S.render.resolution_y=Hh;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='JPEG';S.render.image_settings.quality=92
 os.makedirs(outd,exist_ok=True)

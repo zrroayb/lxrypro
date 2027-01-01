@@ -201,6 +201,10 @@ form .button { justify-self: start; }
 /* before and during the film: only its own pictures */
 .live .rise:not([data-film="still"]) .rise-view > :not(.rise-ilk, video) { display: none; }
 .live .rise:not([data-film="still"]) .rise-ilk, .live .rise:is([data-film="plays"], [data-film="over"]) video { display: block; }
+/* the film rests on a sharper picture of the same view */
+.rise-view { isolation: isolate; }
+.live .rise:is([data-film="plays"], [data-film="over"]) .rise-view > .rise-aksam { display: block; z-index: 1; opacity: 0; }
+.live .rise[data-film="over"][data-sharp] .rise-view > .rise-aksam { opacity: 1; transition: opacity 0.9s; }
 /* a calm ground for the words */
 .rise::after { content: ""; position: absolute; inset: auto 0 0; height: 62%; pointer-events: none; background: linear-gradient(transparent, rgb(10 11 17 / 0.3) 45%, rgb(10 11 17 / 0.78)); }
 .rise::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; pointer-events: none; background: linear-gradient(rgb(10 11 17 / 0.42), transparent); }
