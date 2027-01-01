@@ -22,3 +22,5 @@ https://amazon-berkeley-objects.s3.amazonaws.com/index.html, lisans CC BY 4.0: t
 Ev yüzeyleri ve manzara bu fotoğraflardan kesildi (`yuzey.py`, `manzara.py`): cephe taşı, bahçe duvarı taşı, sıva, teras ve zemin taşı, ceviz ahşap, halı/kumaş dokusu; körfez manzarası iki fotoğraftan. Kullanım hakkı firmaya aittir; şablon başka bir firmaya verilecekse bu fotoğraflar değiştirilmeli.
 
 Ev, havuz, teras, begonvil ve mobilyaların bir kısmı bu projede kodla üretildi (`house.json`, `scene.py`). Render: Blender 5.3 (`pip install bpy`), Cycles.
+
+- **RIFE (rife-ncnn-vulkan, v4.6):** MIT. Yalnız açılış filminin ara karelerini üretmek için kullanıldı, sitede kod ya da model olarak yer almaz. https://github.com/nihui/rife-ncnn-vulkan
