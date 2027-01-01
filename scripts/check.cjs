@@ -59,7 +59,21 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     ok("a missing page is not a 404", r.status() === 404 && (await p.locator("h1").count()) === 1);
     ok("no content rules", /default-src/.test((await p.request.get(`${s.url}/tr/`)).headers()["content-security-policy"] ?? ""));
   };
-  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form()]);
+  const wall = async () => {
+    const p = await tab(wide), view = p.locator("[data-wall-view]");
+    await p.goto(`${s.url}/tr/`);
+    await view.evaluate((e) => scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: "instant" }));
+    await p.waitForTimeout(2500);
+    const at = () => view.evaluate((e) => e.scrollLeft), from = await at();
+    await p.mouse.move(900, 400);
+    await p.mouse.down();
+    await p.mouse.move(500, 400, { steps: 12 });
+    await p.waitForTimeout(200);
+    const went = (await at()) - from;
+    ok(`the wall follows the hand ${Math.round(went)}px instead of 400`, Math.abs(went - 400) < 5);
+    await p.mouse.up();
+  };
+  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form(), wall()]);
   for (const l of links) ok(`broken link ${l}`, fs.existsSync(path.join(OUT, l, l.endsWith("/") ? "index.html" : "")));
   await b.close();
   s.close();

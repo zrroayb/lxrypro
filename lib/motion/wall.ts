@@ -6,6 +6,7 @@ export function startWall(el: HTMLElement): () => void {
   let hold: { x: number; from: number; last: number; v: number; t: number } | null = null, raf = 0, base = 0;
   const hint = startHint(el, (v) => { if (!hold) view.scrollLeft = base + Math.max(0, v) * 90; }, { times: 1 });
   hint.ready();
+  view.addEventListener("dragstart", (e) => e.preventDefault(), { signal }); // else the browser drags a copy of the picture along
   view.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button) { hint.done(); return; }
     hint.done(); cancelAnimationFrame(raf);
