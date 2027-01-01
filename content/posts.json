@@ -1,0 +1,209 @@
+{
+  "posts": [
+    {
+      "id": "01-koy-evi",
+      "kind": "ev",
+      "photo": "projects/koy-evi-gece.webp",
+      "pos": "72% 50%",
+      "title": "Koy Evi",
+      "text": "Salon havuza, havuz koya bakar.",
+      "place": "Bodrum",
+      "caption": "Koy Evi. Salon havuza, havuz koya bakar. Akşam ışığı bütün evi baştan sona dolaşır.\n\n2 kat, 230 m² toplam döşeme, havuz.\nEvi görmek için bize yazın."
+    },
+    {
+      "id": "02-revak",
+      "kind": "kemer",
+      "ground": "kirec",
+      "photo": "projects/revakli-ev-4.webp",
+      "pos": "30% 60%",
+      "title": "Öğlen gölge, akşam deniz.",
+      "text": "Revaklı Ev",
+      "place": "Bodrum",
+      "caption": "Revak, evin önündeki kemerli gölgeliktir. Adımız da buradan gelir.\n\nRevaklı Ev'de dört kemerin gölgesi öğle sıcağında salonu serin tutar."
+    },
+    {
+      "id": "03-havuz-sigmaz",
+      "kind": "soz",
+      "ground": "kiremit",
+      "title": "Bu arsaya havuz sığmaz.",
+      "text": "Sığmıyorsa baştan söyleriz.",
+      "place": "Bodrum",
+      "caption": "Arsanıza bakınca önce neyin olmayacağını söyleriz. Sonra neyin olacağını birlikte konuşuruz.\n\nArsanız varsa konumunu ve büyüklüğünü yazın."
+    },
+    {
+      "id": "04-bag-evi",
+      "kind": "kemer",
+      "ground": "golge",
+      "photo": "projects/bag-evi-4-gece.webp",
+      "pos": "62% 50%",
+      "title": "Yaz akşamı burada geçer.",
+      "text": "Bağ Evi",
+      "place": "Bodrum",
+      "caption": "Bağ Evi tek katlı. İki küçük kütle ve uzun bir pergola.\n\nMasa pergolanın altında, havuz iki adım ötede."
+    },
+    {
+      "id": "05-imza",
+      "kind": "soz",
+      "ground": "kirec",
+      "title": "Değişiklik, imzalanmadan sahaya inmez.",
+      "text": "Ne değişti, kaça değişti: ikisi de kâğıtta durur.",
+      "place": "Bodrum",
+      "caption": "İnşaat sürerken fikir değişebilir. Önce çizeriz, farkını yazarız, siz imzalarsınız. Sonra usta başlar."
+    },
+    {
+      "id": "06-once-sonra",
+      "kind": "once",
+      "ground": "golge",
+      "photo": "insaat/kaba.webp",
+      "pos": "50% 70%",
+      "photo2": "home/son.webp",
+      "pos2": "50% 62%",
+      "labels": [
+        "Kaba inşaat",
+        "Bitmiş ev"
+      ],
+      "title": "Arsadan anahtara.",
+      "place": "Bodrum",
+      "caption": "Aynı yer, iki gün. Üstte betonun bittiği gün, altta evin bittiği gün.\n\nArada ne olduğunu sonraki paylaşımlarda gösteriyoruz."
+    },
+    {
+      "id": "07-yamac-evleri",
+      "kind": "kunye",
+      "ground": "kirec",
+      "photo": "projects/yamac-evleri-3.webp",
+      "pos": "60% 60%",
+      "title": "Yamaç Evleri",
+      "facts": [
+        [
+          "3",
+          "ev"
+        ],
+        [
+          "3",
+          "havuz"
+        ],
+        [
+          "690 m²",
+          "döşeme"
+        ]
+      ],
+      "place": "Bodrum",
+      "caption": "Üç ev, üç havuz. Biri diğerinin önüne geçmesin diye yamaçta kademe kademe yükselir.\n\nPlanları görmek için bize yazın."
+    },
+    {
+      "id": "08-numune",
+      "kind": "soz",
+      "ground": "kiremit",
+      "title": "Önce numune.",
+      "text": "Taşa, sıvaya, cevize elinizle dokunur, sonra seçersiniz.",
+      "place": "Bodrum",
+      "caption": "Ekranda her taş güzeldir. Biz kutuyu önünüze koyarız: taş, sıva, ceviz, havuz seramiği.\n\nDokunun, güneşe tutun, sonra karar verin."
+    },
+    {
+      "id": "09-tas-ev",
+      "kind": "ev",
+      "photo": "projects/tas-ev-3.webp",
+      "pos": "74% 50%",
+      "title": "Eski duvarlar yerinde kaldı.",
+      "text": "Taş Ev, yenileme",
+      "place": "Bodrum",
+      "caption": "Taş Ev'i yıkmadık. Duvarlar yerinde kaldı; kapı, panjur ve pergola yanlarına yeniden yapıldı.\n\nEski bir taş eviniz varsa fotoğrafını gönderin."
+    }
+  ],
+  "stories": [
+    {
+      "id": "s1-ev",
+      "kind": "ev",
+      "photo": "projects/yamac-evleri-2.webp",
+      "pos": "78% 50%",
+      "title": "Havuzun ucu koya bakar.",
+      "text": "Yamaç Evleri",
+      "place": "Bodrum"
+    },
+    {
+      "id": "s2-iyi-haftalar",
+      "kind": "kemer",
+      "ground": "kirec",
+      "photo": "projects/revakli-ev-2.webp",
+      "pos": "35% 50%",
+      "title": "İyi haftalar.",
+      "text": "Hafta gölgede başlasın.",
+      "place": "Bodrum"
+    },
+    {
+      "id": "s3-arsa",
+      "kind": "soz",
+      "ground": "kiremit",
+      "title": "Arsanızı anlatın.",
+      "text": "Nerede, kaç metrekare, ne istiyorsunuz? Üç satır yeter.",
+      "place": "Bodrum"
+    }
+  ],
+  "covers": [
+    {
+      "id": "k1-evler",
+      "label": "Evler",
+      "ground": "kirec",
+      "photo": "projects/koy-evi-4.webp",
+      "pos": "85% 55%"
+    },
+    {
+      "id": "k2-insaat",
+      "label": "İnşaat",
+      "ground": "golge",
+      "photo": "insaat/kaba.webp",
+      "pos": "78% 60%",
+      "zoom": 1.25
+    },
+    {
+      "id": "k3-tas",
+      "label": "Malzeme",
+      "ground": "kiremit",
+      "photo": "projects/tas-ev-2.webp",
+      "pos": "66% 45%",
+      "zoom": 1.7
+    },
+    {
+      "id": "k4-gece",
+      "label": "Gece",
+      "ground": "golge",
+      "photo": "projects/teras-ev-2-gece.webp",
+      "pos": "40% 60%"
+    },
+    {
+      "id": "k5-arsa",
+      "label": "Arsanız",
+      "ground": "kirec",
+      "photo": "projects/teras-ev-4.webp",
+      "pos": "15% 60%",
+      "zoom": 1.6
+    }
+  ],
+  "card": {
+    "name": "[Ad Soyad]",
+    "role": "[Görevi]",
+    "lines": [
+      "[Telefon]",
+      "[E-posta]",
+      "[Web adresi]"
+    ]
+  },
+  "file": {
+    "photo": "projects/koy-evi-3.webp",
+    "pos": "45% 50%",
+    "title": "Keşif dosyası",
+    "text": "[Müşteri adı], [arsa yeri], [tarih]"
+  },
+  "brand": {
+    "sample": "Ağaç",
+    "type": "Başlık Marcellus, metin Hanken Grotesk. Başlık kısa bir cümledir, büyük harfle bağırmaz.",
+    "rulesTitle": "Her postta aynı kalan",
+    "rules": [
+      "Logo sol altta, hep aynı boyda.",
+      "Zemin üç renkten biridir, dördüncüsü yoktur.",
+      "Fotoğraf ya kenardan kenara ya kemerlerden görünür.",
+      "Yalnız yazı olan postta kemer gölgesi durur.",
+      "Tek başlık, altında en çok bir cümle."
+    ]
+  }
+}
