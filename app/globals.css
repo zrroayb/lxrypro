@@ -99,7 +99,7 @@ html:not([data-hour="night"]) :is(.walk .hero-box, .hero-box:has(.cover-name))::
 /* the knob can be taken hold of (startKnob); a finger gets a little more room than the slot shows */
 .slot[data-kind="drag"] { cursor: grab; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .slot[data-kind="drag"]::after { content: ""; position: absolute; inset: -12px; }
-.is-known .slot[data-kind="drag"]:not(.is-held)::before { transition: transform 0.45s var(--soft); }
+.is-known .hint .slot[data-kind="drag"]:not(.is-held)::before { transition: transform 0.45s var(--soft); }
 .slot[data-kind="drag"].is-held { cursor: grabbing; }
 .hint .slot[data-kind="drag"] { pointer-events: none; }
 .is-hinting > .hint .slot[data-kind="drag"] { pointer-events: auto; }

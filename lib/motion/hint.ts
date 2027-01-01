@@ -6,8 +6,8 @@
  */
 export type Hint = { ready: () => void; done: (keep?: boolean) => void; stop: () => void };
 
-export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 2, pause = 4200 } = {}): Hint {
-  const slot = el.querySelector<HTMLElement>(".slot");
+export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 2, pause = 4200, own = false } = {}): Hint {
+  const slot = own ? null : el.querySelector<HTMLElement>(".slot"); // own: the section places its knob itself
   let raf = 0, timer = 0, seen = false, on = false, over = false, left = times;
   // v: how far to the side, -1 to 1; pull: how much the knob stretches while it is on its way
   const move = (v: number, pull = 0) => { sway(v); slot?.style.setProperty("--v", v.toFixed(3)); slot?.style.setProperty("--s", pull.toFixed(3)); };
@@ -38,10 +38,15 @@ export function startHint(el: HTMLElement, sway: (v: number) => void, { times = 
   };
 }
 
-/** pull gets the way of the finger in px. The knob goes along as far as its slot allows and returns to the middle when it is let go; the finger may go on beyond the slot. */
-export function startKnob(slot: HTMLElement, hint: Hint, on: { grab: (e: PointerEvent) => void; pull: (dx: number, e: PointerEvent) => void; drop: (e: PointerEvent) => void }, signal: AbortSignal) {
+/** px from the middle of the slot to its end, for the knob; --v is 1.3 there */
+export const REACH = 34;
+/**
+ * pull gets the way of the finger in px. The knob goes along as far as its slot allows and returns to the middle when it is let go; the finger may go on beyond the slot.
+ * own: the knob shows where the thing stands (from one end of the slot to the other) and stays there; the section places it.
+ */
+export function startKnob(slot: HTMLElement, hint: Hint, on: { grab: (e: PointerEvent) => void; pull: (dx: number, e: PointerEvent) => void; drop: (e: PointerEvent) => void }, signal: AbortSignal, own = false) {
   let hold: { id: number; x: number; v: number } | null = null;
-  const show = (v: number) => slot.style.setProperty("--v", Math.min(1.3, Math.max(-1.3, v)).toFixed(3)); // 1.3: the end of the slot
+  const show = (v: number) => own || slot.style.setProperty("--v", Math.min(1.3, Math.max(-1.3, v)).toFixed(3)); // 1.3: the end of the slot
   slot.addEventListener("pointerdown", (e) => {
     if (e.button || hold) return;
     hold = { id: e.pointerId, x: e.clientX, v: +slot.style.getPropertyValue("--v") || 0 }; // it may be on its way just now
