@@ -15,7 +15,7 @@ Biz inşaat firmasıyız; evler yaptığımız işin sonucudur. Sitenin iki işi
 
 ## Ana sayfa, yukarıdan aşağıya
 
-1. **Açılış filmi:** aile ışıklı yoldan yürüyüp evine girer, drone yükselir, ev ve deniz birlikte görünür. On beş saniye, kendiliğinden başlar, bir kez oynar; başlık ve düğme ilk andan yerindedir ve kımıldamaz. Sayfa beklemeden kayar. Gündüz ve gece seçilince aynı bakışın resmi gelir.
+1. **Açılış filmi:** aile ışıklı yoldan yürüyüp evine girer, drone yükselir, ev ve deniz birlikte görünür. On iki saniye, kendiliğinden başlar, bir kez oynar; başlık ve düğme ilk andan yerindedir ve kımıldamaz. Sayfa beklemeden kayar. Gündüz ve gece seçilince aynı bakışın resmi gelir.
 2. **İşlerimiz:** villa, küçük site, taş ev yenileme, kendi arsanıza ev; dört resim, dört ad.
 3. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
 4. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
@@ -31,11 +31,54 @@ Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır
 - Azaltılmış hareket isteyen cihazda kareler hiç indirilmez, durağan resimler kalır.
 - Ekranı yalnız kemerler tutar; yeni bölüm eklenirse tutmaz.
 
-## Sıradaki işler
+## Eksikler, önem sırasıyla
 
-Önem sırasıyla.
+**Satışı keser** (bunlar olmadan müşteriye teslim edilmez)
 
-1. **Gerçek telefonda deneme:** Akıcılık, ısınma, güneş altında okunurluk.
+1. Form hiçbir yere gitmiyor; gelen talep kayboluyor.
+2. Firma kendi evini ekleyemiyor, fiyatını ve durumunu değiştiremiyor: yönetim paneli yok.
+3. Evlerde fiyat bilgisi ya da "fiyat sorun", konum, oda sayısı ve teslim tarihi yok.
+4. Kişisel veri aydınlatma metni yok; form açılmadan önce gerekir.
+5. Telefon, WhatsApp, adres, evler ve yazılar örnek; gerçek firmanınki gelecek.
+
+**Kritik** (yayından önce)
+
+1. Sayfalar Google'a firmayı, evi ve sayfa yolunu anlatan gizli bilgi (JSON-LD) taşımıyor.
+2. Başlıklar arama diliyle yazılmamış: "Evlerimiz" yerine "Bodrum'da satılık villalar" gibi. Açıklamaların çoğu kısa.
+3. Ana sayfadaki ve ev listesindeki büyük resimlerin açıklama yazısı boş; Google resim aramasında görünmez.
+4. Telefonda açılış resmi yavaş bağlantıda 4,3 saniyede yerleşiyor, hedef 2,5.
+5. Güvenlik başlıklarında içerik kuralı (CSP) ve izin kuralı yok. GitHub Pages bu başlıkları hiç göndermez, gerçek yayın Cloudflare'de olmalı.
+6. Denemeler depoda değil; her değişiklikte kendiliğinden çalışmıyor.
+7. Gerçek telefonda deneme yapılmadı.
+
+**Sonra**
+
+1. Kaç kişi aradı, yazdı, form doldurdu: çerezsiz sayaç.
+2. Ev başına PDF, harita, üçüncü dil.
+3. Geliştirme aracında (wrangler) üç güvenlik uyarısı; siteye gitmiyor, güncellemesi beklenir.
+
+## Yönetim paneli
+
+Firma sahibi telefonundan girer, evini değiştirir, gelen talebi görür. Site nasıl görünüyorsa panel de öyle görünür: aynı yazı tipi, kırmızı, köşe ve boşluklar (`app/globals.css` içindeki değişkenler), aynı gündüz ve gece. Hareket yok; iş yapılan yer sakin olur.
+
+| Ekran | Ne yapılır |
+| --- | --- |
+| Talepler (açılış) | Kim, hangi ev, ne yazmış; yeni, arandı, kapandı. Tek dokunuşla ara ya da WhatsApp'tan yaz |
+| Evler | Sırala, gizle, durumunu değiştir: satılık, yapımda, teslim edildi |
+| Ev | Ad, yazı, fiyat, oda, alan, konum, resimler; TR ve EN yan yana. Kaydetmeden önce sitedeki haliyle önizleme |
+| Firma | Telefon, WhatsApp, e-posta, adres, açılış yazısı |
+| Kişiler | Yönetici her şeyi, satışçı yalnız talepleri görür |
+
+Nasıl kurulur: site bugünkü gibi hazır dosyalardan oluşur, hızı değişmez. Yanına Cloudflare üzerinde küçük bir arka taraf gelir: bilgiler D1, resimler R2, form koruması Turnstile, giriş Cloudflare Access (şifre saklanmaz, e-postaya kod gelir). Panelde "Yayınla" deyince site yeniden kurulur. `content/*.json` bugünkü biçimiyle kalır, panel aynı biçimi üretir; tasarıma dokunulmaz.
+
+Kurallar: her istek sunucuda yetki ve biçim denetiminden geçer; resimde tür ve boyut denetlenir, ad yeniden verilir; kim neyi değiştirdi kaydı tutulur, son hale geri dönülür; talepler belirlenen süre sonunda silinir; anahtarlar depoya girmez.
+
+Sıra:
+
+1. Form çalışır, talep e-postaya ve panele düşer.
+2. Talepler ve Firma ekranları.
+3. Evler, resim yükleme, önizleme, yayınlama.
+4. Kişiler, kayıt, geri dönme.
 
 ## Gerçek firma gelince
 

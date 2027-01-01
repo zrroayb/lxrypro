@@ -42,7 +42,7 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 
 - **Marka parçaları:** `scripts/marka/bas.cjs` baskıları, `sahne.py` pano, dosya, anahtar ve numune kutusunu çizer, `pak.py` küçültür.
 - **Maket sergisi:** `scripts/marka/maket.py` evleri kurar ve döndürerek çizer, `vitrin.py` kareleri `public/koleksiyon/` içine koyar; metinler `content/collection.json`, hareket `lib/motion/show.ts`.
-- **Açılış:** aile çekimi Kling ile yapıldı (ilk kareyi `aile.py` hazırlar), drone yükselişi kendi sahnemizden: `film-gun.py` çizer, `yol.py` bahçe yolunu kurar. `yuru.py` aileyi sakin yürüyüş temposuna indirir (ara kareler RIFE, MIT). `filmpak.py` ikisini tek filmde birleştirir. Aile hayalidir.
+- **Açılış:** aile çekimi Kling ile yapıldı (ilk kareyi `aile.py` hazırlar), drone yükselişi kendi sahnemizden: `film-gun.py` çizer, `yol.py` bahçe yolunu kurar. `yuru.py` yürüyenleri kendi net karemize yerleştirir (ara kareler RIFE, MIT). `filmpak.py` ikisini tek filmde birleştirir. Aile hayalidir.
 - **Revak:** `scripts/marka/revak.py` kemerli duvarı saydam karelerle çizer, `revakpak.py` `public/koleksiyon/kemer…` klasörlerine koyar; arkadaki manzara `site.config.ts` içinde `home.gate.view`.
 - **Gece:** maketlerde `maket.py … ay`, proje görsellerinde `film-gun.py` içindeki `ay` ayarı, duvarda `duvar.py … gece`.
 - **Fotoğraf duvarı:** `scripts/marka/duvar.py`; bütün görsellerin ortak renk tonu `ton.py`.
