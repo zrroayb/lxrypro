@@ -34,6 +34,7 @@ import { startFilm } from "./film";
 import { startGate } from "./gate";
 import { startTurn } from "./turn";
 import { startDayNight } from "./daynight";
+import { HEAD } from "@/lib/theme";
 import { startWalk } from "./walk";
 import { startCursor } from "./hint";
 
@@ -53,6 +54,8 @@ const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 export function startMotion(deps: MotionDeps): Cleanup {
   const root = document.documentElement;
+  // should something have changed the page before it started, React builds it anew and <html> has lost what was decided in the head
+  if (!root.classList.contains("js")) { const again = document.createElement("script"); again.textContent = HEAD; document.head.append(again); again.remove(); }
   try {
     return run(deps);
   } catch (err) {
@@ -158,13 +161,16 @@ function hourSwitch(cleanups: Cleanup[]) {
       l.title = is ? `${word} (${box.dataset.nowWord})` : word;
     });
   };
-  const change = (hour: Hour) => {
-    if (hour === root.dataset.hour) return mark();
+  const change = (hour: Hour, picked = false) => {
+    // the first screen stays with its sunset until a time is picked by hand
+    const pick = () => { if (picked) root.dataset.picked = "", window.dispatchEvent(new Event("picked")); };
+    if (hour === root.dataset.hour) return mark(), pick();
     const turn = async () => {
       root.dataset.hour = hour;
       root.dataset.mode = modeOf(hour);
       mark();
       window.dispatchEvent(new Event("mode"));
+      pick();
       // the pictures on the screen come along, unless they take too long
       const seen = $$<HTMLImageElement>("img").filter((i) => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
       seen.forEach((i) => { i.loading = "eager"; });
@@ -176,8 +182,10 @@ function hourSwitch(cleanups: Cleanup[]) {
     const hour = (e.target as HTMLInputElement).value as Hour;
     // choosing what the clock says anyway means: go with the clock again
     try { if (hour === hourNow()) localStorage.removeItem("hour"); else localStorage.setItem("hour", hour); } catch {}
-    change(hour);
+    change(hour, true);
   }, { signal });
+  // pressing the one already marked changes nothing in the page, but the first screen may still show its sunset
+  box?.addEventListener("click", (e) => { const i = e.target as HTMLInputElement; if (i.matches("input") && i.value === root.dataset.hour) change(i.value as Hour, true); }, { signal });
   // the page stays open and the hour passes
   const pass = () => { if (!document.hidden) (chosen() ? mark() : change(hourNow())); }, timer = window.setInterval(pass, 60000);
   document.addEventListener("visibilitychange", pass, { signal });

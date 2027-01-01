@@ -43,6 +43,20 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     await p.goto(`${s.url}/tr/`);
     await p.waitForSelector(".rise[data-film=over]", { timeout: 40000 }).catch(() => bad.push("the opening film does not reach its end"));
   };
+  // an iPhone may link the phone number before the page starts, and it refuses the film while it saves power; the sunset and the moving page must be there all the same
+  const iphone = async () => {
+    const p = await (await b.newContext(phone)).newPage();
+    await p.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException("", "NotAllowedError"));
+      document.addEventListener("DOMContentLoaded", () => { const w = document.createTreeWalker(document.body, 4), list = []; while (w.nextNode()) if (/\+\d[\d ]{9,}/.test(w.currentNode.data) && !w.currentNode.parentElement.closest("script")) list.push(w.currentNode); window.linked = list.length; for (const n of list) { const a = document.createElement("a"); n.replaceWith(a); a.append(n); } });
+    });
+    await p.goto(`${s.url}/tr/`);
+    await p.waitForSelector(".rise[data-sharp]", { timeout: 15000 }).catch(() => bad.push("a refused film does not leave the sunset"));
+    const x = await p.evaluate(() => ({ linked: window.linked, live: document.documentElement.classList.contains("live"), low: document.querySelector(".rise .pill").getBoundingClientRect().bottom - innerHeight }));
+    ok("the phone number test finds no number", x.linked > 0);
+    ok("a page changed by Safari no longer moves", x.live);
+    ok(`the button on the first screen is ${Math.round(x.low)}px too low`, x.low < -20);
+  };
   const calm = async () => {
     const p = await tab({ ...wide, reducedMotion: "reduce" });
     let n = 0;
@@ -89,7 +103,7 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     ok(`the wall follows the hand ${Math.round(went)}px instead of 400`, Math.abs(went - 400) < 5);
     await p.mouse.up();
   };
-  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form(), wall(), walkIn()]);
+  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), iphone(), calm(), form(), wall(), walkIn()]);
   for (const l of links) ok(`broken link ${l}`, fs.existsSync(path.join(OUT, l, l.endsWith("/") ? "index.html" : "")));
   await b.close();
   s.close();

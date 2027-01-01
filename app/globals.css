@@ -196,10 +196,13 @@ form .button { justify-self: start; }
 .rise-view, .rise-view > *, .rise img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rise-view > * { display: none; }
 .rise img, .rise video { object-fit: cover; object-position: 60% 50%; }
-.rise-gunduz { display: block; }
-:is([data-hour="evening"], [data-hour="night"]) .rise-gunduz { display: none; }
-[data-hour="evening"] .rise-aksam, [data-hour="night"] .rise-gece { display: block; }
+/* sunset, whatever the clock says, until a time is picked by hand */
+.rise-aksam { display: block; }
+[data-picked]:not([data-hour="evening"]) .rise-aksam { display: none; }
+[data-picked]:is([data-hour="morning"], [data-hour="noon"]) .rise-gunduz, [data-picked][data-hour="night"] .rise-gece { display: block; }
 [data-hour="morning"] .rise-gunduz { filter: brightness(1.05) saturate(0.86); }
+/* without its script the menu stands above the picture instead of over it */
+html:not(.js) .rise { height: calc(100svh - var(--head)); }
 /* before and during the film: only its own pictures */
 .live .rise:not([data-film="still"]) .rise-view > :not(.rise-ilk, video) { display: none; }
 .live .rise:not([data-film="still"]) .rise-ilk, .live .rise:is([data-film="plays"], [data-film="over"]) video { display: block; }
