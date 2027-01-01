@@ -89,8 +89,8 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
         <section className="walk" data-dark data-walk={JSON.stringify(walk)}>
           <div className="hero-box">
             <Picture className="hero" src={pictureOf(slug)} alt={`${p.name}, ${p.kind}, Bodrum`} hero />
-            <canvas aria-hidden="true" />
-            <div className="walk-last" data-walk-end aria-hidden="true"><Picture className="hero" src={viewOf(slug, 1)} alt="" /></div>
+            <video className="hero" muted playsInline preload="none" tabIndex={-1} aria-hidden="true" />
+            <div className="walk-last" aria-hidden="true"><Picture className="hero" src={viewOf(slug, 1)} alt="" /></div>
             <div className="walk-title"><h1>{p.name}</h1><p className="cover-facts">{brief}<a href="#ozet">{d.toFacts}</a></p><button type="button" className="walk-go" data-walk-go><i className="slot" data-kind="down" aria-hidden="true" /><span>{d.walkIn[walk.words ?? "in"]}</span></button></div>
             <p className="walk-text">{p.body[0]}</p>
           </div>

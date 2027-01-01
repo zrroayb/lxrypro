@@ -1,91 +1,100 @@
 /**
- * The opening of a project page starts to walk: from the cover picture over the terrace, through the door, into the living room.
- * Scrolling leads the way; the button walks by itself. The first and the last view are the sharp project pictures.
- * Frames: public/koleksiyon/<name>/<frame>.webp by day, <name>-ay by night; upright phones take every second frame, cropped, from <name>-dar and <name>-dar-ay.
- * All frames are fetched as files, only the ones around the present place are kept decoded.
+ * The opening of a project page walks into the house: from the cover picture over the terrace, through the door, into the room.
+ * One small scroll, swipe or key press is enough, the film then goes all the way by itself. Another one on the way makes it hurry,
+ * one upwards brings the cover back. The page keeps still meanwhile; once inside it scrolls on as usual.
+ * The first and the last view are the sharp project pictures; a film that cannot play in time is skipped, the room fades in instead.
+ * Films: public/koleksiyon/<name>.mp4 by day, <name>-ay by night; upright phones take <name>-dar and <name>-dar-ay.
  */
-type Set = { name: string; frames: number };
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-/** the walk is over here; the rest of the way the room stands still and the text can be read */
-const END = 0.84;
+const PATIENCE = 2500; // ms without a new picture before the film is skipped
+const HURRY = 2.5;
 
-export function startWalk(el: HTMLElement, go: (y: number, seconds: number) => void): () => void {
-  const { name, frames }: Set = JSON.parse(el.dataset.walk!), canvas = el.querySelector("canvas")!, pen = canvas.getContext("2d", { alpha: false })!;
-  const view = canvas.parentElement!, last = el.querySelector<HTMLElement>("[data-walk-end]")!, stop = new AbortController(), { signal } = stop;
-  const narrow = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches, step = narrow ? 2 : 1, count = Math.floor((frames - 1) / step) + 1, around = narrow ? 5 : 7;
-  const files: (Blob | undefined)[][] = [[], []], open: Map<number, ImageBitmap | null>[] = [new Map(), new Map()], asked = [false, false];
-  const isNight = () => +(document.documentElement.dataset.hour === "night");
-  let mode = isNight(), W = 0, H = 0, at = 0, want = 0, raf = 0, time = 0, near = false, alive = true, shown: ImageBitmap | null = null;
+export function startWalk(el: HTMLElement): () => void {
+  const { name }: { name: string } = JSON.parse(el.dataset.walk!), film = el.querySelector("video")!, head = document.querySelector("[data-head]");
+  const stop = new AbortController(), { signal } = stop, narrow = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches;
+  let place: "door" | "way" | "in" = "door", watch = 0;
+  /** the page may scroll on with the gesture that is going on */
+  let free = false;
 
-  const load = async (q: number) => {
-    if (asked[q]) return;
-    asked[q] = true;
-    // every eighth frame first, then the gaps
-    const order: number[] = [];
-    for (const s of [8, 4, 2, 1]) for (let i = 0; i < count; i += s) if (!order.includes(i)) order.push(i);
-    const work = async () => {
-      for (let i = order.shift(); i !== undefined && alive; i = order.shift()) {
-        try {
-          const r = await fetch(`/koleksiyon/${name}${narrow ? "-dar" : ""}${q ? "-ay" : ""}/${String(i * step).padStart(2, "0")}.webp`, { signal });
-          if (r.ok) (files[q][i] = await r.blob()), wake();
-        } catch {}
-      }
-    };
-    await Promise.all([work(), work(), work(), work()]);
+  const fetchFilm = () => { film.src = `/koleksiyon/${name}${narrow ? "-dar" : ""}${document.documentElement.dataset.hour === "night" ? "-ay" : ""}.mp4`; film.preload = "auto"; film.load(); };
+  const to = (next: typeof place) => {
+    place = next; free = false;
+    clearInterval(watch);
+    el.classList.toggle("is-walking", next !== "door");
+    el.classList.toggle("is-in", next === "in");
+    if (next !== "way") film.pause();
+    head?.classList.toggle("is-away", next === "way");
   };
-  /** decode what lies around, let go of what lies far away */
-  const keep = (q: number, f: number) => {
-    const set = open[q];
-    for (const [i, b] of set) if (Math.abs(i - f) > around + 2 && i % 16 && b && b !== shown) b.close(), set.delete(i);
-    for (let d = 0; d <= around; d++) for (const i of [f + d, f - d]) {
-      const file = files[q][i];
-      if (!file || set.has(i)) continue;
-      set.set(i, null);
-      createImageBitmap(file).then((b) => { if (alive && set.has(i)) set.set(i, b), wake(); else b.close(); }, () => {});
+  const arrive = () => { if (place === "way") to("in"); };
+  const leave = () => { el.classList.remove("has-film"); to("door"); };
+  const go = () => {
+    if (place === "way") { film.playbackRate = HURRY; return; }
+    if (place === "in") return;
+    if (!film.src) fetchFilm();
+    film.currentTime = 0;
+    film.playbackRate = 1;
+    to("way");
+    film.play().catch((e) => { if (e.name !== "AbortError") arrive(); });
+    let was = 0, since = performance.now();
+    watch = window.setInterval(() => {
+      const now = performance.now();
+      if (document.hidden || film.currentTime !== was) was = film.currentTime, since = now;
+      else if (now - since > PATIENCE) arrive();
+    }, 250);
+  };
+  film.addEventListener("timeupdate", () => { if (place === "way" && film.currentTime > 0) el.classList.add("has-film"); }, { signal });
+  film.addEventListener("ended", arrive, { signal });
+  film.addEventListener("error", arrive, { signal });
+  el.querySelector("[data-walk-go]")?.addEventListener("click", go, { signal });
+
+  // the cover fills the screen and the page stands at its very top
+  const here = () => window.scrollY <= 1 && !document.querySelector("[data-menu][open]");
+  /** down or up, by a gesture of its own or the rest of the last one; true: the page must not move */
+  const move = (down: boolean, fresh: boolean) => {
+    if (!here()) return false;
+    if (place === "in") {
+      if (down) { free ||= fresh; return !free; }
+      if (fresh) leave();
+      return true;
     }
+    if (down) { if (fresh) go(); return true; }
+    if (place === "way") { if (fresh) leave(); return true; }
+    return false;
   };
-  const pick = (q: number, f: number) => { for (let d = 0; d < count; d++) { const b = open[q].get(f - d) ?? open[q].get(f + d); if (b) return b; } return null; };
-  const draw = (b: ImageBitmap) => {
-    if (b === shown) return;
-    shown = b;
-    const k = Math.max(W / b.width, H / b.height), w = b.width * k, h = b.height * k;
-    pen.drawImage(b, (W - w) / 2, (H - h) * 0.55, w, h); // like object-fit: cover and object-position of the cover picture
-  };
-  const tick = (t: number) => {
-    raf = 0;
-    const dt = Math.min(0.05, (t - time) / 1000 || 0.016); time = t;
-    at += (want - at) * (1 - Math.exp(-dt * 8));
-    if (Math.abs(want - at) < 0.0005) at = want;
-    const f = Math.round(at * (count - 1));
-    keep(mode, f);
-    const b = pick(mode, f);
-    if (b) draw(b);
-    canvas.style.opacity = b ? String(clamp(at * 60)) : "0";
-    last.style.opacity = String(clamp((at - 0.985) / 0.015));
-    el.classList.toggle("is-walking", at > 0.012);
-    el.classList.toggle("is-in", at > 0.985);
-    if (at !== want) wake();
-  };
-  const wake = () => { if (alive && near) raf ||= requestAnimationFrame(tick); };
-  const way = () => el.offsetHeight - view.offsetHeight;
-  const scroll = () => { want = clamp(-el.getBoundingClientRect().top / Math.max(1, way() * END)); wake(); };
-  const size = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 1.75 : 1);
-    W = canvas.width = Math.round(view.clientWidth * dpr); H = canvas.height = Math.round(view.clientHeight * dpr);
-    pen.imageSmoothingQuality = "high"; shown = null; scroll();
-  };
-  const see = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) scroll(); else open.forEach((s) => { s.forEach((b) => { if (b !== shown) b?.close(); }); s.clear(); }), shown?.close(), (shown = null); });
-  see.observe(el);
-  // the page itself comes first: frames are fetched once it has loaded
-  const begin = () => void load(mode);
-  if (document.readyState === "complete") begin(); else window.addEventListener("load", begin, { signal, once: true });
-  window.addEventListener("scroll", scroll, { signal, passive: true });
-  window.addEventListener("resize", size, { signal });
-  window.addEventListener("mode", () => {
-    mode = isNight(); shown = null; void load(mode); wake();
-    open[1 - mode].forEach((b) => b?.close()); open[1 - mode].clear();
+
+  // A wheel has no beginning and a trackpad rolls on after the fingers have left: a new gesture comes after a pause,
+  // the other way, clearly stronger than the last event, or as a wheel that is turned on and on without getting weaker.
+  let last = -1e4, took = -1e4, prev = 0, peak = 0;
+  window.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const d = e.deltaY * (e.deltaMode ? 30 : 1), a = Math.abs(d), t = e.timeStamp, pause = t - last > 180;
+    const fresh = pause || (a > 3 && d * prev < 0) || (d > 0 && ((t - took > 900 && a >= peak * 0.9 && a > 3) || (t - took > 500 && a > Math.abs(prev) * 1.6 && a > 20)));
+    if (fresh) took = t, peak = a; else peak = Math.max(peak, a);
+    last = t; prev = d;
+    if (move(d > 0, fresh)) e.preventDefault(), e.stopImmediatePropagation();
+  }, { signal, passive: false, capture: true });
+
+  let y0 = 0, used = false, early = false;
+  el.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; used = false; early = place === "way"; }, { signal, passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 1 || !e.cancelable || !here()) return;
+    const d = y0 - e.touches[0].clientY;
+    if (place === "door" && d < 0 && !used) return; // pulling down to reload
+    if (place === "in" && d > 0 && !used && !early) return; // on to the text
+    e.preventDefault();
+    if (!used && Math.abs(d) > 18) used = true, move(d > 0, true);
+  }, { signal, passive: false });
+
+  window.addEventListener("keydown", (e) => {
+    const down = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey), up = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+    if ((!down && !up) || e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest?.("a, button, input, select, textarea, summary")) return;
+    if (move(down, !e.repeat)) e.preventDefault();
   }, { signal });
-  el.querySelector("[data-walk-go]")?.addEventListener("click", () => go(el.getBoundingClientRect().top + window.scrollY + way() * (END + 0.06), 11), { signal });
-  size();
-  return () => { alive = false; stop.abort(); see.disconnect(); cancelAnimationFrame(raf); open.forEach((s) => s.forEach((b) => b?.close())); };
+
+  window.addEventListener("mode", () => { arrive(); if (film.src) fetchFilm(); }, { signal });
+  // whoever jumps further down finds the room on the way back
+  const eye = new IntersectionObserver(([e]) => { if (!e.isIntersecting) arrive(); });
+  eye.observe(el);
+  // the page itself comes first
+  if (document.readyState === "complete") fetchFilm(); else window.addEventListener("load", () => { if (!film.src) fetchFilm(); }, { signal, once: true });
+  return () => { stop.abort(); eye.disconnect(); clearInterval(watch); film.pause(); };
 }

@@ -1,10 +1,11 @@
 /**
  * Checks the built site in a real browser: npm run build && npm run check
- * Every page on a computer and on a phone, its words for search engines, links, the form, the opening film, and the rules of public/_headers.
+ * Every page on a computer and on a phone, its words for search engines, links, the form, the opening film, the walk into a house, and the rules of public/_headers.
  * Needs Playwright, which is not a dependency of the site: npm i --no-save playwright && npx playwright install chromium
  */
 const { chromium } = require("playwright"), fs = require("node:fs"), path = require("node:path"), { serve } = require("./serve.cjs");
 const OUT = path.resolve(__dirname, "../out"), bad = [], ok = (what, yes) => yes || bad.push(what);
+const WALKS = Object.fromEntries([...fs.readFileSync(path.resolve(__dirname, "../site.config.ts"), "utf8").matchAll(/"([\w-]+)": \{ name: "(yuru[\w-]*)"/g)].map((m) => m.slice(1)));
 const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/(.*\/)?index\.html$/.test(f)).map((f) => "/" + f.replace("index.html", "")).sort();
 
 (async () => {
@@ -59,6 +60,21 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     ok("a missing page is not a 404", r.status() === 404 && (await p.locator("h1").count()) === 1);
     ok("no content rules", /default-src/.test((await p.request.get(`${s.url}/tr/`)).headers()["content-security-policy"] ?? ""));
   };
+  // one small scroll walks into the house and the page stays; the next one goes on to the text
+  const walkIn = async () => {
+    const p = await tab(wide), now = () => p.evaluate(() => [scrollY, document.querySelector(".walk").classList.contains("is-in")]);
+    await p.goto(`${s.url}/tr/projeler/revakli-ev/`);
+    await p.waitForFunction(() => document.querySelector(".walk video").readyState >= 3);
+    await p.mouse.move(700, 400);
+    await p.mouse.wheel(0, 100);
+    await p.waitForSelector(".walk.is-in", { timeout: 20000 }).catch(() => bad.push("one scroll does not lead into the house"));
+    ok("the page moved during the walk", (await now())[0] === 0);
+    await p.waitForTimeout(400);
+    await p.mouse.wheel(0, 300);
+    await p.waitForTimeout(800);
+    ok("the page is stuck after the walk", (await now())[0] > 100);
+    for (const [house, w] of Object.entries(WALKS)) for (const k of ["", "-ay", "-dar", "-dar-ay"]) ok(`${house}: no film ${w}${k}`, fs.existsSync(path.join(OUT, "koleksiyon", `${w}${k}.mp4`)));
+  };
   const wall = async () => {
     const p = await tab(wide), view = p.locator("[data-wall-view]");
     await p.goto(`${s.url}/tr/`);
@@ -73,7 +89,7 @@ const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/
     ok(`the wall follows the hand ${Math.round(went)}px instead of 400`, Math.abs(went - 400) < 5);
     await p.mouse.up();
   };
-  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form(), wall()]);
+  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form(), wall(), walkIn()]);
   for (const l of links) ok(`broken link ${l}`, fs.existsSync(path.join(OUT, l, l.endsWith("/") ? "index.html" : "")));
   await b.close();
   s.close();

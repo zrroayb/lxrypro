@@ -7,7 +7,7 @@
  *  data-show     house models side by side (show.ts)
  *  data-gate     the arches of the logo as a wall; the page walks through (gate.ts)
  *  data-turn     a house model that turns with the page and by hand (turn.ts)
- *  data-walk     the cover of a project page walks into the house (walk.ts)
+ *  data-walk     the cover of a project page walks into the house with one scroll (walk.ts)
  *  data-day-night  one view by day and by night with a line to move (daynight.ts)
  *  data-deep     frame of a picture that moves a little slower than the page
  *  data-wall     the long wall of the home page, to drag sideways (wall.ts)
@@ -96,7 +96,7 @@ function run({ gsap, ScrollTrigger, Lenis }: MotionDeps): Cleanup {
   if (gate && document.documentElement.classList.contains("live")) cleanups.push(startGate(gate));
   if (rise && document.documentElement.classList.contains("live")) cleanups.push(startFilm(rise));
   const walk = $("[data-walk]");
-  if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk, (y, duration) => lenis.scrollTo(y, { duration, easing: (v) => v * v * (3 - 2 * v) })));
+  if (walk && document.documentElement.classList.contains("live")) cleanups.push(startWalk(walk));
   if (document.documentElement.classList.contains("live")) cleanups.push(startCursor());
   const wall = $("[data-wall]");
   if (wall && document.documentElement.classList.contains("live")) cleanups.push(startWall(wall));
