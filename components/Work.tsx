@@ -10,7 +10,7 @@ export default function Works({ locale }: { locale: Locale }) {
     <section className="works" aria-label={w.title}>
       {w.list.map((name, i) => {
         const { src, house } = site.home.works[i], to: Place = house ? { page: "projects", slug: house } : { page: "contact" };
-        return <a key={name} href={href(locale, to)}><Shot src={src} alt="" modes /><h2>{name}</h2></a>;
+        return <a key={name} href={href(locale, to)}><Shot src={src} alt={`${name}, Bodrum`} modes /><h2>{name}</h2></a>;
       })}
     </section>
   );

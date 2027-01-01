@@ -43,13 +43,11 @@ Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır
 
 **Kritik** (yayından önce)
 
-1. Sayfalar Google'a firmayı, evi ve sayfa yolunu anlatan gizli bilgi (JSON-LD) taşımıyor.
-2. Başlıklar arama diliyle yazılmamış: "Evlerimiz" yerine "Bodrum'da satılık villalar" gibi. Açıklamaların çoğu kısa.
-3. Ana sayfadaki ve ev listesindeki büyük resimlerin açıklama yazısı boş; Google resim aramasında görünmez.
-4. Telefonda açılış resmi yavaş bağlantıda 4,3 saniyede yerleşiyor, hedef 2,5.
-5. Güvenlik başlıklarında içerik kuralı (CSP) ve izin kuralı yok. GitHub Pages bu başlıkları hiç göndermez, gerçek yayın Cloudflare'de olmalı.
-6. Denemeler depoda değil; her değişiklikte kendiliğinden çalışmıyor.
-7. Gerçek telefonda deneme yapılmadı.
+1. Gerçek telefonda deneme yapılmadı.
+2. Açılış filminin ticari kullanım izni Kling'den yazılı alınmalı; iki koşul metni birbirini tutmuyor.
+3. Gerçek yayın Cloudflare'de olmalı: GitHub Pages `public/_headers` içindeki güvenlik kurallarını göndermez.
+
+Bitenler: aranan sözlerle başlık ve açıklamalar (`content/<dil>.json`, "search"), firma, ev, sayfa yolu ve sık sorulanlar için gizli bilgiler (`lib/seo.ts`), resim açıklamaları, telefonda açılış resmi (yerel ölçümde 4,3 saniyeden 1,7 saniyeye), güvenlik ve önbellek kuralları, her gönderimde kendiliğinden çalışan denemeler (`npm run check`).
 
 **Sonra**
 

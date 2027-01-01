@@ -1,6 +1,33 @@
 {
   "tagline": "Gölgesi olan evler.",
   "description": "Revakta Yapı, Bodrum'da villa, küçük site ve taş ev yapan butik bir inşaat firması için hazırlanmış demo sitedir.",
+  "search": {
+    "home": [
+      "Bodrum'da villa ve taş ev inşaatı",
+      "Bodrum'da havuzlu villa, küçük site ve taş ev yenileme yapan butik inşaat firması. Satılık evleri gezin ya da kendi arsanızı anlatın."
+    ],
+    "projects": [
+      "Bodrum'da satılık villalar ve evler",
+      "Bodrum'da satılık, yapımı süren ve teslim edilen evler. Her evin metrekaresi, kat planı, gündüz ve gece görüntüleri kendi sayfasında."
+    ],
+    "about": [
+      "Bodrum'da butik inşaat firması",
+      "Arsadan anahtara ev nasıl yapılır, fiyat neye dayanır, ne kadar sürer? Bodrum'da villa ve taş ev yaptıracaklar için adımlar ve sık sorulanlar."
+    ],
+    "contact": [
+      "İletişim",
+      "Bodrum'da bir evimizi sorun ya da kendi arsanıza yaptırmak istediğiniz evi anlatın: telefon, WhatsApp, e-posta ve kısa form."
+    ],
+    "brand": [
+      "Marka kılavuzu",
+      "Revakta Yapı'nın logosu, renkleri, yazı tipleri ve dili. Hepsi tek bir fikre dayanır: iyi evin gölgesi olur."
+    ],
+    "house": {
+      "sale": "{name}: Bodrum'da satılık {kind}",
+      "building": "{name}: Bodrum'da yapımı süren {kind}",
+      "done": "{name}: Bodrum'da {kind}"
+    }
+  },
   "demo": "Demo site, firma ve projeler hayalidir.",
   "switchTo": "English",
   "skip": "İçeriğe geç",

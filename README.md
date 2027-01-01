@@ -1,6 +1,6 @@
 # İnşaat firması site şablonu
 
-Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: site açılınca ev boş arsada iki saniyede, tek harekette yükselir. Ardından dört resimle ne inşa ettiği gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
+Demo: **Revakta Yapı** (hayali), "Gölgesi olan evler." Site önce firmayı anlatır: site açılınca bir aile evine yürür, kapıdan girer, kamera yükselip koyu gösterir. Ardından dört resimle ne inşa ettiği gelir. Yedi evin sergisi bunun sonucudur; altında revak, malzeme duvarı ve iletişim vardır. Telefonda "Bize yazın" düğmesi hep elin altındadır.
 
 Site ziyaretçinin saatine göre sabah, öğle, akşam ya da gece görünür; vakitlerin kaçta başladığı ve renkleri `site.config.ts` içinde (`hours`, `colors`). Başlıktaki düğmeyle elle de seçilir ve hatırlanır; altında nokta olan (o anki vakit) seçilirse site yine saate uyar. Çizimler iki ışıktadır: gün batımı ve ay ışığı. Akşam ikisini birlikte kullanır; sabah ve öğle, gündüz çizimlerinin renk ayarıdır (`app/globals.css`, `--sun`, `--air`).
 Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmiş karelerdir; ziyaretçinin cihazında 3D çalışmaz.
@@ -9,6 +9,9 @@ Next.js statik çıktı, GSAP ve Lenis. Açılış, Blender'da önceden çizilmi
 |---|---|
 | Firma adı, logo kemerleri, renkler, yazı tipi, sayfa adresleri, menü, iletişim, ana sayfa görselleri, noindex | `site.config.ts` |
 | Metinler | `content/tr.json`, `content/en.json` |
+| Google'da çıkan başlık ve açıklamalar | aynı dosyalarda `search`; firma ve ev bilgileri `lib/seo.ts` |
+| Güvenlik ve önbellek kuralları | `public/_headers` (Cloudflare uygular, GitHub Pages uygulamaz) |
+| Denemeler | `npm run build && npm run check`; her gönderimde `.github/workflows/check.yml` |
 | Evler: ad, durum (`sale`, `building`, `done`), kat, alan | `content/collection.json` |
 | Fotoğraflı evlerin uzun metni | `content/projects.json` |
 | Kat planları | `content/plans.json`; `python3 scripts/marka/plan.py` çizer, oda adları `content/<dil>.json` içinde `plan` |

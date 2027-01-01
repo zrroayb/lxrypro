@@ -1,6 +1,33 @@
 {
   "tagline": "Houses with shade.",
   "description": "Revakta Yapı is a demo site for a boutique construction company building villas, small estates and stone houses in Bodrum.",
+  "search": {
+    "home": [
+      "Villa and stone house builder in Bodrum",
+      "A boutique builder of villas with pools, small estates and renovated stone houses in Bodrum. Tour the houses for sale or tell us about your land."
+    ],
+    "projects": [
+      "Villas and houses for sale in Bodrum",
+      "Houses for sale, under construction and handed over in Bodrum. Each has its own page with its size, floor plan and views by day and by night."
+    ],
+    "about": [
+      "A boutique builder in Bodrum",
+      "How a house goes from land to key, what the price rests on and how long it takes: the steps and common questions of building in Bodrum."
+    ],
+    "contact": [
+      "Contact",
+      "Ask about one of our houses in Bodrum, or tell us about the house you want on your own land: phone, WhatsApp, email and a short form."
+    ],
+    "brand": [
+      "Brand guide",
+      "The logo, colours, typefaces and voice of Revakta Yapı. They all rest on a single idea: a good house has shade."
+    ],
+    "house": {
+      "sale": "{name}: {kind} for sale in Bodrum",
+      "building": "{name}: {kind} under construction in Bodrum",
+      "done": "{name}: {kind} in Bodrum"
+    }
+  },
   "demo": "Demo site. The company and its projects are fictional.",
   "switchTo": "Türkçe",
   "skip": "Skip to content",

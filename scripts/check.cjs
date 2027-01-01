@@ -1,0 +1,68 @@
+/**
+ * Checks the built site in a real browser: npm run build && npm run check
+ * Every page on a computer and on a phone, its words for search engines, links, the form, the opening film, and the rules of public/_headers.
+ * Needs Playwright, which is not a dependency of the site: npm i --no-save playwright && npx playwright install chromium
+ */
+const { chromium } = require("playwright"), fs = require("node:fs"), path = require("node:path"), { serve } = require("./serve.cjs");
+const OUT = path.resolve(__dirname, "../out"), bad = [], ok = (what, yes) => yes || bad.push(what);
+const pages = fs.readdirSync(OUT, { recursive: true }).filter((f) => /^(tr|en)\/(.*\/)?index\.html$/.test(f)).map((f) => "/" + f.replace("index.html", "")).sort();
+
+(async () => {
+  const s = await serve(), b = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+  const tab = async (o) => {
+    const p = await (await b.newContext(o)).newPage();
+    p.on("pageerror", (e) => bad.push(`${p.url()} ${e.message}`));
+    p.on("console", (m) => m.type() === "error" && !/404/.test(m.text()) && bad.push(`${p.url()} ${m.text().slice(0, 200)}`));
+    p.on("response", (r) => r.status() >= 400 && !r.url().includes("/yok/") && bad.push(`${r.status()} ${r.url()}`));
+    return p;
+  };
+  const wide = { viewport: { width: 1440, height: 900 } }, phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, titles = new Map(), links = new Set();
+  const walk = async (o, list) => {
+    const p = await tab(o);
+    for (const u of list) {
+      const r = await p.goto(s.url + u), x = await p.evaluate(() => ({
+        over: document.documentElement.scrollWidth - innerWidth, h1: document.querySelectorAll("h1").length, noAlt: [...document.images].filter((i) => !i.hasAttribute("alt")).length,
+        title: document.title, text: document.querySelector("meta[name=description]")?.content ?? "", data: [...document.querySelectorAll("script[type='application/ld+json']")].map((e) => e.textContent),
+        links: [...document.links].map((a) => a.getAttribute("href")).filter((h) => h.startsWith("/")).map((h) => h.split(/[?#]/)[0]),
+      }));
+      ok(`${u} ${r.status()}`, r.status() === 200);
+      ok(`${u} is ${x.over}px too wide`, x.over <= 0);
+      ok(`${u} has ${x.h1} h1`, x.h1 === 1);
+      ok(`${u}: ${x.noAlt} pictures without alt`, !x.noAlt);
+      ok(`${u} description is ${x.text.length} letters`, x.text.length >= 70 && x.text.length <= 190);
+      ok(`${u} has no facts for search engines`, x.data.length === 1 && JSON.parse(x.data[0])["@graph"].length > 1);
+      ok(`${u} has the title of ${titles.get(x.title)}`, (titles.get(x.title) ?? u) === u);
+      titles.set(x.title, u);
+      x.links.forEach((l) => links.add(l));
+    }
+  };
+  const half = Math.ceil(pages.length / 2);
+  const film = async () => {
+    const p = await tab(wide);
+    await p.goto(`${s.url}/tr/`);
+    await p.waitForSelector(".rise[data-film=over]", { timeout: 40000 }).catch(() => bad.push("the opening film does not reach its end"));
+  };
+  const calm = async () => {
+    const p = await tab({ ...wide, reducedMotion: "reduce" });
+    let n = 0;
+    p.on("request", (r) => /film.*mp4/.test(r.url()) && n++);
+    await p.goto(`${s.url}/tr/`);
+    await p.waitForTimeout(1500);
+    ok("the film loads although less motion is asked for", !n);
+  };
+  const form = async () => {
+    const p = await tab(wide);
+    await p.goto(`${s.url}/tr/iletisim/`);
+    await p.click("form button");
+    ok("the empty form says nothing", (await p.textContent("[data-result]")).length > 3);
+    const r = await p.goto(`${s.url}/tr/yok/`);
+    ok("a missing page is not a 404", r.status() === 404 && (await p.locator("h1").count()) === 1);
+    ok("no content rules", /default-src/.test((await p.request.get(`${s.url}/tr/`)).headers()["content-security-policy"] ?? ""));
+  };
+  await Promise.all([walk(wide, pages.slice(0, half)), walk(wide, pages.slice(half)), walk(phone, pages.slice(0, half)), walk(phone, pages.slice(half)), film(), calm(), form()]);
+  for (const l of links) ok(`broken link ${l}`, fs.existsSync(path.join(OUT, l, l.endsWith("/") ? "index.html" : "")));
+  await b.close();
+  s.close();
+  console.log(bad.length ? [...new Set(bad)].join("\n") : `OK: ${pages.length} pages, ${links.size} links`);
+  process.exit(bad.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
