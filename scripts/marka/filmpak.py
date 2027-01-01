@@ -41,11 +41,16 @@ def pipe(p,w,h,o):return subprocess.Popen(f'ffmpeg -loglevel error -y -f rawvide
 def tall(x):h,w=x.shape[:2];t=round(w*TW/W);a=int(round(w*ORTA-t/2));return x[:,a:a+t].copy()
 def still(name,y,q=82):cv2.imwrite(f'{OUT}/{name}.webp',y,[cv2.IMWRITE_WEBP_QUALITY,q]);cv2.imwrite(f'{OUT}/{name}-small.webp',tall(y),[cv2.IMWRITE_WEBP_QUALITY,q-4])
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True);V='-c:v libx264 -preset slow -profile:v high -aq-mode 3';wide,small=pipe(OUT+'/film.mp4',W,H,V+' -crf 23 -maxrate 14M -bufsize 20M'),pipe(OUT+'/film-small.mp4',TW,H,V+' -crf 24 -maxrate 7M -bufsize 10M');m=0
+    os.makedirs(OUT,exist_ok=True);V='-c:v libx264 -preset slow -profile:v high -aq-mode 3 -crf ';m=0
+    # hafif: yavaş internet için aynı ölçüde, daha küçük dosya
+    wide=[pipe(f'{OUT}/film{k}.mp4',W,H,V+o) for k,o in(('','23 -maxrate 14M -bufsize 20M'),('-hafif','29 -maxrate 5M -bufsize 6M'))]
+    small=[pipe(f'{OUT}/film-small{k}.mp4',TW,H,V+o) for k,o in(('','24 -maxrate 7M -bufsize 10M'),('-hafif','30 -maxrate 1800k -bufsize 2500k'))]
     for x in seq():
-        y=np.clip(x,0,255).round().astype(np.uint8);wide.stdin.write(y.tobytes());small.stdin.write(tall(y).tobytes())
+        y=np.clip(x,0,255).round().astype(np.uint8);z=tall(y)
+        for p in wide:p.stdin.write(y.tobytes())
+        for p in small:p.stdin.write(z.tobytes())
         if not m:still('ilk',y)
         m+=1
-    for p in(wide,small):p.stdin.close();p.wait()
+    for p in wide+small:p.stdin.close();p.wait()
     for h in('aksam','gunduz','gece'):still(h,np.clip(oz(rd(f'{D}/{h}4k.jpg')),0,255).round().astype(np.uint8))
     print(n,m/FPS,'sn',{os.path.basename(p):os.path.getsize(p)//1000 for p in glob.glob(OUT+'/*')})
