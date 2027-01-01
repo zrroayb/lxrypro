@@ -16,6 +16,8 @@ export function pageMeta(locale: Locale, place: Place = {}, o: { title?: string;
     twitter: { card: "summary_large_image" },
     robots: { index: site.indexable, follow: site.indexable },
     icons: { icon: "/favicon.svg" },
+    // Safari on a phone turns numbers into links before the page has started, and the page then no longer fits its script
+    formatDetection: { telephone: false, date: false, address: false, email: false },
   };
 }
 
