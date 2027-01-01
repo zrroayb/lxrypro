@@ -56,6 +56,16 @@ Blender `pip install bpy` ile gelir; ara dosyalar `RENDER_DIR` klasöründe duru
 
 Yazı tipleri Marcellus (başlık) ve Hanken Grotesk (metin), ikisi de SIL Open Font License 1.1 (`public/fonts/OFL-*.txt`).
 
+## Sosyal medya postları
+
+Her post aynı kalıptan çıkar: içerik `content/posts.json`, kalıplar `scripts/post/kalip.mjs`. Ad, logo ve renk `site.config.ts` dosyasından gelir; yeni firmada postlar da kendiliğinden değişir.
+
+```bash
+node scripts/post/uret.mjs <boş klasör> [yalnız bu id]
+```
+
+Kalıplar: `ev` (fotoğraf bütün alan), `kemer` (fotoğraf logonun kemerlerinden), `soz` (yalnız yazı), `kunye` (fotoğraf ve üç bilgi), `once` (önce ve sonra). Zeminler: `kirec`, `golge`, `kiremit`. Betik, yazı logoya değerse ya da görsel yoksa hata verir. Örneklerdeki evler hayalidir; gerçek firmada fotoğraf ve metinler değişmeden paylaşılmaz. Logonun biçimi kemerlidir: başka bir logo gelirse `kalip.mjs` içindeki `mark`, `arcade` ve `shade` yeniden çizilir.
+
 ## Performans
 
 - Metin ve ilk görsel açılış karelerini beklemez. Kareler seyrekten sıkıya iner; yalnızca bulunulan yerin çevresindekiler bellekte açık durur.
