@@ -47,7 +47,7 @@ Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır
 2. Açılış filminin ticari kullanım izni Kling'den yazılı alınmalı; iki koşul metni birbirini tutmuyor.
 3. Gerçek yayın Cloudflare'de olmalı: GitHub Pages `public/_headers` içindeki güvenlik kurallarını göndermez.
 
-Bitenler: aranan sözlerle başlık ve açıklamalar (`content/<dil>.json`, "search"), firma, ev, sayfa yolu ve sık sorulanlar için gizli bilgiler (`lib/seo.ts`), resim açıklamaları, telefonda açılış resmi (yerel ölçümde 4,3 saniyeden 1,7 saniyeye), güvenlik ve önbellek kuralları, her gönderimde kendiliğinden çalışan denemeler (`npm run check`).
+Bitenler: aranan sözlerle başlık ve açıklamalar (`content/<dil>.json`, "search"), firma, ev, sayfa yolu ve sık sorulanlar için gizli bilgiler (`lib/seo.ts`), resim açıklamaları, telefonda açılış resmi (ölçümde 4,3 saniyeden 1,7 saniyeye, canlıda 1,2), güvenlik ve önbellek kuralları, her gönderimde kendiliğinden çalışan denemeler (`npm run check`).
 
 **Sonra**
 
