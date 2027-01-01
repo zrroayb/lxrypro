@@ -38,7 +38,7 @@ Yazı kuralı: "şöyle yaparız, böyle yaparız" denmez. Bakınca anlaşılır
 1. Form hiçbir yere gitmiyor; gelen talep kayboluyor.
 2. Firma kendi evini ekleyemiyor, fiyatını ve durumunu değiştiremiyor: yönetim paneli yok.
 3. Evlerde fiyat bilgisi ya da "fiyat sorun", konum, oda sayısı ve teslim tarihi yok.
-4. Kişisel veri aydınlatma metni yok; form açılmadan önce gerekir.
+4. Kişisel veri ve çerez metinleri hazır; gerçek firmanın bilgileri ve avukat okuması eksik (`site.config.ts`, `legal`).
 5. Telefon, WhatsApp, adres, evler ve yazılar örnek; gerçek firmanınki gelecek.
 
 **Kritik** (yayından önce)

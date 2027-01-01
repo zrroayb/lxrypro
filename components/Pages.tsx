@@ -164,12 +164,14 @@ export function ContactPage({ locale }: { locale: Locale }) {
         {!site.contact.live && <p className="muted small" role="status" data-sample={d.ask.demo}>{d.sampleContact}</p>}
       </div>
       <div className="contact-page" id="yazin">
-        <form data-demo-form data-sent={c.sent} data-missing={c.missing} noValidate>
+        <form data-demo-form data-sent={c.sent} data-missing={c.missing} data-unread={c.unread} noValidate>
           <p className="notice">{c.formNote}</p>
           <label>{c.house}<select data-house><option value="">{c.undecided}</option>{collection(locale).filter((m) => m.status !== "done").map((m) => <option key={m.page} value={m.page}>{m.name}</option>)}<option value="arsa">{c.own}</option></select></label>
           <label>{c.name}<input type="text" autoComplete="name" required /></label>
           <label>{c.reach}<input type="text" inputMode="email" autoComplete="tel" required data-reachable /></label>
           <label>{c.message}<textarea rows={4} /></label>
+          {/* not a consent: it only records that the notice was read, so it must never say "I accept" */}
+          <label className="tick"><input type="checkbox" required /><span>{c.read[0]}<a href={href(locale, { page: "privacy" })} target="_blank" rel="noopener">{c.read[1]}<span className="sr"> {c.newTab}</span></a>{c.read[2]}</span></label>
           <button className="button" type="submit">{c.send}</button>
           <p className="result" role="status" data-result />
         </form>

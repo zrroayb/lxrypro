@@ -26,7 +26,15 @@
       "sale": "{name}: Bodrum'da satılık {kind}",
       "building": "{name}: Bodrum'da yapımı süren {kind}",
       "done": "{name}: Bodrum'da {kind}"
-    }
+    },
+    "privacy": [
+      "Kişisel verilerin korunması",
+      "Bize yazdığınızda hangi bilginizi, neden ve ne kadar süre tuttuğumuz, kimlere ulaştığı ve KVKK'ya göre haklarınız."
+    ],
+    "cookies": [
+      "Çerezler",
+      "Bu site çerez kullanmaz ve sizi izlemez. Tarayıcınızda kalan tek kaydın ne olduğu ve nasıl silindiği burada yazar."
+    ]
   },
   "demo": "Demo site, firma ve projeler hayalidir.",
   "switchTo": "English",
@@ -35,7 +43,9 @@
     "projects": "Evlerimiz",
     "brand": "Marka",
     "about": "Hakkımızda",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "privacy": "Kişisel veriler",
+    "cookies": "Çerezler"
   },
   "home": {
     "rise": {
@@ -251,7 +261,14 @@
     "reach": "Telefon ya da e-posta",
     "house": "Hangi ev için?",
     "own": "Kendi arsama ev yaptıracağım",
-    "undecided": "Henüz karar vermedim"
+    "undecided": "Henüz karar vermedim",
+    "read": [
+      "",
+      "Kişisel veriler aydınlatma metnini",
+      " okudum ve anladım."
+    ],
+    "newTab": "(yeni sekmede açılır)",
+    "unread": "Göndermeden önce aydınlatma metnini okuyup kutuyu işaretleyin."
   },
   "notFound": {
     "title": "Bu sayfa çizimde yok",
@@ -324,6 +341,127 @@
       "study": "Çalışma odası",
       "sitting": "Oturma odası",
       "arcade": "Revak"
+    }
+  },
+  "legal": {
+    "label": "Yasal metinler",
+    "updated": "Son değişiklik",
+    "sample": "Örnek metindir. Firma hayalidir, bu demoda form hiçbir şey göndermez ve saklamaz. Köşeli parantezli yerler gerçek firmanın bilgileriyle dolar.",
+    "fields": {
+      "company": "Ticaret unvanı",
+      "address": "Adres",
+      "registry": "MERSİS ya da sicil no",
+      "email": "Başvuru e-postası",
+      "formHost": "Form verisini tutan hizmet ve ülkesi"
+    },
+    "privacy": {
+      "title": "Kişisel verilerin korunması",
+      "lead": "Bize yazdığınızda ya da aradığınızda bilgilerinize ne olduğunu anlatan aydınlatma metni (6698 sayılı Kanun, madde 10).",
+      "who": "Veri sorumlusu",
+      "parts": [
+        {
+          "title": "Hangi bilgiler",
+          "text": [
+            "Formda: adınız, telefonunuz ya da e-postanız, sorduğunuz ev ve yazdığınız mesaj.",
+            "Telefonda, WhatsApp'ta ya da e-postada: numaranız ya da adresiniz ve bize anlattıklarınız.",
+            "Siteyi açtığınızda: IP adresiniz ve açtığınız sayfa, siteyi yayınlayan sunucuya ulaşır.",
+            "Kimlik numarası, sağlık bilgisi ya da banka bilgisi istemeyiz, lütfen yazmayın."
+          ]
+        },
+        {
+          "title": "Neden ve hangi hakla",
+          "text": [
+            "Talebinizi yanıtlamak, evi göstermek ve teklif hazırlamak için. Hukuki sebep: bir sözleşmenin kurulması için gerekli olması (madde 5/2-c).",
+            "Siteyi açık ve güvenli tutmak için. Hukuki sebep: meşru menfaatimiz (madde 5/2-f).",
+            "Bilgilerinizi reklam göndermek için kullanmayız. Bunu istersek önce ayrıca izninizi sorarız."
+          ]
+        },
+        {
+          "title": "Nasıl toplanır",
+          "text": [
+            "Form, e-posta ve mesaj yoluyla elektronik olarak, telefonda sözlü olarak sizden alınır. Sunucu kaydı kendiliğinden oluşur."
+          ]
+        },
+        {
+          "title": "Kimlere ulaşır",
+          "text": [
+            "Form verisini bizim adımıza tutan hizmet: {formHost}.",
+            "Siteyi, sunucuları yurt dışında da bulunan bir barındırma hizmeti yayınlar; IP adresiniz bu hizmete ulaşır.",
+            "WhatsApp'tan yazarsanız mesajınız, sunucuları yurt dışında olan WhatsApp üzerinden gelir. İstemezseniz arayabilir ya da formu kullanabilirsiniz.",
+            "Kanunen yetkili bir kurum isterse ona veririz. Bilgilerinizi kimseye satmayız."
+          ]
+        },
+        {
+          "title": "Ne kadar kalır",
+          "text": [
+            "Sözleşmeye dönmeyen talepler en geç {months} ay sonra silinir. Sözleşme yapılırsa bilgiler, kanunların o sözleşme için istediği süre boyunca saklanır."
+          ]
+        },
+        {
+          "title": "Haklarınız",
+          "text": [
+            "Kanunun 11. maddesine göre: verinizin işlenip işlenmediğini ve amacına uygun kullanılıp kullanılmadığını öğrenebilir, bilgi isteyebilir, yurt içinde ya da yurt dışında kime aktarıldığını sorabilirsiniz.",
+            "Yanlışsa düzeltilmesini, gerek kalmadıysa silinmesini ve bunun verinin aktarıldığı kişilere bildirilmesini isteyebilirsiniz.",
+            "Yalnızca otomatik sistemlerle yapılan bir incelemeden çıkan aleyhinize sonuca itiraz edebilir, kanuna aykırı işleme yüzünden uğradığınız zararın giderilmesini isteyebilirsiniz."
+          ]
+        },
+        {
+          "title": "Nasıl başvurulur",
+          "text": [
+            "{email} adresine ya da yukarıdaki adrese yazın. En geç 30 gün içinde ücretsiz yanıtlarız; yanıt ayrıca bir masraf gerektirirse Kurulun tarifesi uygulanabilir.",
+            "Yanıtımız yetmezse Kişisel Verileri Koruma Kuruluna şikâyette bulunabilirsiniz."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Çerezler",
+      "lead": "Bu site çerez kullanmaz. Reklam ya da ziyaretçi takibi yoktur, bu yüzden açılışta onay penceresi de çıkmaz.",
+      "parts": [
+        {
+          "title": "Tarayıcınızda kalan tek kayıt",
+          "text": []
+        },
+        {
+          "title": "Nasıl silinir",
+          "text": [
+            "Başlıktaki vakit düğmesinde altında nokta olan vakti seçin ya da tarayıcınızdan site verilerini temizleyin."
+          ]
+        },
+        {
+          "title": "Değişirse",
+          "text": [
+            "İleride ziyaretçi sayacı, harita ya da reklam gibi çerez bırakan bir şey eklenirse burada yazar. İzin gerekenler, siz kabul etmeden çalışmaz."
+          ]
+        }
+      ],
+      "record": [
+        [
+          "Adı",
+          "hour"
+        ],
+        [
+          "Türü",
+          "Yerel depolama, çerez değil"
+        ],
+        [
+          "Ne işe yarar",
+          "Başlıktaki düğmeyle seçtiğiniz vakti (sabah, öğle, akşam, gece) hatırlar"
+        ],
+        [
+          "Ne zaman oluşur",
+          "Yalnızca siz bir vakit seçince"
+        ],
+        [
+          "Kimin",
+          "Bu sitenin. Bize ya da başkasına gönderilmez"
+        ],
+        [
+          "Ne kadar kalır",
+          "Siz silene kadar"
+        ]
+      ],
+      "more": "Bilgilerinizi nasıl koruduğumuz"
     }
   }
 }

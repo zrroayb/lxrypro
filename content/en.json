@@ -26,7 +26,15 @@
       "sale": "{name}: {kind} for sale in Bodrum",
       "building": "{name}: {kind} under construction in Bodrum",
       "done": "{name}: {kind} in Bodrum"
-    }
+    },
+    "privacy": [
+      "Privacy notice",
+      "Which details we keep when you write to us, why and for how long, who receives them, and your rights under Turkish data protection law."
+    ],
+    "cookies": [
+      "Cookies",
+      "This site uses no cookies and does not track you. Read what the single record in your browser is and how to remove it."
+    ]
   },
   "demo": "Demo site. The company and its projects are fictional.",
   "switchTo": "Türkçe",
@@ -35,7 +43,9 @@
     "projects": "Our houses",
     "brand": "Brand",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "cookies": "Cookies"
   },
   "home": {
     "rise": {
@@ -251,7 +261,14 @@
     "reach": "Phone or email",
     "house": "Which house is it about?",
     "own": "I want to build on my own land",
-    "undecided": "I have not decided yet"
+    "undecided": "I have not decided yet",
+    "read": [
+      "I have read and understood the ",
+      "privacy notice",
+      "."
+    ],
+    "newTab": "(opens in a new tab)",
+    "unread": "Please read the privacy notice and tick the box before sending."
   },
   "notFound": {
     "title": "This page is not in the drawings",
@@ -324,6 +341,127 @@
       "study": "Study",
       "sitting": "Sitting room",
       "arcade": "Arcade"
+    }
+  },
+  "legal": {
+    "label": "Legal texts",
+    "updated": "Last changed",
+    "sample": "Sample text. The company is fictional, and the form in this demo sends and stores nothing. The parts in square brackets are filled in with the real company's details.",
+    "fields": {
+      "company": "Registered company name",
+      "address": "Address",
+      "registry": "Registration number",
+      "email": "Email for requests",
+      "formHost": "Service that stores form data, and its country"
+    },
+    "privacy": {
+      "title": "Privacy notice",
+      "lead": "What happens to your details when you write to us or call us (Article 10 of Turkish Law No. 6698, KVKK).",
+      "who": "Data controller",
+      "parts": [
+        {
+          "title": "Which details",
+          "text": [
+            "In the form: your name, your phone number or email, the house you ask about and your message.",
+            "By phone, WhatsApp or email: your number or address and what you tell us.",
+            "When you open the site: your IP address and the page you open reach the server that publishes it.",
+            "We never ask for identity numbers, health details or bank details. Please do not send them."
+          ]
+        },
+        {
+          "title": "Why, and on what basis",
+          "text": [
+            "To answer you, show you a house and prepare an offer. Legal basis: necessary for entering into a contract (Article 5/2-c).",
+            "To keep the site running and secure. Legal basis: our legitimate interest (Article 5/2-f).",
+            "We do not use your details to send advertising. If we ever wish to, we will ask for your permission separately first."
+          ]
+        },
+        {
+          "title": "How they are collected",
+          "text": [
+            "From you: electronically through the form, email and messages, and verbally by phone. The server record is made automatically."
+          ]
+        },
+        {
+          "title": "Who receives them",
+          "text": [
+            "The service that stores form data on our behalf: {formHost}.",
+            "The site is published by a hosting service that also has servers outside Türkiye; your IP address reaches it.",
+            "If you write on WhatsApp, your message travels through WhatsApp, whose servers are outside Türkiye. You can call or use the form instead.",
+            "Public authorities, where the law entitles them to ask. We never sell your details."
+          ]
+        },
+        {
+          "title": "How long they stay",
+          "text": [
+            "Enquiries that do not lead to a contract are deleted after {months} months at the latest. If a contract is signed, the details are kept for as long as the law requires for that contract."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "text": [
+            "Under Article 11 you can learn whether your data is processed and used for its purpose, ask for information about it, and ask who received it in Türkiye or abroad.",
+            "You can have it corrected if it is wrong, deleted once it is no longer needed, and have those who received it told.",
+            "You can object to an unfavourable result reached only by automated systems, and claim compensation for damage caused by unlawful processing."
+          ]
+        },
+        {
+          "title": "How to apply",
+          "text": [
+            "Write to {email} or to the address above. We answer within 30 days, free of charge; if the answer itself involves a cost, the tariff of the Turkish data protection board may apply.",
+            "If our answer is not enough, you can complain to the Personal Data Protection Board (KVKK)."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookies",
+      "lead": "This site uses no cookies. There is no advertising or visitor tracking, so no consent window appears either.",
+      "parts": [
+        {
+          "title": "The only record in your browser",
+          "text": []
+        },
+        {
+          "title": "How to remove it",
+          "text": [
+            "On the time of day switch at the top, choose the one with a dot below it, or clear this site's data in your browser."
+          ]
+        },
+        {
+          "title": "If this changes",
+          "text": [
+            "If something that leaves cookies is added later, such as a visitor counter, a map or advertising, it will be listed here. Anything that needs permission will not run until you accept it."
+          ]
+        }
+      ],
+      "record": [
+        [
+          "Name",
+          "hour"
+        ],
+        [
+          "Type",
+          "Local storage, not a cookie"
+        ],
+        [
+          "What it does",
+          "Remembers the time of day (morning, noon, evening, night) you choose at the top"
+        ],
+        [
+          "When it is made",
+          "Only when you choose a time"
+        ],
+        [
+          "Whose it is",
+          "This site's. It is not sent to us or anyone else"
+        ],
+        [
+          "How long it stays",
+          "Until you remove it"
+        ]
+      ],
+      "more": "How we protect your details"
     }
   }
 }
