@@ -19,13 +19,24 @@ def zoom(x,i):                                     # kamera aileye yakın başla
     x0=min(max(1616*(1-1/z),0),W-w);y0=min(max(896*(1-1/z),0),H-h)
     if k/z>1.2:x=cv2.GaussianBlur(x,(0,0),.33*k/z)  # küçülürken titremesin
     return cv2.warpAffine(x,np.float32([[k/z,0,(x0+.5/z)*k-.5],[0,k/z,(y0+.5/z)*k-.5]]),(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+def hiza(a,c):                                     # a'yı c'nin yerine oturtur (kamera iki karede biraz ilerler)
+    h,w=c.shape[:2];g=lambda x:cv2.cvtColor(cv2.resize(x,(w//2,h//2),interpolation=cv2.INTER_AREA).clip(0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY)
+    f=cv2.calcOpticalFlowFarneback(g(c),g(a),None,.5,5,15,3,7,1.5,0);f=2*cv2.resize(f,(w,h));y,x=np.mgrid[0:h,0:w].astype(np.float32)
+    return cv2.remap(a,x+f[...,0],y+f[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+def sakin(a,c,b):                                  # çizimin kareden kareye oynayan ışık lekelerini yatıştırır, ayrıntıya dokunmaz
+    d=cv2.GaussianBlur((hiza(a,c)+hiza(b,c))/2-c,(0,0),2);return c+.67*d*np.exp(-(d/14)**2)
+def ucus():
+    a=c=rd(dr[0])
+    for i in range(len(dr)):
+        b=rd(dr[min(i+1,len(dr)-1)]);yield sakin(a,c,b) if 0<i<len(dr)-1 else c
+        a,c=c,b
 def seq():
     for i in range(n):
         q=np.load(f'{KI}/{i:03d}.npz');f=net.copy()
         if q['m'].size:
             x,y=q['xy'];m=q['m'].astype(np.float32)[...,None]/255;s=f[y:y+m.shape[0],x:x+m.shape[1]];s[:]=s*(1-m)+q['f']*m
         x=zoom(f,i);k=max(0,(i-(n-X))/X);k=k*k*(3-2*k);yield x*(1-k)+zoom(oz(ilk),i)*k if k else x
-    for i,p in enumerate(dr):yield zoom(oz(rd(p)),n+i)
+    for i,x in enumerate(ucus()):yield zoom(oz(x),n+i)
 def pipe(p,w,h,o):return subprocess.Popen(f'ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgr24 -s {w}x{h} -r {FPS} -i - -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p {o} -movflags +faststart -an {p}'.split(),stdin=subprocess.PIPE)
 def tall(x):h,w=x.shape[:2];t=round(w*TW/W);a=int(round(w*ORTA-t/2));return x[:,a:a+t].copy()
 def still(name,y,q=82):cv2.imwrite(f'{OUT}/{name}.webp',y,[cv2.IMWRITE_WEBP_QUALITY,q]);cv2.imwrite(f'{OUT}/{name}-small.webp',tall(y),[cv2.IMWRITE_WEBP_QUALITY,q-4])

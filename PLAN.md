@@ -15,7 +15,7 @@ Biz inşaat firmasıyız; evler yaptığımız işin sonucudur. Sitenin iki işi
 
 ## Ana sayfa, yukarıdan aşağıya
 
-1. **Açılış filmi:** aile ışıklı yoldan yürüyüp evine girer, drone yükselir, ev ve deniz birlikte görünür. On iki saniye, kendiliğinden başlar, bir kez oynar; başlık ve düğme ilk andan yerindedir ve kımıldamaz. Sayfa beklemeden kayar. Gündüz ve gece seçilince aynı bakışın resmi gelir.
+1. **Açılış filmi:** aile ışıklı yoldan yürüyüp evine girer, drone yükselir, ev ve deniz birlikte görünür. On iki saniye, kendiliğinden başlar, bir kez oynar; başlık ve düğme ilk andan yerindedir ve kımıldamaz. Sayfa beklemeden kayar. Film 2560×1440 çizildi; bitince yerine aynı bakışın 4K resmi gelir. Gündüz ve gece seçilince aynı bakışın resmi gelir.
 2. **İşlerimiz:** villa, küçük site, taş ev yenileme, kendi arsanıza ev; dört resim, dört ad.
 3. **Ortaya çıkan evler:** sonuç; yan yana 3D evler, "Bütün evler" hepsini açar.
 4. **Gölgesi olan evler:** firmanın adını anlatan kemerli duvar.
