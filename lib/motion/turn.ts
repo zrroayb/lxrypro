@@ -1,9 +1,9 @@
 /**
- * The model on a project page: it turns a little as the page passes by, and the visitor can take hold of it and turn it.
+ * The model on a project page: it turns a little as the page passes by, and the visitor can take hold of it and turn it, by the model or by the knob under it.
  * The pictures are the ones of the showroom, <slug>/00.webp … by day and <slug>-ay/00.webp … by night.
  */
 import { Frames } from "./frames";
-import { startHint } from "./hint";
+import { startHint, startKnob } from "./hint";
 
 type Set = { slug: string; frames: number; rest: number };
 export function startTurn(el: HTMLElement): () => void {
@@ -47,8 +47,11 @@ export function startTurn(el: HTMLElement): () => void {
   const wake = () => { if (alive && near && !raf) raf = requestAnimationFrame(tick); };
 
   const hint = startHint(el, (v) => { nod = v; wake(); });
+  const turnBy = (from: number, by: number) => { hand = clamp(from + by, -frames, frames); wake(); };
+  let start = 0;
+  startKnob(el.querySelector<HTMLElement>(".slot")!, hint, { grab: () => { start = hand; }, pull: (dx) => turnBy(start, dx / 3), drop: () => {} }, signal);
   canvas.addEventListener("pointerdown", (e) => { if (e.button) return; hint.done(); hold = { x: e.clientX, from: hand }; canvas.setPointerCapture(e.pointerId); }, { signal });
-  canvas.addEventListener("pointermove", (e) => { if (!hold) return; hand = clamp(hold.from + (e.clientX - hold.x) / (canvas.clientWidth * 0.018), -frames, frames); wake(); }, { signal });
+  canvas.addEventListener("pointermove", (e) => { if (hold) turnBy(hold.from, (e.clientX - hold.x) / (canvas.clientWidth * 0.018)); }, { signal });
   for (const n of ["pointerup", "pointercancel"] as const) canvas.addEventListener(n, () => { hold = null; }, { signal });
   canvas.addEventListener("keydown", (e) => {
     const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;

@@ -4,7 +4,7 @@
  * in the moonlight, and a small sheet of the whole turn for the waiting ones, <slug>-gun.webp and <slug>-gece.webp. The page is in
  * one of the two modes; when the visitor changes it, the light on the models goes over with it. Moving the row turns the models a little, coming closer lets the visitor turn one.
  */
-import { startHint } from "./hint";
+import { startHint, startKnob } from "./hint";
 
 type Set = { frames: number; rest: number; step: number; sheet: [number, number]; slugs: string[] };
 const RATIO = 1000 / 700;
@@ -142,11 +142,26 @@ export function startShow(el: HTMLElement): () => void {
     wantOpen = yes ? 1 : 0; wantTurn = 0; el.classList.toggle("is-open", yes); plan(); wake();
     if (el.contains(document.activeElement)) (yes ? el.querySelector<HTMLElement>("[data-back]") : items[active].querySelector<HTMLElement>("[data-open]"))?.focus({ preventScroll: true });
   };
-  let drag: { x: number; y: number; from: number; t: number; v: number; lx: number; moved: boolean; turning: boolean } | null = null;
+  let drag: { x: number; from: number; t: number; v: number; lx: number; moved: boolean; turning: boolean } | null = null;
   const slot = () => Math.max(160, place(1).x - W / 2);
+  const take = (x: number, t: number) => { drag = { x, from: wantOpen ? wantTurn : pos, t, v: 0, lx: x, moved: false, turning: !!wantOpen }; };
+  const pull = (x: number, t: number, knob = false) => {
+    if (!drag) return;
+    const dx = x - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) hint.done(knob);
+    drag.moved = true;
+    if (drag.turning) wantTurn = clamp(drag.from + dx / (W * 0.011), -set.rest, set.frames - 1 - set.rest);
+    else {
+      const dt = Math.max(1, t - drag.t); drag.v = drag.v * 0.6 + ((x - drag.lx) / dt) * 0.4; drag.t = t; drag.lx = x;
+      pos = drag.from - dx / slot(); speed = 0;
+      if (Math.round(pos) !== goal) (goal = Math.round(pos)), name();
+    }
+    wake();
+  };
   canvas.addEventListener("pointerdown", (e) => {
     if (e.button) return;
-    drag = { x: e.clientX, y: e.clientY, from: wantOpen ? wantTurn : pos, t: e.timeStamp, v: 0, lx: e.clientX, moved: false, turning: !!wantOpen };
+    take(e.clientX, e.timeStamp);
     canvas.setPointerCapture(e.pointerId);
   }, { signal });
   canvas.addEventListener("pointermove", (e) => {
@@ -155,17 +170,7 @@ export function startShow(el: HTMLElement): () => void {
       return;
     }
     canvas.dataset.cursor = "drag";
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) < 5) return;
-    if (!drag.moved) hint.done();
-    drag.moved = true;
-    if (drag.turning) wantTurn = clamp(drag.from + dx / (W * 0.011), -set.rest, set.frames - 1 - set.rest);
-    else {
-      const dt = Math.max(1, e.timeStamp - drag.t); drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / dt) * 0.4; drag.t = e.timeStamp; drag.lx = e.clientX;
-      pos = drag.from - dx / slot(); speed = 0;
-      if (Math.round(pos) !== goal) (goal = Math.round(pos)), name();
-    }
-    wake();
+    pull(e.clientX, e.timeStamp);
   }, { signal });
   const drop = (e: PointerEvent) => {
     const d = drag; drag = null;
@@ -173,7 +178,7 @@ export function startShow(el: HTMLElement): () => void {
     if (d.moved && !d.turning) {
       const v = e.timeStamp - d.t < 90 ? -d.v : 0;
       goal = Math.round(pos + clamp(v * 0.45, -1, 1)); speed = clamp((v * 1000) / slot(), -5, 5); name();
-    } else if (!d.moved && e.type === "pointerup") {
+    } else if (!d.moved && e.type === "pointerup" && e.currentTarget === canvas) {
       const x = e.clientX - el.getBoundingClientRect().left - W / 2, half = place(0).w * 0.42;
       if (wantOpen) { if (x < -W * 0.2 && !tall) come(false); }
       else if (Math.abs(x) < half) come(true); else go(Math.sign(x));
@@ -182,6 +187,8 @@ export function startShow(el: HTMLElement): () => void {
   };
   canvas.addEventListener("pointerup", drop, { signal });
   canvas.addEventListener("pointercancel", drop, { signal });
+  // the knobs under the row and beside an open house: the same short pull on every screen, 110 px for the next house, 3 px for a step of the turn
+  for (const k of el.querySelectorAll<HTMLElement>(".slot")) startKnob(k, hint, { grab: (e) => take(0, e.timeStamp), pull: (dx, e) => pull(dx * (wantOpen ? (W * 0.011) / 3 : slot() / 110), e.timeStamp, true), drop: (e) => { if (drag) drag.v = 0; drop(e); } }, signal);
   // two fingers sideways on a trackpad: one swipe is one step
   let swipe = 0, quiet = 0;
   el.addEventListener("wheel", (e) => {
